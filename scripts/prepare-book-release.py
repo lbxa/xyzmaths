@@ -20,7 +20,7 @@ def highest_version(book, tags):
     return max(versions)
 
 
-def manuscript_checksum(source, tracked):
+def fingerprint_manuscript(source, tracked):
     # latexmk writes one unescaped prerequisite per indented line of its Make rule.
     # Other entries include TeX Live files and, on some versions, auxiliary files.
     dependencies = set()
@@ -41,7 +41,7 @@ def manuscript_checksum(source, tracked):
             digest.update(hashlib.file_digest(data, "sha256").digest())
     checksum = digest.hexdigest()
     print(f"Manuscript SHA-256 {checksum} from {len(dependencies)} tracked inputs.")
-    return checksum
+    return checksum, dependencies
 
 
 def historical_tree(revision, book_dir):
@@ -69,10 +69,43 @@ def render(tree, book_dir, work, epoch, output):
     )
     names = subprocess.check_output(["git", "ls-tree", "-rz", "--name-only", tree])
     tracked = {Path(os.fsdecode(name)) for name in names.split(b"\0") if name}
-    checksum = manuscript_checksum(source, tracked)
+    fingerprint = fingerprint_manuscript(source, tracked)
     (source / "build/edition/main.pdf").rename(output)
     shutil.rmtree(source)
-    return checksum
+    return fingerprint
+
+
+def markdown_text(value):
+    return re.sub(r"([\\`*_\[\]<>~|&])", r"\\\1", value)
+
+
+def author_credit(name, email):
+    account = re.fullmatch(r"(?:[0-9]+\+)?([a-zA-Z0-9-]+(?:\[bot\])?)@users\.noreply\.github\.com", email)
+    return markdown_text(f"@{account[1]}" if account else name)
+
+
+def release_notes(book_dir, inputs, baseline, commit, checksum):
+    directories = (book_dir, Path("content") / book_dir.name)
+    paths = [directory / path for directory in directories for path in sorted(inputs)]
+    revisions = f"{baseline}..{commit}" if baseline else commit
+    log_format = "%H%n%aN%n%aE%n%s%n%(trailers:key=Co-authored-by,valueonly,unfold=true)"
+    history = subprocess.check_output(
+        ["git", "--literal-pathspecs", "log", "-z", f"--format={log_format}", revisions, "--", *paths],
+        encoding="utf-8", errors="replace",
+    )
+    repo_url = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}"
+    lines = ["## Changes", ""]
+    for record in history.split("\0")[:-1]:
+        sha, name, email, subject, trailers = record.split("\n", 4)
+        credits = [author_credit(name, email)]
+        for trailer in trailers.splitlines():
+            coauthor = re.fullmatch(r"(.+?)\s+<([^<>]+)>", trailer.strip())
+            if coauthor:
+                credits.append(author_credit(*coauthor.groups()))
+        authors = ", ".join(dict.fromkeys(credits))
+        lines.append(f"- [{markdown_text(subject) or sha[:7]}]({repo_url}/commit/{sha}) by {authors}")
+    lines.extend(["", f"Built from commit {commit} on main.", "", f"<!-- xyzmaths-inputs-v1: {checksum} -->"])
+    return "\n".join(lines) + "\n"
 
 
 def prepare(book):
@@ -113,7 +146,7 @@ def prepare(book):
         work = Path(directory).resolve()
         shutil.copytree("mk", work / "mk")
         candidate = work / "candidate.pdf"
-        checksum = render(f"{commit}:{book_dir.as_posix()}", book_dir, work, epoch, candidate)
+        checksum, inputs = render(f"{commit}:{book_dir.as_posix()}", book_dir, work, epoch, candidate)
         if checksum == published_checksum:
             print(f"{book}'s manuscript inputs match {baseline}.")
             return
@@ -122,10 +155,11 @@ def prepare(book):
             raise ValueError(f"Cannot find the {book} manuscript in its published tag {baseline}")
         if reference_tree:
             reference = work / "previous.pdf"
-            reference_checksum = render(reference_tree, book_dir, work, epoch, reference)
+            reference_checksum, reference_inputs = render(reference_tree, book_dir, work, epoch, reference)
             if checksum == reference_checksum or filecmp.cmp(candidate, reference, shallow=False):
                 print(f"The {book} manuscript matches {baseline}.")
                 return
+            inputs.update(reference_inputs)
 
         source = (book_dir / "main.tex").read_text(encoding="utf-8")
         match = re.search(r"^\\title\{([^{}\n]+)\}", source, re.MULTILINE)
@@ -140,12 +174,13 @@ def prepare(book):
         release_dir = book_dir / "build/release"
         release_dir.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(candidate, release_dir / filename)
+        notes = release_notes(book_dir, inputs, baseline, commit, checksum)
+        (release_dir / "release-notes.md").write_text(notes, encoding="utf-8")
 
     with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as outputs:
         print(f"tag={book}-{version}", file=outputs)
         print(f"title={title} {version}", file=outputs)
         print(f"filename={filename}", file=outputs)
-        print(f"manuscript_sha256={checksum}", file=outputs)
 
 
 if __name__ == "__main__":
