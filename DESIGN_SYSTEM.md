@@ -28,6 +28,8 @@ Start with semantic document elements: headings, paragraphs, lists, definitions,
 
 ### Typography
 
+Set the three letters of the XYZ name in the KaTeX AMS blackboard-bold face, including in navigation and headings. Keep the surrounding text in its local typeface. The logo uses the matching blackboard-bold Z.
+
 Book notes and their contents lists use the `font-serif` token, which prefers the reader’s local Times New Roman. Unstyled text uses the browser's generic `serif` family. Use the monospace token only for document codes, metadata, technical labels, navigation controls, and literal code.
 
 Inline and display equations inherit the surrounding text’s font size, including in captions and footnotes. KaTeX supplies the math fonts and scales subscripts, superscripts, and fraction components. Wide display equations scroll horizontally inside the reading column.
@@ -61,6 +63,8 @@ Use smaller intervals inside text and controls, middle intervals between related
 
 Frame the white reading surface with the display radius (26px). Give popups and the exposed corners of floating drawers the panel radius (10px). Docked sidebars share a straight divider with the manuscript.
 
+On tablets and larger screens, readers resize the contents sidebar by dragging its divider or focusing it and using the arrow keys. Double-click the divider or press Enter while it has focus to restore the responsive default. Keep at least half the pane for the manuscript. Remember the preferred width across chapters and restore it when the window grows.
+
 ### Links and controls
 
 Reader navigation uses plain ink text before and after a visit. Apply this to the overview, chapter directory, contents panels, reading tools, and links to exercises and solutions. Bold marks the current contents entry. Give navigation controls a subtle neutral background on hover and an ink outline on keyboard focus.
@@ -73,7 +77,7 @@ Use monochrome Hugeicons Stroke Rounded for interface actions. Copy and Close ca
 
 Give reader controls a short action description with the shared Base UI tooltip. Use `ControlTooltip` inside React and the hydrated `TooltipButton` or `TooltipLink` in Astro. Keep each control’s accessible name available on touch and before hydration. Tooltips open on hover or keyboard focus. Escape dismisses the tooltip first when its control is inside an open panel.
 
-Interaction should be immediate and restrained. Add motion only when it materially explains a spatial change, and respect reduced-motion preferences.
+Interaction should be immediate and restrained. Add motion only when it materially explains a spatial change, and respect reduced-motion preferences. For page navigation, crossfade the main content over 160ms and keep the surrounding frame steady. Readers who prefer reduced motion get an immediate swap.
 
 ### Imagery
 
@@ -81,7 +85,7 @@ Use imagery sparingly. Appropriate assets include mathematical diagrams, archiva
 
 ## Composition rules
 
-- The header title reads **XYZ Maths** on the homepage, **XYZ Books** in the catalog and book reader, and **XYZ PoW** in the problem archive and its entries. It links to the homepage. Use the same full names in browser titles and primary navigation. Give each collection a document-style index. Only the book reader has a book selector, contents tree, reading controls and manuscript margin.
+- The header title reads **XYZ Maths** on the homepage, **XYZ Books** in the catalog and book reader, and **XYZ PoW** in the problem archive and its entries. It links to the homepage. Use the full names in browser titles and the short labels **Books**, **PoW**, and **Whats new** in primary navigation. Give each collection a document-style index. Only the book reader has a book selector, contents tree, reading controls and manuscript margin.
 - Link each weekly problem, its solution and its editorial from the archive and the top of all three pages. Keep the statement spoiler-free. Give the direct answer and calculation in the solution, and explain how to find and justify the method in the editorial. Show the publication date and credit the problem source.
 - Centre the manuscript and its reading-order links together in a column up to 72ch wide. Wide mode fills the main pane within its 16px phone and 26px desktop gutters. Keep prose left-aligned in both modes.
 - Align the reading controls to the right edge of the main pane. Place the two Hugeicons text-width buttons immediately before **Copy for LLM** and show the selected width in reverse contrast.

@@ -45,6 +45,14 @@
     await new Promise(resolve => setTimeout(resolve, 0));
     check(find('[role="dialog"]') && trigger.getAttribute("aria-expanded") === "false", "Choosing an appearance should return to settings");
   }
+  function checkLogoPalette() {
+    const logo = '[data-site-header] a[href="/"] svg';
+    const ink = style("[data-site-header]").color;
+    const paper = style("main").backgroundColor;
+    check(style(logo + " path").fill === ink && style(logo + " rect").fill === ink,
+      "The header logo letter and frame should match the theme ink");
+    check(style(logo + " rect:nth-of-type(2)").fill === paper, "The header logo inset should match the paper");
+  }
   try {
     await openSettings("/notes/linear-algebra/linear-algebra-i/vector-spaces-and-bases/", "Reading settings");
     const tiles = [...frame.contentDocument.querySelectorAll('[aria-label="Theme"] [role="radio"]')].map(tile => tile.getBoundingClientRect());
@@ -66,7 +74,13 @@
     check(find('button[aria-label="Increase text size"]').disabled, "Maximum text size is unbounded");
     sizes(scalable).forEach((size, i) => check(Math.abs(size - 2 * before[i]) < 0.01, scalable[i] + " did not double"));
     sizes(fixed).forEach((size, i) => check(size === surrounding[i], fixed[i] + " scaled with the manuscript"));
-    await chooseAppearance("Light");
+    for (const mode of ["Automatic", "Dark", "Light"]) {
+      await chooseAppearance(mode);
+      for (const theme of ["Original", "Quiet", "Paper", "Bold", "Calm", "Focus"]) {
+        chooseTheme(theme);
+        checkLogoPalette();
+      }
+    }
     chooseTheme("Calm");
     const light = style("main").backgroundColor;
     await chooseAppearance("Dark");
@@ -81,6 +95,13 @@
     check(style("main").backgroundColor === dark, "The catalog lost the selected palette");
     check(!find('[aria-label="Book text size"]'), "Catalog exposes book-only text size");
     check(style("main").fontSize === style("html").fontSize, "Book text size leaked into the catalog");
+    const heading = find("h1");
+    const brand = heading.querySelector(".font-blackboard");
+    check(brand?.textContent === "XYZ" && heading.textContent.trim() === "XYZ Books", "Catalog brand text changed");
+    check(style("h1 .font-blackboard").fontFamily.includes("XYZ Blackboard") &&
+      !style("h1").fontFamily.includes("XYZ Blackboard"), "The blackboard face must apply only to XYZ");
+    const faces = await frame.contentDocument.fonts.load('16px "XYZ Blackboard"', "XYZ");
+    check(faces.length === 1 && faces[0].status === "loaded", "The AMS brand font failed to load");
     output.textContent = "Reader scale and site appearance verified";
   } catch (error) {
     output.textContent = error.message;

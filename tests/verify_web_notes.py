@@ -8,6 +8,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
 from pathlib import Path
+from queue import Queue
 import re
 import shutil
 import subprocess
@@ -282,8 +283,9 @@ class WebNotes(unittest.TestCase):
                 self.assertEqual(doc.tags["primary-nav"], 1)
                 links = {urljoin(route, link.get("href")): (link.get("aria-label") or link.text).strip()
                          for link in doc.primary_links}
-                self.assertEqual(links.get("/books/"), "XYZ Books")
-                self.assertEqual(links.get("/pow/"), "XYZ PoW")
+                self.assertEqual(links.get("/books/"), "Books")
+                self.assertEqual(links.get("/pow/"), "PoW")
+                self.assertEqual(links.get("/whats-new/"), "Whats new")
                 if route in self.collections:
                     self.assertEqual(doc.tags["book-selector"], 0)
                     self.assertEqual(doc.ids["left-aside"], 0)
@@ -305,6 +307,14 @@ class WebNotes(unittest.TestCase):
                 else:
                     self.assertTrue(doc.document_title.endswith(" | " + brand), doc.document_title)
 
+    def test_publisher_typesets_only_xyz_in_the_web_edition(self):
+        for slug in BOOK_TITLES:
+            with self.subTest(book=slug):
+                page = SITE / "notes" / slug / "front-matter/copyright"
+                self.assertRegex((page / "index.html").read_text(),
+                                 r'Published by <span class="[^"]*\bfont-blackboard\b[^"]*">XYZ</span> Maths')
+                self.assertIn("Published by XYZ Maths", page.with_suffix(".md").read_text())
+
     def test_directories_link_to_the_collections_and_manuscript(self):
         home, books = self.collections["/"], self.collections["/books/"]
         self.assertIn("/books/", home.main_links)
@@ -324,6 +334,8 @@ class WebNotes(unittest.TestCase):
                 for doc in (home, books, overview):
                     self.assertIn(manuscript, doc.main_links)
                     self.assertIn(manuscript, doc.native_links)
+                for doc in (books, overview):
+                    self.assertIn(f"/books/{slug}/changelog/", doc.main_links)
                 self.assertIn(base + "problems/", overview.main_links)
                 image, target = diagrams[slug]
                 for doc in (home, overview):
@@ -763,15 +775,25 @@ class ReaderBrowser(unittest.TestCase):
         return result.stdout
 
     @contextmanager
-    def reader_site(self):
+    def reader_site(self, result=None):
         class ReaderFiles(SimpleHTTPRequestHandler):
             def translate_path(self, path):
-                if path in ("/copy-markdown.html", "/book-switcher.html", "/reading-settings.html"):
+                if path in ("/copy-markdown.html", "/book-switcher.html", "/reading-settings.html",
+                            "/contents-width.html", "/page-transitions.html", "/prefetch.html", "/splash.html"):
                     return str(ROOT / "tests/web-notes" / path.lstrip("/"))
                 return super().translate_path(path)
 
             def log_message(self, *args):
                 pass
+
+            def do_POST(self):
+                if self.path != "/fixture-result" or result is None:
+                    self.send_error(404)
+                    return
+                message = self.rfile.read(int(self.headers["Content-Length"])).decode()
+                self.send_response(204)
+                self.end_headers()
+                result.put(message)
 
         with ThreadingHTTPServer(("127.0.0.1", 0), partial(ReaderFiles, directory=SITE)) as server:
             thread = Thread(target=server.serve_forever)
@@ -795,6 +817,34 @@ class ReaderBrowser(unittest.TestCase):
         result = re.search(r"<output>([^<]*)</output>", html)
         self.assertIsNotNone(result)
         self.assertEqual(result[1], "Reader scale and site appearance verified")
+
+    def run_animated_fixture(self, path, *options):
+        # Use real animation frames for layout observers and native view transitions.
+        result = Queue()
+        with self.reader_site(result) as site, tempfile.TemporaryDirectory() as tmp:
+            with subprocess.Popen([self.chrome, "--headless", "--no-first-run", "--disable-background-networking",
+                                   f"--user-data-dir={tmp}", *options, site + path],
+                                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) as browser:
+                try:
+                    return result.get(timeout=30)
+                finally:
+                    browser.terminate()
+
+    def test_resizing_contents_with_reader_settings_and_mobile_drawer(self):
+        self.assertEqual(self.run_animated_fixture("/contents-width.html"), "Contents resizing verified")
+
+    def test_page_transitions_and_reduced_motion(self):
+        for option, expected in [("--force-prefers-no-reduced-motion", "Page fade verified"),
+                                 ("--force-prefers-reduced-motion", "Reduced motion verified")]:
+            with self.subTest(option=option):
+                self.assertEqual(self.run_animated_fixture("/page-transitions.html", option), expected)
+
+    def test_prefetches_navigation_pages_before_click(self):
+        self.assertEqual(self.run_animated_fixture("/prefetch.html"), "Navigation pages prefetched")
+
+    def test_splash_dismisses_when_the_page_loads(self):
+        self.assertEqual(self.run_animated_fixture("/splash.html", "--force-prefers-no-reduced-motion"),
+                         "Splash timing verified")
 
     def test_book_selector_targets_the_other_published_edition(self):
         with self.reader_site() as site, tempfile.TemporaryDirectory() as tmp:

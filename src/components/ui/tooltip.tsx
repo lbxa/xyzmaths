@@ -1,4 +1,5 @@
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
+import BrandText from "@/components/BrandText"
 import { cn } from "cn"
 import { useId, useState, type ReactElement } from "react"
 
@@ -66,7 +67,7 @@ function ControlTooltip({ tip, children }: { tip: string; children: ReactElement
   return (
     <Tooltip onOpenChange={setOpen}>
       <TooltipTrigger aria-description={tip} aria-describedby={open ? id : undefined} render={children} />
-      <TooltipContent id={id} role="tooltip">{tip}</TooltipContent>
+      <TooltipContent id={id} role="tooltip"><BrandText text={tip} /></TooltipContent>
     </Tooltip>
   )
 }

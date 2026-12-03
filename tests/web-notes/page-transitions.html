@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Reader page transitions</title>
+<iframe width="1100" height="800" title="Book reader"></iframe>
+<script type="module">
+  const frame = document.querySelector("iframe");
+  const chapter = "/notes/linear-algebra/linear-algebra-i/vector-spaces-and-bases/";
+  const once = (target, event) => new Promise(resolve => target.addEventListener(event, resolve, { once: true }));
+  function check(condition, message) {
+    if (!condition) throw new Error(message);
+  }
+
+  let result;
+  try {
+    const loaded = once(frame, "load");
+    frame.src = chapter;
+    await loaded;
+    const win = frame.contentWindow;
+    const doc = frame.contentDocument;
+    const reduced = win.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const splashVisible = () => !!doc.querySelector("[data-brand-intro]")?.getClientRects().length;
+    if (reduced) check(!splashVisible(), "Reduced motion should skip the opening splash");
+    async function navigate(action, expectedPath) {
+      const swap = once(doc, "astro:before-swap");
+      const pageLoad = once(doc, "astro:page-load");
+      action();
+      const { viewTransition } = await swap;
+      await viewTransition.ready;
+      check(!splashVisible(), "The splash replayed during navigation");
+      const main = doc.querySelector("main");
+      check(win.getComputedStyle(main).viewTransitionName === "page-content", "Missing main content transition");
+      const animation = win.getComputedStyle(doc.documentElement, "::view-transition-new(page-content)").animationName;
+      check(reduced ? animation === "none" : animation.includes("astroFadeIn"), "Unexpected content animation: " + animation);
+      await Promise.all([pageLoad, viewTransition.finished]);
+      check(win.location.pathname === expectedPath, "Incorrect destination: " + win.location.pathname);
+    }
+
+    const main = doc.querySelector("main");
+    main.scrollTop = 350;
+    const savedTop = main.scrollTop;
+    check(savedTop > 0, "Chapter should be scrolled before navigation");
+    const next = doc.querySelector('a[rel="next"]');
+    await navigate(() => next.click(), next.pathname);
+    await navigate(() => win.history.back(), chapter);
+    check(doc.querySelector("main").scrollTop === savedTop, "Back lost the reading position");
+    await navigate(() => doc.querySelector('nav[aria-label="Primary"] a[href="/books/"]').click(), "/books/");
+    result = reduced ? "Reduced motion verified" : "Page fade verified";
+  } catch (error) {
+    result = error.message;
+  }
+  await fetch("/fixture-result", { method: "POST", body: result });
+</script>
+</html>

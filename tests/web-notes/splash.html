@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Splash screen readiness</title>
+<script type="module">
+  const html = await (await fetch("/")).text();
+  const nextFrame = win => new Promise(resolve => win.requestAnimationFrame(resolve));
+  async function checkLoad(slow) {
+    const frame = document.body.appendChild(document.createElement("iframe"));
+    const win = frame.contentWindow;
+    const doc = frame.contentDocument;
+    // Feed the real homepage to the parser. Closing its input controls when load can fire.
+    doc.open();
+    doc.write(html);
+    const deadline = performance.now() + 3000;
+    let splash;
+    while (!(splash = doc.querySelector("[data-brand-intro]:not([hidden])"))) {
+      if (performance.now() > deadline) throw new Error("Splash did not start during parsing");
+      await nextFrame(win);
+    }
+    const letter = splash.firstElementChild.lastElementChild;
+    const letters = letter.getAnimations();
+    if (!letters.length) throw new Error("The letter reveal did not start");
+    if (slow) {
+      await Promise.all(letters.map(animation => animation.finished));
+      if (!splash.isConnected || win.getComputedStyle(splash).opacity !== "1") {
+        throw new Error("Splash dismissed while the page was still loading");
+      }
+    } else {
+      letters.forEach(animation => animation.pause());
+    }
+    const loaded = new Promise(resolve => win.addEventListener("load", resolve, { once: true }));
+    doc.close();
+    await loaded;
+    if (splash.isConnected) {
+      const fades = splash.getAnimations();
+      if (!fades.some(animation => animation.effect.getKeyframes().at(-1).opacity === "0")) {
+        throw new Error("Page load did not start the fade immediately");
+      }
+      await Promise.all(fades.map(animation => animation.finished));
+    }
+    await nextFrame(win);
+    if (splash.isConnected) throw new Error("Splash waited for the letters after page load");
+    frame.remove();
+  }
+  let result = "Splash timing verified";
+  try {
+    await checkLoad(false);
+    await checkLoad(true);
+  } catch (error) {
+    result = error.message;
+  }
+  await fetch("/fixture-result", { method: "POST", body: result });
+</script>
+</html>
