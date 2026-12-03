@@ -1,0 +1,27 @@
+---
+import SiteLayout from "@/layouts/SiteLayout.astro";
+
+interface Props {
+  status: 404 | 500;
+  title: string;
+  description: string;
+}
+
+const { status, title, description } = Astro.props;
+const primaryAction = "inline-flex min-h-touch-target items-center rounded-control border border-ink bg-ink px-phi-2 text-canvas hover:bg-canvas hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
+---
+<SiteLayout title={title} description={description} noindex>
+  <section aria-labelledby="error-title" class="mx-auto flex min-h-full w-full max-w-reading flex-col items-center justify-center py-phi-2 text-center">
+    <p class="flex w-full items-center justify-center gap-phi-2 font-serif text-title tracking-tight tabular-nums [--type-unit:var(--spacing-phi-4)] before:h-px before:w-phi-3 before:bg-rule after:h-px after:w-phi-3 after:bg-rule sm:gap-phi-3 sm:[--type-unit:var(--spacing-phi-5)] sm:before:w-phi-5 sm:after:w-phi-5">
+      <span class="sr-only">HTTP </span>{status}
+    </p>
+    <h1 id="error-title" class="mt-phi-2 text-heading font-bold">{title}</h1>
+    <p class="mt-phi-1 max-w-prose text-balance leading-copy">{description}</p>
+    <nav aria-label="Page recovery" class="mt-phi-3 flex flex-wrap items-center justify-center gap-x-phi-3 gap-y-phi-0 font-mono text-meta">
+      {status === 500
+        ? <a href="" data-astro-reload data-astro-prefetch="false" class={primaryAction}>Try again</a>
+        : <a href="/books/" class={primaryAction}>Browse books</a>}
+      <a href="/" class="inline-flex min-h-touch-target items-center rounded-control text-link underline underline-offset-2 visited:text-link-visited focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">Go to homepage</a>
+    </nav>
+  </section>
+</SiteLayout>
