@@ -1,0 +1,59 @@
+---
+import type { MarkdownInstance } from "astro";
+import EditionChanges from "@/components/EditionChanges.astro";
+import TimelineEntry from "@/components/TimelineEntry.astro";
+import CollectionLayout from "@/layouts/CollectionLayout.astro";
+import { publishedEditions, releaseCacheSeconds, repositoryUrl } from "@/lib/book-releases";
+import { manuscriptLinkStyles } from "@/lib/reader-links";
+
+export const prerender = false;
+let editions: Awaited<ReturnType<typeof publishedEditions>> = [];
+let feedUnavailable = false;
+try {
+  editions = (await publishedEditions()).slice(0, 10);
+  Astro.response.headers.set("Cache-Control", `public, max-age=${releaseCacheSeconds}`);
+} catch {
+  feedUnavailable = true;
+  Astro.response.headers.set("Cache-Control", "no-store");
+}
+const updates = import.meta.glob<MarkdownInstance<{ date: string; title: string }>>(
+  "../data/website-updates/*.md", { eager: true },
+);
+const timeline = [
+  ...Object.values(updates).map(({ frontmatter, Content }) => ({ ...frontmatter, Content })),
+  ...editions.map(edition => ({
+    date: edition.publishedAt,
+    title: `${edition.book.title} · v${edition.version}`,
+    href: `/books/${edition.book.slug}/changelog/#v${edition.version}`,
+    edition,
+  })),
+].sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
+const firstUpdate = timeline.find(entry => "Content" in entry);
+const firstEdition = timeline.find(entry => "edition" in entry);
+---
+<CollectionLayout title="Whats new" description="Website updates and the latest book editions from XYZ Maths.">
+  <article class={manuscriptLinkStyles}>
+    <header class="mb-phi-4 border-b border-rule/50 pb-phi-3">
+      <h1 class="text-title font-bold tracking-tight">Whats new</h1>
+      <p class="mt-phi-1 text-lede text-ink/75">Website updates and new book editions.</p>
+    </header>
+    <ol role="list" aria-label="Updates, newest first">
+      {timeline.map(entry => "Content" in entry ? (
+        <TimelineEntry date={entry.date} title={entry.title} id={entry === firstUpdate ? "website-updates" : undefined}>
+          <entry.Content />
+        </TimelineEntry>
+      ) : (
+        <TimelineEntry date={entry.date} title={entry.title} href={entry.href} id={entry === firstEdition ? "book-editions" : undefined}>
+          <EditionChanges notes={entry.edition.notes}>
+            <p><a href={entry.edition.pdf}>Download the edition (PDF)</a></p>
+          </EditionChanges>
+        </TimelineEntry>
+      ))}
+    </ol>
+    {!editions.length && <p id="book-editions" class="mt-phi-4 border-t border-rule/50 pt-phi-2 leading-copy">
+      {feedUnavailable
+        ? <>Book editions are temporarily unavailable. <a href={repositoryUrl + "/releases"}>View releases on GitHub</a>.</>
+        : "No public book editions have been released yet."}
+    </p>}
+  </article>
+</CollectionLayout>

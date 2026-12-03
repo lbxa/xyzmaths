@@ -1,0 +1,40 @@
+---
+import CollectionLayout from "@/layouts/CollectionLayout.astro";
+import EditionChanges from "@/components/EditionChanges.astro";
+import { books } from "@/lib/books";
+import { publishedEditions, releaseCacheSeconds, repositoryUrl } from "@/lib/book-releases";
+import { manuscriptLinkStyles, readerLinkStyle } from "@/lib/reader-links";
+
+export const prerender = false;
+const book = books.find(entry => entry.slug === Astro.params.slug);
+if (!book) return new Response(null, { status: 404 });
+
+let editions: Awaited<ReturnType<typeof publishedEditions>> = [];
+try {
+  editions = await publishedEditions(book);
+  Astro.response.headers.set("Cache-Control", `public, max-age=${releaseCacheSeconds}`);
+} catch {
+  Astro.response.status = 503;
+  Astro.response.headers.set("Retry-After", "60");
+  Astro.response.headers.set("Cache-Control", "no-store");
+}
+const date = new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" });
+const title = `${book.title} changelog`;
+const releasesHref = `${repositoryUrl}/releases?q=tag%3A${book.slug}-v`;
+---
+<CollectionLayout section="books" title={title} description={`Changes and contributors for published editions of ${book.title}.`}>
+  <article class:list={["font-serif leading-copy", manuscriptLinkStyles]}>
+    <a href={book.href} class={readerLinkStyle}>{book.title}</a>
+    <h1 class="mt-phi-1 text-title font-bold">Changelog</h1>
+    {Astro.response.status === 503 ? <p class="mt-phi-2">
+      The changelog is temporarily unavailable. <a href={releasesHref}>View releases on GitHub</a> or try again in a minute.
+    </p> : editions.length === 0 && <p class="mt-phi-2">No public editions are available for this book yet.</p>}
+    {editions.map(edition => <section id={`v${edition.version}`} class="mt-phi-3 border-t border-rule/50 pt-phi-2">
+        <header class="flex flex-wrap items-baseline gap-x-phi-2">
+          <h2 class="text-heading font-bold"><a href={edition.href}>Edition v{edition.version}</a></h2>
+          {edition.publishedAt && <time datetime={edition.publishedAt}>{date.format(new Date(edition.publishedAt))}</time>}
+        </header>
+        <EditionChanges notes={edition.notes}><p class="mt-phi-1">This edition has no itemized change notes.</p></EditionChanges>
+    </section>)}
+  </article>
+</CollectionLayout>
