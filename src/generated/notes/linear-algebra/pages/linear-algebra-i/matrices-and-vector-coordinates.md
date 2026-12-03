@@ -23,7 +23,7 @@ $$
 Ab=\sum_{k=1}^s A_kb^k\in\mathbb F^r.
 $$
 
-If $B=[B_1,\ldots,B_t]\in\mathrm M_{s\times t}(\mathbb F)$, define its product with $A$ column by column,
+If $B=[B_1,\ldots,B_t]\in\mathrm M_{s\times t}(\mathbb F)$, applying $A$ to each column of $B$ gives the product
 
 $$
 AB=[AB_1,\ldots,AB_t]\in\mathrm M_{r\times t}(\mathbb F).
