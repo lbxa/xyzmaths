@@ -13,13 +13,13 @@ Let $\mathbb F$ denote $\mathbb{R}$ or $\mathbb{C}$. Let $V$ be a vector space o
 
 :::list
 
-1.  **(a)** The zero vector and the additive inverse of each vector are unique.
+1.  **(i)** The zero vector and the additive inverse of each vector are unique.
 
-2.  **(b)** $0v=0_V$ and $a0_V=0_V$.
+2.  **(ii)** $0v=0_V$ and $a0_V=0_V$.
 
-3.  **(c)** $(-1)v=-v$.
+3.  **(iii)** $(-1)v=-v$.
 
-4.  **(d)** If $av=0_V$, then $a=0$ or $v=0_V$.
+4.  **(iv)** If $av=0_V$, then $a=0$ or $v=0_V$.
 
 :::
 

@@ -10,10 +10,18 @@ const site = 'https://xyzmaths.org';
 
 // https://astro.build/config
 export default defineConfig({
-	adapter: cloudflare(),
+	adapter: cloudflare({
+		// Render static pages in-process so Bun doesn't wait on a local workerd server.
+		prerenderEnvironment: 'node',
+		// Let a local production preview use a free inspector port alongside astro dev.
+		inspectorPort: process.env.NODE_ENV === 'production' ? 0 : undefined,
+	}),
 	site,
+	prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
 	integrations: [sitemap(), react()],
 	vite: {
+		// Astro substitutes the configured prefetch strategy when it transforms this module.
+		optimizeDeps: { exclude: ['astro/virtual-modules/prefetch.js'] },
 		plugins: [
 			tailwindcss(),
 			svgr({

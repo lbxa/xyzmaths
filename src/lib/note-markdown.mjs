@@ -2,6 +2,7 @@ import { defineMdastPlugin, hastToHtml, markdownToHast, markdownToMdast } from "
 import { parse } from "yaml";
 import { markdownFeatures as features, renderEquation } from "../../scripts/web-notes/math.mjs";
 import { readerLinkStyle } from "./reader-links.ts";
+import { brandType, splitBrand } from "./brand.ts";
 
 const noteLinkClasses = readerLinkStyle.split(" ");
 
@@ -22,8 +23,17 @@ function unwrapParagraph(node) {
 
 // Preserve the reader's semantic HTML where Markdown has no native equivalent.
 function bookElement(node) {
-  if (!node.children) return node;
+  if (node.type === "text" && node.value.includes("XYZ")) {
+    return splitBrand(node.value).filter(Boolean).map(value => {
+      const text = { type: "text", value };
+      return value === "XYZ" ? element("span", { className: brandType.split(" ") }, [text]) : text;
+    });
+  }
+  if (!node.children || node.tagName === "code" || node.tagName === "pre") return node;
   node.children = node.children.flatMap(bookElement);
+  if (node.tagName === "a" && node.properties.className?.includes("diagram-link")) {
+    node.properties["data-astro-prefetch"] = "false";
+  }
   if (node.tagName === "book-list") {
     const list = node.children.find(child => child.tagName === "ol");
     if (!list) throw new Error("A labelled book list must contain an ordered list");

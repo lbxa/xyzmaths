@@ -52,7 +52,7 @@ const { Content } = await render(entry);
       </>}
     </div>
     <footer class="mt-phi-4 border-t border-rule/50 pt-phi-2">
-      <a href={next.href} class:list={[readerLinkStyle, "inline-flex items-center font-bold pointer-coarse:min-h-touch-target"]}>
+      <a href={next.href} data-astro-prefetch="load" class:list={[readerLinkStyle, "inline-flex items-center font-bold pointer-coarse:min-h-touch-target"]}>
         {next.label}
       </a>
       <p class:list={[manuscriptLinkStyles, "mt-phi-2 text-sidenote leading-copy"]}>

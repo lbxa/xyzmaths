@@ -1,13 +1,17 @@
 ---
 import "../styles/global.css";
-import { ClientRouter } from "astro:transitions";
+import { ClientRouter, fade } from "astro:transitions";
+import HeaderLogo from "../../public/favicon.svg";
 import BookSelector from "../components/BookSelector";
+import BrandText from "../components/BrandText";
 import ReadingSettings from "../components/ReadingSettings";
 import SeoHead from "../components/SeoHead.astro";
 import { TooltipButton, TooltipLink } from "../components/TooltipControls";
 import { BookContentsIcon, CloseIcon } from "../components/ui/icons";
 import { books } from "../lib/books";
+import { brandType } from "../lib/brand";
 import { readerLinkStyle } from "../lib/reader-links";
+import { contentsWidthProperty, contentsWidthStorageKey } from "../lib/contents-width";
 import { readingWidthStorageKey } from "../lib/reading-width";
 import { preferencePrefix, readerDefaults, readerOptions } from "../lib/reader-preferences";
 
@@ -19,6 +23,7 @@ interface Props {
   currentBook?: string;
   section?: "books" | "pow";
   canonicalPath?: string;
+  noindex?: boolean;
   markdownHref?: string;
   contentsLabel?: string;
   type?: "website" | "article";
@@ -32,6 +37,7 @@ const {
   currentBook,
   section,
   canonicalPath,
+  noindex,
   markdownHref,
   contentsLabel,
   type,
@@ -40,23 +46,29 @@ const bookOptions = books.map(({ slug, title, href }) => ({ slug, title, href })
 const hasContents = Boolean(contentsLabel && Astro.slots.has("left-aside"));
 const closeContentsLabel = `Close ${contentsLabel?.toLowerCase() ?? "contents"}`;
 const sections = [
-  { id: "books", title: "XYZ Books", href: "/books/" },
-  { id: "pow", title: "XYZ PoW", href: "/pow/" },
+  { id: "books", label: "Books", href: "/books/" },
+  { id: "pow", label: "PoW", href: "/pow/" },
+  { id: "whats-new", label: "Whats new", href: "/whats-new/" },
 ];
 const activeSection = sections.find(item => item.id === section);
-const siteTitle = activeSection?.title ?? "XYZ Maths";
-const isSectionIndex = activeSection?.href === Astro.url.pathname.replace(/\/?$/, "/");
+const siteTitle = `XYZ ${activeSection?.label ?? "Maths"}`;
+const currentPath = Astro.url.pathname.replace(/\/?$/, "/");
+const isSectionIndex = activeSection?.href === currentPath;
 const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${title} | ${siteTitle}`;
 ---
 
 <!doctype html>
-<html lang="en" transition:animate="none">
+<html lang="en" transition:name="root" transition:animate="none">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script define:vars={{ readingWidthStorageKey, preferencePrefix, readerDefaults, readerOptions }}>
+    <script define:vars={{ readingWidthStorageKey, contentsWidthProperty, contentsWidthStorageKey, preferencePrefix, readerDefaults, readerOptions }}>
       // Apply saved preferences before the browser paints or React hydrates.
       const root = document.documentElement;
+      try {
+        const width = Number(localStorage.getItem(contentsWidthStorageKey));
+        if (Number.isFinite(width) && width > 0) root.style.setProperty(contentsWidthProperty, width + "px");
+      } catch {}
       for (const [key, choices] of Object.entries(readerOptions)) {
         if (root.dataset[key]) continue;
         let value;
@@ -82,22 +94,35 @@ const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${tit
       image={image}
       imageAlt={imageAlt}
       canonicalPath={canonicalPath}
+      noindex={noindex}
       type={type}
     />
     <ClientRouter />
   </head>
   <body class="flex h-dvh overflow-hidden bg-frame p-phi-0 text-ink sm:p-phi-2 print:block print:h-auto print:overflow-visible print:bg-canvas print:p-0">
     <div
-      data-ascii-intro
+      data-brand-intro
       aria-hidden="true"
       hidden
-      class="pointer-events-none fixed inset-0 z-50 flex items-center justify-center bg-frame p-phi-3 motion-reduce:hidden"
+      class="pointer-events-none fixed inset-0 z-50 flex items-center justify-center bg-frame p-phi-3 transition-opacity duration-150 ease-out motion-reduce:hidden print:hidden"
     >
-      <pre
-        data-ascii-output
-        class="m-0 max-w-full select-none overflow-hidden font-mono text-meta leading-none text-on-frame sm:text-lede md:text-heading"
-      ></pre>
+      <span class:list={[brandType, "select-none text-title text-on-frame sm:[--type-unit:var(--spacing-phi-3)]"]}>X<span class="transition-opacity delay-75 duration-75 starting:opacity-0">Y</span><span class="transition-opacity delay-150 duration-75 starting:opacity-0">Z</span></span>
     </div>
+    <script is:inline>
+      {
+        const intro = document.currentScript.previousElementSibling;
+        if (document.readyState === "loading" && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          intro.hidden = false;
+          window.addEventListener("load", () => {
+            intro.classList.add("opacity-0");
+            // A cached page can finish before the splash has even painted.
+            Promise.allSettled(intro.getAnimations().map(animation => animation.finished)).then(() => intro.remove());
+          }, { once: true });
+        } else {
+          intro.remove();
+        }
+      }
+    </script>
     <a href="#main-content" class:list={[readerLinkStyle, "sr-only focus:fixed focus:start-phi-2 focus:top-phi-2 focus:z-50 focus:not-sr-only focus:bg-canvas focus:px-phi-tight focus:py-phi-fine"]}>Skip to content</a>
     <div
       data-site-shell
@@ -105,8 +130,8 @@ const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${tit
     >
       <header data-site-header class="grid shrink-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-phi-2 gap-y-phi-1 border-b border-ink px-phi-2 py-phi-0 pointer-coarse:py-phi-1 sm:px-phi-3 md:flex md:min-h-phi-4 print:hidden">
         <TooltipLink client:load tip="Go to the XYZ Maths homepage" href="/" aria-label={activeSection ? `${siteTitle}, XYZ Maths home` : "XYZ Maths home"} className={readerLinkStyle + " inline-flex w-fit items-center gap-phi-1 whitespace-nowrap font-serif text-lede font-bold leading-none tracking-tight sm:text-heading"}>
-          <span aria-hidden="true" class="size-phi-3 shrink-0 bg-[url('/favicon.svg')] bg-contain bg-no-repeat max-[24rem]:hidden"></span>
-          {siteTitle}
+          <HeaderLogo aria-hidden="true" focusable="false" class="size-phi-3 shrink-0 fill-current max-[24rem]:hidden" />
+          <BrandText text={siteTitle} />
         </TooltipLink>
         {currentBook && <div class="min-w-0 max-w-full justify-self-start">
           <BookSelector client:load books={bookOptions} currentBook={currentBook} />
@@ -129,9 +154,9 @@ const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${tit
           ]}>
             {sections.map(item => <a
               href={item.href}
-              aria-current={activeSection === item ? (isSectionIndex ? "page" : "location") : undefined}
+              aria-current={item.href === currentPath ? "page" : activeSection === item ? "location" : undefined}
               class:list={[readerLinkStyle, "inline-flex items-center whitespace-nowrap px-phi-tight py-phi-fine pointer-coarse:min-h-touch-target"]}
-            >{item.title}</a>)}
+            >{item.label}</a>)}
           </nav>
           {!currentBook && <div class="justify-self-end max-[24rem]:col-start-2 max-[24rem]:row-start-1 [@media(scripting:none)]:hidden"><ReadingSettings client:load /></div>}
         </div>
@@ -139,7 +164,7 @@ const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${tit
 
       <div class:list={[
         "grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] print:block",
-        hasContents && "md:[grid-template-columns:var(--layout-contents)_minmax(0,1fr)]",
+        hasContents && "md:grid-cols-[clamp(var(--spacing-phi-7),var(--reader-contents-width,var(--layout-contents)),50%)_minmax(0,1fr)]",
       ]}>
         {hasContents && <>
           <button
@@ -157,7 +182,7 @@ const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${tit
             data-open="false"
             aria-label={contentsLabel}
             tabindex="-1"
-            class="invisible fixed inset-y-0 start-0 z-40 w-[min(90vw,var(--spacing-phi-8))] overflow-y-auto overscroll-contain rounded-e-panel border-e border-rule/50 bg-canvas px-phi-2 py-phi-3 data-[open=true]:visible md:visible md:static md:z-auto md:w-auto md:rounded-none xl:px-phi-3 print:hidden"
+            class="invisible fixed inset-y-0 start-0 z-40 w-[min(90vw,var(--spacing-phi-8))] overflow-y-auto overscroll-contain rounded-e-panel border-e border-rule/50 bg-canvas px-phi-2 py-phi-3 data-[open=true]:visible md:visible md:static md:z-auto md:col-start-1 md:row-start-1 md:w-auto md:min-w-phi-7 md:rounded-none xl:px-phi-3 print:hidden"
           >
             <div class="mb-phi-2 flex justify-end md:hidden">
               <TooltipButton client:load tip={closeContentsLabel} variant="outline" size="icon"
@@ -170,12 +195,20 @@ const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${tit
             </div>
             <slot name="left-aside" />
           </aside>
+          <div
+            role="separator" aria-label="Book contents width" aria-controls="left-aside" aria-orientation="vertical"
+            aria-valuenow="0" tabindex="0" data-contents-divider
+            title="Drag or use the arrow keys to resize. Double-click or press Enter to reset."
+            class="relative z-10 col-start-2 row-start-1 hidden w-phi-2 touch-none cursor-col-resize select-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink after:absolute after:start-0 after:top-1/2 after:h-phi-4 after:w-phi-tight after:-translate-y-1/2 after:rounded-control after:bg-rule hover:after:bg-ink focus-visible:after:bg-ink data-[dragging]:after:bg-ink pointer-coarse:w-phi-3 md:data-[ready]:block print:hidden!"
+          ></div>
         </>}
 
         <main
           id="main-content"
           tabindex="-1"
-          class="relative min-h-0 min-w-0 scroll-pt-phi-2 overflow-y-auto overscroll-contain bg-canvas px-phi-2 py-phi-3 sm:py-phi-4 md:px-phi-3 xl:py-phi-5 print:overflow-visible print:p-0 [&_figure_img]:bg-diagram-paper"
+          transition:name="page-content"
+          transition:animate={fade({ duration: "160ms" })}
+          class:list={["relative min-h-0 min-w-0 scroll-pt-phi-2 overflow-y-auto overscroll-contain bg-canvas px-phi-2 py-phi-3 sm:py-phi-4 md:px-phi-3 xl:py-phi-5 print:overflow-visible print:p-0 [&_figure_img]:bg-diagram-paper", hasContents && "md:col-start-2 md:row-start-1"]}
         >
           <slot />
         </main>
@@ -183,63 +216,8 @@ const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${tit
     </div>
 
     <script>
-      const asciiIntro = document.querySelector<HTMLElement>(
-        "[data-ascii-intro]",
-      );
-      const asciiOutput = asciiIntro?.querySelector<HTMLElement>(
-        "[data-ascii-output]",
-      );
-
-      if (asciiIntro && asciiOutput) {
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          asciiIntro.remove();
-        } else {
-          const asciiFrames = [
-            [
-              " __  __                ",
-              " \\ \\/ /                ",
-              "  >  <                 ",
-              " /_/\\_\\                ",
-            ].join("\n"),
-            [
-              " __  __ __   __        ",
-              " \\ \\/ / \\ \\ / /        ",
-              "  >  <   \\ V /         ",
-              " /_/\\_\\   |_|          ",
-            ].join("\n"),
-            [
-              " __  __ __   __ ______ ",
-              " \\ \\/ / \\ \\ / /|___  / ",
-              "  >  <   \\ V /    / /  ",
-              " /_/\\_\\   |_|    /____| ",
-            ].join("\n"),
-          ];
-          const asciiStepDuration = 280;
-          const asciiHoldDuration = 720;
-          let asciiFrameIndex = 0;
-
-          const drawAsciiFrame = () => {
-            asciiOutput.textContent = asciiFrames[asciiFrameIndex];
-            asciiFrameIndex += 1;
-
-            if (asciiFrameIndex < asciiFrames.length) {
-              window.setTimeout(drawAsciiFrame, asciiStepDuration);
-              return;
-            }
-
-            window.setTimeout(() => asciiIntro.remove(), asciiHoldDuration);
-          };
-
-          asciiOutput.textContent = asciiFrames[asciiFrameIndex];
-          asciiFrameIndex += 1;
-          asciiIntro.hidden = false;
-          window.setTimeout(drawAsciiFrame, asciiStepDuration);
-        }
-      }
-    </script>
-
-    <script>
       import { currentFragment } from "../lib/contents-location";
+      import { contentsWidthProperty, contentsWidthStorageKey, mountContentsDivider } from "../lib/contents-width";
       import { getReadingWidth } from "../lib/reading-width";
       import { getReaderPreferences, preferenceEvent, syncStoredPreference } from "../lib/reader-preferences";
 
@@ -260,6 +238,8 @@ const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${tit
         const header = shell.querySelector<HTMLElement>("[data-site-header]");
         const main = shell.querySelector<HTMLElement>("main");
         if (!drawer || !trigger || !closeButton || !backdrop || !header || !main) return;
+        const divider = shell.querySelector<HTMLElement>("[data-contents-divider]");
+        if (divider) mountContentsDivider(drawer, divider, tabletQuery, signal);
 
         const setOpen = (open: boolean) => {
           const docked = tabletQuery.matches;
@@ -339,6 +319,14 @@ const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${tit
 
       document.addEventListener("astro:page-load", setupContentsDrawer);
       window.addEventListener("storage", syncStoredPreference);
+      window.addEventListener("storage", event => {
+        if (event.key !== contentsWidthStorageKey && event.key !== null) return;
+        try { if (event.storageArea !== window.localStorage) return; } catch { return; }
+        const width = Number(event.newValue);
+        const style = document.documentElement.style;
+        if (Number.isFinite(width) && width > 0) style.setProperty(contentsWidthProperty, width + "px");
+        else style.removeProperty(contentsWidthProperty);
+      });
       const syncBrowserChrome = () => {
         const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
         if (meta) meta.content = getComputedStyle(document.body).backgroundColor;
@@ -348,6 +336,8 @@ const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${tit
       window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncBrowserChrome);
       document.addEventListener("astro:before-swap", (event) => {
         drawerController?.abort();
+        event.newDocument.documentElement.style.setProperty(contentsWidthProperty,
+          document.documentElement.style.getPropertyValue(contentsWidthProperty));
         Object.assign(event.newDocument.documentElement.dataset, getReaderPreferences());
         event.newDocument.documentElement.dataset.readingWidth = getReadingWidth();
       });

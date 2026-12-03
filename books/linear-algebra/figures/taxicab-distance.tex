@@ -1,0 +1,19 @@
+% Original comparison of Manhattan and Euclidean distances on a unit street grid.
+\begin{tikzpicture}[x=8mm,y=8mm,font=\footnotesize,
+  street/.style={line width=1.15pt,line join=round},
+  direct/.style={line width=0.85pt,dash pattern=on 3pt off 2pt}]
+  \foreach \x in {0,...,3}
+    \draw[black!40,line width=0.4pt] (\x,-0.35) -- (\x,2.35);
+  \foreach \y in {0,...,2}
+    \draw[black!40,line width=0.4pt] (-0.35,\y) -- (3.35,\y);
+
+  \draw[street] (0,0) -- (3,0) -- (3,2);
+  \draw[direct] (0,0) -- (3,2);
+  \fill (0,0) circle[radius=1.6pt] node[below left] {\((0,0)\)};
+  \fill (3,2) circle[radius=1.6pt] node[above right] {\((3,2)\)};
+
+  \draw[street] (-0.55,-0.95) -- (0.15,-0.95)
+    node[right] {Manhattan, \(5\) blocks};
+  \draw[direct] (-0.55,-1.5) -- (0.15,-1.5)
+    node[right] {Euclidean, \(\sqrt{13}\) blocks};
+\end{tikzpicture}

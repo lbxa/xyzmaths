@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Resizable book contents</title>
+<iframe width="1100" height="800" title="Book reader"></iframe>
+<output>Waiting for the reader</output>
+<script type="module">
+  const frame = document.querySelector("iframe");
+  const find = selector => frame.contentDocument.querySelector(selector);
+  const handle = () => find("[data-contents-divider]");
+  const width = () => Math.round(find("#left-aside").getBoundingClientRect().width);
+  const visible = node => node && node.getClientRects().length > 0;
+  const key = "xyzmaths:contents-width";
+  const chapter = "/notes/linear-algebra/linear-algebra-i/kernel-image-and-rank/";
+
+  async function until(test, message) {
+    for (let i = 0; i < 60; i++) {
+      if (test()) return;
+      await new Promise(resolve => frame.contentWindow.requestAnimationFrame(resolve));
+    }
+    const gridWidth = find("main")?.parentElement.getBoundingClientRect().width;
+    throw new Error(`${message} (viewport ${frame.contentWindow.innerWidth}, layout ${gridWidth}, sidebar ${width()}, separator ${handle()?.getAttribute("aria-valuenow")}/${handle()?.getAttribute("aria-valuemax")})`);
+  }
+  async function open(path) {
+    const load = new Promise(resolve => frame.addEventListener("load", resolve, { once: true }));
+    frame.src = path;
+    await load;
+    await until(() => handle()?.hasAttribute("data-ready"), "Missing docked divider");
+  }
+  function press(key) {
+    handle().focus();
+    handle().dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
+  }
+  try {
+    localStorage.setItem(key, "not-a-width");
+    localStorage.setItem("xyzmaths:reading-width", "wide");
+    localStorage.setItem("xyzmaths:appearance:readerSize", "200");
+    localStorage.setItem("xyzmaths:appearance:readerTheme", "paper");
+    localStorage.setItem("xyzmaths:appearance:colorMode", "dark");
+    await open(chapter);
+    const automatic = width();
+    const min = Number(handle().getAttribute("aria-valuemin"));
+    const max = Number(handle().getAttribute("aria-valuemax"));
+    await until(() => width() > min && width() < max && !find("#right-aside").hidden, "Invalid stored width broke automatic layout");
+    press("ArrowRight");
+    await until(() => width() === automatic + 16, "Arrow size should be independent of manuscript size");
+    press("End");
+    await until(() => width() === max && find("#right-aside").hidden && find(".footnotes [data-margin-note]"), "Maximum failed to bring notes inline");
+    press("Home");
+    await until(() => width() === min && !find("#right-aside").hidden, "Minimum failed to restore the margin");
+    press("End");
+    await open("/notes/maths-analysis/");
+    await until(() => width() === max, "The other book lost the chosen width");
+    for (const tablet of [769, 768]) {
+      frame.width = String(tablet);
+      await until(() => visible(handle()) && width() < max && width() === Math.round(find("main").parentElement.clientWidth / 2)
+        && Number(handle().getAttribute("aria-valuemax")) === width() && Number(handle().getAttribute("aria-valuenow")) === width(),
+        "Narrow tablet failed to clamp the width and announce its limit");
+    }
+    frame.width = "390";
+    await until(() => !visible(handle()) && find("#left-aside").inert, "Mobile divider or drawer remained active");
+    find("[data-drawer-toggle]").click();
+    await until(() => find("#left-aside").getAttribute("aria-modal") === "true" && find("main").inert,
+      "Mobile contents did not open as a modal drawer");
+    frame.width = "1100";
+    await until(() => visible(handle()) && width() === max && !find("main").inert,
+      "Returning to desktop lost the width or left the manuscript inert");
+    const settings = find('[aria-label="Reading settings"]');
+    await until(() => !settings.closest("astro-island").hasAttribute("ssr"), "Settings did not hydrate");
+    settings.click();
+    await until(() => visible(find('[role="dialog"] [aria-label="Book text size"]')), "Reading settings did not open");
+    const dialog = find('[role="dialog"]');
+    if (dialog.querySelector('[aria-controls="left-aside"], [aria-label="Reset contents width"]') || /contents width/i.test(dialog.textContent)) {
+      throw new Error("Reading settings exposed a contents width control");
+    }
+    find('[aria-label="Close settings"]').click();
+    press("Enter");
+    await until(() => width() === automatic && localStorage.getItem(key) === null, "Enter did not restore responsive sizing");
+    press("Home");
+    await until(() => width() === min, "The divider did not resize after a reset");
+    handle().dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
+    await until(() => width() === automatic && localStorage.getItem(key) === null, "Double-click did not restore responsive sizing");
+    const state = frame.contentDocument.documentElement.dataset;
+    await until(() => state.readingWidth === "wide" && state.readerSize === "200" && state.readerTheme === "paper" && state.colorMode === "dark",
+      "Resizing changed other reader preferences");
+    frame.width = "1500";
+    find('[aria-label="Centred text"]').click();
+    const column = () => find("#reading-column").getBoundingClientRect().width;
+    const centred = column();
+    press("End");
+    await until(() => width() === Number(handle().getAttribute("aria-valuemax")) && column() === centred,
+      "Centred text lost its reading measure");
+    find('[aria-label="Wide text"]').click();
+    await until(() => column() > centred && column() === find("[data-reading-body]").getBoundingClientRect().width,
+      "Wide text did not fill the remaining pane");
+    document.querySelector("output").textContent = "Contents resizing verified";
+  } catch (error) {
+    document.querySelector("output").textContent = error.message;
+  }
+  await fetch("/fixture-result", { method: "POST", body: document.querySelector("output").textContent });
+</script>
+</html>

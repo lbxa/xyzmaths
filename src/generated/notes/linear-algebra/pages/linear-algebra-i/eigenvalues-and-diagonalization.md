@@ -187,7 +187,7 @@ For an endomorphism $L:V\to V$, its characteristic polynomial is $p_L(x)=\det(L-
 
 :::
 
-Let $\delta^i_j$ denote the entry in row $i$, column $j$ of the identity matrix,
+Let $\delta^i_j$ denote the entry in row $i$, column $j$ of the identity matrix, so that
 
 $$
 \delta^i_j=\begin{cases}1&\text{if }i=j,\\0&\text{if }i\ne j.\end{cases}
@@ -254,7 +254,7 @@ $$
 
 and hence $N=H^{-1}MH$. For $v=Ea=Fb$, the coordinate columns satisfy $a=Hb$ and $b=H^{-1}a$.
 
-:::div{id="web:sections/linear-algebra-i/07-eigenvalues-and-diagonalization/02-characteristic-polynomials-and-similarity:2508" class="result definition"}
+:::div{id="web:sections/linear-algebra-i/07-eigenvalues-and-diagonalization/02-characteristic-polynomials-and-similarity:2516" class="result definition"}
 
 **Definition 7.2.2.** Two square matrices $M,N$ are similar if there exists an invertible matrix $H$ such that
 
@@ -296,7 +296,7 @@ Since $H$ is invertible, $a\ne0$ if and only if $H^{-1}a\ne0$. ◻
 
 :::
 
-For $\lambda=0$, this gives an isomorphism of kernels. Its two directions are shown in [Figure 7.1](/notes/linear-algebra/linear-algebra-i/eigenvalues-and-diagonalization/#fig:linear-algebra-i:similar-matrix-kernels),
+For $\lambda=0$, this gives an isomorphism of kernels. The arrows in [Figure 7.1](/notes/linear-algebra/linear-algebra-i/eigenvalues-and-diagonalization/#fig:linear-algebra-i:similar-matrix-kernels) represent the maps
 
 $$
 \ker M\longrightarrow\ker N,\quad a\longmapsto H^{-1}a,
@@ -501,7 +501,7 @@ Figure 7.4. A schematic for $x,y>0$. Conjugation reflects a point across the rea
 
 :::::
 
-Powers of $i$ repeat with period four,
+Powers of $i$ repeat with period four because $i^4=1$. In particular,
 
 $$
 i^2=-1,\qquad i^3=-i,\qquad i^4=1,\qquad i^5=i,\qquad i^6=-1.
@@ -642,7 +642,7 @@ The same root may occur at more than one step, so repetitions are allowed. ◻
 
 The characteristic polynomial of an $n$-by-$n$ complex matrix therefore has $n$ roots counted with multiplicity. The multiplicity of $\lambda$ is the number of factors equal to $(z-\lambda)$. The $n$ eigenvalues need not be distinct. Since the convention here is $p_M(z)=\det(M-zI)$, its factorization has leading coefficient $(-1)^n$.
 
-:::div{id="web:sections/linear-algebra-i/07-eigenvalues-and-diagonalization/04-complex-eigenvalues:5858" class="result example"}
+:::div{id="web:sections/linear-algebra-i/07-eigenvalues-and-diagonalization/04-complex-eigenvalues:5891" class="result example"}
 
 **Example 7.4.3.** For the identity matrix on $\mathbb F^2$,
 
@@ -940,7 +940,7 @@ $$
 
 :::div{class="proof"}
 
-*Proof.* Let $(e_{j,1},\ldots,e_{j,n_j})$ be a basis of $S_j$. Suppose a linear combination of all these vectors is zero,
+*Proof.* Let $(e_{j,1},\ldots,e_{j,n_j})$ be a basis of $S_j$. Suppose the coefficients $a_{j,\ell}$ satisfy
 
 $$
 \sum_{j=1}^k\sum_{\ell=1}^{n_j}a_{j,\ell}e_{j,\ell}=0.

@@ -740,6 +740,28 @@ The last limit follows from [Proposition 3.1.5](/notes/maths-analysis/analysis-i
 
 For $|x|<1$, the root test proves absolute convergence, with $x=0$ immediate. For $|x|>1$, choose $1<r<|x|$. The root values eventually exceed $r$, so $|x^n/n^s|>r^n$ for every sufficiently large $n$. The terms do not tend to zero and the series diverges. Therefore $R=1$ for every $s\ge0$.
 
+At $x=1$, this is the $p$-series, which converges exactly when $s>1$. At $x=-1$, it is $\sum(-1)^n/n^s$, which converges for $s>0$ by [Example 4.4.2](/notes/maths-analysis/analysis-i/infinite-series-of-numbers/#ex:analysis-i:alternating-power-series). For $s=0$, the terms do not tend to zero. [Table 8.1](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#tab:power-series-intervals) lists the resulting intervals, and [Figure 8.4](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#fig:power-series-endpoints) shows which endpoints belong to each interval.
+
+:::::div{id="tab:power-series-intervals"}
+
+::::tabular{widths="0,0"}
+
+:::caption
+
+Table 8.1. Intervals of convergence for $F_s$.
+
+:::
+
+| Exponent  | Interval of convergence |
+|:----------|:------------------------|
+| $s=0$     | $(-1,1)$                |
+| $0<s\le1$ | $[-1,1)$                |
+| $s>1$     | $[-1,1]$                |
+
+::::
+
+:::::
+
 :::::div{class="margin-figure"}
 
 ::::figure{id="fig:power-series-endpoints"}
@@ -755,18 +777,6 @@ Figure 8.4. All three cases have radius $1$. Open or filled endpoint markers rec
 ::::
 
 :::::
-
-At $x=1$, this is the $p$-series, which converges exactly when $s>1$. At $x=-1$, it is $\sum(-1)^n/n^s$, which converges for $s>0$ by [Example 4.4.2](/notes/maths-analysis/analysis-i/infinite-series-of-numbers/#ex:analysis-i:alternating-power-series). For $s=0$, the terms do not tend to zero. Accordingly the intervals of convergence are
-
-$$
-\begin{array}{c|c}
-    s=0 & (-1,1)\\[3pt]
-    0<s\le1 & [-1,1)\\[3pt]
-    s>1 & [-1,1].
-  \end{array}
-$$
-
-[Figure 8.4](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#fig:power-series-endpoints) keeps the three cases distinct.
 
 The following exercise introduces a scale factor in the coefficients. Use the series tests for the interior and exterior, then examine absolute convergence at each endpoint separately.
 

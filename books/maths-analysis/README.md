@@ -461,6 +461,14 @@ bibliography. Publication details and links use structured BibLaTeX metadata.
 
 ## Changelog
 
+### 2026-12-02
+
+- Follow the [shared math-spacing convention](../../AGENTS.md#shared-book-conventions)
+  so named functions such as `\exp` retain their usual spacing.
+- Use (i), (ii), (iii), … for exercise subquestions throughout the book,
+  solutions, web edition, and handouts so a reference identifies the same
+  part in every edition. [Shared book conventions](../../AGENTS.md#shared-book-conventions)
+
 ### 2026-11-20
 
 - Keep the syllabus, notation, bibliography, and editorial approvals in this

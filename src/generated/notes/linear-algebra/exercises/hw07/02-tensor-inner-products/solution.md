@@ -1,6 +1,6 @@
 :::div{class="proof"}
 
-*Solution.* **2.1.** The prescribed basis values are symmetric, with $T(e_1,e_2)=T(e_2,e_1)=1$. To test positive definiteness, write $v=ae_1+be_2$, where $a,b\in\mathbb{R}$. Since $T$ is a 2-tensor, bilinearity gives
+*Solution.* **(i)** The basis values are symmetric, with $T(e_1,e_2)=T(e_2,e_1)=1$. To test positive definiteness, write $v=ae_1+be_2$, where $a,b\in\mathbb{R}$. Since $T$ is a 2-tensor, bilinearity gives
 
 $$
 \begin{aligned}
@@ -16,7 +16,7 @@ $$
 
 Choosing $a=1$ and $b=-1$ gives $v=e_1-e_2\ne0$, but $T(v,v)=0$. Therefore $T$ is not positive definite and is not an inner product.
 
-**2.2.** Here
+**(ii)** Here
 
 $$
 T(e_1,e_2)=1\ne-1=T(e_2,e_1).

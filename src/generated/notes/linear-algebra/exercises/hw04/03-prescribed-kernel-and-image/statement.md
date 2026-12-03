@@ -29,12 +29,12 @@ $$
 
 :::list
 
-1.  **(a)** Give an explicit formula for $L(x,y,z)$.
+1.  **(i)** Give an explicit formula for $L(x,y,z)$.
 
-2.  **(b)** Write $L$ as a matrix.
+2.  **(ii)** Write $L$ as a matrix.
 
-3.  **(c)** Prove that its kernel and image are exactly $K$ and $S$, rather than merely containing these subspaces.
+3.  **(iii)** Prove that its kernel and image are exactly $K$ and $S$, rather than merely containing these subspaces.
 
-4.  **(d)** Verify rank-nullity for your map.
+4.  **(iv)** Verify rank-nullity for your map.
 
 :::

@@ -1,8 +1,8 @@
 ---
 title: "Notation"
 group: "Appendices"
-order: 16
-page: "117"
+order: 17
+page: "125"
 outline: [{"id": "sec:appendix:notation-spaces", "title": "A.1 Scalars, spaces, and sets", "level": 2}, {"id": "sec:appendix:notation-indices", "title": "A.2 Coordinates and matrix indices", "level": 2}, {"id": "summation-conventions", "title": "Summation conventions", "level": 3}, {"id": "sec:appendix:notation-bases-and-maps", "title": "A.3 Ordered bases and maps", "level": 2}, {"id": "sec:appendix:notation-kernel-and-image", "title": "A.4 Kernel, image, and function spaces", "level": 2}, {"id": "sec:appendix:notation-permutations", "title": "A.5 Permutations and multilinear notation", "level": 2}, {"id": "symbols-whose-meaning-depends-on-context", "title": "Symbols whose meaning depends on context", "level": 3}, {"id": "sec:appendix:notation-forms-and-eigenvalues", "title": "A.6 Forms and eigenvalues", "level": 2}, {"id": "sec:appendix:notation-inner-products-and-norms", "title": "A.7 Inner products and norms", "level": 2}]
 ---
 
@@ -66,6 +66,8 @@ v_j=\sum_{i=1}^n b^i_j e_i,
 $$
 
 the lower index $j$ selects the vector, and the upper index $i$ selects its coordinate in the basis direction $e_i$.
+
+We write $M^*=\overline M^{\,T}$ for the conjugate transpose of a complex matrix $M$. In quantum mechanics the same matrix is written $M^\dagger$. See [§ 9.3](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#sec:linear-algebra-i:adjoints).
 
 The size $r\times c$ always means $r$ rows and $c$ columns. Both $\mathrm M_{r\times c}(\mathbb F)$ and $\mathbb F^{r\times c}$ denote matrices of this size with scalar entries. The notation $\mathrm M_{r\times c}(V)$ instead allows entries in a vector space $V$. Read dimension labels $m,n$ from the stated matrix size or map domain and codomain.
 
@@ -223,7 +225,7 @@ In complex arithmetic, if $z=x+iy$, then $\overline z=x-iy$ is its conjugate and
 
 ## A.7 Inner products and norms {id="sec:appendix:notation-inner-products-and-norms"}
 
-The real inner-product notation of [Chapter 8](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#ch:linear-algebra-i:inner-products-and-norms) is summarized in [Table A.6](/notes/linear-algebra/appendices/notation/#tab:appendix:notation-inner-products-and-norms). Here $V$ is a real vector space equipped with a chosen inner product $B:V\times V\to\mathbb{R}$. The pairing $(v,w)=B(v,w)$ is a real scalar. These parentheses do not denote an ordered pair. The pairing and its induced norm refer to the inner product currently specified, since a vector space does not itself determine that choice. See [§ 8.1](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#sec:linear-algebra-i:real-inner-products) and [§ 8.5](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#sec:linear-algebra-i:orthogonality-and-coordinate-products).
+The real inner-product notation of [Chapter 8](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#ch:linear-algebra-i:inner-products-and-norms) is summarized in [Table A.6](/notes/linear-algebra/appendices/notation/#tab:appendix:notation-inner-products-and-norms). Here $V$ is a real vector space with a chosen inner product $B:V\times V\to\mathbb{R}$. We use ordinary parentheses, $(v,w)$, for the scalar that $B$ assigns to the ordered pair of vectors. Other texts write the same inner product with angle brackets, $\langle v,w\rangle$. The choice of $B$ determines the induced norm, which we write with double bars as $\lVert v\rVert=\sqrt{(v,v)}$. See [§ 8.1](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#sec:linear-algebra-i:real-inner-products) and [§ 8.5](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#sec:linear-algebra-i:orthogonality-and-coordinate-products).
 
 :::::div{id="tab:appendix:notation-inner-products-and-norms"}
 

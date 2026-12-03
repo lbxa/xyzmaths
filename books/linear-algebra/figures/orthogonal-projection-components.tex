@@ -1,0 +1,10 @@
+% Redrawn from Lucas Barbosa's LEC10 notebook, IMG_9518.
+\begin{tikzpicture}[x=8mm,y=8mm,font=\footnotesize,line width=0.45pt,
+  vector/.style={-{Latex[length=1.6mm,width=1.1mm]}}]
+  \draw[vector,black!55] (-0.45,0) -- (2.55,0) node[right] {\(E\)};
+  \draw[vector,black!55] (0,-0.45) -- (0,2.15) node[above] {\(E^\perp\)};
+  \draw[densely dashed,black!55] (0,1.35) -- (1.85,1.35) -- (1.85,0);
+  \draw[vector] (0,0) -- (1.85,1.35) node[above right] {\(v\)};
+  \draw[vector] (0,0) -- (1.85,0) node[below] {\(\Pi_E(v)\)};
+  \draw[vector] (0,0) -- (0,1.35) node[left] {\(\Pi_{E^\perp}(v)\)};
+\end{tikzpicture}

@@ -19,10 +19,10 @@ in $\mathbb{Q}$ and define $S=\{x_1,x_2,\ldots,x_n,\ldots\}$ which is a subset o
 
 :::list
 
-1.  **(a)** Show that $S$ is a bounded set.
+1.  **(i)** Show that $S$ is a bounded set.
 
-2.  **(b)** Find $a=\inf S$ and $b=\sup S$.
+2.  **(ii)** Find $a=\inf S$ and $b=\sup S$.
 
-3.  **(c)** Is it true that $a$ and $b$ both lie in $\mathbb{Q}$? Explain why and why not.
+3.  **(iii)** Is it true that $a$ and $b$ both lie in $\mathbb{Q}$? Explain why and why not.
 
 :::

@@ -1,6 +1,6 @@
 :::div{class="proof"}
 
-*Solution.* **4.1.** A quadratic $f(t)=at^2+bt+c$ with $a>0$ is an upward-opening parabola and has a unique minimum. By bilinearity and symmetry of the real inner product,
+*Solution.* **(i)** A quadratic $f(t)=at^2+bt+c$ with $a>0$ is an upward-opening parabola and has a unique minimum. By bilinearity and symmetry of the real inner product,
 
 $$
 \begin{aligned}
@@ -12,7 +12,7 @@ $$
 
 Since $w\ne0$, positive definiteness gives $a=(w,w)>0$. Thus $f$ has a unique minimum.
 
-**4.2.** Complete the square in $f(t)=at^2+bt+c$. Factoring out $a$ from the first two terms gives
+**(ii)** Complete the square in $f(t)=at^2+bt+c$. Factoring out $a$ from the first two terms gives
 
 $$
 f(t)=a\left(t^2+\frac{b}{a}t\right)+c.
@@ -46,7 +46,7 @@ t_{\min}=\frac{(v,w)}{(w,w)},\qquad
     f_{\min}=(v,v)-\frac{(v,w)^2}{(w,w)}.
 $$
 
-**4.3.** First suppose $w\ne0$. The preceding calculation also applies when $v=0$. Positive definiteness gives
+**(iii)** First suppose $w\ne0$. The preceding calculation also applies when $v=0$. Positive definiteness gives
 
 $$
 f(t)=|v-tw|^2\ge0\qquad\text{for every }t\in\mathbb{R}.

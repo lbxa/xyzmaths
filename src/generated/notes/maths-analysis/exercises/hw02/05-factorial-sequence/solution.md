@@ -4,7 +4,7 @@
 
 :::list
 
-1.  **(a)** *Boundedness.* For $k\geq2$, each of the $k-1$ factors $2,3,\ldots,k$ is at least $2$, so
+1.  **(i)** *Boundedness.* For $k\geq2$, each of the $k-1$ factors $2,3,\ldots,k$ is at least $2$, so
 
     $$
     k!=1\cdot2\cdots k\geq2^{k-1}.
@@ -24,7 +24,7 @@
 
     Since $x_1=2$, it follows that $2\leq x_n<3$ for every $n\geq1$. Thus $S$ is bounded.
 
-2.  **(b)** *Infimum and supremum.* We take the infimum and supremum in $\mathbb{R}$. Since $x_1=2$ and all terms are at least $2$, we have $a=\inf S=2$. Moreover, $x_{n+1}-x_n=1/(n+1)!>0$, so $(x_n)$ is strictly increasing. Since part (a) gives an upper bound, the monotone convergence theorem implies that $x_n\to L$ for some $L\in\mathbb{R}$.[^61] Each $x_n\leq L$. If $u<L$, convergence gives a term $x_n>u$, so $u$ is not an upper bound. Therefore $b=\sup S=L$.
+2.  **(ii)** *Infimum and supremum.* We take the infimum and supremum in $\mathbb{R}$. Since $x_1=2$ and all terms are at least $2$, we have $a=\inf S=2$. Moreover, $x_{n+1}-x_n=1/(n+1)!>0$, so $(x_n)$ is strictly increasing. Since part (i) gives an upper bound, the monotone convergence theorem implies that $x_n\to L$ for some $L\in\mathbb{R}$.[^61] Each $x_n\leq L$. If $u<L$, convergence gives a term $x_n>u$, so $u$ is not an upper bound. Therefore $b=\sup S=L$.
 
     The factorial-series definition of $e$ is the limit of these same partial sums. Thus $L=e$, and
 
@@ -32,7 +32,7 @@
     a=2,\qquad b=e=\sum_{k=0}^{\infty}\frac1{k!}.
     $$
 
-3.  **(c)** *Rationality.* We have $a=2\in\mathbb{Q}$, but $b=e\notin\mathbb{Q}$. To prove the latter, suppose that $e=p/q$ with $p,q\in\mathbb{N}$. Choose an integer $N\geq\max\{q,2\}$. Then
+3.  **(iii)** *Rationality.* We have $a=2\in\mathbb{Q}$, but $b=e\notin\mathbb{Q}$. To prove the latter, suppose that $e=p/q$ with $p,q\in\mathbb{N}$. Choose an integer $N\geq\max\{q,2\}$. Then
 
     $$
     R=N!\left(e-\sum_{k=0}^N\frac1{k!}\right)

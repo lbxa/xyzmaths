@@ -127,6 +127,15 @@ the first release, the workflow compares against the book at the start of
 the push if it existed there. A push that changes both manuscripts produces
 two releases. Each PDF is also available as a workflow artifact for 90 days.
 
+The **Changes** section on the GitHub Release lists commit subjects since
+the book's previous published edition. Each subject links to its commit
+and credits its author and any co-authors named in `Co-authored-by`
+trailers. Credits use the GitHub handle for GitHub no-reply addresses and
+the recorded name for other addresses. The list covers files used by
+either edition, including removed inputs and changes under the former
+`content/` directory. For the first edition it starts at the beginning of
+the push, or includes the book's history if the push has no prior commit.
+
 Run `python3 -m unittest discover -s tests` from the repository root to
 exercise the release decisions with Git, pdfLaTeX, and Biber in a temporary
 repository.

@@ -12,6 +12,17 @@ Until then each link uses the last public edition from the original repository,
 v3 for Linear Algebra and v6 for Analysis. Publishing a new PDF takes effect
 independently of the website build.
 
+Each catalog entry and book overview links to `/books/<book>/changelog/`.
+It reads the same public GitHub Releases feed as the PDF download and lists
+editions newest first. Itemized notes link changes to their commits and
+credit the authors recorded by the release workflow. Older editions link
+to their original release. The site caches the feed for five minutes.
+
+The [Whats new timeline](whats-new-timeline.png) combines these editions
+with dated website announcements in `src/data/website-updates/`. In the
+[desktop reader](book-reader-contents.png), the divider resizes the
+contents with the mouse or arrow keys.
+
 **Copy for LLM** copies the current page as Markdown with its exercises,
 footnotes, captions, links and original TeX equations. The first chapter’s
 Markdown file is available at

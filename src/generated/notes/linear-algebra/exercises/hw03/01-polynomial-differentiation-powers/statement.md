@@ -17,12 +17,12 @@ $$
 
 :::list
 
-1.  **(a)** Recall that differentiation is a linear map,
+1.  **(i)** Recall that differentiation defines the linear map
 
     $$
     \begin{aligned}
               D:\mathcal P_3(\mathbb{R})&\to\mathcal P_3(\mathbb{R})\\
-              f&\mapsto f'
+              f&\mapsto f'.
             \end{aligned}
     $$
 
@@ -32,7 +32,7 @@ $$
     D(E)=EM.
     $$
 
-2.  **(b)** Find the matrix $N$ such that
+2.  **(ii)** Find the matrix $N$ such that
 
     $$
     D^2(E)=EN,

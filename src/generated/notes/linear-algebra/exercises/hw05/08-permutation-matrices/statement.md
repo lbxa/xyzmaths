@@ -38,9 +38,9 @@ $$
 
 :::list
 
-1.  **(a)** Show that a matrix is a permutation matrix if and only if every entry is $0$ or $1$ and there is exactly one $1$ in each row and each column.
+1.  **(i)** Show that a matrix is a permutation matrix if and only if every entry is $0$ or $1$ and there is exactly one $1$ in each row and each column.
 
-2.  **(b)** Show that if
+2.  **(ii)** Show that if
 
     $$
     M=\bigl[c_1\mid\cdots\mid c_n\bigr],
@@ -49,12 +49,12 @@ $$
     then
 
     $$
-    MP_\sigma=\bigl[c_{\sigma(1)}\mid\cdots\mid c_{\sigma(n)}\bigr],
+    MP_\sigma=\bigl[c_{\sigma(1)}\mid\cdots\mid c_{\sigma(n)}\bigr].
     $$
 
-3.  **(c)** Given a permutation $\sigma$ and $v=(v^1,\ldots,v^n)\in\mathbb{R}^n$, describe the linear map defined by $P_\sigma$. In other words, what is $P_\sigma v$?
+3.  **(iii)** Given a permutation $\sigma$ and $v=(v^1,\ldots,v^n)\in\mathbb{R}^n$, describe the linear map defined by $P_\sigma$. In other words, what is $P_\sigma v$?
 
-4.  **(d)** Show that, for any two permutations $\sigma$ and $\tau$,
+4.  **(iv)** Show that, for any two permutations $\sigma$ and $\tau$,
 
     $$
     P_{\sigma\circ\tau}=P_\sigma P_\tau
@@ -66,6 +66,6 @@ $$
     P_{\sigma\circ\tau}e_k=P_\sigma P_\tau e_k.
     $$
 
-5.  **(e)** Show that $\det(P_\sigma)=\varepsilon(\sigma)$.
+5.  **(v)** Show that $\det(P_\sigma)=\varepsilon(\sigma)$.
 
 :::

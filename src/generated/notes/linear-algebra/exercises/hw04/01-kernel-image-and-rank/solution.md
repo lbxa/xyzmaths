@@ -1,6 +1,6 @@
 :::div{class="proof"}
 
-*Solution.* **(a)** The kernel consists of the solutions of $Ax=0$. Subtracting the first row from the third, and then the second row from the third, gives
+*Solution.* **(i)** The kernel consists of the solutions of $Ax=0$. Subtracting the first row from the third, and then the second row from the third, gives
 
 $$
 A\sim
@@ -39,7 +39,7 @@ $$
 
 These two vectors span the kernel. The third and fourth coordinates of a linear combination are its two coefficients, so a combination equal to zero forces both coefficients to be zero. Hence the vectors are linearly independent and form a basis of $\ker T$.
 
-**(b)** Let $c_1,c_2,c_3,c_4$ denote the columns of $A$. They satisfy
+**(ii)** Let $c_1,c_2,c_3,c_4$ denote the columns of $A$. They satisfy
 
 $$
 c_2=2c_1+c_3,
@@ -79,9 +79,9 @@ a\begin{pmatrix}1\\0\\1\end{pmatrix}
       =\begin{pmatrix}a\\b\\a+b\end{pmatrix}=0,
 $$
 
-which gives $a=b=0$. Thus $(c_1,c_3)$ is a basis of $\operatorname{im}T$. [^12]
+which gives $a=b=0$. Thus $(c_1,c_3)$ is a basis of $\operatorname{im}T$. [^14]
 
-**(c)** Both bases have two vectors, so
+**(iii)** Both bases have two vectors, so
 
 $$
 \operatorname{nullity}T=2,
@@ -96,12 +96,12 @@ $$
         =2+2=4=\dim\mathbb{R}^4.
 $$
 
-**(d)** The map $T$ is not injective, since its nullity is $2$. It is not surjective, since $\operatorname{rank}T=2<3=\dim\mathbb{R}^3$. ◻
+**(iv)** The map $T$ is not injective, since its nullity is $2$. It is not surjective, since $\operatorname{rank}T=2<3=\dim\mathbb{R}^3$. ◻
 
 :::
 
-:::notes{id="footnotes-11"}
+:::notes{id="footnotes-13"}
 
-[^12]: To identify a span with the image, prove both inclusions. Then check linear independence to obtain a basis.
+[^14]: To identify a span with the image, prove both inclusions. Then check linear independence to obtain a basis.
 
 :::

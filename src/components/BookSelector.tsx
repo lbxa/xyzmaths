@@ -1,3 +1,4 @@
+import { prefetch } from "astro:prefetch";
 import { navigate } from "astro:transitions/client";
 import { ControlTooltip, TooltipProvider } from "@/components/ui/tooltip";
 import type { Book } from "@/lib/books";
@@ -25,8 +26,15 @@ export default function BookSelector({ books, currentBook }: Props) {
     }
   }
 
+  function prefetchOtherBooks(open: boolean) {
+    if (!open) return;
+    for (const book of books) {
+      if (book.slug !== currentBook) prefetch(new URL(book.href, location.href).href);
+    }
+  }
+
   return (
-    <TooltipProvider><Select items={items} value={currentBook ?? null} onValueChange={openBook}>
+    <TooltipProvider><Select items={items} value={currentBook ?? null} onValueChange={openBook} onOpenChange={prefetchOtherBooks}>
       <ControlTooltip tip="Choose a book to read"><SelectTrigger aria-label="Book" className="max-w-full">
         <SelectValue placeholder="Choose a title" />
       </SelectTrigger></ControlTooltip>

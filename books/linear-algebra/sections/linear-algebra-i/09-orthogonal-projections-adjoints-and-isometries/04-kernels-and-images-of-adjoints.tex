@@ -1,0 +1,55 @@
+% !TEX root = ../../../main.tex
+\section{Kernels and images of adjoints}
+\label{sec:linear-algebra-i:kernels-and-images-of-adjoints}
+
+% Sources: IMG_9520--9522. The displayed identities in IMG_9521 govern
+% the labels of the sketch. Its forward calculations give the containments.
+The adjoint relates two subspaces of \(V\), namely \(\ker L\) and
+\(\operatorname{im}L^*\). If \(v\in\ker L\), then for every \(w\in W\),
+\[
+  0=(L(v),w)_W=(v,L^*(w))_V.
+\]
+Thus \(v\) is orthogonal to every vector in \(\operatorname{im}L^*\).
+Similarly, if \(w\in\ker L^*\), then for every \(v\in V\),
+\[
+  0=(v,L^*(w))_V=(L(v),w)_W.
+\]
+Here it is \(w\) that is orthogonal to the image of \(L\).
+The kernel and image identities in the two spaces are
+\[
+  \ker L=(\operatorname{im}L^*)^\perp,\qquad
+  \ker L^*=(\operatorname{im}L)^\perp.
+\]
+For any subspace \(E\) of a finite-dimensional inner-product space,
+\((E^\perp)^\perp=E\). Taking orthogonal complements therefore gives
+\[
+  (\ker L)^\perp=\operatorname{im}L^*,\qquad
+  (\ker L^*)^\perp=\operatorname{im}L.
+\]
+The arrows in \autoref{fig:linear-algebra-i:adjoint-subspaces} identify
+the ambient space for each pair of complements.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/adjoint-subspaces}
+  \caption[The subspaces of a map and its adjoint]{The kernel of each
+    map is orthogonal to the image of the other. Each crossing
+    schematically represents two complementary subspaces.}
+  \label{fig:linear-algebra-i:adjoint-subspaces}
+\end{figure}
+
+For \(E\subseteq V\), the dimensions satisfy
+\(\dim E+\dim E^\perp=\dim V\). In particular,
+\[
+  \dim\ker L+\dim(\ker L)^\perp=\dim V.
+\]
+The ranks of \(L\) and \(L^*\) agree. Indeed,
+\(\dim\operatorname{im}L=\dim(\ker L^*)^\perp\). In \(W\) the latter
+dimension is \(\dim W-\dim\ker L^*\), which equals
+\(\dim\operatorname{im}L^*\) by \autoref{thm:linear-algebra-i:rank-nullity}.
+Thus \(\operatorname{rank}L=\operatorname{rank}L^*\).
+% IMG_9522 repeats (im L*)-perp twice in a sum and assigns it to W.
+% The general dimension formula and its kernel specialization above are legible.
+
+\input{problems/hw08/03-kernel-complement-restriction/problem}
+\input{problems/hw08/04-kernel-of-adjoint-composition/problem}

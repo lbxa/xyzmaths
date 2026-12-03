@@ -63,13 +63,13 @@ $$
   \begin{bmatrix}x\\y\end{bmatrix}=b
 $$
 
-has infinitely many, since $y$ is arbitrary. The equations $x=1$ and $x=0$ are inconsistent because no scalar satisfies both,
+has infinitely many, since $y$ is arbitrary. The system
 
 $$
-\begin{bmatrix}1\\1\end{bmatrix}x=\begin{bmatrix}1\\0\end{bmatrix}.
+\begin{bmatrix}1\\1\end{bmatrix}x=\begin{bmatrix}1\\0\end{bmatrix}
 $$
 
-Two equations in two unknowns may have no solution, one solution, or infinitely many solutions. For example, $I_2(x,y)^T=(a,b)^T$ has the unique solution $x=a$, $y=b$.
+has no solution because it requires both $x=1$ and $x=0$. Two equations in two unknowns may have no solution, one solution, or infinitely many solutions. For example, $I_2(x,y)^T=(a,b)^T$ has the unique solution $x=a$, $y=b$.
 
 The solution sets in these examples are visualized in [Figure 3.1](/notes/linear-algebra/linear-algebra-i/linear-equations-and-maps/#fig:linear-algebra-i:linear-system-solution-sets).
 
@@ -99,7 +99,7 @@ The final coordinate here is fixed at $-1$.
 
 The elementary row operations exchange two rows, multiply a row by a nonzero scalar, or add a multiple of one row to another. Apply an operation to the entire augmented row, including its right-hand side. Reordering variables corresponds to reordering the columns of $A$.
 
-:::div{id="web:sections/linear-algebra-i/03-linear-equations-and-maps/01-systems-of-linear-equations:2796" class="result example"}
+:::div{id="web:sections/linear-algebra-i/03-linear-equations-and-maps/01-systems-of-linear-equations:2783" class="result example"}
 
 **Example 3.1.2.** Consider
 
@@ -121,7 +121,7 @@ $$
 
 :::
 
-:::div{id="web:sections/linear-algebra-i/03-linear-equations-and-maps/01-systems-of-linear-equations:3265" class="result example"}
+:::div{id="web:sections/linear-algebra-i/03-linear-equations-and-maps/01-systems-of-linear-equations:3252" class="result example"}
 
 **Example 3.1.3.** The system
 
@@ -167,7 +167,7 @@ $$
 
 ### Triangular systems and factorization {id="triangular-systems-and-factorization"}
 
-:::div{id="web:sections/linear-algebra-i/03-linear-equations-and-maps/01-systems-of-linear-equations:4143" class="result example"}
+:::div{id="web:sections/linear-algebra-i/03-linear-equations-and-maps/01-systems-of-linear-equations:4130" class="result example"}
 
 **Example 3.1.4.** Consider the upper triangular system
 
@@ -564,7 +564,7 @@ $$
   \end{aligned}
 $$
 
-Place the coefficients of $L(e_j)$ in column $j$ of a matrix,
+Placing the coefficients of $L(e_j)$ in column $j$ gives the matrix
 
 $$
 M=\begin{bmatrix}
@@ -685,7 +685,7 @@ $$
 
 The matrix of the composite is $M_2M_1$, in that order. For $v=E_0a$, this gives $(L_2\circ L_1)(v)=E_2M_2M_1a$.
 
-:::div{id="web:sections/linear-algebra-i/03-linear-equations-and-maps/03-change-of-basis-for-functions-and-maps:8179" class="result example"}
+:::div{id="web:sections/linear-algebra-i/03-linear-equations-and-maps/03-change-of-basis-for-functions-and-maps:8185" class="result example"}
 
 **Example 3.3.2.** Rotate the real plane through $90^\circ$ counterclockwise and then apply the shear $S(x,y)=(x+y,y)$. In standard coordinates, the rotation and shear have matrices
 
@@ -724,7 +724,7 @@ Figure 3.6. A real-plane grid under a counterclockwise quarter-turn $R$, followe
 
 ### Invertible maps and inverse matrices {id="invertible-maps-and-inverse-matrices"}
 
-:::div{id="web:sections/linear-algebra-i/03-linear-equations-and-maps/03-change-of-basis-for-functions-and-maps:9569" class="result definition"}
+:::div{id="web:sections/linear-algebra-i/03-linear-equations-and-maps/03-change-of-basis-for-functions-and-maps:9575" class="result definition"}
 
 **Definition 3.3.5.** A linear map $L:V\to W$ is invertible if every $w\in W$ is the image of exactly one $v\in V$. Equivalently, it is both injective and surjective. Its inverse $L^{-1}:W\to V$ satisfies
 

@@ -4,7 +4,7 @@
 % Purely typographical changes to math delimiters are not marked.
 % All five supplied parts have now been reviewed; retain the red review marks.
 \begin{proof}[Solution]
-\textbf{(a)} \textcolor{red}{Suppose} a matrix
+\textbf{(i)} \textcolor{red}{Suppose} a matrix
 \(P_\sigma\) is a permutation matrix where \(c_k=e_{\sigma(k)}\).
 Since \(\sigma:\{1,\ldots,n\}\to\{1,\ldots,n\}\) is bijective,
 \(\sigma(1),\ldots,\sigma(n)\) will be distinct and
@@ -34,11 +34,11 @@ and
 Therefore \(P\) is a permutation matrix if and only if every entry is
 \(0\) or \(1\) with exactly one \(1\) in each row and column.
 
-\textbf{(b)} We know that when we multiply a matrix \(M\) by a basis
+\textbf{(ii)} We know that when we multiply a matrix \(M\) by a basis
 vector it produces \textcolor{red}{the corresponding column},
 \(Me_i=c_i\). \textcolor{red}{Matrix multiplication acts separately on
-each column of the matrix on the right.} So when multiplying \(M\) by
-the matrix of basis vector columns,
+each column of the matrix on the right.} Multiplying \(M\) by the
+matrix of basis vector columns therefore gives
 \[
   M\begin{bmatrix}e_1\mid\ldots\mid e_n\end{bmatrix}
     =\begin{bmatrix}c_1\mid\ldots\mid c_n\end{bmatrix}.
@@ -57,8 +57,8 @@ e_{\sigma(n)}\end{bmatrix}\),
     c_{\sigma(n)}\end{bmatrix}.
 \]
 
-\textbf{(c)} We first express \(v\in\R^n\) as a linear combination
-of \textcolor{red}{the standard basis vectors},
+\textbf{(iii)} In terms of \textcolor{red}{the standard basis vectors},
+we can write any \(v\in\R^n\) as
 \[
   v=v^1e_1+\ldots+v^ne_n.
 \]
@@ -88,8 +88,8 @@ the input index \(k\) satisfying \(\sigma(k)=i\), so}
   \textcolor{red}{(P_\sigma v)^i=v^{\sigma^{-1}(i)}.}
 \]
 
-\textbf{(d)} \textcolor{red}{Fix any \(k\in\{1,\ldots,n\}\).}
-It was proven in part (c) that
+\textbf{(iv)} \textcolor{red}{Fix any \(k\in\{1,\ldots,n\}\).}
+It was proven in part (iii) that
 \[
   P_\tau e_k=e_{\tau(k)}.
 \]
@@ -114,7 +114,7 @@ on every vector. Therefore,}
   P_{\sigma\circ\tau}=P_\sigma P_\tau.
 \]
 
-\textbf{(e)} The determinant of \textcolor{red}{\(P_\sigma\)} is
+\textbf{(v)} The determinant of \textcolor{red}{\(P_\sigma\)} is
 \textcolor{red}{the value of the normalized antisymmetric multilinear
 function \(D\) on its columns. Here \(c_k=e_{\sigma(k)}\), so}
 \begin{align*}

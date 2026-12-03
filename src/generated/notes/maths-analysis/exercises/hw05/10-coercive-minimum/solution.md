@@ -1,6 +1,6 @@
 ::::::div{class="proof"}
 
-*Solution.* *(a)* Since $a|x|\ge0$ for every $x\in\mathbb{R}$, the given bound implies
+*Solution.* *(i)* Since $a|x|\ge0$ for every $x\in\mathbb{R}$, the given bound implies
 
 $$
 f(x)\ge a|x|-b\ge-b.
@@ -12,7 +12,7 @@ $$
 m=\inf f(\mathbb{R}),\qquad -b\le m\le f(0).
 $$
 
-*(b)* We follow the hint by choosing inputs whose outputs approach $m$. By the defining property of the infimum, for every $n\in\mathbb{N}$ there is an $x_n\in\mathbb{R}$ such that
+*(ii)* We follow the hint by choosing inputs whose outputs approach $m$. By the defining property of the infimum, for every $n\in\mathbb{N}$ there is an $x_n\in\mathbb{R}$ such that
 
 $$
 m\le f(x_n)<m+\frac1n.

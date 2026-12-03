@@ -33,6 +33,7 @@
     \label{sec:appendix:formula-sheet-coordinates-and-maps}
 
     \formulagroup{Span and independence}{sec:linear-algebra-i:linear-combinations-and-bases}
+    Taking all linear combinations gives the span
     \[
       \operatorname{span}\{v_1,\ldots,v_m\}
       =\left\{\sum_{j=1}^m a_jv_j\;\middle|\;a_j\in\mathbb F\right\}.
@@ -91,20 +92,16 @@
     \label{sec:appendix:formula-sheet-kernel-and-image}
 
     \formulagroup{Kernel and nullity}{sec:linear-algebra-i:kernel}
-    \[
-      \ker L=\{v\in V\mid L(v)=0_W\}.
-    \]
-    Its dimension is \(k=\operatorname{nullity}L\).
+    The kernel \(\ker L=\{v\in V\mid L(v)=0_W\}\) has dimension
+    \(k=\operatorname{nullity}L\).
     If \(v_0\) solves \(L(v)=w\), the solution set is
     \[
       v_0+\ker L=\{v_0+u\mid u\in\ker L\}.
     \]
 
     \formulagroup{Image and rank}{sec:linear-algebra-i:rank}
-    \[
-      \operatorname{im}L=\{L(v)\mid v\in V\},\qquad
-      r=\operatorname{rank}L=\dim\operatorname{im}L.
-    \]
+    The image \(\operatorname{im}L=\{L(v)\mid v\in V\}\) gives the rank
+    \(r=\operatorname{rank}L=\dim\operatorname{im}L\).
     For a matrix with columns \(c_1,\ldots,c_m\),
     \[
       \operatorname{im}M=\operatorname{span}\{c_1,\ldots,c_m\}.
@@ -113,6 +110,7 @@
     \(w\in\operatorname{im}L\).
 
     \formulagroup{Rank--nullity and bounds}{sec:linear-algebra-i:rank}
+    The rank \(r\) and nullity \(k\) satisfy
     \[
       \begin{aligned}
         r+k&=m,\\
@@ -123,6 +121,7 @@
     Full rank means \(r=\min(m,n)\).
 
     \formulagroup{Injectivity and surjectivity}{sec:linear-algebra-i:rank}
+    The two rank tests are
     \[
       \begin{aligned}
         L\text{ injective}&\ \Longleftrightarrow\ \ker L=\{0_V\}\\
@@ -135,11 +134,8 @@
     \(L\) is an isomorphism exactly when \(m=n=r\) and \(k=0\).
 
     \formulagroup{Differentiation}{sec:linear-algebra-i:differentiation}
-    Without a finite-dimensional assumption,
-    \[
-      D:C^1(\R)\to C^0(\R),\qquad D(f)=f',
-    \]
-    Differentiation is linear. For
+    In infinite dimensions, differentiation \(D:C^1(\R)\to C^0(\R)\)
+    is linear and satisfies \(D(f)=f'\). For
     \(D:\mathcal P_3(\R)\to\mathcal P_2(\R)\),
     \[
       \begin{aligned}
@@ -288,6 +284,7 @@
     \]
 
     \formulagroup{Transpose}{sec:linear-algebra-i:transposes-and-linear-systems}
+    Transposition satisfies
     \[
       \begin{gathered}
         (M^T)^j_i=M^i_j,\qquad (AB)^T=B^TA^T,\\
@@ -296,7 +293,7 @@
     \]
 
     \formulagroup{Different domain and codomain}{sec:linear-algebra-i:determinants-between-spaces}
-    For \(L:V\to W\), the determinant is a map between lines,
+    For \(L:V\to W\), the determinant is the map between lines given by
     \[
       \det(L)=L^*:\Lambda^n W^*\to\Lambda^n V^*.
     \]
@@ -306,7 +303,8 @@
     \label{sec:appendix:formula-sheet-eigenvalues-and-bases}
 
     \formulagroup{Eigenvalues and eigenspaces}{sec:linear-algebra-i:eigenvalues-and-eigenspaces}
-    An eigenvector is nonzero and satisfies \(L(v)=\lambda v\).
+    An eigenvector \(v\ne0\) satisfies \(L(v)=\lambda v\). Rewriting this
+    as \((L-\lambda I)v=0\) gives
     \[
       \begin{gathered}
         E_\lambda(L)=\ker(L-\lambda I),\\
@@ -315,6 +313,7 @@
     \]
 
     \formulagroup{Characteristic polynomial}{sec:linear-algebra-i:characteristic-polynomials-and-similarity}
+    For a square matrix \(M\) of size \(n\), the characteristic polynomial satisfies
     \[
       \begin{aligned}
         p_M(x)&=\det(M-xI),\\
@@ -333,10 +332,11 @@
     The coordinate eigenvectors are related by \(a=Hb\).
 
     \formulagroup{Diagonalization}{sec:linear-algebra-i:diagonalization}
+    Taking the columns of \(S\) to be an eigenbasis gives
     \[
       M=SDS^{-1},\qquad D=\operatorname{diag}(\lambda_1,\ldots,\lambda_n).
     \]
-    The columns of \(S\) form an eigenbasis. A map is diagonalizable
+    A map is diagonalizable
     exactly when its space has a basis of eigenvectors over the stated field.
 
     \formulagroup{Direct sums}{sec:linear-algebra-i:direct-sums}
@@ -395,6 +395,7 @@
     \]
 
     \formulagroup{Nondegeneracy}{sec:linear-algebra-i:inner-product-nondegeneracy}
+    Nondegeneracy means that
     \[
       (v,w)=0\text{ for every }w\in V
       \quad\Longleftrightarrow\quad v=0.
@@ -406,6 +407,7 @@
     \label{sec:appendix:formula-sheet-norms-and-orthogonality}
 
     \formulagroup{Induced norm}{sec:linear-algebra-i:inner-product-norms-and-angles}
+    The induced norm and its square satisfy
     \[
       \lVert v\rVert=\sqrt{(v,v)},\qquad
       \lVert v\rVert^2=(v,v).
@@ -413,6 +415,7 @@
     It is nonnegative and is zero exactly for the zero vector.
 
     \formulagroup{Cauchy--Schwarz}{sec:linear-algebra-i:inner-product-norms-and-angles}
+    For every \(v,w\in V\), the inner product satisfies
     \[
       \lvert(v,w)\rvert\le\lVert v\rVert\lVert w\rVert.
     \]
@@ -439,6 +442,73 @@
     \]
     Then \((e_i,e_j)_E=\delta_{ij}\). The inner product is additional
     structure chosen on the vector space.
+  \end{multicols}
+\end{fullwidth}
+\clearpage
+\begin{fullwidth}
+  \begin{multicols}{2}
+    \raggedcolumns
+    \section{Distances and projections}
+    \label{sec:appendix:formula-sheet-distances-and-projections}
+
+    \formulagroup{Coordinate norms}{sec:linear-algebra-i:distances-and-polarization}
+    For \(1\le p<\infty\),
+    \[
+      \lVert v\rVert_p=\left(\sum_{j=1}^n |v^j|^p\right)^{1/p},
+      \qquad \lVert v\rVert_\infty=\max_j |v^j|.
+    \]
+    Each norm gives a metric \(d(v,w)=\lVert v-w\rVert\).
+
+    \formulagroup{Polarization}{sec:linear-algebra-i:distances-and-polarization}
+    For a norm induced by an inner product, put
+    \[
+      D(v,w)=\lVert v+w\rVert^2-\lVert v-w\rVert^2.
+    \]
+    Over \(\R\), \(4(v,w)=D(v,w)\). Over \(\C\), with the first
+    argument linear,
+    \[
+      4(v,w)=D(v,w)+iD(v,iw).
+    \]
+
+    \formulagroup{Orthogonal projection}{sec:linear-algebra-i:orthogonal-complements-and-projections}
+    For an orthonormal basis \(e_1,\ldots,e_k\) of \(E\),
+    \[
+      \Pi_E(v)=\sum_{j=1}^k(v,e_j)e_j.
+    \]
+    In finite dimensions \(v-\Pi_E(v)\in E^\perp\),
+    \((E^\perp)^\perp=E\), and \(\dim E+\dim E^\perp=\dim V\).
+
+    \columnbreak
+    \section{Adjoints and isometries}
+    \label{sec:appendix:formula-sheet-adjoints-and-isometries}
+
+    \formulagroup{Adjoint}{sec:linear-algebra-i:adjoints}
+    For \(L:V\to W\) between finite-dimensional inner-product spaces,
+    \[
+      (L(v),w)_W=(v,L^*(w))_V.
+    \]
+    In orthonormal bases the adjoint matrix is
+    \(M^*=\overline M^{\,T}\). Also \((L^*)^*=L\) and
+    \((L_2\circ L_1)^*=L_1^*\circ L_2^*\).
+
+    \formulagroup{Kernels and images}{sec:linear-algebra-i:kernels-and-images-of-adjoints}
+    In finite dimensions, a map and its adjoint satisfy
+    \[
+      \begin{aligned}
+        (\ker L)^\perp&=\operatorname{im}L^*,\\
+        (\ker L^*)^\perp&=\operatorname{im}L,\\
+        \operatorname{rank}L&=\operatorname{rank}L^*.
+      \end{aligned}
+    \]
+
+    \formulagroup{Real isometries}{sec:linear-algebra-i:isometries-and-translations}
+    For an isometry between finite-dimensional real inner-product spaces,
+    \(F(v)=R(v)+F(0)\) with \(R\) linear and inner-product preserving.
+
+    \formulagroup{Unitary maps}{sec:linear-algebra-i:unitary-maps}
+    A linear map \(R:V\to W\) preserves inner products exactly when
+    \(R^*R=I_V\). If \(W=V\) in finite dimensions, then also
+    \(RR^*=I_V\) and \(R^{-1}=R^*\).
   \end{multicols}
 \end{fullwidth}
 \endgroup

@@ -13,8 +13,8 @@ Let $V$ be a vector space over $\mathbb F$, where $\mathbb F$ denotes $\mathbb{R
 
 :::list
 
-1.  **(a)** Prove that $\operatorname{span}(S)$ is a subspace containing $S$.
+1.  **(i)** Prove that $\operatorname{span}(S)$ is a subspace containing $S$.
 
-2.  **(b)** Prove that every subspace containing $S$ contains $\operatorname{span}(S)$. Deduce that $\operatorname{span}(S)$ is the intersection of all subspaces containing $S$.
+2.  **(ii)** Prove that every subspace containing $S$ contains $\operatorname{span}(S)$. Deduce that $\operatorname{span}(S)$ is the intersection of all subspaces containing $S$.
 
 :::

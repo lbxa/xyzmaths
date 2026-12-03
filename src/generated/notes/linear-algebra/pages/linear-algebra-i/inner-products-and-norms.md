@@ -44,7 +44,7 @@ The dot product is positive definite, symmetric, and linear in each input. These
 
 :::
 
-:::div{id="web:sections/linear-algebra-i/08-inner-products-and-norms/01-real-inner-products:974" class="result definition"}
+:::div{id="thm:linear-algebra-i:real-inner-product" class="result definition"}
 
 **Definition 8.1.1.** An inner product on a real vector space $V$ is a function
 
@@ -139,7 +139,7 @@ Polynomial and trigonometric families are useful for approximating more general 
 
 :::div{id="web:sections/linear-algebra-i/08-inner-products-and-norms/02-examples-of-inner-products:1208" class="result definition"}
 
-**Definition 8.2.3.** The trace of a matrix $A\in\mathrm M_{n\times n}(\mathbb{R})$ is the sum of its diagonal entries,
+**Definition 8.2.3.** Summing the diagonal entries of a matrix $A\in\mathrm M_{n\times n}(\mathbb{R})$ gives its trace
 
 $$
 \operatorname{tr}A=\sum_{i=1}^n A^i_i.
@@ -147,7 +147,7 @@ $$
 
 :::
 
-:::div{id="web:sections/linear-algebra-i/08-inner-products-and-norms/02-examples-of-inner-products:1394" class="result example"}
+:::div{id="web:sections/linear-algebra-i/08-inner-products-and-norms/02-examples-of-inner-products:1393" class="result example"}
 
 **Example 8.2.4.** On the vector space $\mathrm M_{n\times n}(\mathbb{R})$, an inner product is
 
@@ -236,7 +236,7 @@ $$
 
 :::
 
-For the ordinary dot product on $\mathbb{R}^n$, this is the Euclidean magnitude. It is often convenient to work with its square,
+For the ordinary dot product on $\mathbb{R}^n$, this is the Euclidean magnitude. Squaring the norm and using positive definiteness gives
 
 $$
 \lVert v\rVert^2=(v,v),\qquad
@@ -343,7 +343,7 @@ $$
 (v,w)_E=a\cdot b=\sum_{j=1}^n a^jb^j.
 $$
 
-This makes $E$ an orthonormal basis for the chosen inner product,
+This makes $E$ an orthonormal basis for the chosen inner product because
 
 $$
 (e_i,e_j)_E=\delta_{ij}.
@@ -380,7 +380,7 @@ $$
   \end{aligned}
 $$
 
-Only terms with equal indices survive. All cross terms vanish. Pairing with a single basis vector therefore reads off a coordinate,
+Only terms with equal indices survive. To extract the $i$th coordinate of $v$, pair it with $e_i$ to obtain
 
 $$
 (v,e_i)_E=\sum_{j=1}^n a^j\delta_{ji}=a^i.

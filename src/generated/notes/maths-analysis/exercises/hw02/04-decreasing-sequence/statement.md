@@ -18,12 +18,12 @@ $$
 
 :::list
 
-1.  **(a)** Show that it is monotone decreasing and bounded below.
+1.  **(i)** Show that it is monotone decreasing and bounded below.
 
-2.  **(b)** Show that it is Cauchy.
+2.  **(ii)** Show that it is Cauchy.
 
-3.  **(c)** Obtain the limit of $\{x_n\}$.
+3.  **(iii)** Obtain the limit of $\{x_n\}$.
 
-4.  **(d)** Let $S=\{x_1,x_2,\ldots,x_n,\ldots\}$. Obtain both $\inf S$ and $\sup S$.
+4.  **(iv)** Let $S=\{x_1,x_2,\ldots,x_n,\ldots\}$. Obtain both $\inf S$ and $\sup S$.
 
 :::

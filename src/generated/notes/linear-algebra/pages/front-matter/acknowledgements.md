@@ -14,7 +14,7 @@ outline: [{"id": "contributors", "title": "Contributors", "level": 2}, {"id": "l
 
 - Deane Yang — Linear Algebra I lecturer.
 
-- OpenAI Codex — assistance with transcription, organization, editorial and mathematical review of the author’s notes and solutions, connecting exposition, proof templates, diagrams, and historical source checks. This work includes the shared exercises, appendix restatements, standalone handouts, and explicitly authorized mathematical completions and theorem proofs. It also includes project migration, LaTeX layout and notation, bibliography and licence consistency, exercise navigation, the theorem catalogue, the formula sheet, editorial skills, build tools, portable exports, and automated PDF publication.
+- OpenAI Codex — assistance with structuring the project and typesetting in LaTeX.
 
 ## Layout attribution {id="layout-attribution" class="unnumbered"}
 

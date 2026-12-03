@@ -4,7 +4,7 @@
 
 ::::::list
 
-1.  **(a)** *Newton’s method.* For $x>0$, let
+1.  **(i)** *Newton’s method.* For $x>0$, let
 
     $$
     F(x)=x-a-\frac1x,\qquad F'(x)=1+\frac1{x^2}>0.
@@ -24,7 +24,7 @@
 
     which is the stated iteration. If $x_n>0$, then the numerator and denominator are positive. Since $x_0>0$, induction shows that every iterate is positive and the algorithm is well defined.
 
-2.  **(b)** *Identification of the limit.* Suppose $x_n\to L$. Positivity implies $L\geq0$. We first rule out $L=0$. If $L=0$, there is an $N$ such that $0<x_n<1$ for all $n\geq N$. For these indices,
+2.  **(ii)** *Identification of the limit.* Suppose $x_n\to L$. Positivity implies $L\geq0$. We first rule out $L=0$. If $L=0$, there is an $N$ such that $0<x_n<1$ for all $n\geq N$. For these indices,
 
     $$
     \frac{x_{n+1}}{x_n}
@@ -48,7 +48,7 @@
 
     This is the unique positive solution of $L=a+1/L$. The continued fraction $b$ is a positive fixed point of $f(x)=a+1/x$, so uniqueness implies $L=b$.
 
-3.  **(c)** *Bounds when $a=3/2$.* For the remaining parts, set $a=3/2$ and write
+3.  **(iii)** *Bounds when $a=3/2$.* For the remaining parts, set $a=3/2$ and write
 
     $$
     g(x)=\frac{\tfrac32x^2+2x}{1+x^2},\qquad x>0.
@@ -88,9 +88,9 @@
 
     regardless of whether $x_0\leq2$.
 
-4.  **(d)** *Monotonicity.* If $x_0=2$, then $g(2)=2$, so induction gives $x_n=2$ for all $n\geq0$.
+4.  **(iv)** *Monotonicity.* If $x_0=2$, then $g(2)=2$, so induction gives $x_n=2$ for all $n\geq0$.
 
-    Now suppose $x_0\ne2$. The equality condition in part (c) gives $0<x_1<2$. Repeatedly applying the same condition yields $0<x_n<2$ for every $n\geq1$. For these indices,
+    Now suppose $x_0\ne2$. The equality condition in part (iii) gives $0<x_1<2$. Repeatedly applying the same condition yields $0<x_n<2$ for every $n\geq1$. For these indices,
 
     $$
     \begin{aligned}
@@ -121,7 +121,7 @@
 
     Thus $(x_n)_{n\geq1}$ is strictly increasing when $x_0\ne2$. The restriction $n\geq1$ is necessary because if $x_0>2$, the first iterate is below $2$ and hence below $x_0$.
 
-5.  **(e)** *Global convergence.* If $x_0=2$, the sequence is constant and converges to $2$. If $x_0>0$ and $x_0\ne2$, parts (c) and (d) show that $(x_n)_{n\geq1}$ is increasing and bounded above by $2$. The monotone convergence theorem therefore gives a limit. By part (b), with $a=3/2$, this limit is
+5.  **(v)** *Global convergence.* If $x_0=2$, the sequence is constant and converges to $2$. If $x_0>0$ and $x_0\ne2$, parts (iii) and (iv) show that $(x_n)_{n\geq1}$ is increasing and bounded above by $2$. The monotone convergence theorem therefore gives a limit. By part (ii), with $a=3/2$, this limit is
 
     $$
     \frac{\tfrac32+\sqrt{(\tfrac32)^2+4}}2

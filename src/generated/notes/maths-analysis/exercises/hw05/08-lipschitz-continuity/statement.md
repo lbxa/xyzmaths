@@ -19,9 +19,9 @@ Here $L$ is called the Lipschitz constant of $f$.
 
 :::list
 
-1.  **(a)** Prove that a Lipschitz function is uniformly continuous over the entire $\mathbb{R}$.
+1.  **(i)** Prove that a Lipschitz function is uniformly continuous over the entire $\mathbb{R}$.
 
-2.  **(b)** Consider the function
+2.  **(ii)** Consider the function
 
     $$
     f(x)=\frac{1}{1+x^2},\qquad x\in\mathbb{R}.

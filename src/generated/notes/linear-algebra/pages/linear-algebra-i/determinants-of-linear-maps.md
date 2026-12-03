@@ -17,13 +17,13 @@ Unless stated otherwise, the vector spaces in this chapter are finite dimensiona
 
 ### Pullback by composition {id="pullback-by-composition"}
 
-Let $X,Y$ be sets and let $F:X\to Y$ be a map. Write $\mathcal F(X,\mathbb F)$ for the scalar-valued functions on $X$. Every function $f:Y\to\mathbb F$ gives a function on $X$ by composition,
+Let $X,Y$ be sets and let $F:X\to Y$ be a map. Write $\mathcal F(X,\mathbb F)$ for the scalar-valued functions on $X$. Composing $f:Y\to\mathbb F$ with $F$ defines a function on $X$ by
 
 $$
 F^*f=f\circ F,\qquad (F^*f)(x)=f(F(x)).
 $$
 
-This construction is called pullback. Its direction is opposite to that of the original map,
+This construction is called pullback. It reverses the direction of the original map, giving
 
 $$
 F:X\longrightarrow Y,\qquad
@@ -50,7 +50,7 @@ Figure 6.1. In the triangle, start in $X$, apply $F$, then evaluate $f$. Below, 
 
 For a vector space $V$, its linear dual $V^*$ consists of the linear functions $V\to\mathbb F$. More generally, write $\Lambda^k V^*$ for the vector space of antisymmetric $k$-linear functions on $V$. Here $k$ is the number of inputs. It need not equal $\dim V$. The linear functionals of [§ 3.2](/notes/linear-algebra/linear-algebra-i/linear-equations-and-maps/#sec:linear-algebra-i:linear-functions-and-maps) are the one-input case.
 
-:::div{id="web:sections/linear-algebra-i/06-determinants-of-linear-maps/01-pullbacks-and-volume-functions:1462" class="result definition"}
+:::div{id="web:sections/linear-algebra-i/06-determinants-of-linear-maps/01-pullbacks-and-volume-functions:1456" class="result definition"}
 
 **Definition 6.1.1.** Let $L:V\to W$ be linear and let $A\in\Lambda^k W^*$. The pullback of $A$ by $L$ is the function
 
@@ -194,7 +194,7 @@ $$
     \end{aligned}
 $$
 
-Choose $A$ with $A(e_1,e_2,e_3)=1$. Starting with the last input eliminates repeated basis vectors from the earlier inputs,
+Choose $A$ with $A(e_1,e_2,e_3)=1$. Starting with the last input eliminates terms with repeated basis vectors and gives
 
 $$
 \begin{aligned}
@@ -390,7 +390,7 @@ where $J_r$ is $n$-by-$n$, with its first $r$ diagonal entries equal to $1$ and 
 
 :::div{id="web:sections/linear-algebra-i/06-determinants-of-linear-maps/04-transposes-and-linear-systems:124" class="result definition"}
 
-**Definition 6.4.1.** If $M$ is an $m$-by-$n$ matrix, its transpose $M^T$ is the $n$-by-$m$ matrix obtained by interchanging rows and columns,
+**Definition 6.4.1.** If $M$ is an $m$-by-$n$ matrix, its transpose $M^T$ is the $n$-by-$m$ matrix obtained by interchanging rows and columns, so
 
 $$
 (M^T)^j_i=M^i_j.
@@ -432,7 +432,7 @@ In the second line, the factors are reordered by their row indices. In the third
 
 :::
 
-:::div{id="web:sections/linear-algebra-i/06-determinants-of-linear-maps/04-transposes-and-linear-systems:1248" class="result remark"}
+:::div{id="web:sections/linear-algebra-i/06-determinants-of-linear-maps/04-transposes-and-linear-systems:1251" class="result remark"}
 
 **Remark 6.4.3.** For a factorization $M=PLU$, where $P$ is a permutation matrix, $L$ is lower triangular, and $U$ is upper triangular, the same determinant identity has the calculation
 
@@ -489,15 +489,15 @@ Figure 6.3. A real-plane schematic for a nonempty singular system. Moving from $
 
 ## 6.5 Maps between different spaces {id="sec:linear-algebra-i:determinants-between-spaces"}
 
-For a linear map $L:V\to W$, pullback is defined even when the domain and codomain are different. If $\dim V=\dim W=n$, it gives a map between one-dimensional vector spaces,
+For a linear map $L:V\to W$, pullback is defined even when the domain and codomain are different. If $\dim V=\dim W=n$, the induced map
 
 $$
-L^*:\Lambda^n W^*\longrightarrow\Lambda^n V^*.
+L^*:\Lambda^n W^*\longrightarrow\Lambda^n V^*
 $$
 
-For an endomorphism, these two spaces coincide, so the map is multiplication by a well-defined scalar. When $V$ and $W$ are different, there is no canonical identification of their top-degree form spaces, and hence no canonical scalar for this map. A scalar description requires a choice of basis in each of these two one-dimensional spaces.
+has one-dimensional domain and codomain. For an endomorphism, these two spaces coincide, so the map is multiplication by a well-defined scalar. When $V$ and $W$ are different, there is no canonical identification of their top-degree form spaces, and hence no canonical scalar for this map. A scalar description requires a choice of basis in each of these two one-dimensional spaces.
 
-:::div{id="web:sections/linear-algebra-i/06-determinants-of-linear-maps/05-maps-between-different-spaces:678" class="result definition"}
+:::div{id="web:sections/linear-algebra-i/06-determinants-of-linear-maps/05-maps-between-different-spaces:680" class="result definition"}
 
 **Definition 6.5.1.** For $L:V\to W$ with $\dim V=\dim W=n$, its determinant is the map
 

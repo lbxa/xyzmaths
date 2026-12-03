@@ -1,6 +1,6 @@
 :::div{class="proof"}
 
-*Solution.* For part (a), the length of each interval is the difference between its endpoints, so
+*Solution.* For part (i), the length of each interval is the difference between its endpoints, so
 
 $$
 |I_n(\varepsilon)|
@@ -24,7 +24,7 @@ $$
 
 In particular, the requested upper bound holds. Given any $\delta>0$, choosing $0<\varepsilon<\delta/4$ covers every point of $Q$ with intervals whose total length is less than $\delta$.
 
-For part (b), this explains the word “sparse” in terms of covering length. It does not mean that the rationals are separated by gaps. Rational density gives a point of $Q$ in every open subinterval of $[0,1]$, so the closure of $Q$ is the whole interval. Nor does the covering estimate alone prove that $Q$ is incomplete. A singleton is complete and also admits covers of arbitrarily small length.
+For part (ii), this explains the word “sparse” in terms of covering length. It does not mean that the rationals are separated by gaps. Rational density gives a point of $Q$ in every open subinterval of $[0,1]$, so the closure of $Q$ is the whole interval. Nor does the covering estimate alone prove that $Q$ is incomplete. A singleton is complete and also admits covers of arbitrarily small length.
 
 To prove incompleteness, we must instead exhibit a Cauchy sequence in $Q$ with no limit in $Q$. Let $\alpha=\sqrt{2}/2$. Then $0<\alpha<1$, and $\alpha$ is irrational, since otherwise $\sqrt{2}=2\alpha$ would be rational. Take the decimal approximations
 

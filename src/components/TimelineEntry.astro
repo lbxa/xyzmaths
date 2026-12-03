@@ -1,0 +1,29 @@
+---
+import { readerLinkStyle } from "@/lib/reader-links";
+
+interface Props {
+  date: string | null;
+  title: string;
+  href?: string;
+  id?: string;
+}
+
+const { date, title, href, id } = Astro.props;
+const dateFormat = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "UTC" });
+---
+<li id={id} class="group grid grid-cols-[var(--spacing-phi-2)_minmax(0,1fr)] gap-x-phi-2 sm:grid-cols-[var(--spacing-phi-6)_var(--spacing-phi-2)_minmax(0,1fr)]">
+  <span aria-hidden="true" class="relative col-start-1 row-span-2 row-start-1 flex justify-center before:absolute before:top-phi-1 before:h-full before:w-px before:bg-rule/50 group-first:before:bg-ink group-last:before:hidden sm:col-start-2 sm:before:top-phi-2">
+    <span class="relative size-phi-2 rounded-full border-2 border-rule bg-canvas group-first:border-ink sm:mt-phi-0"></span>
+  </span>
+  <div class="col-start-2 row-start-1 font-mono text-meta text-ink/70 tabular-nums sm:col-start-1 sm:pt-phi-0 sm:text-end">
+    {date ? <time datetime={date}>{dateFormat.format(new Date(date))}</time> : "Undated"}
+  </div>
+  <div class="col-start-2 row-start-2 min-w-0 pt-phi-tight pb-phi-4 group-last:pb-0 sm:col-start-3 sm:row-start-1 sm:pt-0">
+    <h2 class="text-lede leading-snug font-bold text-pretty">
+      {href ? <a href={href} class:list={[readerLinkStyle, "hover:underline"]}>{title}</a> : title}
+    </h2>
+    <div class="mt-phi-0 leading-copy text-ink/80 [overflow-wrap:anywhere] [&>p+p]:mt-phi-1">
+      <slot />
+    </div>
+  </div>
+</li>

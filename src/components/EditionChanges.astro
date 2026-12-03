@@ -1,0 +1,10 @@
+---
+import BrandText from "@/components/BrandText";
+import { manuscriptChanges } from "@/lib/book-releases";
+
+interface Props { notes: string }
+const changes = manuscriptChanges(Astro.props.notes);
+---
+{changes.length ? <ul class="mt-phi-1 list-disc space-y-phi-tight ps-phi-3">
+  {changes.map(change => <li class="break-words"><a href={change.href}><BrandText text={change.subject} /></a> by <BrandText text={change.authors} /></li>)}
+</ul> : <slot />}

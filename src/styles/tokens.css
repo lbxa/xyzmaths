@@ -1,7 +1,18 @@
+/* KaTeX uses the AMS capitals for \mathbb. Keep the brand selectable as plain text. */
+@font-face {
+  font-family: "XYZ Blackboard";
+  src: url("../../node_modules/katex/dist/fonts/KaTeX_AMS-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0058-005A;
+}
+
 @theme {
   /* Delegate unstyled text to the browser's configured default serif face. */
   --font-sans: serif;
   --font-serif: "Times New Roman", Times, serif;
+  --font-blackboard: "XYZ Blackboard", serif;
   --font-interface: system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 

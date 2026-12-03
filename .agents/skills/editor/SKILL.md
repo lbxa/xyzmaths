@@ -25,9 +25,13 @@ historical context. Distinguish supplied mathematics from editorial additions.
 ## Sentence punctuation
 
 Write proof prose without colons. The book's guide specifies where else
-that convention applies. Integrate each display into its sentence, using
-punctuation that fits the grammar on both sides of the equation. Check the
-rendered passage and preserve technical punctuation in identifiers and URLs.
+that convention applies. Read the words before the display, the equation,
+and the words after it as one sentence. A full stop before a detached
+equation calls for a rewrite. In a calculation, name the operation that
+yields the display. End the display with a full stop when it closes the
+sentence, or continue the sentence below it with the punctuation it needs.
+Check the rendered passage and preserve technical punctuation in identifiers
+and URLs.
 
 ## Write the reasoning in full
 

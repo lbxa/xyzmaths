@@ -86,6 +86,10 @@ manage transcription, organization, LaTeX, diagrams, homework reuse, and builds.
   Its supplied Linear Algebra II header is a typo confirmed by Lucas; use
   Linear Algebra I in the standalone handout. Its topic placements are in
   Part I, with Part II still disabled.
+  Homework 8 is imported as `problems/hw08.tex`. The seven questions
+  are in §§9.3–9.4 with pending solutions. Keep the four parts of
+  Problem 7 together and retain the explicit-summation instruction in
+  Problem 5.
   `problems/template.tex` remains an empty template.
 - `problems/hwNN/NN-topic/problem.tex` holds a shared exercise statement; the
   adjacent `solution.tex` holds its supplied solution. Do not add an
@@ -120,7 +124,7 @@ to their handout. Lecture exercises belong to the book. See the
 Always maintain the **Homework placement map** in
 [README.md](README.md#homework-placement-map). It is the authoritative record of
 supplied homework questions and their reuse. It records all questions from
-Homeworks 1--7. Homeworks 1--3 have pending solutions. It records Homework 4,
+Homeworks 1--8. Homeworks 1--3 and 8 have pending solutions. It records Homework 4,
 Problems 1--5, all included with the author's supplied solutions, and Homework 5,
 Problems 1--8, with Lucas's supplied solutions to Problems 1--6, an explicitly
 authorized solution to Problem 7, and a complete supplied solution to Problem 8.
@@ -189,9 +193,8 @@ subparts. Let the environment supply the heading, spacing, and final end
 marker rather than adding a manual solution heading or `\qed`. Keep pending
 solution notices outside proof environments.
 
-Within multipart solutions, begin each subpart with its original label in
-bold inline text, such as `\textbf{(a)}`, `\textbf{(i)}`, or
-`\textbf{4.1.}`, followed by ordinary proof prose. Do not indent entire
+Within multipart solutions, begin each subpart with its Roman label in
+bold inline text, such as `\textbf{(i)}`, followed by ordinary proof prose. Do not indent entire
 solution subparts as list items or introduce them with “For part …”. Preserve
 the statement's labels and order, and keep all subparts in one Solution proof.
 
@@ -206,19 +209,19 @@ margin notes. Do not use `\boxed`, `\fbox`, `\framebox`, `\fcolorbox`,
 framed or boxed environments, bordered callouts, or TikZ rectangles around
 text. Use headings, bold labels, and spacing for emphasis.
 
-Set list labels before the list computes its indentation. Tufte loads
-paralist; for homework subparts (a)--(e), use `\begin{enumerate}[(a)][2]`.
-The second optional argument measures label (b), the widest of these labels.
-Do not redefine `\labelenumi` after starting the list. For other label ranges,
-choose a width representative that accommodates the widest label.
+Set list labels before the list computes its indentation. For an exercise
+with four subquestions, use `\begin{enumerate}[(i)][3]`. The second argument
+measures (iii) so that wrapped lines align under the text. Choose the widest
+label in the list when the range changes.
 
 Do not use colons as punctuation anywhere in reader-facing book or handout
 material. This applies to exposition, definitions, statements, examples,
 proofs, exercises, solutions, headings, captions, diagram and table text,
 margin notes, front matter, and appendices. The rule is not limited to proofs.
-Never end a paragraph or an equation's introductory sentence with a colon
-before a line break or displayed equation. Integrate the equation into a
-grammatical sentence, using a comma only when the syntax requires it, or no
+Never end an equation's introduction with a full stop or a colon and leave
+the display detached. Give the formula a grammatical role in the sentence.
+For example, “Subtracting the second identity from the first gives” takes
+the displayed result as its object. Use a comma only when the syntax requires it, or no
 punctuation before the display when it completes the sentence. Punctuate the
 display's ending according to that sentence. Rewrite awkward wording instead
 of mechanically replacing colons with commas or creating comma splices.

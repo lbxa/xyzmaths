@@ -1,9 +1,9 @@
 ---
 title: "Solutions to exercises"
 group: "Appendices"
-order: 18
-page: "127"
-outline: [{"id": "vector-spaces-and-bases", "title": "Vector spaces and bases", "level": 2}, {"id": "matrices-and-vector-coordinates", "title": "Matrices and vector coordinates", "level": 2}, {"id": "linear-equations-and-maps", "title": "Linear equations and maps", "level": 2}, {"id": "kernel-image-and-rank", "title": "Kernel, image, and rank", "level": 2}, {"id": "multilinear-algebra-and-determinants", "title": "Multilinear algebra and determinants", "level": 2}, {"id": "eigenvalues-and-diagonalization", "title": "Eigenvalues and diagonalization", "level": 2}, {"id": "inner-products-and-norms", "title": "Inner products and norms", "level": 2}]
+order: 19
+page: "135"
+outline: [{"id": "vector-spaces-and-bases", "title": "Vector spaces and bases", "level": 2}, {"id": "matrices-and-vector-coordinates", "title": "Matrices and vector coordinates", "level": 2}, {"id": "linear-equations-and-maps", "title": "Linear equations and maps", "level": 2}, {"id": "kernel-image-and-rank", "title": "Kernel, image, and rank", "level": 2}, {"id": "multilinear-algebra-and-determinants", "title": "Multilinear algebra and determinants", "level": 2}, {"id": "eigenvalues-and-diagonalization", "title": "Eigenvalues and diagonalization", "level": 2}, {"id": "inner-products-and-norms", "title": "Inner products and norms", "level": 2}, {"id": "orthogonal-projections-adjoints-and-isometries", "title": "Orthogonal projections, adjoints, and isometries", "level": 2}]
 ---
 
 # Appendix C. Solutions to exercises {id="ch:appendix:exercise-solutions"}
@@ -88,7 +88,7 @@ The exercises are restated in main-text order. Each exercise number links back t
 
 ## Multilinear algebra and determinants {id="multilinear-algebra-and-determinants"}
 
-Let $M$ be an $n\times n$ matrix with columns $c_1,\ldots,c_n$, and let $D$ be the normalized determinant function from [§ 5.4](/notes/linear-algebra/linear-algebra-i/determinants/#sec:linear-algebra-i:determinant). The following column expansion is used in [Exercise 5.4.5](/notes/linear-algebra/linear-algebra-i/determinants/#ex:hw05:four-by-four-determinant). Each column of $M$ can be written in terms of the standard basis,
+Let $M$ be an $n\times n$ matrix with columns $c_1,\ldots,c_n$, and let $D$ be the normalized determinant function from [§ 5.4](/notes/linear-algebra/linear-algebra-i/determinants/#sec:linear-algebra-i:determinant). The following column expansion is used in [Exercise 5.4.5](/notes/linear-algebra/linear-algebra-i/determinants/#ex:hw05:four-by-four-determinant). Expanding column $k$ of $M$ in the standard basis gives
 
 $$
 c_k=e_1M^1_k+\cdots+e_nM^n_k.
@@ -145,3 +145,19 @@ $$
 ::solution{key="hw07:minimization-and-cauchy-schwarz"}
 
 ::solution{key="lec08:pythagorean-theorem"}
+
+## Orthogonal projections, adjoints, and isometries {id="orthogonal-projections-adjoints-and-isometries"}
+
+::solution{key="hw08:skew-adjoint-quadratic-form"}
+
+::solution{key="hw08:self-adjoint-idempotent"}
+
+::solution{key="hw08:hermitian-trace-product"}
+
+::solution{key="hw08:self-adjoint-complex-matrices"}
+
+::solution{key="hw08:real-spaces-of-complex-matrices"}
+
+::solution{key="hw08:kernel-complement-restriction"}
+
+::solution{key="hw08:kernel-of-adjoint-composition"}

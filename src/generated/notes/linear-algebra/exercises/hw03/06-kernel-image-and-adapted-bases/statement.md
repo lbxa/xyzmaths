@@ -25,11 +25,11 @@ Set $k=\dim K$. Recall that the empty set is a basis of the zero subspace.
 
 :::list
 
-1.  **(a)** Prove that $K$ is a subspace of $V$.
+1.  **(i)** Prove that $K$ is a subspace of $V$.
 
-2.  **(b)** Prove that $L(V)$ is a subspace of $W$.
+2.  **(ii)** Prove that $L(V)$ is a subspace of $W$.
 
-3.  **(c)** Prove that there exists a row matrix basis $E=\begin{bmatrix}e_1&\cdots&e_m\end{bmatrix}$ of $V$ such that
+3.  **(iii)** Prove that there exists a row matrix basis $E=\begin{bmatrix}e_1&\cdots&e_m\end{bmatrix}$ of $V$ such that
 
     $$
     \begin{aligned}
@@ -40,7 +40,7 @@ Set $k=\dim K$. Recall that the empty set is a basis of the zero subspace.
             \end{aligned}
     $$
 
-4.  **(d)** Prove that
+4.  **(iv)** Prove that
 
     $$
     \dim(K)+\dim(L(V))=\dim(V).
@@ -48,7 +48,7 @@ Set $k=\dim K$. Recall that the empty set is a basis of the zero subspace.
 
     This is known as the rank-nullity theorem.
 
-5.  **(e)** Prove that there exist row matrix bases $E$ of $V$ and $F$ of $W$ such that $L(E)=FM$, where $r=m-k$ and
+5.  **(v)** Prove that there exist row matrix bases $E$ of $V$ and $F$ of $W$ such that $L(E)=FM$, where $r=m-k$ and
 
     $$
     M=\left[

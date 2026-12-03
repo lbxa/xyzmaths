@@ -5,11 +5,14 @@
   "compatibility_date": "2026-08-29",
   "compatibility_flags": [
     "nodejs_compat",
-    "global_fetch_strictly_public"
+    "global_fetch_strictly_public",
+    // Let Astro match on-demand routes (including /500) on browser navigations.
+    "assets_navigation_has_no_effect"
   ],
   "assets": {
     "binding": "ASSETS",
-    "directory": "./dist"
+    "directory": "./dist",
+    "not_found_handling": "404-page"
   },
   "observability": {
     "enabled": true

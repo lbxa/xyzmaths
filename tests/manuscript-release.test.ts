@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createContext } from "astro/middleware";
 import { GET } from "../src/pages/books/[slug]/manuscript.pdf";
+import { manuscriptChanges, publishedEditions } from "../src/lib/book-releases";
+import { linearAlgebra, mathematicalAnalysis } from "../src/lib/books";
 
 function download(slug: string) {
   return GET(createContext({
@@ -23,12 +25,21 @@ test("each book switches from its own archived PDF to its newest complete public
   const pages: string[] = [];
   const newest = release("linear-algebra-v11", "linear-algebra-v11.pdf");
   const analysis = release("maths-analysis-v7", "introduction-to-mathematical-analysis-v7.pdf");
+  const commit = "https://github.com/lbxa/xyzmaths/commit/" + "a".repeat(40);
+  const body = [
+    "## Changes", "",
+    String.raw`- [Correct \[4\] and \<x\>](${commit}) by @ada, Alan Turing`,
+    "", "Built from commit abc on main.", "", "<!-- xyzmaths-inputs-v1: checksum -->",
+  ].join("\r\n");
   Date.now = () => now;
   globalThis.fetch = async input => {
     const page = new URL(input instanceof Request ? input.url : input).searchParams.get("page")!;
     pages.push(page);
     if (!published) return new Response(null, { status: 404 });
-    if (page === "2") return Response.json([newest, analysis]);
+    if (page === "2") return Response.json([
+      { ...newest, body, published_at: "2026-12-01T00:00:00Z" },
+      { ...analysis, published_at: "2026-12-02T00:00:00Z" },
+    ]);
     assert.deepEqual(pages, ["1"]);
     return Response.json([
       { ...release("linear-algebra-v16", "linear-algebra-v16.pdf"), draft: true },
@@ -60,11 +71,32 @@ test("each book switches from its own archived PDF to its newest complete public
     const currentAnalysis = await download("maths-analysis");
     assert.equal(currentAnalysis.status, 302);
     assert.equal(currentAnalysis.headers.get("Location"), analysis.assets[0].browser_download_url);
-    assert.deepEqual(pages, ["1", "2"]);
+    const history = await publishedEditions(linearAlgebra);
+    assert.deepEqual(history.map(edition => edition.version), [11, 9]);
+    assert.equal(history[0].publishedAt, "2026-12-01T00:00:00Z");
+    assert.deepEqual(manuscriptChanges(history[0].notes), [
+      { subject: "Correct [4] and <x>", href: commit, authors: "@ada, Alan Turing" },
+    ]);
+    assert.deepEqual(manuscriptChanges(history[1].notes), []);
+    assert.deepEqual((await publishedEditions(mathematicalAnalysis)).map(edition => edition.version), [7]);
+    const latest = await publishedEditions();
+    assert.deepEqual(latest.map(edition => [edition.book.slug, edition.version]), [
+      ["maths-analysis", 7], ["linear-algebra", 11], ["linear-algebra", 9],
+    ]);
+    assert.deepEqual(pages, []);
+
+    now += 60 * 60 * 1000;
+    globalThis.fetch = async () => new Response(null, { status: 403 });
+    assert.deepEqual(await publishedEditions(linearAlgebra), history);
   } finally {
     globalThis.fetch = originalFetch;
     Date.now = originalClock;
   }
+});
+
+test("release prose and off-repository links stay out of the commit list", () => {
+  assert.deepEqual(manuscriptChanges("Built from commit abc on main.\n\n<!-- checksum -->"), []);
+  assert.deepEqual(manuscriptChanges("- [Other](https://example.org/commit/abc) by @someone"), []);
 });
 
 test("an unknown book returns 404 without requesting a release", async () => {

@@ -2,7 +2,7 @@
 
 *Solution.* We use $\mathbb{R}_+=[0,\infty)$ and positive rational exponents. The nonnegative $n$th root exists and is unique for every positive integer $n$.
 
-For part (a), put $u=x^{1/n}$ and $v=y^{1/n}$. Both are nonnegative, and the integer power laws give
+For part (i), put $u=x^{1/n}$ and $v=y^{1/n}$. Both are nonnegative, and the integer power laws give
 
 $$
 (uv)^n=u^nv^n=xy.
@@ -14,7 +14,7 @@ $$
 (xy)^{1/n}=x^{1/n}y^{1/n}.
 $$
 
-For part (b), put $w=(x^{1/n})^m$. This number is nonnegative, and
+For part (ii), put $w=(x^{1/n})^m$. This number is nonnegative, and
 
 $$
 w^n=(x^{1/n})^{mn}=\bigl((x^{1/n})^n\bigr)^m=x^m.
@@ -26,7 +26,7 @@ $$
 x^{m/n}=(x^m)^{1/n}=(x^{1/n})^m.
 $$
 
-For part (c), write $r=m/n$ and $s=p/q$, where $m,n,p,q$ are positive integers. We use the fact that rational powers are independent of the fraction used to represent the exponent. First let $u=(x^r)^s$. By definition, $u\geq0$ and $u^q=(x^r)^p$. Taking integer powers gives
+For part (iii), write $r=m/n$ and $s=p/q$, where $m,n,p,q$ are positive integers. We use the fact that rational powers are independent of the fraction used to represent the exponent. First let $u=(x^r)^s$. By definition, $u\geq0$ and $u^q=(x^r)^p$. Taking integer powers gives
 
 $$
 u^{nq}=\bigl((x^r)^p\bigr)^n

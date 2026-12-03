@@ -889,7 +889,7 @@ $$
 *Proof.* For $x,y>0$, the function $E(s)=e^s$ has $E''(s)>0$, so [Proposition 6.4.2](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:convex-second-derivative) makes it convex. Its defining inequality with weights $1/p$ and $1/q$ gives
 
 $$
-xy=\exp\!\left(\frac{\ln(x^p)}p+\frac{\ln(y^q)}q\right)
+xy=\exp\left(\frac{\ln(x^p)}p+\frac{\ln(y^q)}q\right)
       \le\frac{\exp(\ln(x^p))}{p}
         +\frac{\exp(\ln(y^q))}{q}
       =\frac{x^p}{p}+\frac{y^q}{q}.

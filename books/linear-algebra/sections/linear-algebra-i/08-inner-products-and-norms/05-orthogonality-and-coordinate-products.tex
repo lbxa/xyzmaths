@@ -25,7 +25,7 @@ define
 \[
   (v,w)_E=a\cdot b=\sum_{j=1}^n a^jb^j.
 \]
-This makes \(E\) an orthonormal basis for the chosen inner product,
+This makes \(E\) an orthonormal basis for the chosen inner product because
 \[
   (e_i,e_j)_E=\delta_{ij}.
 \]
@@ -65,8 +65,8 @@ Bilinearity makes the role of the delta explicit. For \(v=Ea\) and
       &=\sum_{i=1}^n a^ib^i.
   \end{aligned}
 \]
-Only terms with equal indices survive. All cross terms vanish.
-Pairing with a single basis vector therefore reads off a coordinate,
+Only terms with equal indices survive. To extract the \(i\)th coordinate
+of \(v\), pair it with \(e_i\) to obtain
 \[
   (v,e_i)_E=\sum_{j=1}^n a^j\delta_{ji}=a^i.
 \]
@@ -77,4 +77,5 @@ equip the vector space with an inner product.
 % excluding the zero space. Retain the supplied construction, not the
 % unqualified count. It also tentatively says that every inner product
 % has a basis giving the coordinate dot product, followed by "(ish?)".
-% Orthonormal-basis existence and its proof remain deferred for clarification.
+% LEC10 subsequently states finite-dimensional orthonormal-basis existence
+% via Gram--Schmidt in the section on orthogonal complements and projections.

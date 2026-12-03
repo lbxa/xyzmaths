@@ -135,7 +135,7 @@ Figure 5.3. Addition with a common base $w$, shown schematically. The two input 
 
 ::::
 
-Rescaling a vector multiplies the oriented area by the same scalar. In particular, replacing one vector by its negative reverses the sign. These operations appear in [Figure 5.4](/notes/linear-algebra/linear-algebra-i/determinants/#fig:linear-algebra-i:determinant-area-scaling). Linearity applies separately to each input. Doubling both inputs therefore multiplies the result by $2$ twice,
+Rescaling a vector multiplies the oriented area by the same scalar. In particular, replacing one vector by its negative reverses the sign. These operations appear in [Figure 5.4](/notes/linear-algebra/linear-algebra-i/determinants/#fig:linear-algebra-i:determinant-area-scaling). Linearity applies separately to each input. Doubling both inputs therefore multiplies the result by $2$ twice, so
 
 $$
 A(2v,2w)=4A(v,w).
@@ -215,7 +215,7 @@ $$
 
 The terms $abA(e_1,e_1)$ and $cdA(e_2,e_2)$ vanish because their inputs repeat. Antisymmetry gives $A(e_2,e_1)=-A(e_1,e_2)$, and the normalization is $A(e_1,e_2)=1$.
 
-:::div{id="web:sections/linear-algebra-i/05-multilinear-algebra-and-determinants/01-oriented-area-and-volume:6834" class="result definition"}
+:::div{id="web:sections/linear-algebra-i/05-multilinear-algebra-and-determinants/01-oriented-area-and-volume:6837" class="result definition"}
 
 **Definition 5.1.4.** The determinant of a two-by-two matrix is
 
@@ -366,7 +366,7 @@ $$
 
 :::div{id="thm:linear-algebra-i:transposition-decomposition" class="result lemma"}
 
-**Lemma 5.2.4 (Decomposition into transpositions).** Every permutation can be written as a composition of transpositions,
+**Lemma 5.2.4 (Decomposition into transpositions).** For every permutation $\sigma$, there are transpositions $\tau_1,\ldots,\tau_k$ such that
 
 $$
 \sigma=\tau_k\circ\cdots\circ\tau_1.
@@ -394,7 +394,7 @@ Repeating this operation increases the number of fixed indices at each step, so 
 
 ::::
 
-::::::div{id="web:sections/linear-algebra-i/05-multilinear-algebra-and-determinants/02-permutations:3514" class="result example"}
+::::::div{id="web:sections/linear-algebra-i/05-multilinear-algebra-and-determinants/02-permutations:3541" class="result example"}
 
 **Example 5.2.5.** The permutation $\sigma\in S_3$ given by
 
@@ -478,7 +478,7 @@ The number $\Delta(1,\ldots,n)$ is nonzero, since every factor $j-i$ is positive
 
 Consequently, the following definition does not depend on the chosen transposition decomposition. Different decompositions may have different lengths, but those lengths have the same parity.
 
-:::div{id="web:sections/linear-algebra-i/05-multilinear-algebra-and-determinants/02-permutations:6403" class="result definition"}
+:::div{id="web:sections/linear-algebra-i/05-multilinear-algebra-and-determinants/02-permutations:6430" class="result definition"}
 
 **Definition 5.2.7.** The sign, or parity, of a permutation is the function $\varepsilon:S_n\to\{-1,1\}$. For a decomposition $\sigma=\tau_k\circ\cdots\circ\tau_1$ into transpositions,
 
@@ -522,7 +522,7 @@ This proves the identity, transposition, and composition formulas. ◻
 
 ::::
 
-For the last property, reversing the order of the same transpositions gives the inverse,
+For the last property, reversing the order of the transpositions gives the inverse. Thus
 
 $$
 \sigma=\tau_1\circ\cdots\circ\tau_N
@@ -811,7 +811,7 @@ Replacing each permutation by its inverse matches the products in these two sums
 
 ### Computation of determinant {id="sec:linear-algebra-i:determinant-computation"}
 
-Each column of $M$ can be written in terms of the standard basis,
+Expanding column $k$ of $M$ in the standard basis gives
 
 $$
 c_k=e_1M^1_k+\cdots+e_nM^n_k.

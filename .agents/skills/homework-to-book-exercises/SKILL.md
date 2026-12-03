@@ -42,8 +42,10 @@ statement and any hints, immediately before `\end{exercise}`. It links to
 `sol:hwNN:topic` in the main text and is suppressed in handouts and appendix
 restatements. Keep keys independent of numeric directory prefixes.
 
-Preserve subpart labels and set them before the list calculates indentation.
-Use the selected book's list conventions and inspect wrapped-line alignment.
+Label exercise subparts (i), (ii), (iii), … in source order, starting at (i)
+for each question. Use the same labels in hints, solutions, references, and
+handouts. Keep the source's labels in the assignment record. Set the list
+format before it calculates indentation and inspect wrapped-line alignment.
 
 When neither existing nor newly supplied material contains a solution, put
 `\noindent\emph{Awaiting solution.}` in the solution file and mark the map

@@ -1,6 +1,6 @@
 :::div{class="proof"}
 
-*Solution.* **(a)** Seek a map of the form
+*Solution.* **(i)** Seek a map of the form
 
 $$
 L(x,y,z)=(ax+by+cz)(1,2,1).
@@ -12,7 +12,7 @@ $$
 L(x,y,z)=(x-y+z)(1,2,1).
 $$
 
-**(b)** In the standard bases, the matrix of $L$ is
+**(ii)** In the standard bases, the matrix of $L$ is
 
 $$
 M=
@@ -30,7 +30,7 @@ M\begin{pmatrix}x\\y\\z\end{pmatrix}
         =\begin{pmatrix}x-y+z\\2(x-y+z)\\x-y+z\end{pmatrix}.
 $$
 
-**(c)** We verify both equalities by proving both inclusions. The two generators satisfy $L(1,1,0)=0$ and $L(0,1,1)=0$. By linearity, every vector $a(1,1,0)+b(0,1,1)$ also maps to zero. Hence $K\subseteq\ker L$.
+**(iii)** We verify both equalities by proving both inclusions. The two generators satisfy $L(1,1,0)=0$ and $L(0,1,1)=0$. By linearity, every vector $a(1,1,0)+b(0,1,1)$ also maps to zero. Hence $K\subseteq\ker L$.
 
 Conversely, if $v=(x,y,z)\in\ker L$, then $x-y+z=0$, so $y=x+z$. Thus
 
@@ -48,7 +48,7 @@ $$
 
 Hence $S\subseteq\operatorname{im}L$, and $\operatorname{im}L=S$.
 
-**(d)** The kernel has dimension $2$, and the image has dimension $1$. Thus
+**(iv)** The kernel has dimension $2$, and the image has dimension $1$. Thus
 
 $$
 \operatorname{nullity}L=2,

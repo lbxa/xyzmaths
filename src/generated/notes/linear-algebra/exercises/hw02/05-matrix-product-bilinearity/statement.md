@@ -23,7 +23,7 @@ This problem shows that matrix multiplication is a bilinear map.
 
 :::list
 
-1.  **(a)** Show that given $A\in\mathcal M_{p\times q}$, the map
+1.  **(i)** Show that given $A\in\mathcal M_{p\times q}$, the map
 
     $$
     \begin{gathered}
@@ -34,7 +34,7 @@ This problem shows that matrix multiplication is a bilinear map.
 
     is linear.
 
-2.  **(b)** Show that given $B\in\mathcal M_{q\times r}$, the map
+2.  **(ii)** Show that given $B\in\mathcal M_{q\times r}$, the map
 
     $$
     \begin{gathered}

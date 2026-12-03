@@ -1,0 +1,56 @@
+% !TEX TS-program = pdflatexmk
+% !TEX program = pdflatex
+% Source: ma-gy7033fall2026homework8.pdf. Build with make problem HW=hw08.
+\documentclass[nohyper,nobib,nofonts]{tufte-handout}
+\newcommand{\bookroot}{..}
+\IfFileExists{preamble.tex}{\renewcommand{\bookroot}{.}}{}
+\makeatletter
+\edef\input@path{{\bookroot/}}
+\makeatother
+\input{preamble}
+\input{macros}
+
+% Number assignment questions consecutively, independently of topic sections.
+\counterwithout{theorem}{section}
+\renewcommand{\thetheorem}{\arabic{theorem}}
+\theoremstyle{definition}
+\newaliascnt{homeworkproblem}{theorem}
+\newtheorem{homeworkproblem}[homeworkproblem]{Problem}
+\aliascntresetthe{homeworkproblem}
+\renewenvironment{exercise}{\begin{homeworkproblem}}{\end{homeworkproblem}}
+
+\title[MA-GY7033 Linear Algebra I, Homework 8]{MA-GY7033 Linear Algebra I\\Homework 8}
+\author[Lucas Barbosa, lc6424]{Lucas Barbosa, \texttt{lc6424}}
+\date{}
+
+\fancyhead{}
+\fancyhead[LE,RO]{\footnotesize MA-GY7033 Linear Algebra I, Homework 8\quad\thepage}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Unless otherwise stated, assume that the vector spaces
+are real inner product spaces.}
+
+\input{problems/hw08/01-skew-adjoint-quadratic-form/problem}
+\input{problems/hw08/01-skew-adjoint-quadratic-form/solution}
+
+\input{problems/hw08/02-self-adjoint-idempotent/problem}
+\input{problems/hw08/02-self-adjoint-idempotent/solution}
+
+\input{problems/hw08/03-kernel-complement-restriction/problem}
+\input{problems/hw08/03-kernel-complement-restriction/solution}
+
+\input{problems/hw08/04-kernel-of-adjoint-composition/problem}
+\input{problems/hw08/04-kernel-of-adjoint-composition/solution}
+
+\input{problems/hw08/05-hermitian-trace-product/problem}
+\input{problems/hw08/05-hermitian-trace-product/solution}
+
+\input{problems/hw08/06-self-adjoint-complex-matrices/problem}
+\input{problems/hw08/06-self-adjoint-complex-matrices/solution}
+
+\input{problems/hw08/07-real-spaces-of-complex-matrices/problem}
+\input{problems/hw08/07-real-spaces-of-complex-matrices/solution}
+
+\end{document}

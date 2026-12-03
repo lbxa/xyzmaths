@@ -1,6 +1,6 @@
 ::::::div{class="proof"}
 
-*Solution.* For part (a), the initial values and the recurrence show by induction that $F_n\geq0$ for every $n\geq0$, and $F_n\geq1$ for every $n\geq1$. For $n\geq1$, the recurrence gives
+*Solution.* For part (i), the initial values and the recurrence show by induction that $F_n\geq0$ for every $n\geq0$, and $F_n\geq1$ for every $n\geq1$. For $n\geq1$, the recurrence gives
 
 $$
 F_{n+1}-F_n=F_{n-1}\geq0.
@@ -8,7 +8,7 @@ $$
 
 Together with $F_1\geq F_0$, this proves that the sequence is nondecreasing. It is strictly increasing from $F_2$ onward, since $F_{n-1}>0$ when $n\geq2$. The only repeated adjacent values are $F_1=F_2=1$.
 
-For part (b), suppose $(F_n)$ is bounded above. Since it is nondecreasing, the monotone convergence theorem gives $F_n\to L$ as $n\to\infty$. The shifted sequences $F_{n-1}$ and $F_{n-2}$ also tend to $L$, so the recurrence and the limit laws give
+For part (ii), suppose $(F_n)$ is bounded above. Since it is nondecreasing, the monotone convergence theorem gives $F_n\to L$ as $n\to\infty$. The shifted sequences $F_{n-1}$ and $F_{n-2}$ also tend to $L$, so the recurrence and the limit laws give
 
 $$
 L=\lim_{n\to\infty}F_n
@@ -20,7 +20,7 @@ Subtracting $L$ gives $L=0$.
 
 But $F_n\geq1$ for every $n\geq1$, so taking limits gives $L\geq1$. This contradicts $L=0$. Therefore the sequence is unbounded above.
 
-For part (c), the ratios are well defined because their denominators are positive. We have $r_2=1$. For $n\geq3$, substitute the recurrence into the numerator and split the fraction to obtain
+For part (iii), the ratios are well defined because their denominators are positive. We have $r_2=1$. For $n\geq3$, substitute the recurrence into the numerator and split the fraction to obtain
 
 $$
 \begin{aligned}
@@ -32,7 +32,7 @@ $$
 \end{aligned}
 $$
 
-By part (a), we have $0<F_{n-2}\leq F_{n-1}$. Dividing by the positive number $F_{n-1}$ gives
+By part (i), we have $0<F_{n-2}\leq F_{n-1}$. Dividing by the positive number $F_{n-1}$ gives
 
 $$
 0<\frac{F_{n-2}}{F_{n-1}}\leq1.
@@ -46,7 +46,7 @@ $$
 
 Thus the ratio sequence is bounded.
 
-For part (d), assume that $r_n\to L$. The bounds above give $1\leq L\leq2$, so $L$ is nonzero.
+For part (iv), assume that $r_n\to L$. The bounds above give $1\leq L\leq2$, so $L$ is nonzero.
 
 :::::div{class="margin-figure"}
 
@@ -64,7 +64,7 @@ Figure C.19. The positive intersection satisfies $\varphi=1+1/\varphi$. Dotted g
 
 :::::
 
-To express $r_n$ in terms of $r_{n-1}$, recall from part (c) that, for $n\geq3$,
+To express $r_n$ in terms of $r_{n-1}$, recall from part (iii) that, for $n\geq3$,
 
 $$
 r_n=\frac{F_n}{F_{n-1}}=1+\frac{F_{n-2}}{F_{n-1}}.

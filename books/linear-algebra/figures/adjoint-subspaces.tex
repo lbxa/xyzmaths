@@ -1,0 +1,17 @@
+% Redrawn from Lucas Barbosa's LEC10 notebook, IMG_9521.
+% Labels follow the four identities written beneath the sketch.
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,line width=0.45pt,
+  map/.style={-{Latex[length=1.6mm,width=1.1mm]}}]
+  \node at (0,13) {\(V\)};
+  \node at (48,13) {\(W\)};
+  \foreach \x in {0,48} {
+    \draw (\x-6,-6) -- (\x+6,6);
+    \draw (\x-6,6) -- (\x+6,-6);
+  }
+  \node[above right,inner sep=1pt] at (6,6) {\(\ker L\)};
+  \node[below right,inner sep=1pt] at (6,-6) {\(\operatorname{im}L^*\)};
+  \node[above right,inner sep=1pt] at (54,6) {\(\operatorname{im}L\)};
+  \node[below right,inner sep=1pt] at (54,-6) {\(\ker L^*\)};
+  \draw[map] (18,1.8) -- (36,1.8) node[midway,above] {\(L\)};
+  \draw[map] (36,-1.8) -- (18,-1.8) node[midway,below] {\(L^*\)};
+\end{tikzpicture}

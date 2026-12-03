@@ -61,7 +61,7 @@ Figure 4.1. The kernel of $L:V\to W$, shown schematically. All vectors in the sh
 
 The kernel is also called the *null space*. Here “null” refers to the zero output, while “space” refers to the subspace of inputs that produce it. A vector in the null space need not itself be zero.
 
-The *nullity* of $L$ is the dimension of its null space,
+Taking the dimension of the null space gives the *nullity* of $L$, defined by
 
 $$
 \operatorname{nullity}L=\dim\ker L.
@@ -715,7 +715,7 @@ The displayed block order differs from the kernel-first form in [Equation 4.1](/
 
 The elements of a vector space can be functions. The space $C^0(\mathbb{R})$ consists of continuous real-valued functions on $\mathbb{R}$, while $C^1(\mathbb{R})$ consists of differentiable real-valued functions $f$ for which both $f$ and $f'$ are continuous. Both are vector spaces over $\mathbb{R}$. In this example, no finite-dimensional assumption is imposed.
 
-Differentiation gives a map between these spaces,
+Taking the derivative defines the map
 
 $$
 D:C^1(\mathbb{R})\longrightarrow C^0(\mathbb{R}),\qquad D(f)=f'.

@@ -85,6 +85,10 @@ labels the \(j\)-th vector in a list. In the expression
 the lower index \(j\) selects the vector, and the upper index \(i\)
 selects its coordinate in the basis direction \(e_i\).
 
+We write \(M^*=\overline M^{\,T}\) for the conjugate transpose of a
+complex matrix \(M\). In quantum mechanics the same matrix is
+written \(M^\dagger\). See \autoref{sec:linear-algebra-i:adjoints}.
+
 The size \(r\times c\) always means \(r\) rows and \(c\) columns.
 Both \(\mathrm M_{r\times c}(\mathbb F)\) and
 \(\mathbb F^{r\times c}\) denote matrices of this size with scalar
@@ -306,11 +310,12 @@ conjugate and \(|z|=\sqrt{x^2+y^2}\) is its modulus. The symbol
 The real inner-product notation of
 \autoref{ch:linear-algebra-i:inner-products-and-norms} is summarized in
 \autoref{tab:appendix:notation-inner-products-and-norms}.
-Here \(V\) is a real vector space equipped with a chosen inner product
-\(B:V\times V\to\R\). The pairing \((v,w)=B(v,w)\) is a real
-scalar. These parentheses do not denote an ordered pair. The pairing
-and its induced norm refer to the inner product currently specified,
-since a vector space does not itself determine that choice. See
+Here \(V\) is a real vector space with a chosen inner product
+\(B:V\times V\to\R\). We use ordinary parentheses, \((v,w)\), for the
+scalar that \(B\) assigns to the ordered pair of vectors. Other texts
+write the same inner product with angle brackets, \(\langle v,w\rangle\).
+The choice of \(B\) determines the induced norm, which we write with
+double bars as \(\lVert v\rVert=\sqrt{(v,v)}\). See
 \autoref{sec:linear-algebra-i:real-inner-products} and
 \autoref{sec:linear-algebra-i:orthogonality-and-coordinate-products}.
 

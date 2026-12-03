@@ -37,6 +37,28 @@ conclusions belong in the proof body. Reserve the Tufte margin for optional
 guides. Use `\autoref` for numbered objects, caption and label figures, and
 refer to them in nearby text. Review changed pages at their printed size.
 
+Write each displayed equation as part of a grammatical sentence. Give it a
+role in the prose, such as the result of a calculation or the hypothesis of
+an implication. Never end the introduction with a full stop and then place
+the equation on its own. Read across the display and put the sentence's
+punctuation where the grammar calls for it, including inside the display
+when the sentence ends there.
+
+Use TeX’s default math spacing. Reserve `\!` (a negative thin space) for
+conventional typographic adjustments, such as joining the signs of a custom
+multiple integral. Prefer built-in notation such as `\iint` when available.
+Keep the default spacing around relations and between a named function
+and its argument.
+
+Set tables in both books with `booktabs`. Use `\toprule` and `\bottomrule`
+to frame the rows, `\midrule` below column headings, and `\cmidrule(lr)`
+for grouped headings. Leave columns open and use spacing to group rows.
+
+Label exercise subquestions with parenthesized lowercase Roman numerals
+starting at (i) in each exercise. Use the same labels in hints, solutions,
+cross-references, and standalone handouts. Keep original assignment labels
+in the source records so readers of those records can identify each part.
+
 Each book's README owns its homework placement map. Keep one row per supplied
 question, including deferred questions, with course and question identity,
 both source paths, topic, placement, appendix order, stable key, and status.

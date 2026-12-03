@@ -21,12 +21,12 @@ $$
 
 :::list
 
-1.  **(a)** Find $\ker T$ and give a basis for it.
+1.  **(i)** Find $\ker T$ and give a basis for it.
 
-2.  **(b)** Find $\operatorname{im}T$ and give a basis for it.
+2.  **(ii)** Find $\operatorname{im}T$ and give a basis for it.
 
-3.  **(c)** Compute the nullity and rank of $T$, and verify the rank-nullity theorem.
+3.  **(iii)** Compute the nullity and rank of $T$, and verify the rank-nullity theorem.
 
-4.  **(d)** Determine whether $T$ is injective and whether it is surjective. Justify both answers.
+4.  **(iv)** Determine whether $T$ is injective and whether it is surjective. Justify both answers.
 
 :::

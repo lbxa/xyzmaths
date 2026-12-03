@@ -13,7 +13,7 @@ Let $\mathbb F$ denote $\mathbb{R}$ or $\mathbb{C}$, and work in $\mathcal P_2(\
 
 :::list
 
-1.  **(a)** Construct $q_{-1},q_0,q_1$ such that, for $j,k\in\{-1,0,1\}$,
+1.  **(i)** Construct $q_{-1},q_0,q_1$ such that, for $j,k\in\{-1,0,1\}$,
 
     $$
     q_j(k)=
@@ -23,12 +23,12 @@ Let $\mathbb F$ denote $\mathbb{R}$ or $\mathbb{C}$, and work in $\mathcal P_2(\
             \end{cases}
     $$
 
-2.  **(b)** Prove that these polynomials form a basis and that every $p\in\mathcal P_2(\mathbb F)$ satisfies
+2.  **(ii)** Prove that these polynomials form a basis and that every $p\in\mathcal P_2(\mathbb F)$ satisfies
 
     $$
     p=p(-1)q_{-1}+p(0)q_0+p(1)q_1.
     $$
 
-3.  **(c)** Find the unique polynomial $p\in\mathcal P_2(\mathbb F)$ for which $p(-1)=2$, $p(0)=-1$, and $p(1)=4$.
+3.  **(iii)** Find the unique polynomial $p\in\mathcal P_2(\mathbb F)$ for which $p(-1)=2$, $p(0)=-1$, and $p(1)=4$.
 
 :::

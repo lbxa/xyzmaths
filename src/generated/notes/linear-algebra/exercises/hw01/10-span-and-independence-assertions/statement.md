@@ -13,15 +13,15 @@ Decide whether each statement is true or false. Prove every true statement and g
 
 :::list
 
-1.  **(a)** If $S$ and $T$ are linearly independent, then $S\cup T$ is linearly independent.
+1.  **(i)** If $S$ and $T$ are linearly independent, then $S\cup T$ is linearly independent.
 
-2.  **(b)** If $S$ and $T$ are linearly independent, then $S\cap T$ is linearly independent.
+2.  **(ii)** If $S$ and $T$ are linearly independent, then $S\cap T$ is linearly independent.
 
-3.  **(c)** If $S$ and $T$ are finite and $\operatorname{span}(S)=\operatorname{span}(T)$, then $S$ and $T$ have the same number of elements.
+3.  **(iii)** If $S$ and $T$ are finite and $\operatorname{span}(S)=\operatorname{span}(T)$, then $S$ and $T$ have the same number of elements.
 
-4.  **(d)** $\operatorname{span}(S\cap T)
+4.  **(iv)** $\operatorname{span}(S\cap T)
           =\operatorname{span}(S)\cap\operatorname{span}(T)$.
 
-5.  **(e)** If $S\subsetneq T$ and $T$ is linearly independent, then $\operatorname{span}(S)\subsetneq\operatorname{span}(T)$.
+5.  **(v)** If $S\subsetneq T$ and $T$ is linearly independent, then $\operatorname{span}(S)\subsetneq\operatorname{span}(T)$.
 
 :::
