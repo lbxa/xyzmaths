@@ -1,4 +1,5 @@
 ---
+import BrandText from "@/components/BrandText";
 import WeeklyProblemPreview from "@/components/WeeklyProblemPreview.astro";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import CollectionLayout from "@/layouts/CollectionLayout.astro";
@@ -15,18 +16,18 @@ const sectionLink = readerLinkStyle + " inline-flex items-center gap-phi-1 [&_sv
 
 <CollectionLayout wide title="XYZ Maths" description={description}>
   <header class="mb-phi-4">
-    <h1 class="text-title font-bold">XYZ Maths</h1>
+    <h1 class="text-title font-bold"><BrandText text="XYZ Maths" /></h1>
     <p class="mt-phi-1 text-lede italic">{description}</p>
   </header>
   <div class="grid items-start gap-phi-4 md:grid-cols-[3fr_2fr] md:gap-phi-5">
     <section aria-labelledby="books" class="min-w-0 border-t border-ink pt-phi-2">
-      <h2 id="books" class="text-heading font-bold"><a href="/books/" class={sectionLink}>XYZ Books <ArrowRightIcon /></a></h2>
+      <h2 id="books" class="text-heading font-bold"><a href="/books/" class={sectionLink}><BrandText text="XYZ Books" /> <ArrowRightIcon /></a></h2>
       {books.map(book => <section class="mt-phi-3">
         <h3 class="text-lede font-bold"><a href={book.href} class={readerLinkStyle}>{book.title}</a></h3>
         <p class="mt-phi-0 leading-copy">{book.description}</p>
         <nav aria-label={book.title + " editions"} class="mt-phi-2 flex flex-wrap gap-x-phi-2 gap-y-phi-1 font-mono text-meta">
           <a href={book.href} class:list={[readerLinkStyle, "inline-flex items-center font-bold pointer-coarse:min-h-touch-target"]}>Read online</a>
-          <a href={book.manuscript.href} data-astro-reload class:list={[readerLinkStyle, "inline-flex items-center pointer-coarse:min-h-touch-target"]}>Download manuscript (PDF)</a>
+          <a href={book.manuscript.href} data-astro-reload data-astro-prefetch="false" class:list={[readerLinkStyle, "inline-flex items-center pointer-coarse:min-h-touch-target"]}>Download manuscript (PDF)</a>
         </nav>
         {book.frontispiece && <figure class="mt-phi-3">
           <a href={book.href + book.frontispiece.destination} class:list={[readerLinkStyle, "inline-block max-w-full"]}>
@@ -37,7 +38,7 @@ const sectionLink = readerLinkStyle + " inline-flex items-center gap-phi-1 [&_sv
       </section>)}
     </section>
     <section aria-labelledby="pow" class="min-w-0 border-t border-ink pt-phi-2">
-      <h2 id="pow" class="text-heading font-bold"><a href="/pow/" class={sectionLink}>XYZ PoW <ArrowRightIcon /></a></h2>
+      <h2 id="pow" class="text-heading font-bold"><a href="/pow/" class={sectionLink}><BrandText text="XYZ PoW" /> <ArrowRightIcon /></a></h2>
       <p class="mt-phi-3 text-lede italic">Problem of the Week</p>
       {latest && <div class="mt-phi-2"><WeeklyProblemPreview problem={latest} featured /></div>}
       {previous.length > 0 && <section aria-labelledby="previous-problems" class="mt-phi-3 border-t border-rule/50 pt-phi-2">

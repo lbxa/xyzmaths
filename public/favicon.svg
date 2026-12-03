@@ -1,14 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="10" fill="#111111" />
-  <rect x="7" y="7" width="50" height="50" rx="2" fill="#ffffff" />
-  <text
-    x="30"
-    y="49"
-    fill="#111111"
-    font-family="Latin Modern Math, STIX Two Math, Cambria Math, Times New Roman, serif"
-    font-size="47"
-    font-style="italic"
-    font-weight="600"
-    text-anchor="middle"
-  >Z</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#111111">
+  <rect width="64" height="64" rx="10" />
+  <rect x="7" y="7" width="50" height="50" rx="2" fill="var(--paper, #ffffff)" />
+  <!-- Blackboard-bold Z from the KaTeX AMS font. -->
+  <path transform="translate(14.75 49.81) scale(.052 -.052)"
+    d="M620 243Q625 243 630 239Q635 235 636 230Q636 223 622 118.5Q608 14 607 13Q607 6 597 1Q595 0 319 0Q43 0 39 2Q22 9 30 25Q33 29 221.5 336Q410 643 413 650L356 650Q286 649 258 643Q193 631 149 594.5Q105 558 98 509Q95 489 80 489Q68 489 62 504L71 587Q80 670 82 674Q85 680 91 683Q94 685 343 685Q592 685 594 684Q607 678 605 665Q604 662 414 351Q224 40 221 37L220 35L306 35Q392 36 405 38Q479 49 533.5 99Q588 149 599 219Q604 243 620 243ZM158 644L168 650L141 650Q113 650 113 649Q113 628 108 608Q108 605 116 613Q117 613 119 615Q136 631 158 644ZM179 36Q180 36 269 181Q358 326 452 480.5Q546 635 556 650L454 650L433 616Q428 607 245 309L77 36L128 35Q179 35 179 36ZM575 37Q576 38 580 69Q584 100 584 102Q583 102 583 101Q583 100 566.5 83.5Q550 67 543 61Q532 51 505 35L575 35Z" />
 </svg>

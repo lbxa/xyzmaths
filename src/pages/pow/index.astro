@@ -1,4 +1,5 @@
 ---
+import BrandText from "@/components/BrandText";
 import WeeklyProblemPreview from "@/components/WeeklyProblemPreview.astro";
 import CollectionLayout from "@/layouts/CollectionLayout.astro";
 import { getWeeklyProblems } from "@/lib/weekly-problems";
@@ -10,7 +11,7 @@ const description = "Mathematics and programming problems with solutions and wor
 
 <CollectionLayout section="pow" title="XYZ PoW" description={description}>
   <header class="mb-phi-4">
-    <h1 class="text-title font-bold">XYZ PoW</h1>
+    <h1 class="text-title font-bold"><BrandText text="XYZ PoW" /></h1>
     <p class="mt-phi-1 text-lede italic">Problem of the Week</p>
     <p class="mt-phi-2 leading-copy">Try a problem, check your answer against the solution, or read the editorial for the reasoning behind it.</p>
   </header>
