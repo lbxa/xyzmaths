@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ship XYZ Maths changes"
+  short_description: "Publish focused commits and verify book changelogs"
+  default_prompt: "Use $xyz-changelog-release to ship my current XYZ Maths changes through merge and verify the resulting changelog."
