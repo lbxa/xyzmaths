@@ -317,6 +317,30 @@ exceed $r$, so $|x^n/n^s|>r^n$ for every sufficiently large $n$.
 The terms do not tend to zero and the series diverges. Therefore $R=1$
 for every $s\ge0$.
 
+At $x=1$, this is the $p$-series, which converges exactly when $s>1$.
+At $x=-1$, it is $\sum(-1)^n/n^s$, which converges for $s>0$ by
+\autoref{ex:analysis-i:alternating-power-series}. For $s=0$, the terms
+do not tend to zero. \autoref{tab:power-series-intervals} lists the resulting
+intervals, and \autoref{fig:power-series-endpoints} shows which endpoints
+belong to each interval.
+
+\begin{table}[htbp]
+  \centering
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    Exponent & Interval of convergence \\
+    \midrule
+    $s=0$     & $(-1,1)$ \\
+    $0<s\le1$ & $[-1,1)$ \\
+    $s>1$     & $[-1,1]$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{Intervals of convergence for $F_s$.}
+  \label{tab:power-series-intervals}
+\end{table}
+% IMG_9242 claims [-1,1] without a visible condition. The right endpoint
+% requires s>1; the left requires s>0. No obscured writing is transcribed.
+
 \begin{marginfigure}
   \centering
   \input{figures/series/power-series-endpoints}
@@ -325,21 +349,6 @@ for every $s\ge0$.
     alone does not settle them.}
   \label{fig:power-series-endpoints}
 \end{marginfigure}
-
-At $x=1$, this is the $p$-series, which converges exactly when $s>1$.
-At $x=-1$, it is $\sum(-1)^n/n^s$, which converges for $s>0$ by
-\autoref{ex:analysis-i:alternating-power-series}. For $s=0$, the terms
-do not tend to zero. Accordingly the intervals of convergence are
-\[
-  \begin{array}{c|c}
-    s=0 & (-1,1)\\[3pt]
-    0<s\le1 & [-1,1)\\[3pt]
-    s>1 & [-1,1].
-  \end{array}
-\]
-\autoref{fig:power-series-endpoints} keeps the three cases distinct.
-% IMG_9242 claims [-1,1] without a visible condition. The right endpoint
-% requires s>1; the left requires s>0. No obscured writing is transcribed.
 
 The following exercise introduces a scale factor in the coefficients.
 Use the series tests for the interior and exterior, then examine
