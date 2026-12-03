@@ -1,0 +1,37 @@
+% !TEX root = ../../../main.tex
+\section{Unitary maps and transformations}
+\label{sec:linear-algebra-i:unitary-maps}
+
+% Sources: IMG_9523, IMG_9525--9526. "Unitary" is used for maps into
+% a possibly larger space. The two-sided identity is stated only for W=V.
+In this chapter a linear map \(R:V\to W\) that preserves inner
+products is called a \emph{unitary map}. Over \(\R\) it is also called
+an \emph{orthogonal map}. The spaces may have different dimensions.
+
+\begin{proposition}[Adjoint criterion for preserving inner products]
+  \label{thm:linear-algebra-i:unitary-adjoint-criterion}
+  A linear map \(R:V\to W\) between finite-dimensional inner-product
+  spaces is unitary exactly when \(R^*\circ R=I_V\).
+\end{proposition}
+\begin{proof}
+  For all \(w,v\in V\), the defining identity of the adjoint gives
+  \[
+    (R(w),R(v))_W=(w,R^*(R(v)))_V.
+  \]
+  The left side equals \((w,v)_V\) for every \(w,v\) exactly when
+  \(R^*(R(v))=v\) for every \(v\), by nondegeneracy.
+\end{proof}
+
+If \(R\) is unitary and \(v\in\ker R\), then
+\(v=R^*(R(v))=R^*(0)=0\). Hence \(R\) is injective and
+\(\dim V\le\dim W\). The images of an orthonormal basis of \(V\)
+form an orthonormal family in \(W\), by preservation of the pairings
+of basis vectors. If \(L_1:V\to W\) and \(L_2:W\to X\) are unitary,
+then \(L_2\circ L_1:V\to X\) is unitary as well.
+
+When \(W=V\), a unitary map \(L:V\to V\) is called a \emph{unitary
+transformation}. Its adjoint \(L^*\) is also unitary. Both maps are
+bijective, and each is the inverse of the other, so
+\[
+  L^*\circ L=L\circ L^*=I_V.
+\]

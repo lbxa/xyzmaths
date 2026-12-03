@@ -1,9 +1,9 @@
 ---
 title: "Formula sheet"
 group: "Appendices"
-order: 19
-page: "155"
-outline: [{"id": "sec:appendix:formula-sheet-coordinates-and-maps", "title": "D.1 Coordinates and maps", "level": 2}, {"id": "sec:appendix:formula-sheet-kernel-and-image", "title": "D.2 Kernel and image", "level": 2}, {"id": "sec:appendix:formula-sheet-area-and-signs", "title": "D.3 Area and signs", "level": 2}, {"id": "sec:appendix:formula-sheet-determinants", "title": "D.4 Determinant formulas", "level": 2}, {"id": "sec:appendix:formula-sheet-determinants-of-maps", "title": "D.5 Determinants of maps", "level": 2}, {"id": "sec:appendix:formula-sheet-eigenvalues-and-bases", "title": "D.6 Eigenvalues and bases", "level": 2}, {"id": "sec:appendix:formula-sheet-real-inner-products", "title": "D.7 Real inner products", "level": 2}, {"id": "sec:appendix:formula-sheet-norms-and-orthogonality", "title": "D.8 Norms and orthogonality", "level": 2}]
+order: 20
+page: "165"
+outline: [{"id": "sec:appendix:formula-sheet-coordinates-and-maps", "title": "D.1 Coordinates and maps", "level": 2}, {"id": "sec:appendix:formula-sheet-kernel-and-image", "title": "D.2 Kernel and image", "level": 2}, {"id": "sec:appendix:formula-sheet-area-and-signs", "title": "D.3 Area and signs", "level": 2}, {"id": "sec:appendix:formula-sheet-determinants", "title": "D.4 Determinant formulas", "level": 2}, {"id": "sec:appendix:formula-sheet-determinants-of-maps", "title": "D.5 Determinants of maps", "level": 2}, {"id": "sec:appendix:formula-sheet-eigenvalues-and-bases", "title": "D.6 Eigenvalues and bases", "level": 2}, {"id": "sec:appendix:formula-sheet-real-inner-products", "title": "D.7 Real inner products", "level": 2}, {"id": "sec:appendix:formula-sheet-norms-and-orthogonality", "title": "D.8 Norms and orthogonality", "level": 2}, {"id": "sec:appendix:formula-sheet-distances-and-projections", "title": "D.9 Distances and projections", "level": 2}, {"id": "sec:appendix:formula-sheet-adjoints-and-isometries", "title": "D.10 Adjoints and isometries", "level": 2}]
 ---
 
 # Appendix D. Formula sheet {id="ch:appendix:formula-sheet"}
@@ -13,6 +13,8 @@ Let $V,W$ be vector spaces over the same field $\mathbb F$. Unless stated otherw
 ## D.1 Coordinates and maps {id="sec:appendix:formula-sheet-coordinates-and-maps"}
 
 **Span and independence** [§ 1.2](/notes/linear-algebra/linear-algebra-i/vector-spaces-and-bases/#sec:linear-algebra-i:linear-combinations-and-bases)
+
+Taking all linear combinations gives the span
 
 $$
 \operatorname{span}\{v_1,\ldots,v_m\}
@@ -84,11 +86,7 @@ If $L$ is an isomorphism, $L^{-1}$ has matrix $M^{-1}$ in the reversed bases.
 
 **Kernel and nullity** [§ 4.1](/notes/linear-algebra/linear-algebra-i/kernel-image-and-rank/#sec:linear-algebra-i:kernel)
 
-$$
-\ker L=\{v\in V\mid L(v)=0_W\}.
-$$
-
-Its dimension is $k=\operatorname{nullity}L$. If $v_0$ solves $L(v)=w$, the solution set is
+The kernel $\ker L=\{v\in V\mid L(v)=0_W\}$ has dimension $k=\operatorname{nullity}L$. If $v_0$ solves $L(v)=w$, the solution set is
 
 $$
 v_0+\ker L=\{v_0+u\mid u\in\ker L\}.
@@ -96,12 +94,7 @@ $$
 
 **Image and rank** [§ 4.3](/notes/linear-algebra/linear-algebra-i/kernel-image-and-rank/#sec:linear-algebra-i:rank)
 
-$$
-\operatorname{im}L=\{L(v)\mid v\in V\},\qquad
-      r=\operatorname{rank}L=\dim\operatorname{im}L.
-$$
-
-For a matrix with columns $c_1,\ldots,c_m$,
+The image $\operatorname{im}L=\{L(v)\mid v\in V\}$ gives the rank $r=\operatorname{rank}L=\dim\operatorname{im}L$. For a matrix with columns $c_1,\ldots,c_m$,
 
 $$
 \operatorname{im}M=\operatorname{span}\{c_1,\ldots,c_m\}.
@@ -110,6 +103,8 @@ $$
 The equation $L(v)=w$ is solvable exactly when $w\in\operatorname{im}L$.
 
 **Rank–nullity and bounds** [§ 4.3](/notes/linear-algebra/linear-algebra-i/kernel-image-and-rank/#sec:linear-algebra-i:rank)
+
+The rank $r$ and nullity $k$ satisfy
 
 $$
 \begin{aligned}
@@ -122,6 +117,8 @@ $$
 Full rank means $r=\min(m,n)$.
 
 **Injectivity and surjectivity** [§ 4.3](/notes/linear-algebra/linear-algebra-i/kernel-image-and-rank/#sec:linear-algebra-i:rank)
+
+The two rank tests are
 
 $$
 \begin{aligned}
@@ -137,13 +134,7 @@ $L$ is an isomorphism exactly when $m=n=r$ and $k=0$.
 
 **Differentiation** [§ 4.4](/notes/linear-algebra/linear-algebra-i/kernel-image-and-rank/#sec:linear-algebra-i:differentiation)
 
-Without a finite-dimensional assumption,
-
-$$
-D:C^1(\mathbb{R})\to C^0(\mathbb{R}),\qquad D(f)=f',
-$$
-
-Differentiation is linear. For $D:\mathcal P_3(\mathbb{R})\to\mathcal P_2(\mathbb{R})$,
+In infinite dimensions, differentiation $D:C^1(\mathbb{R})\to C^0(\mathbb{R})$ is linear and satisfies $D(f)=f'$. For $D:\mathcal P_3(\mathbb{R})\to\mathcal P_2(\mathbb{R})$,
 
 $$
 \begin{aligned}
@@ -299,6 +290,8 @@ $$
 
 **Transpose** [§ 6.4](/notes/linear-algebra/linear-algebra-i/determinants-of-linear-maps/#sec:linear-algebra-i:transposes-and-linear-systems)
 
+Transposition satisfies
+
 $$
 \begin{gathered}
         (M^T)^j_i=M^i_j,\qquad (AB)^T=B^TA^T,\\
@@ -308,7 +301,7 @@ $$
 
 **Different domain and codomain** [§ 6.5](/notes/linear-algebra/linear-algebra-i/determinants-of-linear-maps/#sec:linear-algebra-i:determinants-between-spaces)
 
-For $L:V\to W$, the determinant is a map between lines,
+For $L:V\to W$, the determinant is the map between lines given by
 
 $$
 \det(L)=L^*:\Lambda^n W^*\to\Lambda^n V^*.
@@ -318,7 +311,7 @@ $$
 
 **Eigenvalues and eigenspaces** [§ 7.1](/notes/linear-algebra/linear-algebra-i/eigenvalues-and-diagonalization/#sec:linear-algebra-i:eigenvalues-and-eigenspaces)
 
-An eigenvector is nonzero and satisfies $L(v)=\lambda v$.
+An eigenvector $v\ne0$ satisfies $L(v)=\lambda v$. Rewriting this as $(L-\lambda I)v=0$ gives
 
 $$
 \begin{gathered}
@@ -328,6 +321,8 @@ $$
 $$
 
 **Characteristic polynomial** [§ 7.2](/notes/linear-algebra/linear-algebra-i/eigenvalues-and-diagonalization/#sec:linear-algebra-i:characteristic-polynomials-and-similarity)
+
+For a square matrix $M$ of size $n$, the characteristic polynomial satisfies
 
 $$
 \begin{aligned}
@@ -351,11 +346,13 @@ The coordinate eigenvectors are related by $a=Hb$.
 
 **Diagonalization** [§ 7.5](/notes/linear-algebra/linear-algebra-i/eigenvalues-and-diagonalization/#sec:linear-algebra-i:diagonalization)
 
+Taking the columns of $S$ to be an eigenbasis gives
+
 $$
 M=SDS^{-1},\qquad D=\operatorname{diag}(\lambda_1,\ldots,\lambda_n).
 $$
 
-The columns of $S$ form an eigenbasis. A map is diagonalizable exactly when its space has a basis of eigenvectors over the stated field.
+A map is diagonalizable exactly when its space has a basis of eigenvectors over the stated field.
 
 **Direct sums** [§ 7.6](/notes/linear-algebra/linear-algebra-i/eigenvalues-and-diagonalization/#sec:linear-algebra-i:direct-sums)
 
@@ -419,6 +416,8 @@ $$
 
 **Nondegeneracy** [§ 8.3](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#sec:linear-algebra-i:inner-product-nondegeneracy)
 
+Nondegeneracy means that
+
 $$
 (v,w)=0\text{ for every }w\in V
       \quad\Longleftrightarrow\quad v=0.
@@ -430,6 +429,8 @@ If $(v_1,w)=(v_2,w)$ for every $w$, then $v_1=v_2$.
 
 **Induced norm** [§ 8.4](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#sec:linear-algebra-i:inner-product-norms-and-angles)
 
+The induced norm and its square satisfy
+
 $$
 \lVert v\rVert=\sqrt{(v,v)},\qquad
       \lVert v\rVert^2=(v,v).
@@ -438,6 +439,8 @@ $$
 It is nonnegative and is zero exactly for the zero vector.
 
 **Cauchy–Schwarz** [§ 8.4](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#sec:linear-algebra-i:inner-product-norms-and-angles)
+
+For every $v,w\in V$, the inner product satisfies
 
 $$
 \lvert(v,w)\rvert\le\lVert v\rVert\lVert w\rVert.
@@ -470,3 +473,72 @@ $$
 $$
 
 Then $(e_i,e_j)_E=\delta_{ij}$. The inner product is additional structure chosen on the vector space.
+
+## D.9 Distances and projections {id="sec:appendix:formula-sheet-distances-and-projections"}
+
+**Coordinate norms** [§ 9.1](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#sec:linear-algebra-i:distances-and-polarization)
+
+For $1\le p<\infty$,
+
+$$
+\lVert v\rVert_p=\left(\sum_{j=1}^n |v^j|^p\right)^{1/p},
+      \qquad \lVert v\rVert_\infty=\max_j |v^j|.
+$$
+
+Each norm gives a metric $d(v,w)=\lVert v-w\rVert$.
+
+**Polarization** [§ 9.1](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#sec:linear-algebra-i:distances-and-polarization)
+
+For a norm induced by an inner product, put
+
+$$
+D(v,w)=\lVert v+w\rVert^2-\lVert v-w\rVert^2.
+$$
+
+Over $\mathbb{R}$, $4(v,w)=D(v,w)$. Over $\mathbb{C}$, with the first argument linear,
+
+$$
+4(v,w)=D(v,w)+iD(v,iw).
+$$
+
+**Orthogonal projection** [§ 9.2](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#sec:linear-algebra-i:orthogonal-complements-and-projections)
+
+For an orthonormal basis $e_1,\ldots,e_k$ of $E$,
+
+$$
+\Pi_E(v)=\sum_{j=1}^k(v,e_j)e_j.
+$$
+
+In finite dimensions $v-\Pi_E(v)\in E^\perp$, $(E^\perp)^\perp=E$, and $\dim E+\dim E^\perp=\dim V$.
+
+## D.10 Adjoints and isometries {id="sec:appendix:formula-sheet-adjoints-and-isometries"}
+
+**Adjoint** [§ 9.3](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#sec:linear-algebra-i:adjoints)
+
+For $L:V\to W$ between finite-dimensional inner-product spaces,
+
+$$
+(L(v),w)_W=(v,L^*(w))_V.
+$$
+
+In orthonormal bases the adjoint matrix is $M^*=\overline M^{\,T}$. Also $(L^*)^*=L$ and $(L_2\circ L_1)^*=L_1^*\circ L_2^*$.
+
+**Kernels and images** [§ 9.4](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#sec:linear-algebra-i:kernels-and-images-of-adjoints)
+
+In finite dimensions, a map and its adjoint satisfy
+
+$$
+\begin{aligned}
+        (\ker L)^\perp&=\operatorname{im}L^*,\\
+        (\ker L^*)^\perp&=\operatorname{im}L,\\
+        \operatorname{rank}L&=\operatorname{rank}L^*.
+      \end{aligned}
+$$
+
+**Real isometries** [§ 9.5](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#sec:linear-algebra-i:isometries-and-translations)
+
+For an isometry between finite-dimensional real inner-product spaces, $F(v)=R(v)+F(0)$ with $R$ linear and inner-product preserving.
+
+**Unitary maps** [§ 9.6](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#sec:linear-algebra-i:unitary-maps)
+
+A linear map $R:V\to W$ preserves inner products exactly when $R^*R=I_V$. If $W=V$ in finite dimensions, then also $RR^*=I_V$ and $R^{-1}=R^*$.

@@ -1,0 +1,86 @@
+% !TEX root = ../../../main.tex
+\section{The adjoint of a linear map}
+\label{sec:linear-algebra-i:adjoints}
+
+% Sources: IMG_9519--9521.
+Let \(V,W\) be finite-dimensional inner-product spaces over the same
+field, \(\R\) or \(\C\). The subscripts on their pairings specify the
+space in which the inner product is taken.
+
+\begin{definition}[Adjoint]
+  The \emph{adjoint} of a linear map \(L:V\to W\) is the linear map
+  \(L^*:W\to V\) characterized by
+  \[
+    (L(v),w)_W=(v,L^*(w))_V
+    \qquad(v\in V,\ w\in W).
+  \]
+\end{definition}
+
+\subsection{The matrix in orthonormal bases}
+
+Choose orthonormal bases \(E=[e_1,\ldots,e_m]\) of \(V\) and
+\(F=[f_1,\ldots,f_n]\) of \(W\). The matrix \(M\) of \(L\) has as
+its \(k\)th column the coordinates of \(L(e_k)\), so orthonormality gives
+\[
+  L(e_k)=\sum_{j=1}^n M^j_k f_j,\qquad M^j_k=(L(e_k),f_j)_W.
+\]
+By linearity, \(L(Ea)=\sum_{k=1}^m a^kL(e_k)=FMa\).
+Thus \(M\) determines \(L\), and any \(n\)-by-\(m\) matrix defines a
+map in these bases.
+
+Let \(N\) represent \(L^*\) in the reverse direction. Pairing
+\(L^*(f_j)\) with \(e_k\) reads off its \(k\)th coordinate. By the
+defining identity and conjugate symmetry,
+\[
+  N^k_j=(L^*(f_j),e_k)_V
+       =\overline{(e_k,L^*(f_j))_V}
+       =\overline{(L(e_k),f_j)_W}
+       =\overline{M^j_k}.
+\]
+These entries determine the adjoint. Its matrix is the \emph{conjugate
+transpose} \(M^*=\overline M^{\,T}\).\marginnote{In quantum mechanics,
+  \(M^\dagger\), read ``\(M\) dagger,'' denotes the Hermitian conjugate
+  \(M^*\). In an orthonormal basis, taking the conjugate transpose of
+  the ket \(\lvert\psi\rangle=(a,b)^T\) gives the bra
+  \(\langle\psi\rvert=(\overline a,\overline b)\).}
+In basis-row notation,
+\[
+  L(E)=FM,\qquad L^*(F)=EM^*.
+\]
+For a real matrix, \(M^*=M^T\).
+
+\subsection{Operations on adjoints}
+
+For maps \(L_1,L_2:V\to W\) and a scalar \(s\), taking adjoints gives
+\[
+  (L_1+L_2)^*=L_1^*+L_2^*,\qquad (sL_1)^*=\overline s\,L_1^*.
+\]
+If \(L_1:V\to W\) and \(L_2:W\to X\), the order reverses,
+\[
+  (L_2\circ L_1)^*=L_1^*\circ L_2^*.
+\]
+% IMG_9520, property 5, puts an extra bar on the reversed pairing.
+% The defining relation and the proof in IMG_9521 agree on the version below.
+
+\begin{proposition}[The double adjoint]
+  \label{thm:linear-algebra-i:double-adjoint}
+  For \(L:V\to W\), one has \((L^*)^*=L\).
+\end{proposition}
+\begin{proof}
+  The second adjoint maps \(V\) to \(W\). For \(v\in V\) and \(w\in W\),
+  applying the defining identity to \(L^*\) gives
+  \[
+    \begin{aligned}
+      (w,(L^*)^*(v))_W &=(L^*(w),v)_V=\overline{(v,L^*(w))_V}\\
+                        &=\overline{(L(v),w)_W}=(w,L(v))_W.
+    \end{aligned}
+  \]
+  Since the pairings agree for every \(w\), nondegeneracy gives
+  \((L^*)^*(v)=L(v)\) for every \(v\).
+\end{proof}
+
+\input{problems/hw08/01-skew-adjoint-quadratic-form/problem}
+\input{problems/hw08/02-self-adjoint-idempotent/problem}
+\input{problems/hw08/05-hermitian-trace-product/problem}
+\input{problems/hw08/06-self-adjoint-complex-matrices/problem}
+\input{problems/hw08/07-real-spaces-of-complex-matrices/problem}

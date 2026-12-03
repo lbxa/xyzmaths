@@ -31,3 +31,5 @@ order: 3
 - [Theorem 7.6.7](/notes/linear-algebra/linear-algebra-i/eigenvalues-and-diagonalization/#thm:linear-algebra-i:spanning-eigenspaces-diagonalizable) Spanning eigenspaces and diagonalization
 
 - [Theorem 8.4.2](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#thm:linear-algebra-i:cauchy-schwarz) Cauchy–Schwarz inequality
+
+- [Theorem 9.5.2](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#thm:linear-algebra-i:real-affine-isometry) Isometries of real inner-product spaces

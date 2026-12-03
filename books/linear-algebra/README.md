@@ -26,7 +26,7 @@ and shared exercise statements and solutions.
 
 The first four chapter headings follow completed sessions on the
 [MA-GY 7033 Fall 2026 course calendar](https://math.nyu.edu/~dy444/MA-GY7033Fall2026/MA-GY7033Fall2026Calendar.html),
-checked on September 29, 2026. Chapters 5--8 follow the later supplied photos
+checked on September 29, 2026. Chapters 5--9 follow the later supplied photos
 and PDFs. The topic files hold the supplied material, with subsections for
 its individual definitions, examples, and arguments.
 
@@ -40,15 +40,16 @@ its individual definitions, examples, and arguments.
 | October 8, 2026 (Week 6 supplied sources)                                             | [6. Determinants of linear maps](sections/linear-algebra-i/06-determinants-of-linear-maps/chapter.tex)                   | Pullbacks and volume functions; endomorphism determinants; multiplicativity and singularity; transposes and systems; maps between different spaces                |
 | October 15, 2026 (Week 7 sources, with the LEC06 lead-in and October 22 continuation) | [7. Eigenvalues and diagonalization](sections/linear-algebra-i/07-eigenvalues-and-diagonalization/chapter.tex)           | Eigenvalues and eigenspaces; characteristic polynomials and similarity; computations; complex eigenvalues; diagonalization; direct sums and transversality proofs |
 | October 22, 2026 (date inferred from supplied filename)                               | [8. Inner products and norms](sections/linear-algebra-i/08-inner-products-and-norms/chapter.tex)                         | Real inner products; polynomial, trigonometric, and matrix examples; nondegeneracy; induced norms and angles; orthogonality and coordinate products               |
+| Lecture 10 (undated notebook) | [9. Orthogonal projections, adjoints, and isometries](sections/linear-algebra-i/09-orthogonal-projections-adjoints-and-isometries/chapter.tex) | Norm-induced distances and polarization, orthogonal complements and projections, adjoints and their subspaces, real isometries, and unitary maps |
 
-The first eight chapters contain supplied notes for these sessions. Chapter 5
-was added at Lucas's request from the Week 5 photos and supplied October 1 PDF;
+Chapter 5 was added at Lucas's request from the Week 5 photos and supplied October 1 PDF;
 its headings follow that material. Chapters 6--7 were imported on October 22
 from the supplied LEC06/LEC07 photos and October 8/15 PDFs, without fetching
 calendar links. The six-page handwritten eigenvalue/inner-product continuation
 was imported on October 28, completing the supplied Chapter 7 arguments and
 adding Chapter 8. It has no printed lecture date; October 22 comes from its
-filename. Later sessions remain excluded. Do not infer future
+filename. The eleven LEC10 photographs supply Chapter 9, the next chapter
+in the active book sequence. Do not infer future
 chapters or fetch linked lectures and assignments as book content unless Lucas
 asks for their import.
 
@@ -80,6 +81,8 @@ contains the complete shared lecture exercises and Homework 4 and 5 statements.
 It also restates all 28 Homework 1--3 questions with pending solution notices.
 It also contains all six Homework 6 statements with pending solution notices
 and all four Homework 7 statements with Lucas's supplied solutions.
+All seven Homework 8 statements are restated in Chapter 9 order with
+pending solution notices.
 Homework 4 statements are followed by Lucas's transcribed solutions; the
 lecture exercises have pending-solution notices. Homework 5 Problem 8 has
 Lucas's complete solution to parts (a)–(e), reviewed in red.
@@ -93,6 +96,8 @@ The third page summarizes the supplied determinant properties, pullbacks,
 eigenvalue criteria, similarity, diagonalization, and direct-sum formulas.
 The fourth page collects the supplied real inner products, nondegeneracy,
 induced lengths, angles, and orthogonality formulas.
+The fifth page covers polarization, projections, adjoints, real isometries,
+and the unitary criterion from Chapter 9.
 The [appendix changelog](sections/appendices/README.md#changelog) records
 its scope and layout decisions.
 
@@ -148,6 +153,14 @@ sections/
       03-nondegeneracy.tex
       04-norms-and-angles.tex
       05-orthogonality-and-coordinate-products.tex
+    09-orthogonal-projections-adjoints-and-isometries/
+      chapter.tex              Distances, projections, adjoints, and isometries
+      01-distances-and-polarization.tex
+      02-orthogonal-complements-and-projections.tex
+      03-adjoints.tex
+      04-kernels-and-images-of-adjoints.tex
+      05-isometries.tex
+      06-unitary-maps.tex
   linear-algebra-ii/part.tex    Reserved second course
   appendices/                  Notation, assumed knowledge, solutions, formula sheet
 problems/template.tex          Empty standalone handout template
@@ -180,10 +193,12 @@ in the handout; the column-expansion passage is shared with the book and
 appendix because Problem 7 refers to that procedure.
 Homework 6 uses `problems/hw06.tex` and six shared statement/solution pairs
 under `problems/hw06/`. Its Tufte handout retains question order 1--6 and
-the complete four-part true-or-false question with numeric labels 3.1--3.4.
+the complete four-part true-or-false question, labelled (i)–(iv).
 Homework 7 uses `problems/hw07.tex` and four shared statement/solution pairs
 under `problems/hw07/`. The handout uses the author-corrected Linear Algebra I
-heading and retains question order 1--4, numeric subpart labels, and point values.
+heading and retains question order 1--4 and all point values.
+Homework 8 uses [hw08.tex](problems/hw08.tex) and seven shared pairs under
+`problems/hw08/`. Parts (i)–(iv) of its last question correspond to 7.1–7.4 in the PDF.
 Explicit `\input` lists determine reading order. Topic files remain small so
 transcription and revisions can be made without editing the whole book.
 
@@ -216,6 +231,8 @@ remain with their complete original questions; Lucas supplied all four
 solutions on October 30, with an authorized completion of 4.3's converse.
 The source's Linear Algebra II header is a typo, corrected to Linear Algebra I
 at Lucas's direction; the original source PDF remains unchanged.
+**Homework 8, Problems 1–7**, is imported from the supplied two-page
+Linear Algebra I PDF. All seven solutions are pending.
 Other assignments linked on the calendar
 are not imported; their question counts, statements, and solutions are not assumed.
 
@@ -277,6 +294,13 @@ status. Do not add guessed questions or invented source paths as data rows.
 | Linear Algebra I / HW7, Problem 2 (2.1--2.2) | [problem.tex](problems/hw07/02-tensor-inner-products/problem.tex)                   | Testing bilinear tensors from values on a basis                                                | 8, §8.1, Testing the defining properties                                                           | 51 (HW7 #2)    | [solution.tex](problems/hw07/02-tensor-inner-products/solution.tex)                   | `hw07:tensor-inner-products`                   | **Included** with Lucas's supplied solutions to both tensor tests                                                                                                                        |
 | Linear Algebra I / HW7, Problem 3            | [problem.tex](problems/hw07/03-disjoint-subspaces-independence/problem.tex)         | Independence of nonzero vectors from two subspaces with zero intersection                      | 7, §7.6, Transversal subspaces, after the two-subspace argument                                    | 49 (HW7 #3)    | [solution.tex](problems/hw07/03-disjoint-subspaces-independence/solution.tex)         | `hw07:disjoint-subspaces-independence`         | **Included** with Lucas's supplied zero-intersection argument; both vectors are nonzero                                                                                                  |
 | Linear Algebra I / HW7, Problem 4 (4.1--4.3) | [problem.tex](problems/hw07/04-minimization-and-cauchy-schwarz/problem.tex)         | Quadratic norm minimization and the squared Cauchy--Schwarz inequality with its equality cases | 8, §8.4, A minimization problem, before angles                                                     | 52 (HW7 #4)    | [solution.tex](problems/hw07/04-minimization-and-cauchy-schwarz/solution.tex)         | `hw07:minimization-and-cauchy-schwarz`         | **Included** with Lucas's supplied solutions to all three parts and his explicitly authorized completion for w=sv, including s=0                                                         |
+| Linear Algebra I / HW8, Problem 1 | [problem.tex](problems/hw08/01-skew-adjoint-quadratic-form/problem.tex) | Skew-adjointness and the real quadratic form | 9, §9.3, Operations on adjoints | 54 (HW8 #1) | [solution.tex](problems/hw08/01-skew-adjoint-quadratic-form/solution.tex) | `hw08:skew-adjoint-quadratic-form` | **Awaiting solution** |
+| Linear Algebra I / HW8, Problem 2 | [problem.tex](problems/hw08/02-self-adjoint-idempotent/problem.tex) | Orthogonality for a self-adjoint idempotent | 9, §9.3, Operations on adjoints | 55 (HW8 #2) | [solution.tex](problems/hw08/02-self-adjoint-idempotent/solution.tex) | `hw08:self-adjoint-idempotent` | **Awaiting solution** |
+| Linear Algebra I / HW8, Problem 3 | [problem.tex](problems/hw08/03-kernel-complement-restriction/problem.tex) | Bijection from the kernel complement onto the image | 9, §9.4, Kernels and images of adjoints | 59 (HW8 #3) | [solution.tex](problems/hw08/03-kernel-complement-restriction/solution.tex) | `hw08:kernel-complement-restriction` | **Awaiting solution** |
+| Linear Algebra I / HW8, Problem 4 | [problem.tex](problems/hw08/04-kernel-of-adjoint-composition/problem.tex) | Kernel of the composition of a map with its adjoint | 9, §9.4, Kernels and images of adjoints | 60 (HW8 #4) | [solution.tex](problems/hw08/04-kernel-of-adjoint-composition/solution.tex) | `hw08:kernel-of-adjoint-composition` | **Awaiting solution** |
+| Linear Algebra I / HW8, Problem 5 | [problem.tex](problems/hw08/05-hermitian-trace-product/problem.tex) | Hermitian trace product on rectangular complex matrices | 9, §9.3, Operations on adjoints | 56 (HW8 #5) | [solution.tex](problems/hw08/05-hermitian-trace-product/solution.tex) | `hw08:hermitian-trace-product` | **Awaiting solution** |
+| Linear Algebra I / HW8, Problem 6 | [problem.tex](problems/hw08/06-self-adjoint-complex-matrices/problem.tex) | Failure of self-adjoint matrices to form a complex vector space | 9, §9.3, Operations on adjoints | 57 (HW8 #6) | [solution.tex](problems/hw08/06-self-adjoint-complex-matrices/solution.tex) | `hw08:self-adjoint-complex-matrices` | **Awaiting solution** |
+| Linear Algebra I / HW8, Problem 7 (7.1–7.4) | [problem.tex](problems/hw08/07-real-spaces-of-complex-matrices/problem.tex) | Real bases, subspaces, dimension, and multiplication by *i* | 9, §9.3, Operations on adjoints | 58 (HW8 #7) | [solution.tex](problems/hw08/07-real-spaces-of-complex-matrices/solution.tex) | `hw08:real-spaces-of-complex-matrices` | **Awaiting solution** |
 
 Use **Included**, **Not yet included**, **Deferred**, or **Awaiting solution**.
 Record the reason and intended destination for a deferred question when known.
@@ -349,10 +373,13 @@ Lucas requested proofs for every theorem on November 10, 2026, with
 subagents planning and drafting under the editor guidelines. The
 [proof audit and dependency plan](PROOF_AUDIT.md) lists the twelve formal
 results initially lacking attached proofs and records their completion.
-All 36 current theorems, lemmas, propositions, and corollaries now have
+All 36 theorems, lemmas, propositions, and corollaries in Chapters 1–8 have
 proofs, including seven supporting results formalized during this pass.
 The oriented-area and Cauchy--Schwarz arguments reuse Lucas's shared
 homework proofs through explicit local deductions and links.
+Chapter 9 adds the double-adjoint proposition, the real-isometry theorem,
+and the unitary adjoint criterion. The [LEC10 record](#lecture-10-photo-coverage)
+identifies the author's requested completion of the real-linearity proof.
 
 Newly authored proofs and supporting passages use the muted-blue
 `pendingreview` style for Lucas's review. Finite basis theory is proved
@@ -371,6 +398,8 @@ Downloads files remain unchanged.
 
 | Supplied source                                                                                                           | Coverage in the book                                                                                                                                                                                                                                                                                                                                  |
 | ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Eleven LEC10 notebook photographs, `IMG_9516.HEIC`–`IMG_9526.HEIC` | Chapter 9. The [photo coverage](#lecture-10-photo-coverage) records the six sections, three diagrams, and real-isometry proof completion. |
+| `ma-gy7033fall2026homework8.pdf`, two pages | [Homework 8](#homework-8-source-coverage), Problems 1–7 in §§9.3–9.4, complete appendix restatements, and the standalone handout. All solutions are pending. |
 | Lucas's photographed LEC02–LEC04 notes, converted with `scripts/jpeg.sh`                                                  | Chapters 1–4; existing material retained and merged with the handouts                                                                                                                                                                                                                                                                                 |
 | `MA-GY 7033 Quiz Prep.pdf`, 5 pages                                                                                       | §1.1 operations; §1.2 combinations, independence, bases, dimension, and subspaces; §3.2 linearity                                                                                                                                                                                                                                                     |
 | `ma-gy7033fall2026homework1.pdf`, 4 pages, Problems 1--10                                                                 | §§1.1--1.2; all 27 subparts and assignment-wide real/complex conventions retained; complete appendix restatements and `hw01.tex`, with solutions pending                                                                                                                                                                                              |
@@ -394,6 +423,49 @@ Downloads files remain unchanged.
 | `MA-GY7033 Fall 2026 Homework 5.pdf`, 2 pages, Problems 1–8                                                               | §5.1 bilinear antisymmetry and §5.4 determinant exercises; complete appendix restatements and the `hw05.tex` handout. Problems 1–6 and 8 have complete supplied solutions; Problem 7 has an authorized solution                                                                                                                                       |
 | `ma-gy7033fall2026homework6 (1).pdf`, 2 pages, Problems 1--6                                                              | §§7.1, 7.3--7.5 eigenvector, similarity, rotation, and nilpotence exercises; complete appendix restatements and `hw06.tex`, all awaiting solutions. Preserved as `images/supplied/homework-06.pdf`                                                                                                                                                    |
 | `ma-gy7033fall2026homework7 (1).pdf`, reattached as `(2).pdf`, 2 pages, Problems 1--4                                     | §7.6 and §§8.1, 8.4; complete appendix restatements and `hw07.tex`, with Lucas's typed solutions supplied October 30. Both PDFs are byte-identical. The source header's Linear Algebra II is a typo confirmed by Lucas; the handout uses Linear Algebra I and retains the original assignment numbering                                               |
+
+### Lecture 10 photo coverage
+
+The first page identifies the course and lecture as Linear I, Lecture 10.
+The sheets carry no lecture date. Each row below names the HEIC in
+`exports/LEC10/`. Local originals and the JPEGs made with
+`scripts/jpeg.sh` are under `images/LEC10/`. The page order follows
+the interrupted calculations as well as the alternating notebook binding.
+Each built-in ImageGen reading copy has a matching filename in
+`images/LEC10/processed/`. The photographs are authoritative for the
+mathematical transcription.
+
+| Image | Material supplied | Destination and source issues |
+| --- | --- | --- |
+| IMG_9516 | Norm-induced distance, Euclidean and coordinate norms, maximum norm, expansion of two real squares | §9.1 gives the exponent range valid in every dimension and derives real polarization. The unqualified converse about an individual dimension has an exception in dimension one. The check required for a candidate inner product is retained. |
+| IMG_9517 | Four complex squares, polarization, orthogonality, plane and normal line, unitary basis | §§9.1–9.2 follow the first-argument-linear convention. The final subtraction supplies the missing square on the second norm. The unitary basis condition uses the diagonal and off-diagonal cases established in §8.5. |
+| IMG_9518 | Gram–Schmidt, extension of an orthonormal basis, complement basis, component diagram, projection and coordinate expansion | §9.2 states the finite-dimensional basis and extension results and gives both projection formulas. The surrounding lines identify the intended basis as unitary. The page gives no steps of the Gram–Schmidt algorithm. |
+| IMG_9519 | Adjoint pairing, two orthonormal bases, column entries, matrix-to-map correspondence, conjugated coefficient | §9.3 keeps the subscripts on the two pairings and uses all *n* target basis vectors in the matrix product, as specified at the start of the computation. |
+| IMG_9520 | Conjugate transpose, dagger notation, operations on adjoints, double adjoint and double complement | §§9.3–9.4 use the defining identity and the consistent derivation on IMG_9521. The extra conjugation in the first line of property 5 is erroneous. |
+| IMG_9521 | Double-adjoint proof, four-subspace sketch, kernel and image identities, equal ranks | §§9.3–9.4. The displayed subspace identities settle the misplaced image label in the sketch. The notebook calculates the forward orthogonality implications and states the equalities. The dimension step in its rank calculation uses rank–nullity for the adjoint. |
+| IMG_9522 | Complement dimensions, domain and codomain reminder, metric properties, isometry | §§9.4–9.5. The third dimension sum repeats the same complemented subspace and gives the wrong ambient space. Only the legible general formula and kernel specialization are transcribed. The two metric properties are presented as consequences of being a metric because the list omits symmetry. |
+| IMG_9523 | Inner-product distances, slide, real decomposition, centering at the image of zero | §9.5. The claim that a slide fails to preserve distance contradicts the distance calculation on this page. The translation preserves distance and can move the origin. |
+| IMG_9524 | End of the distance calculation, proposed use of an orthonormal basis, explicit stopping point | §9.5. The supplied calculation proves the centered map is an isometry. Lucas authorized completing real linearity on December 2. The continuation uses the images under the centered map *R*, since the claim for the original *F* can fail. The addition is marked for review. |
+| IMG_9525 | Adjoint criterion, pairings, trivial kernel, dimension bound, basis images, composition | §9.6. The basis-image line has no concluding predicate. Inner-product preservation gives an orthonormal family in the target, which can have larger dimension. |
+| IMG_9526 | Unitary transformation of one space, adjoint, bijectivity, two inverse identities | §9.6 retains the finite-dimensional endomorphism hypothesis for the two-sided identity. |
+
+### Homework 8 source coverage
+
+The supplied `ma-gy7033fall2026homework8.pdf` is preserved as
+`images/supplied/homework-08.pdf`. Both pages identify the course as
+MA-GY7033 Linear Algebra I. The handout retains the opening assumption
+that vector spaces have real inner products unless otherwise stated.
+Each of Problems 1–4 also carries the real-space assumption in its shared
+statement so it travels with the exercise into the book and appendix.
+Problem 3 in the PDF gives no dimension hypothesis. At Lucas's request,
+the shared statement explicitly assumes that the domain is
+finite-dimensional, so its kernel has an orthogonal complement that
+spans the domain together with the kernel.
+
+| PDF page | Contents | Placement and transcription |
+| --- | --- | --- |
+| 1 | Opening assumption, Problems 1–6, and the setup for Problem 7 | §9.3 includes Problems 1, 2, 5, 6, and 7 after the adjoint operations. §9.4 includes Problems 3–4 after the kernel and image identities. Problem 5 keeps the order of the factors in the rectangular trace pairing and the instruction to use explicit sums. |
+| 2 | Problem 7, parts 7.1–7.4 | Kept with the definitions of *Hₙ* and *Aₙ* from page 1. The real scalar field, the dimension *n*², and multiplication by *i* are retained. In 7.4 the displayed map acts on the full matrix space and the isomorphism concerns its restriction. The grammatical “an linear” is corrected. |
 
 ### Set-equality proof template
 
@@ -549,7 +621,7 @@ Editorial and placement decisions:
 
 - Keep the complete true-or-false Question 3 after complex eigenvalues and
   multiplicities, since it also tests similarity and field-dependent existence.
-  Preserve its original labels 3.1--3.4 and all four subparts together. Its
+  Keep all four subparts together in source order. Its
   first assertion does not specify a field; do not silently restrict it to an
   infinite field or settle its truth value in the statement.
 - Preserve Question 2's basis images and upper-index coefficients. Correct
@@ -596,9 +668,8 @@ Editorial and placement decisions:
   Place it with Part I Chapters 7--8 without enabling the reserved Part II.
   Lucas confirmed that the PDF's Linear Algebra II course heading is a typo.
   Use Linear Algebra I in the handout title, PDF metadata, and running heads.
-- Keep the original numeric subpart labels 1.1--1.2, 2.1--2.2, and 4.1--4.3
-  and all point values. Protect the fixed numeric prefix from the list parser
-  and measure the widest subpart label before list indentation is calculated.
+- Keep all point values with their subparts. The source uses 1.1–1.2,
+  2.1–2.2, and 4.1–4.3. Each exercise starts at (i) in the manuscript.
 - Question 3's “Without relying on the lectures, prove” is rendered as
   “Prove directly” so the shared statement remains self-contained in the book.
   Its mathematical hypotheses and conclusion are unchanged.
@@ -1306,6 +1377,24 @@ terms. [Third-party notices](THIRD_PARTY_NOTICES.md) record these exceptions and
 source credits. The imported specimen prose and graphics remain removed.
 
 ## Changelog
+
+### 2026-12-02
+
+- Follow the [shared math-spacing convention](../../AGENTS.md#shared-book-conventions)
+  when typesetting expressions that use a negative thin space.
+- Keep displayed mathematics in the sentence that explains its role. In a
+  derivation, name the operation that yields the next display and place the
+  full stop at the actual end of the sentence. [Shared book conventions](../../AGENTS.md#shared-book-conventions)
+- Use (i), (ii), (iii), … for exercise subquestions throughout the book,
+  solutions, web edition, and handouts so a reference identifies the same
+  part in every edition. [Shared book conventions](../../AGENTS.md#shared-book-conventions)
+- Import Homework 8 into §§9.3–9.4, the solutions appendix, and the
+  standalone handout. The [source record](#homework-8-source-coverage)
+  identifies the real and complex conventions and the two-page final question.
+- Append the [LEC10 chapter](sections/linear-algebra-i/09-orthogonal-projections-adjoints-and-isometries/README.md)
+  to Part I and extend the shared formula sheet. The photo coverage above
+  records the notebook's proof boundary and Lucas's authorization to complete
+  the real-linearity argument.
 
 ### 2026-11-20
 

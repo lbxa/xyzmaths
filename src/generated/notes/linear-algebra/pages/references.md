@@ -1,9 +1,9 @@
 ---
 title: "References"
 group: "References"
-order: 15
+order: 16
 part: "Part I · Linear Algebra I"
-page: "113"
+page: "121"
 ---
 
 # References {id="references" class="unnumbered"}
@@ -25,6 +25,12 @@ Huamán, Ana. n.d. “Making Your Own Linear Filters!” OpenCV Documentation. A
 :::div{id="ref-Kronecker1895BilinearForms" class="csl-entry"}
 
 Kronecker, Leopold. (1866) 1895. “:span[Über bilineare Formen]{class="nocase"}.” In *:span[Leopold Kronecker’s Werke]{class="nocase"}*, edited by Kurt Hensel, 1\:145–62. Leipzig: B. G. Teubner. <https://www.e-rara.ch/download/pdf/5761107.pdf>.
+
+:::
+
+:::div{id="ref-KuksaPavlovic2009Barcodes" class="csl-entry"}
+
+Kuksa, Pavel, and Vladimir Pavlovic. 2009. “Efficient Alignment-Free DNA Barcode Analytics.” *BMC Bioinformatics* 10 (Suppl 14). <https://doi.org/10.1186/1471-2105-10-S14-S9>.
 
 :::
 

@@ -1,0 +1,77 @@
+% !TEX root = ../../../main.tex
+\section{Isometries and translations}
+\label{sec:linear-algebra-i:isometries-and-translations}
+
+% Sources: IMG_9522--9524. The metric checklist omits symmetry.
+Let \(V,W\) be metric spaces with distance functions \(d_V,d_W\).
+Distances take values in \([0,\infty)\). In particular, a metric
+satisfies \(d(x,y)=0\) exactly when \(x=y\), and the triangle inequality
+\[
+  d(x,z)\le d(x,y)+d(y,z).
+\]
+\begin{definition}[Isometry]
+  A map \(F:V\to W\) is an \emph{isometry} if it preserves the distance
+  between every pair of points, meaning that
+  \[
+    d_W(F(x),F(y))=d_V(x,y)\qquad(x,y\in V).
+  \]
+\end{definition}
+
+In inner-product spaces the two distances are
+\[
+  \begin{aligned}
+    d_V(x,y)&=\lVert x-y\rVert_V=\sqrt{(x-y,x-y)_V},\\
+    d_W(u,w)&=\lVert u-w\rVert_W=\sqrt{(u-w,u-w)_W}.
+  \end{aligned}
+\]
+Translating both points by the same vector preserves their distance,
+because the translation cancels in the difference. A translation can
+therefore move the origin while preserving distances.
+
+\begin{theorem}[Isometries of real inner-product spaces]
+  \label{thm:linear-algebra-i:real-affine-isometry}
+  Let \(V,W\) be finite-dimensional real inner-product spaces.
+  Every isometry \(F:V\to W\) has the form
+  \[
+    F(v)=R(v)+w_0,
+  \]
+  where \(w_0=F(0)\) and \(R:V\to W\) is linear and preserves inner
+  products.
+\end{theorem}
+\begin{proof}
+  Set \(w_0=F(0)\) and \(R(v)=F(v)-w_0\). Then \(R(0)=0\), and
+  \[
+    \begin{aligned}
+      d_W(R(x),R(y))
+        &=\lVert (F(x)-w_0)-(F(y)-w_0)\rVert_W\\
+        &=\lVert F(x)-F(y)\rVert_W=d_V(x,y).
+    \end{aligned}
+  \]
+  Thus \(R\) is also an isometry.
+  % IMG_9524 stops at the basis-image claim, using F instead of R.
+  % Lucas authorized completion of the real-linearity proof on 2026-12-02.
+  \begin{pendingreview}
+  Taking \(y=0\) gives \(\lVert R(x)\rVert_W=\lVert x\rVert_V\).
+  Over \(\R\), expanding the squared distance gives
+  \[
+    2(x,y)_V=\lVert x\rVert_V^2+\lVert y\rVert_V^2-d_V(x,y)^2.
+  \]
+  All three terms are preserved by \(R\). Applying the same identity in
+  \(W\) therefore gives \((R(x),R(y))_W=(x,y)_V\).
+
+  Now choose an orthonormal basis \(e_1,\ldots,e_m\) of \(V\) and put
+  \(f_j=R(e_j)\). The \(f_j\) are orthonormal since
+  \((f_j,f_k)_W=(e_j,e_k)_V=\delta_{jk}\). For \(v=\sum_j a^je_j\),
+  the coefficient \((R(v),f_j)_W=(v,e_j)_V=a^j\) gives the projection
+  \(u=\sum_j a^jf_j\) of \(R(v)\) onto the span of the \(f_j\).
+  The orthogonal remainder has squared norm
+  \[
+    \lVert R(v)-u\rVert_W^2
+      =\lVert R(v)\rVert_W^2-\lVert u\rVert_W^2
+      =\lVert v\rVert_V^2-\sum_j(a^j)^2=0.
+  \]
+  Consequently \(R(v)=\sum_j a^jf_j\) for every \(v\).
+  This coordinate formula makes \(R\) linear and proves the asserted
+  decomposition.
+  \end{pendingreview}
+\end{proof}

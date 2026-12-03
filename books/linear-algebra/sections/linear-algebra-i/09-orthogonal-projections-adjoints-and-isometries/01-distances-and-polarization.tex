@@ -1,0 +1,143 @@
+% !TEX root = ../../../main.tex
+\section{Distances and polarization}
+\label{sec:linear-algebra-i:distances-and-polarization}
+
+% Source: IMG_9516.
+An inner product induces the norm \(\lVert v\rVert=\sqrt{(v,v)}\).
+Given any norm on a vector space, taking the norm of the difference
+between two vectors defines the distance function
+\[
+  d(v,w)=\lVert v-w\rVert.
+\]
+This distance function, or \emph{metric}, makes a normed vector space
+a metric space.
+
+\begin{definition}[Metric space]
+  A \emph{metric space} is a set \(V\) together with a function
+  \(d:V\times V\to[0,\infty)\), called a \emph{metric}, such that
+  for all \(x,y,z\in V\),
+  \begin{enumerate}
+    \item \(d(x,y)=0\) if and only if \(x=y\),
+    \item \(d(x,y)=d(y,x)\) (symmetry), and
+    \item \(d(x,z)\le d(x,y)+d(y,z)\) (triangle inequality).
+  \end{enumerate}
+\end{definition}
+
+For a real coordinate vector \(v=(v^1,\ldots,v^n)\), the Euclidean norm
+is \(\lVert v\rVert_2=\sqrt{v\cdot v}\). It belongs to the family of
+coordinate \(p\)-norms
+\[
+  \lVert v\rVert_p=\left(\sum_{j=1}^n |v^j|^p\right)^{1/p}
+  \quad(1\le p<\infty).
+\]
+
+Among positive exponents, \(1\le p\le\infty\) is precisely the range
+that gives a norm in every dimension.
+
+In \autoref{fig:linear-algebra-i:taxicab-distance}, the taxicab or Manhattan
+norm (\(p=1\)) measures a shortest street route. The Euclidean norm
+(\(p=2\)) measures the diagonal between the same intersections.
+\begin{marginfigure}
+  \centering
+  \input{figures/taxicab-distance}
+  \caption[Manhattan and Euclidean distances on a street grid.]{The taxi
+    travels three blocks east and two north, for a total of \(3+2=5\).
+    The dashed diagonal has length \(\sqrt{3^2+2^2}=\sqrt{13}\) by the
+    Pythagorean theorem.}
+  \label{fig:linear-algebra-i:taxicab-distance}
+\end{marginfigure}
+
+For \(p=\infty\), the infinity norm or maximum norm is\marginnote{A computed solution meets a tolerance
+  \(\varepsilon\) in every coordinate exactly when its error vector \(e\)
+  satisfies \(\lVert e\rVert_\infty\le\varepsilon\). For a sampled signal,
+  the same norm gives the largest absolute amplitude recorded.}
+\[
+  \lVert v\rVert_\infty=\max_{1\le j\le n}|v^j|.
+\]
+% The source's "iff" for one unspecified dimension overlooks n=1.
+% The stated range is the range that gives norms in every positive dimension.
+
+\subsection{Recovering a real inner product}
+
+Polarization refers to the procedure of recovering an inner product \((\,\cdot\,,\,\cdot\,)\)
+from the norm \(\lVert \,\cdot\, \rVert\) it induces. Suppose the inner
+product is real. Subtract the squared length of \(v-w\) from that of
+\(v+w\). Since \(\lVert u\rVert^2=(u,u)\), this gives
+\[
+  \lVert v+w\rVert^2-\lVert v-w\rVert^2
+    =(v+w,v+w)-(v-w,v-w).
+\]
+Bilinearity lets us expand each inner product in both arguments.
+In the second expansion, \((-w,-w)=(w,w)\) because the two minus
+signs cancel. Thus
+\[
+  \begin{aligned}
+    (v+w,v+w)&=(v,v)+(v,w)+(w,v)+(w,w),\\
+    (v-w,v-w)&=(v,v)-(v,w)-(w,v)+(w,w).
+  \end{aligned}
+\]
+By symmetry, \((w,v)=(v,w)\), so the two cross terms in each row are equal.
+The terms \((v,v)\) and \((w,w)\) have the same sign in both rows, so
+subtracting the second row from the first cancels them and gives
+\[
+  \begin{aligned}
+    \lVert v+w\rVert^2-\lVert v-w\rVert^2
+      &= (v,v)+2(v,w)+(w,w)\\
+      &\quad-\bigl((v,v)-2(v,w)+(w,w)\bigr)\\
+      &=2(v,w)-\bigl(-2(v,w)\bigr)\\
+      &=4(v,w).
+  \end{aligned}
+\]
+Dividing both sides by four gives the \emph{real polarization identity}
+\[
+  (v,w)=\tfrac14\bigl(\lVert v+w\rVert^2-\lVert v-w\rVert^2\bigr).
+\]
+\autoref{fig:linear-algebra-i:barcode-counts} illustrates this recovery
+for two DNA strings.
+\begin{marginfigure}
+  \centering
+  \input{figures/barcode-counts}
+  \caption[Comparing DNA barcodes.]{Counting adjacent letter pairs turns
+    each string into a vector. The arrows have squared lengths \(5\)
+    and \(5\), and the dashed segment has squared length \(2\), giving
+    a dot product of \((5+5-2)/2=4\). Kuksa and Pavlovic used normalized
+    word-count vectors to identify bird species from DNA barcodes
+    \cite{KuksaPavlovic2009Barcodes}.}
+  \label{fig:linear-algebra-i:barcode-counts}
+\end{marginfigure}
+
+Starting with an arbitrary norm gives a candidate pairing by the same
+formula. To conclude that this pairing is a real inner product, one must
+verify positive definiteness, symmetry, and bilinearity as required by
+\autoref{thm:linear-algebra-i:real-inner-product}.
+
+\subsection{Recovering a complex inner product}
+
+% Source: IMG_9517. Its second expansion drops the square on the left;
+% the same quantity is squared in the final subtraction.
+For a complex inner product we use the convention that the first
+argument is linear and the second is conjugate linear. Interchanging
+the arguments conjugates the value. Write \(z=(v,w)\) and
+\(s=(v,v)+(w,w)\). Since \((w,v)=\overline z\), the first two
+expansions give
+\[
+  \lVert v+w\rVert^2=s+\overline z+z,\qquad
+  \lVert v-w\rVert^2=s-\overline z-z.
+\]
+To distinguish \(z\) from \(\overline z\), replace \(w\) by \(iw\).
+Now \((v,iw)=-iz\), \((iw,v)=i\overline z\), and \((iw,iw)=(w,w)\).
+Thus
+\[
+  \lVert v+iw\rVert^2=s-iz+i\overline z,\qquad
+  \lVert v-iw\rVert^2=s+iz-i\overline z.
+\]
+Subtract within each pair of identities. Adding \(i\) times the
+second difference to the first cancels the coefficient of
+\(\overline z\) and leaves \(4z\). The \emph{complex polarization
+identity} is therefore
+\[
+  \begin{aligned}
+    (v,w)={}&\tfrac14\bigl(\lVert v+w\rVert^2-\lVert v-w\rVert^2\bigr)\\
+             &+\tfrac{i}{4}\bigl(\lVert v+iw\rVert^2-\lVert v-iw\rVert^2\bigr).
+  \end{aligned}
+\]

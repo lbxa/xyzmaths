@@ -1,0 +1,477 @@
+---
+title: "Orthogonal projections, adjoints, and isometries"
+group: "Linear Algebra I"
+order: 15
+part: "Part I · Linear Algebra I"
+page: "113"
+outline: [{"id": "sec:linear-algebra-i:distances-and-polarization", "title": "9.1 Distances and polarization", "level": 2}, {"id": "recovering-a-real-inner-product", "title": "Recovering a real inner product", "level": 3}, {"id": "recovering-a-complex-inner-product", "title": "Recovering a complex inner product", "level": 3}, {"id": "sec:linear-algebra-i:orthogonal-complements-and-projections", "title": "9.2 Orthogonal complements and projections", "level": 2}, {"id": "extending-an-orthonormal-basis", "title": "Extending an orthonormal basis", "level": 3}, {"id": "projecting-onto-a-subspace", "title": "Projecting onto a subspace", "level": 3}, {"id": "sec:linear-algebra-i:adjoints", "title": "9.3 The adjoint of a linear map", "level": 2}, {"id": "the-matrix-in-orthonormal-bases", "title": "The matrix in orthonormal bases", "level": 3}, {"id": "operations-on-adjoints", "title": "Operations on adjoints", "level": 3}, {"id": "sec:linear-algebra-i:kernels-and-images-of-adjoints", "title": "9.4 Kernels and images of adjoints", "level": 2}, {"id": "sec:linear-algebra-i:isometries-and-translations", "title": "9.5 Isometries and translations", "level": 2}, {"id": "sec:linear-algebra-i:unitary-maps", "title": "9.6 Unitary maps and transformations", "level": 2}]
+---
+
+# Chapter 9. Orthogonal projections, adjoints, and isometries {id="ch:linear-algebra-i:orthogonal-projections-adjoints-and-isometries"}
+
+An inner product determines lengths. Conversely, the lengths of sums and differences reveal how two vectors pair. This connection lets us recognize the linear part of a map from the distances it preserves.
+
+## 9.1 Distances and polarization {id="sec:linear-algebra-i:distances-and-polarization"}
+
+An inner product induces the norm $\lVert v\rVert=\sqrt{(v,v)}$. Given any norm on a vector space, taking the norm of the difference between two vectors defines the distance function
+
+$$
+d(v,w)=\lVert v-w\rVert.
+$$
+
+This distance function, or *metric*, makes a normed vector space a metric space.
+
+:::div{id="web:sections/linear-algebra-i/09-orthogonal-projections-adjoints-and-isometries/01-distances-and-polarization:399" class="result definition"}
+
+**Definition 9.1.1 (Metric space).** A *metric space* is a set $V$ together with a function $d:V\times V\to[0,\infty)$, called a *metric*, such that for all $x,y,z\in V$,
+
+1.  $d(x,y)=0$ if and only if $x=y$,
+
+2.  $d(x,y)=d(y,x)$ (symmetry), and
+
+3.  $d(x,z)\le d(x,y)+d(y,z)$ (triangle inequality).
+
+:::
+
+For a real coordinate vector $v=(v^1,\ldots,v^n)$, the Euclidean norm is $\lVert v\rVert_2=\sqrt{v\cdot v}$. It belongs to the family of coordinate $p$-norms
+
+$$
+\lVert v\rVert_p=\left(\sum_{j=1}^n |v^j|^p\right)^{1/p}
+  \quad(1\le p<\infty).
+$$
+
+Among positive exponents, $1\le p\le\infty$ is precisely the range that gives a norm in every dimension.
+
+In [Figure 9.1](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#fig:linear-algebra-i:taxicab-distance), the taxicab or Manhattan norm ($p=1$) measures a shortest street route. The Euclidean norm ($p=2$) measures the diagonal between the same intersections.
+
+:::::div{class="margin-figure"}
+
+::::figure{id="fig:linear-algebra-i:taxicab-distance"}
+
+[![The taxi travels three blocks east and two north, for a total of 3+2=5. The dashed diagonal has length \\sqrt\{3^2+2^2\}=\\sqrt\{13\} by the Pythagorean theorem.](/notes/linear-algebra/figures/taxicab-distance.svg){.tikz-diagram}](/notes/linear-algebra/figures/taxicab-distance.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+
+:::figcaption
+
+Figure 9.1. The taxi travels three blocks east and two north, for a total of $3+2=5$. The dashed diagonal has length $\sqrt{3^2+2^2}=\sqrt{13}$ by the Pythagorean theorem.
+
+:::
+
+::::
+
+:::::
+
+For $p=\infty$, the infinity norm or maximum norm is[^11]
+
+$$
+\lVert v\rVert_\infty=\max_{1\le j\le n}|v^j|.
+$$
+
+:::notes{id="footnotes-10"}
+
+[^11]: A computed solution meets a tolerance $\varepsilon$ in every coordinate exactly when its error vector $e$ satisfies $\lVert e\rVert_\infty\le\varepsilon$. For a sampled signal, the same norm gives the largest absolute amplitude recorded.
+
+:::
+
+### Recovering a real inner product {id="recovering-a-real-inner-product"}
+
+Polarization refers to the procedure of recovering an inner product $(\,\cdot\,,\,\cdot\,)$ from the norm $\lVert \,\cdot\, \rVert$ it induces. Suppose the inner product is real. Subtract the squared length of $v-w$ from that of $v+w$. Since $\lVert u\rVert^2=(u,u)$, this gives
+
+$$
+\lVert v+w\rVert^2-\lVert v-w\rVert^2
+    =(v+w,v+w)-(v-w,v-w).
+$$
+
+Bilinearity lets us expand each inner product in both arguments. In the second expansion, $(-w,-w)=(w,w)$ because the two minus signs cancel. Thus
+
+$$
+\begin{aligned}
+    (v+w,v+w)&=(v,v)+(v,w)+(w,v)+(w,w),\\
+    (v-w,v-w)&=(v,v)-(v,w)-(w,v)+(w,w).
+  \end{aligned}
+$$
+
+By symmetry, $(w,v)=(v,w)$, so the two cross terms in each row are equal. The terms $(v,v)$ and $(w,w)$ have the same sign in both rows, so subtracting the second row from the first cancels them and gives
+
+$$
+\begin{aligned}
+    \lVert v+w\rVert^2-\lVert v-w\rVert^2
+      &= (v,v)+2(v,w)+(w,w)\\
+      &\quad-\bigl((v,v)-2(v,w)+(w,w)\bigr)\\
+      &=2(v,w)-\bigl(-2(v,w)\bigr)\\
+      &=4(v,w).
+  \end{aligned}
+$$
+
+Dividing both sides by four gives the *real polarization identity*
+
+$$
+(v,w)=\tfrac14\bigl(\lVert v+w\rVert^2-\lVert v-w\rVert^2\bigr).
+$$
+
+[Figure 9.2](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#fig:linear-algebra-i:barcode-counts) illustrates this recovery for two DNA strings.
+
+:::::div{class="margin-figure"}
+
+::::figure{id="fig:linear-algebra-i:barcode-counts"}
+
+[![Counting adjacent letter pairs turns each string into a vector. The arrows have squared lengths 5 and 5, and the dashed segment has squared length 2, giving a dot product of (5+5-2)/2=4. Kuksa and Pavlovic used normalized word-count vectors to identify bird species from DNA barcodes (Kuksa and Pavlovic 2009).](/notes/linear-algebra/figures/barcode-counts.svg){.tikz-diagram}](/notes/linear-algebra/figures/barcode-counts.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+
+:::figcaption
+
+Figure 9.2. Counting adjacent letter pairs turns each string into a vector. The arrows have squared lengths $5$ and $5$, and the dashed segment has squared length $2$, giving a dot product of $(5+5-2)/2=4$. Kuksa and Pavlovic used normalized word-count vectors to identify bird species from DNA barcodes ([Kuksa and Pavlovic 2009](/notes/linear-algebra/references/#ref-KuksaPavlovic2009Barcodes)).
+
+:::
+
+::::
+
+:::::
+
+Starting with an arbitrary norm gives a candidate pairing by the same formula. To conclude that this pairing is a real inner product, one must verify positive definiteness, symmetry, and bilinearity as required by [Definition 8.1.1](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#thm:linear-algebra-i:real-inner-product).
+
+### Recovering a complex inner product {id="recovering-a-complex-inner-product"}
+
+For a complex inner product we use the convention that the first argument is linear and the second is conjugate linear. Interchanging the arguments conjugates the value. Write $z=(v,w)$ and $s=(v,v)+(w,w)$. Since $(w,v)=\overline z$, the first two expansions give
+
+$$
+\lVert v+w\rVert^2=s+\overline z+z,\qquad
+  \lVert v-w\rVert^2=s-\overline z-z.
+$$
+
+To distinguish $z$ from $\overline z$, replace $w$ by $iw$. Now $(v,iw)=-iz$, $(iw,v)=i\overline z$, and $(iw,iw)=(w,w)$. Thus
+
+$$
+\lVert v+iw\rVert^2=s-iz+i\overline z,\qquad
+  \lVert v-iw\rVert^2=s+iz-i\overline z.
+$$
+
+Subtract within each pair of identities. Adding $i$ times the second difference to the first cancels the coefficient of $\overline z$ and leaves $4z$. The *complex polarization identity* is therefore
+
+$$
+\begin{aligned}
+    (v,w)={}&\tfrac14\bigl(\lVert v+w\rVert^2-\lVert v-w\rVert^2\bigr)\\
+             &+\tfrac{i}{4}\bigl(\lVert v+iw\rVert^2-\lVert v-iw\rVert^2\bigr).
+  \end{aligned}
+$$
+
+## 9.2 Orthogonal complements and projections {id="sec:linear-algebra-i:orthogonal-complements-and-projections"}
+
+Let $V$ be a finite-dimensional real or complex inner-product space. Two vectors $v,w$ are orthogonal when $(v,w)=0$. Collecting the vectors orthogonal to every element of a subspace $E\subseteq V$ gives its *orthogonal complement*
+
+$$
+E^\perp=\{v\in V\mid (v,w)=0\text{ for every }w\in E\}.
+$$
+
+The intersection is $E\cap E^\perp=\{0\}$. [Figure 9.3](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#fig:linear-algebra-i:plane-orthogonal-complement) shows this intersection for a plane and its normal line.
+
+:::::div{class="margin-figure"}
+
+::::figure{id="fig:linear-algebra-i:plane-orthogonal-complement"}
+
+[![A plane E and its orthogonal complement meet at the origin.](/notes/linear-algebra/figures/plane-orthogonal-complement.svg){.tikz-diagram}](/notes/linear-algebra/figures/plane-orthogonal-complement.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+
+:::figcaption
+
+Figure 9.3. A plane $E$ and its orthogonal complement meet at the origin.
+
+:::
+
+::::
+
+:::::
+
+### Extending an orthonormal basis {id="extending-an-orthonormal-basis"}
+
+A *unitary basis* is an orthonormal basis. Its vectors satisfy $(e_j,e_k)=\delta_{jk}$, as in [§ 8.5](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#sec:linear-algebra-i:orthogonality-and-coordinate-products). The Gram–Schmidt process converts any ordered basis of $V$ into an orthonormal basis for the given inner product. In particular, such a basis exists.
+
+Suppose $e_1,\ldots,e_k$ already form an orthonormal basis of $E$. Using Gram–Schmidt, one can extend them to an orthonormal basis $e_1,\ldots,e_n$ of $V$. The remaining vectors $e_{k+1},\ldots,e_n$ form an orthonormal basis of $E^\perp$.
+
+### Projecting onto a subspace {id="projecting-onto-a-subspace"}
+
+In the extended basis the expansion of $v$ is
+
+$$
+v=(v,e_1)e_1+\cdots+(v,e_n)e_n.
+$$
+
+Its *orthogonal projection* onto $E$ keeps the first $k$ terms,
+
+$$
+\Pi_E(v)=\sum_{j=1}^k(v,e_j)e_j
+          =v-\sum_{j=k+1}^n(v,e_j)e_j.
+$$
+
+For $k+1\le j\le n$, we have $(\Pi_E(v),e_j)=0$. The discarded terms form $\Pi_{E^\perp}(v)$, the component of $v$ in $E^\perp$. The two projections appear in [Figure 9.4](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#fig:linear-algebra-i:orthogonal-projection-components).
+
+:::::div{class="margin-figure"}
+
+::::figure{id="fig:linear-algebra-i:orthogonal-projection-components"}
+
+[![The two components of v along E and E^\\perp, shown schematically.](/notes/linear-algebra/figures/orthogonal-projection-components.svg){.tikz-diagram}](/notes/linear-algebra/figures/orthogonal-projection-components.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+
+:::figcaption
+
+Figure 9.4. The two components of $v$ along $E$ and $E^\perp$, shown schematically.
+
+:::
+
+::::
+
+:::::
+
+## 9.3 The adjoint of a linear map {id="sec:linear-algebra-i:adjoints"}
+
+Let $V,W$ be finite-dimensional inner-product spaces over the same field, $\mathbb{R}$ or $\mathbb{C}$. The subscripts on their pairings specify the space in which the inner product is taken.
+
+:::div{id="web:sections/linear-algebra-i/09-orthogonal-projections-adjoints-and-isometries/03-adjoints:260" class="result definition"}
+
+**Definition 9.3.1 (Adjoint).** The *adjoint* of a linear map $L:V\to W$ is the linear map $L^*:W\to V$ characterized by
+
+$$
+(L(v),w)_W=(v,L^*(w))_V
+    \qquad(v\in V,\ w\in W).
+$$
+
+:::
+
+### The matrix in orthonormal bases {id="the-matrix-in-orthonormal-bases"}
+
+Choose orthonormal bases $E=[e_1,\ldots,e_m]$ of $V$ and $F=[f_1,\ldots,f_n]$ of $W$. The matrix $M$ of $L$ has as its $k$th column the coordinates of $L(e_k)$, so orthonormality gives
+
+$$
+L(e_k)=\sum_{j=1}^n M^j_k f_j,\qquad M^j_k=(L(e_k),f_j)_W.
+$$
+
+By linearity, $L(Ea)=\sum_{k=1}^m a^kL(e_k)=FMa$. Thus $M$ determines $L$, and any $n$-by-$m$ matrix defines a map in these bases.
+
+Let $N$ represent $L^*$ in the reverse direction. Pairing $L^*(f_j)$ with $e_k$ reads off its $k$th coordinate. By the defining identity and conjugate symmetry,
+
+$$
+N^k_j=(L^*(f_j),e_k)_V
+       =\overline{(e_k,L^*(f_j))_V}
+       =\overline{(L(e_k),f_j)_W}
+       =\overline{M^j_k}.
+$$
+
+These entries determine the adjoint. Its matrix is the *conjugate transpose* $M^*=\overline M^{\,T}$.[^12] In basis-row notation,
+
+$$
+L(E)=FM,\qquad L^*(F)=EM^*.
+$$
+
+For a real matrix, $M^*=M^T$.
+
+:::notes{id="footnotes-11"}
+
+[^12]: In quantum mechanics, $M^\dagger$, read “$M$ dagger,” denotes the Hermitian conjugate $M^*$. In an orthonormal basis, taking the conjugate transpose of the ket $\lvert\psi\rangle=(a,b)^T$ gives the bra $\langle\psi\rvert=(\overline a,\overline b)$.
+
+:::
+
+### Operations on adjoints {id="operations-on-adjoints"}
+
+For maps $L_1,L_2:V\to W$ and a scalar $s$, taking adjoints gives
+
+$$
+(L_1+L_2)^*=L_1^*+L_2^*,\qquad (sL_1)^*=\overline s\,L_1^*.
+$$
+
+If $L_1:V\to W$ and $L_2:W\to X$, the order reverses,
+
+$$
+(L_2\circ L_1)^*=L_1^*\circ L_2^*.
+$$
+
+:::div{id="thm:linear-algebra-i:double-adjoint" class="result proposition"}
+
+**Proposition 9.3.2 (The double adjoint).** For $L:V\to W$, one has $(L^*)^*=L$.
+
+:::
+
+:::div{class="proof"}
+
+*Proof.* The second adjoint maps $V$ to $W$. For $v\in V$ and $w\in W$, applying the defining identity to $L^*$ gives
+
+$$
+\begin{aligned}
+      (w,(L^*)^*(v))_W &=(L^*(w),v)_V=\overline{(v,L^*(w))_V}\\
+                        &=\overline{(L(v),w)_W}=(w,L(v))_W.
+    \end{aligned}
+$$
+
+Since the pairings agree for every $w$, nondegeneracy gives $(L^*)^*(v)=L(v)$ for every $v$. ◻
+
+:::
+
+::statement{key="hw08:skew-adjoint-quadratic-form"}
+
+::statement{key="hw08:self-adjoint-idempotent"}
+
+::statement{key="hw08:hermitian-trace-product"}
+
+::statement{key="hw08:self-adjoint-complex-matrices"}
+
+::statement{key="hw08:real-spaces-of-complex-matrices"}
+
+## 9.4 Kernels and images of adjoints {id="sec:linear-algebra-i:kernels-and-images-of-adjoints"}
+
+The adjoint relates two subspaces of $V$, namely $\ker L$ and $\operatorname{im}L^*$. If $v\in\ker L$, then for every $w\in W$,
+
+$$
+0=(L(v),w)_W=(v,L^*(w))_V.
+$$
+
+Thus $v$ is orthogonal to every vector in $\operatorname{im}L^*$. Similarly, if $w\in\ker L^*$, then for every $v\in V$,
+
+$$
+0=(v,L^*(w))_V=(L(v),w)_W.
+$$
+
+Here it is $w$ that is orthogonal to the image of $L$. The kernel and image identities in the two spaces are
+
+$$
+\ker L=(\operatorname{im}L^*)^\perp,\qquad
+  \ker L^*=(\operatorname{im}L)^\perp.
+$$
+
+For any subspace $E$ of a finite-dimensional inner-product space, $(E^\perp)^\perp=E$. Taking orthogonal complements therefore gives
+
+$$
+(\ker L)^\perp=\operatorname{im}L^*,\qquad
+  (\ker L^*)^\perp=\operatorname{im}L.
+$$
+
+The arrows in [Figure 9.5](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#fig:linear-algebra-i:adjoint-subspaces) identify the ambient space for each pair of complements.
+
+::::figure{id="fig:linear-algebra-i:adjoint-subspaces"}
+
+[![The kernel of each map is orthogonal to the image of the other. Each crossing schematically represents two complementary subspaces.](/notes/linear-algebra/figures/adjoint-subspaces.svg){.tikz-diagram}](/notes/linear-algebra/figures/adjoint-subspaces.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+
+:::figcaption
+
+Figure 9.5. The kernel of each map is orthogonal to the image of the other. Each crossing schematically represents two complementary subspaces.
+
+:::
+
+::::
+
+For $E\subseteq V$, the dimensions satisfy $\dim E+\dim E^\perp=\dim V$. In particular,
+
+$$
+\dim\ker L+\dim(\ker L)^\perp=\dim V.
+$$
+
+The ranks of $L$ and $L^*$ agree. Indeed, $\dim\operatorname{im}L=\dim(\ker L^*)^\perp$. In $W$ the latter dimension is $\dim W-\dim\ker L^*$, which equals $\dim\operatorname{im}L^*$ by [Theorem 4.3.10](/notes/linear-algebra/linear-algebra-i/kernel-image-and-rank/#thm:linear-algebra-i:rank-nullity). Thus $\operatorname{rank}L=\operatorname{rank}L^*$.
+
+::statement{key="hw08:kernel-complement-restriction"}
+
+::statement{key="hw08:kernel-of-adjoint-composition"}
+
+## 9.5 Isometries and translations {id="sec:linear-algebra-i:isometries-and-translations"}
+
+Let $V,W$ be metric spaces with distance functions $d_V,d_W$. Distances take values in $[0,\infty)$. In particular, a metric satisfies $d(x,y)=0$ exactly when $x=y$, and the triangle inequality
+
+$$
+d(x,z)\le d(x,y)+d(y,z).
+$$
+
+:::div{id="web:sections/linear-algebra-i/09-orthogonal-projections-adjoints-and-isometries/05-isometries:333" class="result definition"}
+
+**Definition 9.5.1 (Isometry).** A map $F:V\to W$ is an *isometry* if it preserves the distance between every pair of points, meaning that
+
+$$
+d_W(F(x),F(y))=d_V(x,y)\qquad(x,y\in V).
+$$
+
+:::
+
+In inner-product spaces the two distances are
+
+$$
+\begin{aligned}
+    d_V(x,y)&=\lVert x-y\rVert_V=\sqrt{(x-y,x-y)_V},\\
+    d_W(u,w)&=\lVert u-w\rVert_W=\sqrt{(u-w,u-w)_W}.
+  \end{aligned}
+$$
+
+Translating both points by the same vector preserves their distance, because the translation cancels in the difference. A translation can therefore move the origin while preserving distances.
+
+:::div{id="thm:linear-algebra-i:real-affine-isometry" class="result theorem"}
+
+**Theorem 9.5.2 (Isometries of real inner-product spaces).** Let $V,W$ be finite-dimensional real inner-product spaces. Every isometry $F:V\to W$ has the form
+
+$$
+F(v)=R(v)+w_0,
+$$
+
+where $w_0=F(0)$ and $R:V\to W$ is linear and preserves inner products.
+
+:::
+
+::::div{class="proof"}
+
+*Proof.* Set $w_0=F(0)$ and $R(v)=F(v)-w_0$. Then $R(0)=0$, and
+
+$$
+\begin{aligned}
+      d_W(R(x),R(y))
+        &=\lVert (F(x)-w_0)-(F(y)-w_0)\rVert_W\\
+        &=\lVert F(x)-F(y)\rVert_W=d_V(x,y).
+    \end{aligned}
+$$
+
+Thus $R$ is also an isometry.
+
+:::div{class="pending-review"}
+
+Taking $y=0$ gives $\lVert R(x)\rVert_W=\lVert x\rVert_V$. Over $\mathbb{R}$, expanding the squared distance gives
+
+$$
+2(x,y)_V=\lVert x\rVert_V^2+\lVert y\rVert_V^2-d_V(x,y)^2.
+$$
+
+All three terms are preserved by $R$. Applying the same identity in $W$ therefore gives $(R(x),R(y))_W=(x,y)_V$.
+
+Now choose an orthonormal basis $e_1,\ldots,e_m$ of $V$ and put $f_j=R(e_j)$. The $f_j$ are orthonormal since $(f_j,f_k)_W=(e_j,e_k)_V=\delta_{jk}$. For $v=\sum_j a^je_j$, the coefficient $(R(v),f_j)_W=(v,e_j)_V=a^j$ gives the projection $u=\sum_j a^jf_j$ of $R(v)$ onto the span of the $f_j$. The orthogonal remainder has squared norm
+
+$$
+\lVert R(v)-u\rVert_W^2
+      =\lVert R(v)\rVert_W^2-\lVert u\rVert_W^2
+      =\lVert v\rVert_V^2-\sum_j(a^j)^2=0.
+$$
+
+Consequently $R(v)=\sum_j a^jf_j$ for every $v$. This coordinate formula makes $R$ linear and proves the asserted decomposition.
+
+:::
+
+ ◻
+
+::::
+
+## 9.6 Unitary maps and transformations {id="sec:linear-algebra-i:unitary-maps"}
+
+In this chapter a linear map $R:V\to W$ that preserves inner products is called a *unitary map*. Over $\mathbb{R}$ it is also called an *orthogonal map*. The spaces may have different dimensions.
+
+:::div{id="thm:linear-algebra-i:unitary-adjoint-criterion" class="result proposition"}
+
+**Proposition 9.6.1 (Adjoint criterion for preserving inner products).** A linear map $R:V\to W$ between finite-dimensional inner-product spaces is unitary exactly when $R^*\circ R=I_V$.
+
+:::
+
+:::div{class="proof"}
+
+*Proof.* For all $w,v\in V$, the defining identity of the adjoint gives
+
+$$
+(R(w),R(v))_W=(w,R^*(R(v)))_V.
+$$
+
+The left side equals $(w,v)_V$ for every $w,v$ exactly when $R^*(R(v))=v$ for every $v$, by nondegeneracy. ◻
+
+:::
+
+If $R$ is unitary and $v\in\ker R$, then $v=R^*(R(v))=R^*(0)=0$. Hence $R$ is injective and $\dim V\le\dim W$. The images of an orthonormal basis of $V$ form an orthonormal family in $W$, by preservation of the pairings of basis vectors. If $L_1:V\to W$ and $L_2:W\to X$ are unitary, then $L_2\circ L_1:V\to X$ is unitary as well.
+
+When $W=V$, a unitary map $L:V\to V$ is called a *unitary transformation*. Its adjoint $L^*$ is also unitary. Both maps are bijective, and each is the inverse of the other, so
+
+$$
+L^*\circ L=L\circ L^*=I_V.
+$$
