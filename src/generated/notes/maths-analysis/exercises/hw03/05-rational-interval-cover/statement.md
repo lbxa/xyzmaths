@@ -24,12 +24,12 @@ That is, $Q\subset U_\varepsilon$.
 
 :::list
 
-1.  **(a)** Show that the sum of the lengths of the intervals $\{I_n(\varepsilon)\}$ satisfies the bound
+1.  **(i)** Show that the sum of the lengths of the intervals $\{I_n(\varepsilon)\}$ satisfies the bound
 
     $$
     \sum_{n=0}^{\infty}|I_n(\varepsilon)|\leq4\varepsilon.
     $$
 
-2.  **(b)** Since $\varepsilon>0$ can be arbitrarily small, the set $Q$ can be covered by intervals of arbitrarily small total length indicating that $Q$ is a rather “sparse” subset of $[0,1]$. In view of this fact, give your explanation regarding the “incompleteness” of $Q$ in $[0,1]$.
+2.  **(ii)** Since $\varepsilon>0$ can be arbitrarily small, the set $Q$ can be covered by intervals of arbitrarily small total length indicating that $Q$ is a rather “sparse” subset of $[0,1]$. In view of this fact, give your explanation regarding the “incompleteness” of $Q$ in $[0,1]$.
 
 :::

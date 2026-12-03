@@ -18,8 +18,8 @@ $$
 
 :::list
 
-1.  **(a)** Show that $f_n(x)\to0$ pointwise as $n\to\infty$.
+1.  **(i)** Show that $f_n(x)\to0$ pointwise as $n\to\infty$.
 
-2.  **(b)** Show that the convergence is not uniform.
+2.  **(ii)** Show that the convergence is not uniform.
 
 :::

@@ -4,7 +4,7 @@
 
 :::list
 
-1.  **(a)** *Monotonicity and a lower bound.* Using $1+2+\cdots+n=n(n+1)/2$, we obtain
+1.  **(i)** *Monotonicity and a lower bound.* Using $1+2+\cdots+n=n(n+1)/2$, we obtain
 
     $$
     x_n=\frac1{n^2}\sum_{k=1}^n k
@@ -22,7 +22,7 @@
 
     Thus $(x_n)$ is strictly decreasing. Since $1/(2n)>0$, we also have $x_n>1/2$ for every $n\geq1$, so the sequence is bounded below by $1/2$.
 
-2.  **(b)** *The Cauchy property.* Let $\varepsilon>0$. By the Archimedean property, choose $N\in\mathbb{N}$ such that $N>1/\varepsilon$. For all $m,n\geq N$, the triangle inequality gives
+2.  **(ii)** *The Cauchy property.* Let $\varepsilon>0$. By the Archimedean property, choose $N\in\mathbb{N}$ such that $N>1/\varepsilon$. For all $m,n\geq N$, the triangle inequality gives
 
     $$
     \begin{aligned}
@@ -35,7 +35,7 @@
 
     Therefore $(x_n)$ is Cauchy.
 
-3.  **(c)** *The limit.* Since $1/(2n)\to0$ as $n\to\infty$,
+3.  **(iii)** *The limit.* Since $1/(2n)\to0$ as $n\to\infty$,
 
     $$
     \lim_{n\to\infty}x_n
@@ -43,7 +43,7 @@
             =\frac12.
     $$
 
-4.  **(d)** *Infimum and supremum.* Part (a) shows that $1/2$ is a lower bound for $S$. If $c>1/2$, choose $n>1/(2(c-1/2))$. Then
+4.  **(iv)** *Infimum and supremum.* Part (i) shows that $1/2$ is a lower bound for $S$. If $c>1/2$, choose $n>1/(2(c-1/2))$. Then
 
     $$
     x_n=\frac12+\frac1{2n}<c,

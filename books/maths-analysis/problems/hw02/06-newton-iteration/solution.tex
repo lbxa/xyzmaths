@@ -1,12 +1,11 @@
 % !TEX root = ../../hw02.tex
 % Homework 02, Exercise 6. Shared solution.
 \begingroup
-\renewcommand{\labelenumi}{(\alph{enumi})}
 \allowdisplaybreaks[1]
 
 \begin{proof}[Solution]
 \leavevmode
-\begin{enumerate}
+\begin{enumerate}[(i)][3]
   \item \textit{Newton's method.}
     For $x>0$, let
     \[
@@ -85,7 +84,7 @@
     If $x_0=2$, then $g(2)=2$, so induction gives $x_n=2$
     for all $n\geq0$.
 
-    Now suppose $x_0\ne2$. The equality condition in part (c)
+    Now suppose $x_0\ne2$. The equality condition in part (iii)
     gives $0<x_1<2$. Repeatedly applying the same condition yields
     $0<x_n<2$ for every $n\geq1$. For these indices,
     \[
@@ -112,10 +111,10 @@
 
   \item \textit{Global convergence.}
     If $x_0=2$, the sequence is constant and converges to $2$.
-    If $x_0>0$ and $x_0\ne2$, parts (c) and (d) show that
+    If $x_0>0$ and $x_0\ne2$, parts (iii) and (iv) show that
     $(x_n)_{n\geq1}$ is increasing and bounded above by $2$.
     The monotone convergence theorem therefore gives a limit.
-    By part (b), with $a=3/2$, this limit is
+    By part (ii), with $a=3/2$, this limit is
     \[
       \frac{\tfrac32+\sqrt{(\tfrac32)^2+4}}2
         =\frac{\tfrac32+\tfrac52}2=2.

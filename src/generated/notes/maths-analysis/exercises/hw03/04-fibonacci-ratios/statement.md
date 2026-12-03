@@ -18,11 +18,11 @@ $$
 
 :::list
 
-1.  **(a)** Show that $\{F_n\}$ is an increasing sequence. *Here increasing means nondecreasing.*
+1.  **(i)** Show that $\{F_n\}$ is an increasing sequence. *Here increasing means nondecreasing.*
 
-2.  **(b)** Show that $\{F_n\}$ is unbounded.
+2.  **(ii)** Show that $\{F_n\}$ is unbounded.
 
-3.  **(c)** Show that the Fibonacci ratios
+3.  **(iii)** Show that the Fibonacci ratios
 
     $$
     r_n=\frac{F_n}{F_{n-1}},\qquad n=2,3,\ldots,
@@ -30,6 +30,6 @@ $$
 
     is a bounded sequence.
 
-4.  **(d)** Assume the limit of $\{r_n\}$ exists. Find the limit (which happens to be the golden ratio).
+4.  **(iv)** Assume the limit of $\{r_n\}$ exists. Find the limit (which happens to be the golden ratio).
 
 :::

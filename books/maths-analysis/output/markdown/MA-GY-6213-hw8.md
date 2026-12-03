@@ -5,15 +5,15 @@
 
 ## 1.
 
-**(a)** Obtain the Taylor series for the functions $\sin x$ and $\cos x$ around $x=0$ and explain their convergence in the entire real interval $(-\infty,\infty)$.
+**(i)** Obtain the Taylor series for the functions $\sin x$ and $\cos x$ around $x=0$ and explain their convergence in the entire real interval $(-\infty,\infty)$.
 
-**(b)** Use the formal definition
+**(ii)** Use the formal definition
 
 $$
 e^{ix}=\sum_{n=0}^{\infty}\frac{(ix)^n}{n!}
 $$
 
-and (a) to derive (or "discover") Euler's formula
+and (i) to derive (or "discover") Euler's formula
 
 $$
 e^{ix}=\cos x+i\sin x.
@@ -23,15 +23,15 @@ $$
 
 Consider the function $f(x)=\ln(1+x)$ defined in $-1<x<\infty$.
 
-**(a)** Obtain its Taylor polynomial $P_n(x)$ of order $n\ge1$ about $x=0$ such that its Lagrange remainder involves $f^{(n+1)}$.
+**(i)** Obtain its Taylor polynomial $P_n(x)$ of order $n\ge1$ about $x=0$ such that its Lagrange remainder involves $f^{(n+1)}$.
 
-**(b)** Find the interval which ensures the convergence
+**(ii)** Find the interval which ensures the convergence
 
 $$
 f(x)=\lim_{n\to\infty}P_n(x).
 $$
 
-**(c)** Use your results to obtain the Taylor series for the function $g(x)=\ln x$ about $x=1$.
+**(iii)** Use your results to obtain the Taylor series for the function $g(x)=\ln x$ about $x=1$.
 
 **Hint:** $g(x)=f(x-1)$.
 

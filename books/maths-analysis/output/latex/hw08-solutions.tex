@@ -29,10 +29,10 @@
 
 \begin{exercise}[Trigonometric Taylor series and Euler's formula]
   \label{ex:standalone-hw08:trigonometric-series}
-  \textup{(a)} Obtain the Taylor series for $\sin x$ and $\cos x$ about
+  \textup{(i)} Obtain the Taylor series for $\sin x$ and $\cos x$ about
   $x=0$, and prove that they represent these functions for every $x\in\R$.
 
-  \textup{(b)} Using the definition
+  \textup{(ii)} Using the definition
   \[
     e^{ix}=\sum_{n=0}^{\infty}\frac{(ix)^n}{n!},
   \]
@@ -40,7 +40,7 @@
 \end{exercise}
 
 \begin{proof}[Solution]
-  \textbf{(a)} The derivatives of sine and cosine repeat after four
+  \textbf{(i)} The derivatives of sine and cosine repeat after four
   differentiations. In particular, for every integer $k\ge0$,
   \[
     \begin{aligned}
@@ -80,9 +80,9 @@
   \autoref{eq:standalone-hw08:sine-series} and
   \autoref{eq:standalone-hw08:cosine-series} for every real $x$.
 
-  \textbf{(b)} The defining complex series is absolutely convergent
+  \textbf{(ii)} The defining complex series is absolutely convergent
   because $|(ix)^n/n!|=|x|^n/n!$, whose sum was shown to converge in
-  part (a). We may therefore separate the even and odd terms.
+  part (i). We may therefore separate the even and odd terms.
   Since $i^{2k}=(-1)^k$ and
   $i^{2k+1}=i(-1)^k$, we obtain
   \[
@@ -100,18 +100,18 @@
   \label{ex:standalone-hw08:logarithmic-series}
   Let $f(x)=\ln(1+x)$ for $-1<x<\infty$.
 
-  \textup{(a)} Find its Taylor polynomial $P_n$ of order $n\ge1$ about
+  \textup{(i)} Find its Taylor polynomial $P_n$ of order $n\ge1$ about
   $0$, together with its Lagrange remainder involving $f^{(n+1)}$.
 
-  \textup{(b)} Determine the interval on which
+  \textup{(ii)} Determine the interval on which
   $f(x)=\lim_{n\to\infty}P_n(x)$.
 
-  \textup{(c)} Obtain the Taylor series for $g(x)=\ln x$ about $x=1$,
+  \textup{(iii)} Obtain the Taylor series for $g(x)=\ln x$ about $x=1$,
   using $g(x)=f(x-1)$.
 \end{exercise}
 
 \begin{proof}[Solution]
-  \textbf{(a)} Differentiating successively gives
+  \textbf{(i)} Differentiating successively gives
   \[
     f'(x)=\frac{1}{1+x},\qquad
     f''(x)=-\frac{1}{(1+x)^2},\qquad
@@ -151,7 +151,7 @@
   \end{equation}
   At $x=0$, the remainder is zero.
 
-  \textbf{(b)} First suppose $0<x\le1$. Since $\xi_{n,x}>0$,
+  \textbf{(ii)} First suppose $0<x\le1$. Since $\xi_{n,x}>0$,
   \autoref{eq:standalone-hw08:log-lagrange-remainder} gives
   \[
     |R_n(x)|\le\frac{x^{n+1}}{n+1}\le\frac{1}{n+1}\longrightarrow0.
@@ -192,7 +192,7 @@
     \qquad -1<x\le1.
   \]
 
-  \textbf{(c)} Substitute $x-1$ for the argument in the preceding
+  \textbf{(iii)} Substitute $x-1$ for the argument in the preceding
   identity. Since $-1<x-1\le1$ is equivalent to $0<x\le2$, we obtain
   \[
     \begin{aligned}

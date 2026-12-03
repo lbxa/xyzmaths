@@ -19,9 +19,9 @@ where $a>0$ and $b>0$ are two constants.
 
 :::list
 
-1.  **(a)** Show that $\inf f$ exists.
+1.  **(i)** Show that $\inf f$ exists.
 
-2.  **(b)** Show that $f$ attains $\inf f$ somewhere at $x_0\in\mathbb{R}$. That is, there is some $x_0$ such that
+2.  **(ii)** Show that $f$ attains $\inf f$ somewhere at $x_0\in\mathbb{R}$. That is, there is some $x_0$ such that
 
     $$
     f(x_0)=\inf f.

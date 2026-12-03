@@ -1,6 +1,6 @@
 ::::::div{class="proof"}
 
-*Solution.* *(a)* First consider $x=0$. For every $n\in\mathbb{N}$,
+*Solution.* *(i)* First consider $x=0$. For every $n\in\mathbb{N}$,
 
 $$
 f_n(0)=0,
@@ -15,7 +15,7 @@ $$
 
 With $x>0$ fixed, $1/(nx)\to0$. The squeeze theorem therefore gives $f_n(x)\to0$. Together with the case $x=0$, this proves pointwise convergence to the zero function on $[0,1]$.
 
-*(b)* Pointwise convergence keeps $x$ fixed while $n$ grows. To test uniform convergence, we may instead look for a different troublesome input at each $n$. Set $x_n=1/n\in[0,1]$. Then
+*(ii)* Pointwise convergence keeps $x$ fixed while $n$ grows. To test uniform convergence, we may instead look for a different troublesome input at each $n$. Set $x_n=1/n\in[0,1]$. Then
 
 $$
 f_n(x_n)=\frac{n(1/n)}{1+n^2(1/n)^2}=\frac12.

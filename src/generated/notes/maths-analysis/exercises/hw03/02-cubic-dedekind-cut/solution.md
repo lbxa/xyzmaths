@@ -12,7 +12,7 @@ $$
 A=(c,\infty).
 $$
 
-For part (a), take
+For part (i), take
 
 $$
 B=\mathbb{R}\setminus A=(-\infty,c].
@@ -42,7 +42,7 @@ Figure C.14. Schematic partition with the boundary included in $B$ and excluded 
 
 :::::
 
-For part (b), the displayed inequality shows that $c$ is a boundary for this partition. To see that it is unique, suppose $d$ is another boundary. Since $c\in B$, we must have $c\leq d$. If $d>c$, then
+For part (ii), the displayed inequality shows that $c$ is a boundary for this partition. To see that it is unique, suppose $d$ is another boundary. Since $c\in B$, we must have $c\leq d$. If $d>c$, then
 
 $$
 a=\frac{c+d}{2}\in A,\qquad a<d,
@@ -68,7 +68,7 @@ Figure C.15. Schematic regions allowed by two proposed boundaries $c<d$. They fo
 
 :::::
 
-For part (c), $c$ is a lower bound of $A$. Any $d>c$ fails to be a lower bound, because $(c+d)/2$ belongs to $A$ and is smaller than $d$. Hence $c$ is the greatest lower bound of $A$. Also, $c$ is an upper bound of $B$ and belongs to $B$, so it is its greatest element and therefore its least upper bound. Consequently,
+For part (iii), $c$ is a lower bound of $A$. Any $d>c$ fails to be a lower bound, because $(c+d)/2$ belongs to $A$ and is smaller than $d$. Hence $c$ is the greatest lower bound of $A$. Also, $c$ is an upper bound of $B$ and belongs to $B$, so it is its greatest element and therefore its least upper bound. Consequently,
 
 $$
 \inf A=\sup B=(5-\sqrt{2})^{1/3}.

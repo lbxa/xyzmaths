@@ -1,6 +1,6 @@
 :::div{class="proof"}
 
-*Solution.* *(a)* Let $\varepsilon>0$ and choose $\delta=\varepsilon/L$. Since $L>0$, we have $\delta>0$. For any $x,y\in\mathbb{R}$,
+*Solution.* *(i)* Let $\varepsilon>0$ and choose $\delta=\varepsilon/L$. Since $L>0$, we have $\delta>0$. For any $x,y\in\mathbb{R}$,
 
 $$
 |x-y|<\delta
@@ -10,7 +10,7 @@ $$
 
 The same $\delta$ works for every pair $x,y$, so $f$ is uniformly continuous on $\mathbb{R}$.
 
-*(b)* For $f(x)=1/(1+x^2)$, we first subtract the fractions and factor the numerator,
+*(ii)* For $f(x)=1/(1+x^2)$, we first subtract the fractions and factor the numerator,
 
 $$
 \begin{aligned}
@@ -48,6 +48,6 @@ $$
 |f(x)-f(y)|\le |x-y|,\qquad x,y\in\mathbb{R}.
 $$
 
-Thus $f$ is Lipschitz with $L=1$. The estimate proves the required property without finding the smallest possible constant. By part (a), $f$ is also uniformly continuous on $\mathbb{R}$. ◻
+Thus $f$ is Lipschitz with $L=1$. The estimate proves the required property without finding the smallest possible constant. By part (i), $f$ is also uniformly continuous on $\mathbb{R}$. ◻
 
 :::
