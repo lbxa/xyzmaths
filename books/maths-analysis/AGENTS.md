@@ -32,8 +32,9 @@ Use the map's Included, Not yet included, or Deferred status and record pending
 solutions. Explain deliberate forward uses in the text. Let the handout and
 appendix paginate naturally. Use `\handoutonly{...}` for a handout-specific
 layout hint in a shared solution. Keep the template unchanged unless requested.
-For an example, see [Homework 02](problems/hw02.tex). For alphabetic subparts,
-set `\labelenumi` before `\begin{enumerate}` and check wrapped-line alignment.
+Use parenthesized lowercase Roman numerals for exercise subparts. For example,
+`\begin{enumerate}[(i)][3]` reserves the width of (iii) for a four-part list.
+Match these labels in solutions and references. [Homework 02](problems/hw02.tex)
 
 ## Editorial Principles
 
