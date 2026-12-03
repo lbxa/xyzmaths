@@ -18,16 +18,16 @@ $$
 
 :::list
 
-1.  **(a)** Compute $AB-BA$.
+1.  **(i)** Compute $AB-BA$.
 
-2.  **(b)** Show that $X\in\mathcal M_{2\times2}$ satisfies $AX=XA$ if and only if $X=pI+qA$ for some $p,q\in\mathbb F$.
+2.  **(ii)** Show that $X\in\mathcal M_{2\times2}$ satisfies $AX=XA$ if and only if $X=pI+qA$ for some $p,q\in\mathbb F$.
 
-3.  **(c)** Show that $X=0$ is the only $X\in\mathcal M_{2\times2}$ with $AX=XB$.
+3.  **(iii)** Show that $X=0$ is the only $X\in\mathcal M_{2\times2}$ with $AX=XB$.
 
-4.  **(d)** Show that $A^2=A+14I$.
+4.  **(iv)** Show that $A^2=A+14I$.
 
-5.  **(e)** Use this to write $A^3$ in the form $pA+qI$.
+5.  **(v)** Use this to write $A^3$ in the form $pA+qI$.
 
-6.  **(f)** Use this to find $N\in\mathcal M_{2\times2}$ such that $AN=NA=I$.
+6.  **(vi)** Use this to find $N\in\mathcal M_{2\times2}$ such that $AN=NA=I$.
 
 :::

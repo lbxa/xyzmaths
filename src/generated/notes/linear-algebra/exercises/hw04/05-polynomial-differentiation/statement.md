@@ -17,18 +17,18 @@ $$
 
 :::list
 
-1.  **(a)** Find $\ker D$, $\operatorname{im}D$, the nullity of $D$, and the rank of $D$.
+1.  **(i)** Find $\ker D$, $\operatorname{im}D$, the nullity of $D$, and the rank of $D$.
 
-2.  **(b)** Determine whether $D$ is injective and whether it is surjective.
+2.  **(ii)** Determine whether $D$ is injective and whether it is surjective.
 
-3.  **(c)** Find the matrix of $D$ with respect to
+3.  **(iii)** Find the matrix of $D$ with respect to
 
     $$
     E=\begin{bmatrix}1&x&x^2&x^3\end{bmatrix},
             \qquad F=\begin{bmatrix}1&x&x^2\end{bmatrix}.
     $$
 
-4.  **(d)** Find a new ordered basis $E'$ of $\mathcal P_3(\mathbb{R})$, beginning with a basis of $\ker D$, for which the matrix relative to $E'$ and $F$ is
+4.  **(iv)** Find a new ordered basis $E'$ of $\mathcal P_3(\mathbb{R})$, beginning with a basis of $\ker D$, for which the matrix relative to $E'$ and $F$ is
 
     $$
     \begin{bmatrix}

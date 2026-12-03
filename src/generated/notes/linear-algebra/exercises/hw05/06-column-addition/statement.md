@@ -13,8 +13,8 @@ Let the columns of $M$ be $c_1,\ldots,c_n$. Prove that, given $j\ne k$ and $a\in
 
 $$
 \begin{aligned}
-      c'_j&=c_j+ac_k\\
-      c'_i&=c_i\quad\text{if \(i\ne j\)}
+      c'_j&=c_j+ac_k,\\
+      c'_i&=c_i\quad\text{if \(i\ne j\)},
     \end{aligned}
 $$
 

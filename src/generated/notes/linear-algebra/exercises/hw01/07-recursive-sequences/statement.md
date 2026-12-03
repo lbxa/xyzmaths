@@ -17,7 +17,7 @@ $$
 
 :::list
 
-1.  **(a)** Prove that $V$ is a vector space where vector addition is
+1.  **(i)** Prove that $V$ is a vector space where vector addition is
 
     $$
     (x_0,x_1,\ldots)+(y_0,y_1,\ldots)
@@ -32,8 +32,8 @@ $$
 
     Construct a basis and determine its dimension.
 
-2.  **(b)** Prove that the only sequence in $V$ with finitely many nonzero terms is the zero sequence.
+2.  **(ii)** Prove that the only sequence in $V$ with finitely many nonzero terms is the zero sequence.
 
 :::
 
-*Hint.* For (a), consider the two sequences with initial values $(x_0,x_1)=(1,0)$ and $(x_0,x_1)=(0,1)$.
+*Hint.* For (i), consider the two sequences with initial values $(x_0,x_1)=(1,0)$ and $(x_0,x_1)=(0,1)$.

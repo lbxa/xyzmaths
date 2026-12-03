@@ -1,6 +1,6 @@
 :::div{class="proof"}
 
-*Solution.* **(a)** Write
+*Solution.* **(i)** Write
 
 $$
 p(x)=ax^3+bx^2+cx+d.
@@ -29,9 +29,9 @@ $$
       \operatorname{rank}D=3.
 $$
 
-**(b)** The map $D$ is not injective because its nullity is $1$. It is surjective because its image is all of $\mathcal P_2(\mathbb{R})$.
+**(ii)** The map $D$ is not injective because its nullity is $1$. It is surjective because its image is all of $\mathcal P_2(\mathbb{R})$.
 
-**(c)** Apply $D$ to the given basis entries. We obtain
+**(iii)** Apply $D$ to the given basis entries. We obtain
 
 $$
 D(E)=[\,D(1)\ \ D(x)\ \ D(x^2)\ \ D(x^3)\,]
@@ -51,7 +51,7 @@ $$
 
 Thus $D(E)=FM$.
 
-**(d)** We want the nonzero basis images to be $1,x,x^2$, respectively. Taking their antiderivatives gives
+**(iv)** We want the nonzero basis images to be $1,x,x^2$, respectively. Taking their antiderivatives gives
 
 $$
 E'=\left[\,1\ \ x\ \ \frac{x^2}{2}\ \ \frac{x^3}{3}\,\right].

@@ -1,6 +1,6 @@
 :::div{class="proof"}
 
-*Solution.* **(a)** :span[Suppose]{style="color: red"} a matrix $P_\sigma$ is a permutation matrix where $c_k=e_{\sigma(k)}$. Since $\sigma:\{1,\ldots,n\}\to\{1,\ldots,n\}$ is bijective, $\sigma(1),\ldots,\sigma(n)$ will be distinct and :span[exhaust]{style="color: red"} $\{1,\ldots,n\}$. :span[Each column is a standard basis vector, so it contains a single $1$ in row $\sigma(k)$ and zeros elsewhere. Thus every column contains exactly one $1$. Since each row index occurs exactly once among $\sigma(1),\ldots,\sigma(n)$, every row also contains exactly one $1$.]{style="color: red"}
+*Solution.* **(i)** :span[Suppose]{style="color: red"} a matrix $P_\sigma$ is a permutation matrix where $c_k=e_{\sigma(k)}$. Since $\sigma:\{1,\ldots,n\}\to\{1,\ldots,n\}$ is bijective, $\sigma(1),\ldots,\sigma(n)$ will be distinct and :span[exhaust]{style="color: red"} $\{1,\ldots,n\}$. :span[Each column is a standard basis vector, so it contains a single $1$ in row $\sigma(k)$ and zeros elsewhere. Thus every column contains exactly one $1$. Since each row index occurs exactly once among $\sigma(1),\ldots,\sigma(n)$, every row also contains exactly one $1$.]{style="color: red"}
 
 Conversely, consider :span[an $n\times n$ matrix]{style="color: red"} $P$ where every entry is $1$ or $0$ and there is exactly one $1$ in each row and column. For each column $k$, there exists :span[a unique index]{style="color: red"} $\sigma(k)$ :span[giving the row containing its $1$. Hence]{style="color: red"}
 
@@ -17,7 +17,7 @@ $$
 
 Therefore $P$ is a permutation matrix if and only if every entry is $0$ or $1$ with exactly one $1$ in each row and column.
 
-**(b)** We know that when we multiply a matrix $M$ by a basis vector it produces :span[the corresponding column]{style="color: red"}, $Me_i=c_i$. :span[Matrix multiplication acts separately on each column of the matrix on the right.]{style="color: red"} So when multiplying $M$ by the matrix of basis vector columns,
+**(ii)** We know that when we multiply a matrix $M$ by a basis vector it produces :span[the corresponding column]{style="color: red"}, $Me_i=c_i$. :span[Matrix multiplication acts separately on each column of the matrix on the right.]{style="color: red"} Multiplying $M$ by the matrix of basis vector columns therefore gives
 
 $$
 M\begin{bmatrix}e_1\mid\ldots\mid e_n\end{bmatrix}
@@ -43,7 +43,7 @@ MP_\sigma=\begin{bmatrix}c_{\sigma(1)}\mid\ldots\mid
     c_{\sigma(n)}\end{bmatrix}.
 $$
 
-**(c)** We first express $v\in\mathbb{R}^n$ as a linear combination of :span[the standard basis vectors]{style="color: red"},
+**(iii)** In terms of :span[the standard basis vectors]{style="color: red"}, we can write any $v\in\mathbb{R}^n$ as
 
 $$
 v=v^1e_1+\ldots+v^ne_n.
@@ -80,7 +80,7 @@ $$
 \textcolor{red}{(P_\sigma v)^i=v^{\sigma^{-1}(i)}.}
 $$
 
-**(d)** :span[Fix any $k\in\{1,\ldots,n\}$.]{style="color: red"} It was proven in part (c) that
+**(iv)** :span[Fix any $k\in\{1,\ldots,n\}$.]{style="color: red"} It was proven in part (iii) that
 
 $$
 P_\tau e_k=e_{\tau(k)}.
@@ -111,7 +111,7 @@ $$
 P_{\sigma\circ\tau}=P_\sigma P_\tau.
 $$
 
-**(e)** The determinant of :span[$P_\sigma$]{style="color: red"} is :span[the value of the normalized antisymmetric multilinear function $D$ on its columns. Here $c_k=e_{\sigma(k)}$, so]{style="color: red"}
+**(v)** The determinant of :span[$P_\sigma$]{style="color: red"} is :span[the value of the normalized antisymmetric multilinear function $D$ on its columns. Here $c_k=e_{\sigma(k)}$, so]{style="color: red"}
 
 $$
 \begin{aligned}

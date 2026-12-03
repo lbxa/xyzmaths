@@ -1,6 +1,6 @@
 :::div{class="proof"}
 
-*Solution.* **(a)** The condition $L(x,y,z)=0$ gives the system
+*Solution.* **(i)** The condition $L(x,y,z)=0$ gives the system
 
 $$
 x+y+z=0,
@@ -22,7 +22,7 @@ $$
 
 The equation $a(1,-2,1)=0$ forces $a=0$, so this single vector is linearly independent and forms a basis of the kernel.
 
-**(b)** Choose the ordered list
+**(ii)** Choose the ordered list
 
 $$
 E=(e_1,e_2,e_3)
@@ -37,7 +37,7 @@ $$
 
 giving $a=b=c=0$. Thus these vectors are linearly independent and form a basis of $\mathbb{R}^3$, with the kernel basis first.
 
-**(c)** Set
+**(iii)** Set
 
 $$
 f_1=L(e_2)=(1,1),
@@ -55,7 +55,7 @@ $$
 
 These equations imply $a=b=0$. Hence $F=(f_1,f_2)=\bigl((1,1),(1,2)\bigr)$ is an ordered basis of $\mathbb{R}^2$.
 
-**(d)** Since
+**(iv)** Since
 
 $$
 L(e_1)=0,
@@ -71,9 +71,9 @@ $$
 M=\begin{pmatrix}0&1&0\\0&0&1\end{pmatrix}.
 $$
 
-[^14]
+[^16]
 
-**(e)** Applying $L$ to each column of $E$ gives
+**(v)** Applying $L$ to each column of $E$ gives
 
 $$
 L(E)=[\,0\ \ f_1\ \ f_2\,]
@@ -97,8 +97,8 @@ Thus $L(E)=FM$. ◻
 
 :::
 
-:::notes{id="footnotes-13"}
+:::notes{id="footnotes-15"}
 
-[^14]: Each column of $M$ records $L(e_j)$ in the basis $F$. The kernel vector gives the zero first column.
+[^16]: Each column of $M$ records $L(e_j)$ in the basis $F$. The kernel vector gives the zero first column.
 
 :::

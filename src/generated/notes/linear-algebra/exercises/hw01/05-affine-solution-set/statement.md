@@ -20,8 +20,8 @@ $$
 
 :::list
 
-1.  **(a)** Prove that $H$ is a subspace and find a basis and its dimension. Determine whether $A$ is a subspace.
+1.  **(i)** Prove that $H$ is a subspace and find a basis and its dimension. Determine whether $A$ is a subspace.
 
-2.  **(b)** Find $p\in A$ for which $A=\{p+h:h\in H\}$, and prove this equality. Prove that the difference of any two elements of $A$ belongs to $H$.
+2.  **(ii)** Find $p\in A$ for which $A=\{p+h:h\in H\}$, and prove this equality. Prove that the difference of any two elements of $A$ belongs to $H$.
 
 :::

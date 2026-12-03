@@ -19,8 +19,8 @@ $$
 
 :::list
 
-1.  **(a)** Compute $PQ$.
+1.  **(i)** Compute $PQ$.
 
-2.  **(b)** Given $X$, find a matrix $Y$ such that $PQ=QP=I$.
+2.  **(ii)** Given $X$, find a matrix $Y$ such that $PQ=QP=I$.
 
 :::

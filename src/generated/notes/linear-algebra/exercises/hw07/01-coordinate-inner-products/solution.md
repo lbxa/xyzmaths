@@ -1,6 +1,6 @@
 :::div{class="proof"}
 
-*Solution.* **1.1.** Testing positive definiteness gives
+*Solution.* **(i)** Testing positive definiteness gives
 
 $$
 (v,v)=v^1v^2+v^2v^1=2v^1v^2.
@@ -8,7 +8,7 @@ $$
 
 The real coordinates $v^1,v^2$ can have opposite signs, so this expression can be negative even when $v\ne0$. Thus the form is not positive definite and is not an inner product.
 
-**1.2.** First, the form is symmetric because
+**(ii)** First, the form is symmetric because
 
 $$
 \begin{aligned}

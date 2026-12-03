@@ -13,9 +13,9 @@ Let $E=\begin{bmatrix}e_1&e_2&e_3\end{bmatrix}$ be a basis of $V$. Consider the 
 
 $$
 \begin{aligned}
-      L(e_1)&=e_2\\
-      L(e_2)&=e_3\\
-      L(e_3)&=0
+      L(e_1)&=e_2,\\
+      L(e_2)&=e_3,\\
+      L(e_3)&=0.
     \end{aligned}
 $$
 

@@ -4,7 +4,7 @@
 % For K subset ker L, use the generator evaluations supplied in IMG_9185
 % and the general form (a,a+b,b); the later a=b=0 restriction is invalid.
 \begin{proof}[Solution]
-  \textbf{(a)} Seek a map of the form
+  \textbf{(i)} Seek a map of the form
     \[
       L(x,y,z)=(ax+by+cz)(1,2,1).
     \]
@@ -15,7 +15,7 @@
       L(x,y,z)=(x-y+z)(1,2,1).
     \]
 
-  \textbf{(b)} In the standard bases, the matrix of \(L\) is
+  \textbf{(ii)} In the standard bases, the matrix of \(L\) is
     \[
       M=
       \begin{pmatrix}
@@ -30,7 +30,7 @@
         =\begin{pmatrix}x-y+z\\2(x-y+z)\\x-y+z\end{pmatrix}.
     \]
 
-  \textbf{(c)} We verify both equalities by proving both inclusions.
+  \textbf{(iii)} We verify both equalities by proving both inclusions.
     The two generators satisfy
     \(L(1,1,0)=0\) and \(L(0,1,1)=0\). By linearity, every vector
     \(a(1,1,0)+b(0,1,1)\) also maps to zero. Hence
@@ -52,7 +52,7 @@
     Hence \(S\subseteq\operatorname{im}L\), and
     \(\operatorname{im}L=S\).
 
-  \textbf{(d)} The kernel has dimension \(2\), and the image has dimension \(1\).
+  \textbf{(iv)} The kernel has dimension \(2\), and the image has dimension \(1\).
     Thus
     \[
       \operatorname{nullity}L=2,

@@ -20,8 +20,8 @@ $$
 
 :::list
 
-1.  **(a)** Find bases and dimensions of $U$, $W$, and $U\cap W$.
+1.  **(i)** Find bases and dimensions of $U$, $W$, and $U\cap W$.
 
-2.  **(b)** Define $U+W=\{u+w:u\in U,w\in W\}$. Prove directly that $U+W$ is a subspace, find a basis and its dimension, and describe it by one linear equation. Do not assume a dimension formula for sums of subspaces.
+2.  **(ii)** Define $U+W=\{u+w:u\in U,w\in W\}$. Prove directly that $U+W$ is a subspace, find a basis and its dimension, and describe it by one linear equation. Do not assume a dimension formula for sums of subspaces.
 
 :::

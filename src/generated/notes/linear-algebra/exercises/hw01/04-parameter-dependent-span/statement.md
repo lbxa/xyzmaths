@@ -17,8 +17,8 @@ $$
 
 :::list
 
-1.  **(a)** Determine exactly when $\{v_1,v_2,v_3\}$ is a basis of $\mathbb F^3$. For each remaining value of $a$, find a basis and the dimension of its span, and describe the span by a linear equation.
+1.  **(i)** Determine exactly when $\{v_1,v_2,v_3\}$ is a basis of $\mathbb F^3$. For each remaining value of $a$, find a basis and the dimension of its span, and describe the span by a linear equation.
 
-2.  **(b)** When the three vectors form a basis, express any $(x,y,z)\in\mathbb F^3$ as their linear combination.
+2.  **(ii)** When the three vectors form a basis, express any $(x,y,z)\in\mathbb F^3$ as their linear combination.
 
 :::

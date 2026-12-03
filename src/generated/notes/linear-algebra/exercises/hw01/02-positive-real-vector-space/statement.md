@@ -17,9 +17,9 @@ $$
 
 :::list
 
-1.  **(a)** Prove that these operations make $V$ a vector space over $\mathbb{R}$. Identify its zero vector and the additive inverse of $x$.
+1.  **(i)** Prove that these operations make $V$ a vector space over $\mathbb{R}$. Identify its zero vector and the additive inverse of $x$.
 
-2.  **(b)** Determine the dimension of $V$ and characterize all its bases.
+2.  **(ii)** Determine the dimension of $V$ and characterize all its bases.
 
 :::
 
