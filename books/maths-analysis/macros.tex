@@ -71,7 +71,13 @@
 % The handouts print solutions immediately; only the book needs these links.
 \newcommand{\solutionlink}[1]{%
   \@ifclassloaded{tufte-book}{%
-    \ifhmode\unskip\space\else\noindent\fi
+    \ifhmode
+      \unskip
+      % After a display, TeX resumes the paragraph with an empty line.
+      \ifnum\lastnodetype>\m@ne\space\fi
+    \else
+      \noindent
+    \fi
     \textit{\hyperref[sol:#1]{Solution on page~\pageref*{sol:#1}.}}%
   }{}%
 }
