@@ -1,4 +1,5 @@
 import { books, type Book } from "./books";
+import bundledReleases from "../data/published-book-releases.json";
 
 const repository = "lbxa/xyzmaths";
 export const repositoryUrl = `https://github.com/${repository}`;
@@ -19,8 +20,8 @@ async function publicReleases() {
   if (cached && cached.expires > Date.now()) return cached.releases;
 
   const releases: Release[] = [];
-  const signal = AbortSignal.timeout(5000);
   try {
+    const signal = AbortSignal.timeout(5000);
     for (let page = 1; ; page++) {
       const response = await fetch(`https://api.github.com/repos/${repository}/releases?per_page=100&page=${page}`, {
         headers: { Accept: "application/vnd.github+json", "User-Agent": "XYZ-Maths-Books" },
@@ -33,9 +34,11 @@ async function publicReleases() {
       releases.push(...batch.filter(release => !release.draft && !release.prerelease));
       if (!response.headers.get("Link")?.includes('rel="next"')) break;
     }
-  } catch (error) {
-    if (cached?.releases.length) return cached.releases;
-    throw error;
+  } catch {
+    // A fresh worker can still serve the published PDFs during a feed outage.
+    const releases = cached?.releases ?? bundledReleases;
+    cached = { releases, expires: Date.now() + 60_000 };
+    return releases;
   }
   cached = { releases, expires: Date.now() + releaseCacheSeconds * 1000 };
   return releases;

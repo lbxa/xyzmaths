@@ -1,0 +1,86 @@
+[
+  {
+    "tag_name": "linear-algebra-v1",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-11-24T00:31:23Z",
+    "body": "Built from commit d8cb7e37cba091db3634e62b95fd74be132dfbe5 on main.\n\n<!-- xyzmaths-inputs-v1: 84adfe7d3991ba94782cc689a264e02b9c940604f4b81ab45d59b2a006222bdf -->\n",
+    "assets": [
+      {
+        "name": "linear-algebra-v1.pdf",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/lbxa/xyzmaths/releases/download/linear-algebra-v1/linear-algebra-v1.pdf"
+      }
+    ]
+  },
+  {
+    "tag_name": "linear-algebra-v2",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-03T04:38:05Z",
+    "body": "## Changes\n\n- [Introduce orthogonal projections, adjoints and isometries with seven exercises](https://github.com/lbxa/xyzmaths/commit/33a69ea4c248415c05d2d0a01aaae841535b3270) by @lbxa\n- [Clarify the steps around displayed equations in Linear Algebra](https://github.com/lbxa/xyzmaths/commit/da0198cb4147039d749d81ac382b0e79fec081b4) by @lbxa\n- [Use Roman subparts in Linear Algebra exercises and solutions](https://github.com/lbxa/xyzmaths/commit/4965a3ec3263a28fac5c81d0840fe1815636f123) by @lbxa\n\nBuilt from commit 6a2c7332a7d2034361b006b17162dd0630ff37ab on main.\n\n<!-- xyzmaths-inputs-v1: 14416d8ce471db61d8c65eabe17b31630b1b9a0185cfaeb403c06604fddb5d83 -->\n",
+    "assets": [
+      {
+        "name": "linear-algebra-v2.pdf",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/lbxa/xyzmaths/releases/download/linear-algebra-v2/linear-algebra-v2.pdf"
+      }
+    ]
+  },
+  {
+    "tag_name": "linear-algebra-v3",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-04T19:19:24Z",
+    "body": "## Changes\n\n- [Build orthonormal bases and Legendre polynomials with Gram–Schmidt](https://github.com/lbxa/xyzmaths/commit/d2a5773ad7db7cd6813ca49810b23689c86e7b1f) by @lbxa\n- [Illustrate coordinate maps, kernels and determinant geometry](https://github.com/lbxa/xyzmaths/commit/f53a11e9dd008ca1600cda922148743f56f77c21) by @lbxa\n- [Define Hermitian inner products and connect them to adjoints](https://github.com/lbxa/xyzmaths/commit/5bf188c454457c0b261a873cc7daf9d4e93662c3) by @lbxa\n\nBuilt from commit f128bea3e4cd885fb886307627d395ad417a2569 on main.\n\n<!-- xyzmaths-inputs-v1: a66699c70de435ae41875f3aa8df11407e4fe4c1878080e46aa6ba34bef06a99 -->\n",
+    "assets": [
+      {
+        "name": "linear-algebra-v3.pdf",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/lbxa/xyzmaths/releases/download/linear-algebra-v3/linear-algebra-v3.pdf"
+      }
+    ]
+  },
+  {
+    "tag_name": "maths-analysis-v1",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-11-24T00:32:13Z",
+    "body": "Built from commit d8cb7e37cba091db3634e62b95fd74be132dfbe5 on main.\n\n<!-- xyzmaths-inputs-v1: 3fb547d8e4bf7eef99f4ed3ad37209c8d3917ec6c1658144d227ac6d75bc6dd4 -->\n",
+    "assets": [
+      {
+        "name": "introduction-to-mathematical-analysis-v1.pdf",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/lbxa/xyzmaths/releases/download/maths-analysis-v1/introduction-to-mathematical-analysis-v1.pdf"
+      }
+    ]
+  },
+  {
+    "tag_name": "maths-analysis-v2",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-03T04:39:11Z",
+    "body": "## Changes\n\n- [Classify endpoint convergence for the power series with coefficients 1/n^s](https://github.com/lbxa/xyzmaths/commit/651a0c7b49e643a692d8896e8a12cbe638839e53) by @lbxa\n- [Refine spacing in Young’s inequality and in exercise solution links](https://github.com/lbxa/xyzmaths/commit/335cd440b0ac843354f337855affa18b7a68694e) by @lbxa\n- [Use Roman subparts throughout the analysis exercises and solutions](https://github.com/lbxa/xyzmaths/commit/8786ea3efac84b30808cac896e91457b5bd70844) by @lbxa\n\nBuilt from commit 6a2c7332a7d2034361b006b17162dd0630ff37ab on main.\n\n<!-- xyzmaths-inputs-v1: 4faafba611441661866c281633a7d68e8422cb8b46efe0264d2a646c6c51e043 -->\n",
+    "assets": [
+      {
+        "name": "introduction-to-mathematical-analysis-v2.pdf",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/lbxa/xyzmaths/releases/download/maths-analysis-v2/introduction-to-mathematical-analysis-v2.pdf"
+      }
+    ]
+  },
+  {
+    "tag_name": "maths-analysis-v3",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-04T19:19:20Z",
+    "body": "## Changes\n\n- [Illustrate Newton iteration, convergence and continuity](https://github.com/lbxa/xyzmaths/commit/428f2e70f6dd5be410a5b492e49a32c1fc438fc2) by @lbxa\n\nBuilt from commit f128bea3e4cd885fb886307627d395ad417a2569 on main.\n\n<!-- xyzmaths-inputs-v1: da6359e9e72a692b558b55f3fa454c8e81d0fa8671bf35fdf2d53359c03f5902 -->\n",
+    "assets": [
+      {
+        "name": "introduction-to-mathematical-analysis-v3.pdf",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/lbxa/xyzmaths/releases/download/maths-analysis-v3/introduction-to-mathematical-analysis-v3.pdf"
+      }
+    ]
+  }
+]

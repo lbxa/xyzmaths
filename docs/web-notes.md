@@ -12,6 +12,25 @@ Until then each link uses the last public edition from the original repository,
 v3 for Linear Algebra and v6 for Analysis. Publishing a new PDF takes effect
 independently of the website build.
 
+If GitHub’s API is unavailable, the site serves its last successful listing.
+A newly started Worker uses the public release metadata bundled in
+[`published-book-releases.json`](../src/data/published-book-releases.json)
+and retries the live feed after one minute. The snapshot records published
+tags, dates, release notes and uploaded PDF assets.
+
+To refresh that snapshot after an edition is published, run the following
+from the repository root and review the resulting diff.
+
+```sh
+gh api --paginate --slurp 'repos/lbxa/xyzmaths/releases?per_page=100' |
+  jq -e 'add | map(select(.draft == false and .prerelease == false) |
+    {tag_name, draft, prerelease, published_at, body,
+     assets: [.assets[] | select(.state == "uploaded" and (.name | endswith(".pdf"))) |
+       {name, state, browser_download_url}]}) | sort_by(.tag_name) | select(length > 0)' \
+    > src/data/published-book-releases.json.tmp &&
+  mv src/data/published-book-releases.json.tmp src/data/published-book-releases.json
+```
+
 Each catalog entry and book overview links to `/books/<book>/changelog/`.
 It reads the same public GitHub Releases feed as the PDF download and lists
 editions newest first. Itemized notes link changes to their commits and
