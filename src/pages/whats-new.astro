@@ -3,8 +3,9 @@ import type { MarkdownInstance } from "astro";
 import EditionChanges from "@/components/EditionChanges.astro";
 import TimelineEntry from "@/components/TimelineEntry.astro";
 import CollectionLayout from "@/layouts/CollectionLayout.astro";
-import { publishedEditions, releaseCacheSeconds, repositoryUrl } from "@/lib/book-releases";
+import { manuscriptChanges, publishedEditions, releaseCacheSeconds, repositoryUrl } from "@/lib/book-releases";
 import { manuscriptLinkStyles } from "@/lib/reader-links";
+import { sitePages } from "@/lib/site-pages";
 
 export const prerender = false;
 let editions: Awaited<ReturnType<typeof publishedEditions>> = [];
@@ -31,7 +32,7 @@ const timeline = [
 const firstUpdate = timeline.find(entry => "Content" in entry);
 const firstEdition = timeline.find(entry => "edition" in entry);
 ---
-<CollectionLayout title="Whats new" description="Website updates and the latest book editions from XYZ Maths.">
+<CollectionLayout {...sitePages["/whats-new/"]}>
   <article class={manuscriptLinkStyles}>
     <header class="mb-phi-4 border-b border-rule/50 pb-phi-3">
       <h1 class="text-title font-bold tracking-tight">Whats new</h1>
@@ -43,7 +44,8 @@ const firstEdition = timeline.find(entry => "edition" in entry);
           <entry.Content />
         </TimelineEntry>
       ) : (
-        <TimelineEntry date={entry.date} title={entry.title} href={entry.href} id={entry === firstEdition ? "book-editions" : undefined}>
+        <TimelineEntry date={entry.date} title={entry.title} href={entry.href} id={entry === firstEdition ? "book-editions" : undefined}
+          description={manuscriptChanges(entry.edition.notes)[0]?.subject ?? `Published edition of ${entry.edition.book.title}.`}>
           <EditionChanges notes={entry.edition.notes}>
             <p><a href={entry.edition.pdf}>Download the edition (PDF)</a></p>
           </EditionChanges>

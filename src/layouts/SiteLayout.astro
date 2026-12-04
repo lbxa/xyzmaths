@@ -7,7 +7,8 @@ import BrandText from "../components/BrandText";
 import DisplayFrame from "../components/DisplayFrame.astro";
 import ReadingSettings from "../components/ReadingSettings";
 import SeoHead from "../components/SeoHead.astro";
-import { TooltipButton, TooltipLink } from "../components/TooltipControls";
+import SectionPreview from "../components/SectionPreview.astro";
+import { TooltipButton } from "../components/TooltipControls";
 import { BookContentsIcon, CloseIcon } from "../components/ui/icons";
 import { books } from "../lib/books";
 import { brandType } from "../lib/brand";
@@ -127,10 +128,10 @@ const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${tit
     <a href="#main-content" class:list={[readerLinkStyle, "sr-only focus:fixed focus:start-phi-2 focus:top-phi-2 focus:z-50 focus:not-sr-only focus:bg-canvas focus:px-phi-tight focus:py-phi-fine"]}>Skip to content</a>
     <DisplayFrame>
       <header data-site-header class="grid shrink-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-phi-2 gap-y-phi-1 border-b border-ink px-phi-2 py-phi-0 pointer-coarse:py-phi-1 sm:px-phi-3 md:flex md:min-h-phi-4 print:hidden">
-        <TooltipLink client:load tip="Go to the XYZ Maths homepage" href="/" aria-label={activeSection ? `${siteTitle}, XYZ Maths home` : "XYZ Maths home"} className={readerLinkStyle + " inline-flex w-fit items-center gap-phi-1 whitespace-nowrap font-serif text-lede font-bold leading-none tracking-tight sm:text-heading"}>
+        <a href="/" aria-label={activeSection ? `${siteTitle}, XYZ Maths home` : "XYZ Maths home"} class={readerLinkStyle + " inline-flex w-fit items-center gap-phi-1 whitespace-nowrap font-serif text-lede font-bold leading-none tracking-tight sm:text-heading"}>
           <HeaderLogo aria-hidden="true" focusable="false" class="size-phi-3 shrink-0 fill-current max-[24rem]:hidden" />
           <BrandText text={siteTitle} />
-        </TooltipLink>
+        </a>
         {currentBook && <div class="min-w-0 max-w-full justify-self-start">
           <BookSelector client:load books={bookOptions} currentBook={currentBook} />
         </div>}
@@ -152,6 +153,7 @@ const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${tit
           ]}>
             {sections.map(item => <a
               href={item.href}
+              data-astro-prefetch="viewport"
               aria-current={item.href === currentPath ? "page" : activeSection === item ? "location" : undefined}
               class:list={[readerLinkStyle, "inline-flex items-center whitespace-nowrap px-phi-tight py-phi-fine pointer-coarse:min-h-touch-target"]}
             >{item.label}</a>)}
@@ -213,6 +215,7 @@ const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${tit
       </div>
     </DisplayFrame>
 
+    <SectionPreview />
     <script>
       import { currentFragment } from "../lib/contents-location";
       import { contentsWidthProperty, contentsWidthStorageKey, mountContentsDivider } from "../lib/contents-width";
@@ -280,7 +283,7 @@ const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${tit
             if (drawer.dataset.open !== "true") return;
 
             if (event.key === "Escape") {
-              if (event.defaultPrevented || document.querySelector('[role="tooltip"]:not([data-ending-style])')) return;
+              if (event.defaultPrevented || document.querySelector('[role="tooltip"]:not([hidden], [data-ending-style])')) return;
               event.preventDefault();
               dismiss();
               return;
@@ -332,10 +335,10 @@ const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${tit
       document.addEventListener("astro:page-load", syncBrowserChrome);
       window.addEventListener(preferenceEvent, syncBrowserChrome);
       window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncBrowserChrome);
+      window.matchMedia("(min-width: 64rem)").addEventListener("change", syncBrowserChrome);
       document.addEventListener("astro:before-swap", (event) => {
         drawerController?.abort();
         event.newDocument.documentElement.style.setProperty(contentsWidthProperty,
-      window.matchMedia("(min-width: 64rem)").addEventListener("change", syncBrowserChrome);
           document.documentElement.style.getPropertyValue(contentsWidthProperty));
         Object.assign(event.newDocument.documentElement.dataset, getReaderPreferences());
         event.newDocument.documentElement.dataset.readingWidth = getReadingWidth();

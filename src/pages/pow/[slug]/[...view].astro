@@ -56,7 +56,7 @@ const { Content } = await render(entry);
         {next.label}
       </a>
       <p class:list={[manuscriptLinkStyles, "mt-phi-2 text-sidenote leading-copy"]}>
-        Problem from <a href={data.source}>{data.sourceLabel}</a>.
+        Problem from <a href={data.source} data-preview-description={data.description}>{data.sourceLabel}</a>.
       </p>
     </footer>
   </article>

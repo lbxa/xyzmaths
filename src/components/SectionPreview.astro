@@ -1,0 +1,33 @@
+<section-preview id="section-preview" role="tooltip" hidden
+  class="fixed top-0 left-0 z-50 w-[min(44ch,100vw)] p-phi-0 font-serif text-ink print:hidden!">
+  <div class="reader-prose max-h-[calc(var(--preview-height,100dvh)-2*var(--spacing-phi-0))] overflow-auto overscroll-contain rounded-panel border border-rule/60 bg-canvas px-phi-2 py-phi-1 shadow-settings [overflow-wrap:anywhere] [&_.katex]:[font-size:inherit]!">
+    <div data-preview-loading>
+      <span class="sr-only">Loading link preview…</span>
+      <div aria-hidden="true" class="my-phi-tight h-phi-2 w-2/3 rounded-control bg-ink/15"></div>
+      <div aria-hidden="true" class="mt-phi-1 h-phi-1 rounded-control bg-ink/10"></div>
+      <div aria-hidden="true" class="my-phi-0 h-phi-1 w-4/5 rounded-control bg-ink/10"></div>
+    </div>
+    <strong data-preview-title class="block text-lede leading-tight"></strong>
+    <div data-preview-media hidden class="mt-phi-1"></div>
+    <p data-preview-excerpt class="mt-phi-0 leading-snug empty:hidden"></p>
+    <p data-preview-detail class="mt-phi-0 font-mono text-meta leading-snug text-ink/70 empty:hidden"></p>
+  </div>
+</section-preview>
+
+<script>
+  import { mountSectionPreview } from "../lib/section-preview";
+
+  class SectionPreviewElement extends HTMLElement {
+    private cleanup?: () => void;
+
+    connectedCallback() {
+      this.cleanup = mountSectionPreview(this);
+    }
+
+    disconnectedCallback() {
+      this.cleanup?.();
+    }
+  }
+
+  if (!customElements.get("section-preview")) customElements.define("section-preview", SectionPreviewElement);
+</script>

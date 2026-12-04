@@ -23,6 +23,9 @@ with dated website announcements in `src/data/website-updates/`. In the
 [desktop reader](book-reader-contents.png), the divider resizes the
 contents with the mouse or arrow keys.
 
+Hover or focus a figure reference to see its illustration and caption in place.
+[Figure 9.4 in the reader](reader-figure-preview.webp) · [Projection and Newton iteration in print](projection-and-newton-pages.webp)
+
 **Copy for LLM** copies the current page as Markdown with its exercises,
 footnotes, captions, links and original TeX equations. The first chapter’s
 Markdown file is available at
@@ -153,6 +156,49 @@ number. Astro’s `render(entry)` supplies the typeset statement and
 `entry.data.solutionMarkdown` and as rendered HTML in `entry.data.solution`.
 Canonical chapter and appendix anchors use
 the manuscript’s `ex:` and `sol:` labels.
+
+## Extending link previews
+
+Astro builds a small JSON record for each previewable page and anchor. The
+browser requests the selected record after hover or keyboard focus. It
+loads the matching media renderer on demand. Every record has a readable
+title and passage, including when an embed is unavailable.
+
+Add a directory under `src/lib/previews/types/` named for the type, such as
+`image`. Vite discovers these default exports by filename. Supply whichever
+parts the type needs.
+
+| Module | Contribution |
+| --- | --- |
+| `fragment.ts` | A build-time `FragmentProvider` matches a rendered element and its actual anchor. Return `titleHtml` and `html`, with an optional JSON field named for the type. Use the helpers in `previews/html.ts` for escaped text, formatted citations, and math. |
+| `link.ts` | A `LinkProvider` recognizes a direct link by its URL, attributes, or surrounding markup. Return plain `title` and `text`, or use `context.read(path, id, signal)` to retrieve a generated record. |
+| `embed.ts` | An `EmbedRenderer` checks its field’s payload and returns a detached element. Resolve relative assets against `baseUrl`, attach cleanup to `signal`, and use `failed` for a media load error. Keep the card’s text readable on failure. |
+
+Link matchers share the first-hover bundle. Keep them small and import media
+dependencies in `embed.ts`, which loads when a record requests that renderer.
+The card is a tooltip. Use a passive representation such as a thumbnail or a
+plot. The original hyperlink takes the reader to the interactive content.
+
+Fragment and link providers run in ascending `order`, with the module path
+breaking ties. Return `undefined` to pass to the next provider. To specialize
+figures, a narrower provider can run before the standard figure provider,
+call its `resolve(context)`, and extend the returned caption and image.
+Set `preferredEmbed` to the new field’s name to try that renderer first.
+The test fixture demonstrates this by adding a score to a generated figure.
+[Image preview modules](../src/lib/previews/types/image/) · [Score extension fixture](../tests/web-notes/preview-extension/score/)
+
+For a new collection or page family, add a default `PreviewSource` under
+`src/lib/previews/sources/`. Use its route’s existing path builder and pass
+the same rendered content through `fragments`. Publish each result with
+`add(path, id, record)`. An empty ID describes the page. Collection validation
+preserves additional JSON fields supplied by a generator. The build starts
+from the current collection on every run and reports duplicate anchors,
+conflicting records, and invalid JSON with their source.
+
+Run `bun run notes:test` for preview selection, loading, and browser behavior.
+`bun run notes:test:changes` installs an example type in a temporary checkout,
+opens it in Chrome, and rebuilds after its source moves. It also checks
+previews against changes to the books’ exercises, figures, and citations.
 
 ## Extending the converter
 

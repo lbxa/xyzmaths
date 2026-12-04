@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Site-wide link previews</title>
+<iframe width="1100" height="760" title="XYZ Maths"></iframe>
+<script type="module">
+  const frame = document.querySelector("iframe");
+  const loaded = new Promise(resolve => frame.addEventListener("load", resolve, { once: true }));
+  frame.src = "/";
+  const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+  function check(value, message) { if (!value) throw new Error(message); }
+  async function until(condition, message) {
+    const end = performance.now() + 4000;
+    while (!condition()) { check(performance.now() < end, message); await delay(20); }
+  }
+  let result;
+  try {
+    await loaded;
+    const doc = frame.contentDocument, win = frame.contentWindow;
+    await win.customElements.whenDefined("section-preview");
+    const card = doc.querySelector("section-preview");
+    const requests = [];
+    const fetch = win.fetch.bind(win);
+    win.fetch = (url, init) => { requests.push(String(url)); return fetch(url, init); };
+    const source = doc.createElement("a");
+    source.style.cssText = "position:fixed;top:30px;left:50px;z-index:45;background:white";
+    doc.body.append(source);
+    const dismiss = () => doc.dispatchEvent(new win.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    async function hover(link, expected) {
+      dismiss();
+      link.scrollIntoView({ block: "nearest" });
+      link.dispatchEvent(new win.PointerEvent("pointerover", { bubbles: true, pointerType: "mouse" }));
+      await until(() => !card.hidden && !card.hasAttribute("aria-busy") && card.textContent.includes(expected),
+        "Missing preview for " + link.getAttribute("href") + ": " + card.textContent.trim());
+    }
+    async function example(href, text, expected) {
+      source.href = href;
+      source.textContent = text;
+      await hover(source, expected);
+    }
+    await hover(doc.querySelector('nav[aria-label="Primary"] a[href="/books/"]'), "Read the books online");
+    await hover(doc.querySelector('main a[href="/books/"]'), "XYZ Books");
+    check(requests.length === 1, "Two links to the same page fetched two excerpts");
+    await hover(doc.querySelector('a[href$="/manuscript.pdf"]'), "PDF document");
+    await example("https://example.org/work?secret=hidden", "Original article", "example.org/work");
+    await example("https://example.org/photo.JPG?signature=hidden", "Photo", "JPG image");
+    check(!card.querySelector("img") && !card.textContent.includes("hidden"), "External image or query leaked");
+    await example("mailto:editor@example.org?body=hidden", "Contact", "editor@example.org");
+    await example("tel:+12025550123", "Telephone", "+12025550123");
+    await example("data:text/plain,hidden", "Attachment", "data protocol");
+    check(!card.textContent.includes("hidden"), "Embedded data appeared in the card");
+    source.download = "weekly-problem.zip";
+    await example("/download?task=archive", "Get files", "weekly-problem.zip");
+    check(card.textContent.includes("ZIP archive"), "Lost the format of the download filename");
+    source.removeAttribute("download");
+    await example("/recording.mp4", "Talk", "MP4 video");
+    check(requests.length === 1 && !card.querySelector("video,audio,iframe"), "A metadata card requested its destination");
+    await hover(doc.querySelector("main figure a"), "Figure");
+    await until(() => card.querySelector("img")?.naturalWidth > 0, "Linked figure did not load its thumbnail");
+    check(card.querySelector("[data-preview-excerpt]").textContent.trim().length > 15, "Figure caption is empty");
+    source.title = "Open original SVG";
+    await example("/notes/linear-algebra/figures/vector-addition.svg?revision=1", "Diagram", "SVG image");
+    await until(() => card.querySelector("img")?.naturalWidth > 0, "Direct SVG did not load");
+    dismiss();
+    check(source.title === "Open original SVG", "The link lost its native title");
+    // A linked poster can occupy the entire viewport.
+    const oldStyle = source.style.cssText;
+    source.style.cssText += ";inset:0;display:block;height:130vh";
+    const poster = doc.createElement("img");
+    poster.src = source.href;
+    poster.alt = "Vector addition";
+    poster.style.cssText = "display:block;width:100vw;height:130vh;object-fit:contain";
+    source.replaceChildren(poster);
+    await hover(source, "SVG image");
+    await until(() => {
+      const box = card.firstElementChild.getBoundingClientRect();
+      return box.height > 60 && box.top >= 0 && box.bottom <= win.innerHeight;
+    }, "Oversized image pushed its preview offscreen");
+    source.style.cssText = oldStyle;
+    await example("/missing-picture.png", "Image", "Image unavailable");
+    check(card.querySelector("[data-preview-media]").hidden, "A broken thumbnail kept its empty frame");
+    await example("/notes/maths-analysis/analysis-i/sequences-of-real-numbers/#thm:analysis-i:squeeze", "Theorem", "Squeeze principle");
+    check(card.querySelector("math"), "Theorem lost its mathematics");
+    await example("/notes/linear-algebra/references/#ref-OpenCVLinearFilters", "Citation", "Huamán");
+    await example("/pow/k-tree/editorial/", "Editorial", "The tree is infinite");
+    await example("/pow/k-tree/editorial/index.md", "Markdown", "Markdown document");
+    check(card.textContent.includes("The tree is infinite"), "Markdown link lost the editorial excerpt");
+    await example("/books/#:~:text=Read%20the%20books%20online", "Passage", "Read the books online");
+    await example("/nonexistent/#bad%zz", "Missing reference", "Preview unavailable");
+    check(!requests.some(url => url.includes("example.org") || url.includes("manuscript.pdf")), "Hover contacted an external or PDF destination");
+    result = "Site-wide link previews verified";
+  } catch (error) {
+    result = error.message;
+  }
+  await fetch("/fixture-result", { method: "POST", body: result });
+</script>
+</html>

@@ -8,7 +8,7 @@
   "scripts": {
     "notes:generate": "python3 -B scripts/web-notes/build.py",
     "notes:check": "python3 -B scripts/web-notes/build.py --check",
-    "notes:test": "astro build && python3 -B tests/verify_web_notes.py && bun test tests/book-margin.test.ts tests/manuscript-release.test.ts",
+    "notes:test": "astro build && python3 -B tests/verify_web_notes.py && bun test tests/book-margin.test.ts tests/manuscript-release.test.ts tests/section-excerpts.test.ts tests/preview-providers.test.ts tests/frame-fluid.test.ts",
     "notes:test:changes": "python3 -B tests/test_web_note_changes.py",
     "dev": "astro dev",
     "build": "astro build",
@@ -21,6 +21,7 @@
   "dependencies": {
     "@astrojs/react": "^7.1.9",
     "@base-ui/react": "^1.9.0",
+    "@floating-ui/dom": "^1.8.0",
     "astro": "^7.4.13",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",

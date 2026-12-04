@@ -2,12 +2,13 @@
 import BrandText from "@/components/BrandText";
 import CollectionLayout from "@/layouts/CollectionLayout.astro";
 import { books } from "@/lib/books";
+import { sitePages } from "@/lib/site-pages";
 import { readerLinkStyle } from "@/lib/reader-links";
 
 export const prerender = true;
-const description = "Read the books online or download the LaTeX manuscripts as PDFs from GitHub Releases.";
+const { title, description } = sitePages["/books/"];
 ---
-<CollectionLayout section="books" title="XYZ Books" description={description}>
+<CollectionLayout section="books" title={title} description={description}>
   <article class="w-full max-w-reading font-serif leading-copy">
     <h1 class="text-title font-bold"><BrandText text="XYZ Books" /></h1>
     <p class="mt-phi-2">{description}</p>
@@ -17,7 +18,7 @@ const description = "Read the books online or download the LaTeX manuscripts as 
         <p class="mt-phi-0 italic">{book.author}</p>
         <p class="my-phi-2">{book.description}</p>
         <div class="flex flex-wrap items-baseline gap-x-phi-3 gap-y-phi-1">
-          <a href={book.manuscript.href} class:list={[readerLinkStyle, "inline-flex items-center pointer-coarse:min-h-touch-target"]} data-astro-reload data-astro-prefetch="false">
+          <a href={book.manuscript.href} data-preview-title={book.title} class:list={[readerLinkStyle, "inline-flex items-center pointer-coarse:min-h-touch-target"]} data-astro-reload data-astro-prefetch="false">
             Download manuscript (PDF)<span class="sr-only"> for {book.title}</span>
           </a>
           <a href={`/books/${book.slug}/changelog/`} class:list={[readerLinkStyle, "inline-flex items-center pointer-coarse:min-h-touch-target"]}>

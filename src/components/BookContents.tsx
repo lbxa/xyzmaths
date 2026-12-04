@@ -1,5 +1,5 @@
 import { useEffect, useId, useState } from "react";
-import { ControlTooltip, TooltipProvider } from "@/components/ui/tooltip";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { BookContentsIcon } from "@/components/ui/icons";
 import { FileTree } from "@/components/ui/file-tree";
 import ContentsLink from "@/components/ContentsLink";
@@ -48,14 +48,14 @@ export default function BookContents({ entries, currentPath, bookHref }: Props) 
     <TooltipProvider><nav aria-labelledby={headingId} className="min-w-0 font-serif text-ink">
       <div className="flex items-center justify-between gap-phi-1">
         <h2 id={headingId} className="text-lede font-bold">Book contents</h2>
-        <ControlTooltip tip="Go to the book overview"><ContentsLink
+        <ContentsLink
           href={bookHref}
           aria-label="Overview"
           aria-current={overview ? "page" : undefined}
           className="inline-flex size-phi-4 shrink-0 items-center justify-center aria-[current]:bg-ink/5"
         >
           <BookContentsIcon aria-hidden="true" focusable="false" className="size-phi-2" />
-        </ContentsLink></ControlTooltip>
+        </ContentsLink>
       </div>
       <Separator className="my-phi-2" />
       <FileTree entries={entries} selected={selected} expanded={expanded} onToggle={toggle} />

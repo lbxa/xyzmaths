@@ -17,7 +17,7 @@ export default defineConfig({
 		inspectorPort: process.env.NODE_ENV === 'production' ? 0 : undefined,
 	}),
 	site,
-	prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
+	prefetch: { prefetchAll: false, defaultStrategy: 'viewport' },
 	integrations: [sitemap(), react()],
 	vite: {
 		// Astro substitutes the configured prefetch strategy when it transforms this module.

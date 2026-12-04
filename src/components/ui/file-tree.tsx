@@ -32,15 +32,10 @@ function FileTreeNode({ entry, ...state }: FileTreeState & { entry: ContentsEntr
     </span>
   );
   const link = entry.href && (
-    <ControlTooltip tip={entry.page ? `Print page ${entry.page}` : `Open ${entry.title}`}>
-      <a
-        href={entry.href}
-        className={linkStyle}
-        aria-current={state.selected === entry ? (entry.kind === "page" ? "page" : "location") : undefined}
-      >
-        {label}
-      </a>
-    </ControlTooltip>
+    <a href={entry.href} className={linkStyle}
+      aria-description={entry.page ? `Print page ${entry.page}` : undefined}
+      aria-current={state.selected === entry ? (entry.kind === "page" ? "page" : "location") : undefined}
+    >{label}</a>
   );
 
   if (!entry.children?.length) {
