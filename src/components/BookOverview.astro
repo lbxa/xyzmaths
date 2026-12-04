@@ -1,6 +1,5 @@
 ---
 import BookNotes from "../layouts/BookNotes.astro";
-import { TooltipLink } from "./TooltipControls";
 import { ArrowRightIcon } from "./ui/icons";
 import { getBookOverview } from "../lib/book-contents";
 import type { Book } from "../lib/books";
@@ -16,10 +15,10 @@ const { groups: overviewGroups, firstChapter } = await getBookOverview(book);
     <p class="text-lede italic">{book.author}</p>
     <p>{book.description}</p>
     <nav aria-label="Start reading" class="flex flex-wrap items-baseline gap-x-phi-3 gap-y-phi-1">
-      {firstChapter && <TooltipLink client:load tip={firstChapter.data.title} href={book.href + firstChapter.data.path + "/"} data-astro-prefetch="load" className={readerLinkStyle + " inline-flex items-center gap-phi-tight font-bold [&_svg]:size-phi-2"}>Start reading <ArrowRightIcon /></TooltipLink>}
-      <TooltipLink client:load tip="Open the published PDF from GitHub Releases" href={book.manuscript.href} className={readerLinkStyle} data-astro-reload data-astro-prefetch="false">Download manuscript (PDF)</TooltipLink>
-      <TooltipLink client:load tip="See changes and contributors by edition" href={`/books/${book.slug}/changelog/`} className={readerLinkStyle}>Changelog</TooltipLink>
-      <TooltipLink client:load tip="Open the assignment index" href={book.href + "problems/"} className={readerLinkStyle}>Browse all problems by assignment</TooltipLink>
+      {firstChapter && <a href={book.href + firstChapter.data.path + "/"} data-astro-prefetch="load" class={readerLinkStyle + " inline-flex items-center gap-phi-tight font-bold [&_svg]:size-phi-2"}>Start reading <ArrowRightIcon /></a>}
+      <a href={book.manuscript.href} data-preview-title={book.title} aria-description="Open the published PDF from GitHub Releases" class={readerLinkStyle} data-astro-reload data-astro-prefetch="false">Download manuscript (PDF)</a>
+      <a href={`/books/${book.slug}/changelog/`} class={readerLinkStyle}>Changelog</a>
+      <a href={book.href + "problems/"} class={readerLinkStyle}>Browse all problems by assignment</a>
     </nav>
   </header>
 
@@ -34,7 +33,7 @@ const { groups: overviewGroups, firstChapter } = await getBookOverview(book);
     const List = numbered ? "ol" : "ul";
     return <section>
       <h2 id={id}>{title}</h2>
-      <List>{entries.map(page => <li><a href={book.href + page.data.path + "/"} class={readerLinkStyle}>{page.data.title}</a></li>)}</List>
+      <List>{entries.map(({ data }) => <li><a href={book.href + data.path + "/"} class={readerLinkStyle}>{data.title}</a></li>)}</List>
     </section>;
   })}
 </BookNotes>

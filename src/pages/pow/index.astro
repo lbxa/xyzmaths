@@ -3,13 +3,13 @@ import BrandText from "@/components/BrandText";
 import WeeklyProblemPreview from "@/components/WeeklyProblemPreview.astro";
 import CollectionLayout from "@/layouts/CollectionLayout.astro";
 import { getWeeklyProblems } from "@/lib/weekly-problems";
+import { sitePages } from "@/lib/site-pages";
 
 export const prerender = true;
 const problems = await getWeeklyProblems();
-const description = "Mathematics and programming problems with solutions and worked editorials.";
 ---
 
-<CollectionLayout section="pow" title="XYZ PoW" description={description}>
+<CollectionLayout section="pow" {...sitePages["/pow/"]}>
   <header class="mb-phi-4">
     <h1 class="text-title font-bold"><BrandText text="XYZ PoW" /></h1>
     <p class="mt-phi-1 text-lede italic">Problem of the Week</p>

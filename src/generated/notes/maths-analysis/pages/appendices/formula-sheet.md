@@ -2,7 +2,7 @@
 title: "Formula sheet"
 group: "Appendices"
 order: 19
-page: "211"
+page: "217"
 outline: [{"id": "sec:appendix:formula-sheet-sets", "title": "D.1 Sets, numbers, and counting", "level": 2}, {"id": "sec:appendix:formula-sheet-bounds", "title": "D.2 Bounds, completeness, and algebra", "level": 2}, {"id": "sec:appendix:formula-sheet-sequences", "title": "D.3 Sequences", "level": 2}, {"id": "sec:appendix:formula-sheet-series", "title": "D.4 Infinite series", "level": 2}, {"id": "sec:appendix:formula-sheet-power-series", "title": "D.5 Power series", "level": 2}, {"id": "sec:appendix:formula-sheet-proof-moves", "title": "D.6 Common proof moves", "level": 2}]
 ---
 

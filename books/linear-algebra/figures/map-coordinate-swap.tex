@@ -3,15 +3,15 @@
   x=1mm,y=1mm,font=\footnotesize,line width=0.45pt,
   every node/.style={inner sep=2pt},
   axis/.style={-{Latex[length=1.6mm,width=1.1mm]}},
-  map arrow/.style={line width=0.35pt,-{Latex[length=1.6mm,width=1.1mm]}}
+  map arrow/.style={line width=0.35pt,-{Latex[length=1.6mm,width=1.1mm]},
+    shorten <=2.5pt,shorten >=2.5pt}
 ]
-  \node at (44,39) {\(B(x,y)=(y,x)\)};
   \node at (10,29) {\(\R^2\)};
   \node at (68,29) {\(\R^2\)};
   \foreach \origin in {0,56} {
     \begin{scope}[xshift=\origin mm]
-      \draw[axis] (0,0) -- (24,0) node[right] {\(x\)};
-      \draw[axis] (0,0) -- (0,22) node[above] {\(y\)};
+      \draw[axis] (0,0) -- (24,0) node[right=4pt] {\(x\)};
+      \draw[axis] (0,0) -- (0,22) node[above=4pt] {\(y\)};
       \draw[gray,dashed] (0,0) -- (20,20);
     \end{scope}
   }

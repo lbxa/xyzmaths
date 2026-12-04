@@ -2,7 +2,7 @@
 title: "Notation"
 group: "Appendices"
 order: 17
-page: "125"
+page: "131"
 outline: [{"id": "sec:appendix:notation-spaces", "title": "A.1 Scalars, spaces, and sets", "level": 2}, {"id": "sec:appendix:notation-indices", "title": "A.2 Coordinates and matrix indices", "level": 2}, {"id": "summation-conventions", "title": "Summation conventions", "level": 3}, {"id": "sec:appendix:notation-bases-and-maps", "title": "A.3 Ordered bases and maps", "level": 2}, {"id": "sec:appendix:notation-kernel-and-image", "title": "A.4 Kernel, image, and function spaces", "level": 2}, {"id": "sec:appendix:notation-permutations", "title": "A.5 Permutations and multilinear notation", "level": 2}, {"id": "symbols-whose-meaning-depends-on-context", "title": "Symbols whose meaning depends on context", "level": 3}, {"id": "sec:appendix:notation-forms-and-eigenvalues", "title": "A.6 Forms and eigenvalues", "level": 2}, {"id": "sec:appendix:notation-inner-products-and-norms", "title": "A.7 Inner products and norms", "level": 2}]
 ---
 

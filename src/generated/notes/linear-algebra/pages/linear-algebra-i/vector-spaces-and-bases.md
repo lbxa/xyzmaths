@@ -282,7 +282,7 @@ The resulting set is finite, independent, and contains $S$. Every element of $T$
 
 ### Subspaces {id="subspaces"}
 
-:::div{id="web:sections/linear-algebra-i/01-vector-spaces-and-bases/02-linear-combinations-and-bases:8380" class="result definition"}
+:::div{id="thm:linear-algebra-i:subspace" class="result definition"}
 
 **Definition 1.2.8.** A nonempty subset $T\subseteq V$ is a subspace if it is closed under linear combinations. That is, for $v,w\in T$ and $a,b\in\mathbb F$,
 
@@ -361,7 +361,7 @@ with the $e_i$ distinct, a nonzero $a$ would express $v$ as a finite linear comb
 
 ::::
 
-::::div{id="web:sections/linear-algebra-i/01-vector-spaces-and-bases/02-linear-combinations-and-bases:13578" class="result example"}
+::::div{id="web:sections/linear-algebra-i/01-vector-spaces-and-bases/02-linear-combinations-and-bases:13618" class="result example"}
 
 **Example 1.2.11.** The vector space $\mathcal P$ of polynomials in $x$ with real coefficients has the basis
 

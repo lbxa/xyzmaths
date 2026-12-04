@@ -20,4 +20,4 @@ The Tufte-LaTeX template remains under the Apache License, Version 2.0. Copyrigh
 
 This work is provided without warranties. The applicable licenses contain the full terms and disclaimers.
 
-*First printing, November 2026*
+*First printing, December 2026*

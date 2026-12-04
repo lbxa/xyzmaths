@@ -1,6 +1,7 @@
 """Run manuscript-change and recovery scenarios against isolated copies of the real book."""
 
 from concurrent.futures import ThreadPoolExecutor
+import json
 import os
 from pathlib import Path
 import re
@@ -10,9 +11,10 @@ import sys
 import tempfile
 from types import SimpleNamespace
 import unittest
-from urllib.parse import urljoin
+from urllib.parse import quote, urljoin
 
 from verify_web_notes import BASE, BOOK, Document, ROOT, compact, inspect_markdown, markdown_parts
+from build import sources
 from fragments import MANIFEST, fragments, inventory
 from render import render
 
@@ -112,7 +114,14 @@ class BookChanges(unittest.TestCase):
         self.book = self.root / "books/linear-algebra"
         self.export = self.root / "src/generated/notes/linear-algebra"
         self.marker = self.export / MANIFEST
-        shutil.copytree(ROOT / "books", self.root / "books", ignore=shutil.ignore_patterns("build", "images", "output", ".git"))
+        # Local TeX runs can leave a main.bbl beside the manuscript. Start
+        # the independent print build from the same clean inputs as the export.
+        for book in (ROOT / "books").iterdir():
+            if book.is_dir():
+                for source in sources(book):
+                    target = self.root / source.relative_to(ROOT)
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(source, target)
         for folder in ("src", "public", "scripts/web-notes"):
             shutil.copytree(ROOT / folder, self.root / folder)
         for name in ("astro.config.mjs", "tsconfig.json", "wrangler.jsonc", "package.json", "bun.lock"):
@@ -145,6 +154,43 @@ class BookChanges(unittest.TestCase):
 
     def page(self, slug):
         return (self.root / "dist/client" / BASE.strip("/") / slug / "index.html").read_text()
+
+    def preview_file(self, slug, anchor):
+        filename = "id-" + quote(anchor, safe="!'()*-._~").replace("~", "~7E").replace("%", "~") + ".json"
+        return self.root / "dist/client/section-previews" / BASE.strip("/") / slug / filename
+
+    def test_new_preview_type_and_source_follow_a_regenerated_weekly_problem(self):
+        from verify_web_notes import ReaderBrowser
+        fixture = ROOT / "tests/web-notes/preview-extension"
+        previews = self.root / "src/lib/previews"
+        shutil.copytree(fixture / "score", previews / "types/score")
+        shutil.copy2(fixture / "source.ts", previews / "sources/rating.ts")
+        rating = self.root / "public/rating.score"
+        shutil.copy2(fixture / "rating.score", rating)
+        shutil.copy2(fixture / "browser.html", self.root / "public/preview-extension.html")
+        weekly = self.root / "src/content/pow/k-tree.md"
+        weekly.write_bytes(weekly.read_bytes() + b"\n" + (fixture / "section.md").read_bytes())
+        self.command(["bun", "run", "build"])
+        site = self.root / "dist/client"
+        output = site / "section-previews"
+        route = output / "pow/k-tree/editorial"
+        record = json.loads((route / "id-scored-figure.json").read_bytes())
+        self.assertEqual((record["score"], record["preferredEmbed"], record["image"]["alt"]), (8, "score", "Example figure"))
+        self.assertEqual(record["html"], "A figure with a rating.")
+        (renderer,) = [p.name for p in (site / "_astro").glob("*.js") if b"Fixture score gauge" in p.read_bytes()]
+        ReaderBrowser.setUpClass()
+        self.assertEqual(ReaderBrowser.run_animated_fixture("/preview-extension.html?renderer=" + renderer, site_root=site),
+                         "Drop-in score verified")
+
+        moved = weekly.rename(weekly.with_name("renamed-k-tree.md"))
+        moved.write_bytes(moved.read_bytes().replace(b"scored-figure", b"revised-figure").replace(b'data-score="8"', b'data-score="2"'))
+        rating.write_bytes(b"3\n")
+        self.command(["bun", "run", "build"])
+        self.assertFalse(route.exists())
+        current = output / "pow/renamed-k-tree/editorial"
+        self.assertFalse((current / "id-scored-figure.json").exists())
+        self.assertEqual(json.loads((current / "id-revised-figure.json").read_bytes())["score"], 2)
+        self.assertEqual(json.loads((output / "rating.score/page.json").read_bytes())["score"], 3)
 
     def test_identical_exercise_keys_stay_in_their_books(self):
         common_key = "hw04:polynomial-root-limit"
@@ -226,6 +272,10 @@ class BookChanges(unittest.TestCase):
         index = Document(self.page("problems"))
         chapter_target = BASE + meta["statement-page"] + "/#ex:" + KEY
         self.assertNotIn("ex:" + KEY, old.ids)
+        self.assertFalse(self.preview_file(original["statement-page"], "ex:" + KEY).exists())
+        chapter_preview = json.loads(self.preview_file(meta["statement-page"], "ex:" + KEY).read_bytes())
+        self.assertIn(number, chapter_preview["titleHtml"])
+        self.assertEqual(chapter_preview, json.loads(self.preview_file("problems", KEY).read_bytes()))
         self.assertIn(number, "".join(chapter.section_text["ex:" + KEY]))
         self.assertIn(number, "".join(appendix.section_text["sol:" + KEY]))
         self.assertIn("Problem 1", "".join(index.section_text[KEY]))
@@ -289,6 +339,9 @@ class BookChanges(unittest.TestCase):
         self.assertIn(url, page.links)
         self.assertIn(url, [src for src, alt in page.images])
         self.assertIn(BASE + "figures/fixture-raster.png", [src for src, alt in page.images])
+        raster = json.loads(self.preview_file("linear-algebra-i/matrices-and-vector-coordinates", "fig:fixture-raster").read_bytes())
+        self.assertEqual(raster["image"]["src"], BASE + "figures/fixture-raster.png")
+        self.assertIn("Raster figure fixture.", raster["html"])
 
     def test_pending_solution_updates_only_its_fragment(self):
         solution = self.book / "problems/hw01/01-axiom-consequences/solution.tex"
@@ -307,6 +360,9 @@ class BookChanges(unittest.TestCase):
         section = "".join(appendix.section_text["sol:" + meta["key"]])
         self.assertIn("Fixture solution with", section)
         self.assertNotIn("Awaiting solution.", section)
+        card = json.loads(self.preview_file(meta["solution-page"], "sol:" + meta["key"]).read_bytes())
+        self.assertIn("Fixture solution with", card["html"])
+        self.assertIn("<math", card["html"])
 
     def test_shared_notation_and_bibliography_reach_the_site(self):
         drawing = self.export / "figures/span-and-dependence.svg"
@@ -318,6 +374,7 @@ class BookChanges(unittest.TestCase):
         fixture_url = "https://example.org/fixture-reference"
         revised, count = re.subn(r"url = \{[^{}]+\}", "url = {" + fixture_url + "}", entry[0])
         self.assertEqual(count, 1)
+        revised = revised.replace("Making your own linear filters!", "Revised filter experiments")
         self.replace(bibliography, entry[0], revised)
         self.command(["bun", "run", "build"])
         statement = self.export / "exercises" / Path(SOURCE).relative_to("problems") / "statement.md"
@@ -328,6 +385,8 @@ class BookChanges(unittest.TestCase):
         served = self.root / "dist/client" / BASE.strip("/") / "figures" / drawing.name
         self.assertTrue(served.read_bytes() == drawing.read_bytes())
         self.assertIn(fixture_url, Document(self.page("references")).links)
+        citation = json.loads(self.preview_file("references", "ref-OpenCVLinearFilters").read_bytes())
+        self.assertIn("Revised Filter Experiments", citation["html"].title())
         self.assertIn(BASE + "references/#ref-OpenCVLinearFilters", Document(self.page(meta["statement-page"])).links)
 
     def test_crlf_and_website_edits_can_reuse_export_offline(self):

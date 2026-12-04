@@ -3,7 +3,7 @@ title: "Determinants of linear maps"
 group: "Linear Algebra I"
 order: 12
 part: "Part I · Linear Algebra I"
-page: "79"
+page: "81"
 outline: [{"id": "sec:linear-algebra-i:pullbacks-and-volume-functions", "title": "6.1 Pullbacks and volume functions", "level": 2}, {"id": "pullback-by-composition", "title": "Pullback by composition", "level": 3}, {"id": "the-space-of-top-degree-forms", "title": "The space of top-degree forms", "level": 3}, {"id": "sec:linear-algebra-i:determinants-of-endomorphisms", "title": "6.2 Determinants of endomorphisms", "level": 2}, {"id": "agreement-with-the-representing-matrix", "title": "Agreement with the representing matrix", "level": 3}, {"id": "computations-using-multilinearity", "title": "Computations using multilinearity", "level": 3}, {"id": "sec:linear-algebra-i:multiplicativity-and-singularity", "title": "6.3 Multiplicativity and singularity", "level": 2}, {"id": "composition-of-endomorphisms", "title": "Composition of endomorphisms", "level": 3}, {"id": "products-of-matrices", "title": "Products of matrices", "level": 3}, {"id": "invertibility-and-zero-determinant", "title": "Invertibility and zero determinant", "level": 3}, {"id": "sec:linear-algebra-i:transposes-and-linear-systems", "title": "6.4 Transposes and linear systems", "level": 2}, {"id": "transpose", "title": "Transpose", "level": 3}, {"id": "square-systems-of-equations", "title": "Square systems of equations", "level": 3}, {"id": "sec:linear-algebra-i:determinants-between-spaces", "title": "6.5 Maps between different spaces", "level": 2}]
 ---
 
@@ -471,8 +471,6 @@ $$
 
 Thus a singular square system over $\mathbb{R}$ has either no solution or infinitely many solutions. Its full solution set, when nonempty, is $x_0+\ker A$, as in [§ 4.1](/notes/linear-algebra/linear-algebra-i/kernel-image-and-rank/#sec:linear-algebra-i:kernel). [Figure 6.3](/notes/linear-algebra/linear-algebra-i/determinants-of-linear-maps/#fig:linear-algebra-i:affine-solution-fiber) illustrates this translation when the kernel is a line in $\mathbb{R}^2$.
 
-:::::div{class="margin-figure"}
-
 ::::figure{id="fig:linear-algebra-i:affine-solution-fiber"}
 
 [![A real-plane schematic for a nonempty singular system. Moving from x\_0 by any kernel vector v gives another solution x\_0+v. The two lines are parallel.](/notes/linear-algebra/figures/affine-solution-fiber.svg){.tikz-diagram}](/notes/linear-algebra/figures/affine-solution-fiber.svg "Open original SVG"){.diagram-link data-astro-reload=""}
@@ -484,8 +482,6 @@ Figure 6.3. A real-plane schematic for a nonempty singular system. Moving from $
 :::
 
 ::::
-
-:::::
 
 ## 6.5 Maps between different spaces {id="sec:linear-algebra-i:determinants-between-spaces"}
 

@@ -1,6 +1,7 @@
 import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
 import { notesLoader } from "./lib/notes-loader";
+import { excerptSchema } from "./lib/previews/schema";
 import { createNoteRenderer } from "./lib/note-markdown.mjs";
 import { weeklyProblemLoader } from "./lib/weekly-problem-loader";
 
@@ -32,6 +33,7 @@ export const collections = {
     schema: z.object({
       book: z.string(), path: z.string(), title: z.string(), group: z.string(), order: z.number().int(),
       part: z.string().optional(), printPage: z.string().optional(),
+      previews: z.record(z.string(), excerptSchema),
       outline: z.array(z.object({
         id: z.string(), title: z.string(), level: z.number().int().min(2).max(6).default(2),
       })),
@@ -44,6 +46,7 @@ export const collections = {
       key: z.string(), source: z.string(), number: z.string(), title: z.string(),
       assignment: z.string().nullable(), question: z.number().int().nullable(),
       statementPage: z.string(), solutionPage: z.string(), solution: z.string(), solutionMarkdown: z.string(),
+      preview: excerptSchema.optional(),
     }),
   }),
   bookFigures: defineCollection({

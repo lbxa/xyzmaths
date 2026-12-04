@@ -1,5 +1,5 @@
 % !TEX root = ../../../main.tex
-\section{Real inner products}
+\section{Real and Hermitian inner products}
 \label{sec:linear-algebra-i:real-inner-products}
 
 % Source: October 22 handwritten PDF, pp. 4--5; tensor remark on p. 6.
@@ -14,7 +14,7 @@ The dot product is positive definite, symmetric, and linear in each
 input. These are the properties used to define an inner product on
 an abstract real vector space.
 
-\subsection{The abstract definition}
+\subsection{The real inner-product axioms}
 
 \marginnote{Checking the properties in this order often makes proofs
   easier. Positive definiteness can rule out a candidate quickly.
@@ -54,13 +54,12 @@ an abstract real vector space.
   \end{enumerate}
 \end{definition}
 
-We also write \((v,w)\) for \(B(v,w)\). In this notation,
-parentheses denote an inner product when their value is a real scalar.
-The context distinguishes them from an ordered pair.
+We also write \((v,w)\) for the scalar \(B(v,w)\).
+The context distinguishes the inner product from an ordered pair.
 In the multilinear terminology of
-\autoref{sec:linear-algebra-i:antisymmetric-multilinear-functions}, an
-inner product is a tensor with two inputs. Both inner products and
-determinant functions are examples of multilinear functions.
+\autoref{sec:linear-algebra-i:antisymmetric-multilinear-functions}, a
+real inner product is a tensor with two inputs. Both real inner products
+and determinant functions are examples of multilinear functions.
 
 \subsection{Why the real field matters}
 
@@ -71,13 +70,32 @@ then
 \[
   (iv,iv)=i^2(v,v)=-(v,v)<0.
 \]
-Thus the real definition cannot be carried over unchanged to a nonzero
-complex vector space.
-% Author question on October 22 p. 5: how does conjugation change symmetry?
-% No definition of a complex/Hermitian inner product is supplied here.
-% Retain the real scope rather than inventing the later complex theory.
+Conjugating the scalar in the second argument resolves the sign problem.
 
-\subsection{Testing the defining properties}
+% Author-requested definition for Homework 8, using the convention in IMG_9517.
+\begin{definition}[Hermitian inner product]
+  \label{thm:linear-algebra-i:hermitian-inner-product}
+  A \emph{Hermitian inner product} on a complex vector space \(V\) is
+  a function \(V\times V\to\C\), written \((v,w)\), with the following
+  properties for all \(u,v,w\in V\) and \(a,b\in\C\).
+  \begin{enumerate}
+    \item It is positive definite. The scalar \((v,v)\) is real and
+      nonnegative, and \((v,v)=0\) exactly when \(v=0\).
+    \item It is conjugate symmetric, so \((w,v)=\overline{(v,w)}\).
+    \item It is linear in the first argument and conjugate linear in the
+      second. These two rules, together called \emph{sesquilinearity}, give
+      \[
+        \begin{aligned}
+          (au+bv,w)&=a(u,w)+b(v,w),\\
+          (u,av+bw)&=\overline a\,(u,v)+\overline b\,(u,w).
+        \end{aligned}
+      \]
+  \end{enumerate}
+\end{definition}
+
+Thus \((iv,iv)=i\overline{i}\,(v,v)=(v,v)\).
+
+\subsection{Testing real inner products}
 
 \input{problems/hw07/01-coordinate-inner-products/problem}
 \input{problems/hw07/02-tensor-inner-products/problem}

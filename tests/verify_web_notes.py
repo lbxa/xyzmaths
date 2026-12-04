@@ -5,6 +5,7 @@ from contextlib import contextmanager
 from functools import cache, partial
 from html.parser import HTMLParser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import errno
 import json
 import os
 from pathlib import Path
@@ -15,6 +16,7 @@ import subprocess
 import sys
 import tempfile
 from threading import Thread
+from time import sleep
 import unittest
 from urllib.parse import unquote, urljoin, urlsplit
 from unittest.mock import patch
@@ -97,6 +99,8 @@ class Document(HTMLParser):
         self.annotation = None
         self.display_math = False
         self.section_text = defaultdict(list)
+        self.disclosures = defaultdict(list)
+        self.disclosure = None
         self.article_headings = []
         self.article_figures = []
         self.in_article = False
@@ -160,6 +164,9 @@ class Document(HTMLParser):
             self.tags["margin-figure"] += 1
         if tag == "section":
             self.stack.append(key)
+        if tag == "details" and self.in_article and self.stack:
+            self.disclosure = {"open": "open" in attrs, "text": [], "links": []}
+            self.disclosures[self.stack[-1]].append(self.disclosure)
         if tag == "template":
             if "data-title" in attrs:
                 self.metadata = {k.removeprefix("data-"): v for k, v in attrs.items()}
@@ -168,6 +175,8 @@ class Document(HTMLParser):
                     self.placements[role].append(attrs["data-" + role])
         if tag == "a" and "href" in attrs:
             self.links.append(attrs["href"])
+            if self.disclosure is not None:
+                self.disclosure["links"].append(attrs["href"])
             if self.in_main:
                 self.main_links.append(attrs["href"])
             if self.nav_links is not None:
@@ -198,6 +207,8 @@ class Document(HTMLParser):
             self.annotation = []
 
     def handle_endtag(self, tag):
+        if tag == "details":
+            self.disclosure = None
         if tag == "title":
             self.in_document_title = False
         if tag == "main":
@@ -227,6 +238,8 @@ class Document(HTMLParser):
             self.in_article_paragraph = False
 
     def handle_data(self, data):
+        if self.disclosure is not None:
+            self.disclosure["text"].append(data)
         if self.in_document_title:
             self.document_title += data
         if self.in_main:
@@ -571,9 +584,21 @@ class ReadingEditionChecks:
                 for doc, placement in ((chapter, "ex:" + key), (appendix, "sol:" + key), (index, key)):
                     self.assertIn(statement, compact(doc.section_text[placement]))
                 self.assertIn(solution, compact(appendix.section_text["sol:" + key]))
+                self.assertFalse(appendix.disclosures["sol:" + key])
+                appendix_link = self.base + ex["solution-page"] + "/#sol:" + key
+                for doc, placement in ((chapter, "ex:" + key), (index, key)):
+                    disclosures = doc.disclosures[placement]
+                    if solution in ("Awaitingsolution.", "Awaitingsolution.Asolutionhasnotyetbeensupplied."):
+                        self.assertFalse(disclosures)
+                        self.assertIn(solution, compact(doc.section_text[placement]))
+                    else:
+                        self.assertEqual(len(disclosures), 1)
+                        self.assertFalse(disclosures[0]["open"])
+                        self.assertIn(solution, compact(disclosures[0]["text"]))
+                        self.assertNotIn(appendix_link, disclosures[0]["links"])
+                    self.assertIn(appendix_link, doc.links)
                 self.assertEqual("Awaitingsolution." in solution,
                                  "Awaiting solution." in source(Path(ex["source"]).with_name("solution"), self.book))
-                self.assertIn(self.base + ex["solution-page"] + "/#sol:" + key, chapter.links)
                 self.assertIn(self.base + ex["statement-page"] + "/#ex:" + key, appendix.links)
 
     def test_internal_destinations_and_artwork(self):
@@ -613,10 +638,17 @@ class ReadingEditionChecks:
         targets = {urljoin(route, href) for route, doc in self.docs.items()
                    for href in doc.main_links if urlsplit(href).fragment.startswith("ref-")}
         self.assertTrue(all(target.startswith(references + "#") for target in targets))
+        previews = {unquote(file.stem[3:].replace("~", "%")): json.loads(file.read_text())
+                    for file in (SITE / "section-previews" / references.strip("/")).glob("id-ref-*.json")}
+        self.assertEqual(previews.keys(), {id for id in self.docs[references].ids if id.startswith("ref-")})
         for key in cited:
             with self.subTest(citation=key):
                 self.assertIn(references + "#ref-" + key, targets)
                 self.assertIn("ref-" + key, self.docs[references].ids)
+                preview = previews["ref-" + key]
+                self.assertTrue(preview["titleHtml"] and preview["html"])
+                self.assertFalse(preview["titleHtml"].startswith("—"))
+                self.assertFalse(preview["html"].startswith("———."))
 
     def test_math_and_margin_notes(self):
         original = list(self.pages.items())
@@ -654,9 +686,10 @@ class ReadingEditionChecks:
             labelled.append((pair.start(), "fig:portrait:" + pair[1]))
         manuscript = [label for _, label in sorted(labelled)]
         pages = sorted(self.pages, key=lambda slug: int(self.pages[slug].metadata["order"]))
-        # The appendix gives a restated exercise's figures local HTML IDs.
+        # The appendix restates the exercise. Disclosures add secondary copies of solution figures.
         articles = [figure.removeprefix("restated-") if figure else figure
-                    for slug in pages for figure in self.docs[self.base + slug + "/"].article_figures]
+                    for slug in pages for figure in self.docs[self.base + slug + "/"].article_figures
+                    if not (figure or "").startswith("inline-")]
         self.assertEqual(articles, manuscript)
 
     def test_margin_notes_keep_an_inline_copy_and_a_link_back_to_the_passage(self):
@@ -669,6 +702,7 @@ class ReadingEditionChecks:
                     self.assertEqual(doc.ids[note], 1)
                 if doc.inline_notes:
                     self.assertEqual(doc.ids["right-aside"], 1)
+                    self.assertIs(doc.margin_visible, False)
 
     def test_public_markdown_matches_reader_and_expands_shared_exercises(self):
         self.assertFalse(list(self.fragments.rglob("*.html")))
@@ -757,6 +791,23 @@ class AnalysisEdition(ReadingEditionChecks, unittest.TestCase):
         self.assertEqual(len(destinations), len(set(destinations)))
 
 
+@contextmanager
+def chrome_profile():
+    profile = tempfile.TemporaryDirectory()
+    try:
+        yield profile.name
+    finally:
+        # Chrome helpers can finish writing the profile just after the parent exits.
+        for attempt in range(5):
+            try:
+                profile.cleanup()
+                break
+            except OSError as error:
+                if error.errno != errno.ENOTEMPTY or attempt == 4:
+                    raise
+                sleep(0.1 * (attempt + 1))
+
+
 class ReaderBrowser(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -774,12 +825,14 @@ class ReaderBrowser(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         return result.stdout
 
+    @staticmethod
     @contextmanager
-    def reader_site(self, result=None):
+    def reader_site(result=None, site_root=SITE):
         class ReaderFiles(SimpleHTTPRequestHandler):
             def translate_path(self, path):
                 if path in ("/copy-markdown.html", "/book-switcher.html", "/reading-settings.html",
-                            "/contents-width.html", "/page-transitions.html", "/prefetch.html", "/splash.html"):
+                            "/contents-width.html", "/margin-notes.html", "/page-transitions.html", "/prefetch.html",
+                            "/section-preview.html", "/link-preview.html", "/splash.html"):
                     return str(ROOT / "tests/web-notes" / path.lstrip("/"))
                 return super().translate_path(path)
 
@@ -795,7 +848,7 @@ class ReaderBrowser(unittest.TestCase):
                 self.end_headers()
                 result.put(message)
 
-        with ThreadingHTTPServer(("127.0.0.1", 0), partial(ReaderFiles, directory=SITE)) as server:
+        with ThreadingHTTPServer(("127.0.0.1", 0), partial(ReaderFiles, directory=site_root)) as server:
             thread = Thread(target=server.serve_forever)
             thread.start()
             try:
@@ -818,11 +871,13 @@ class ReaderBrowser(unittest.TestCase):
         self.assertIsNotNone(result)
         self.assertEqual(result[1], "Reader scale and site appearance verified")
 
-    def run_animated_fixture(self, path, *options):
+    @classmethod
+    def run_animated_fixture(cls, path, *options, site_root=SITE):
         # Use real animation frames for layout observers and native view transitions.
         result = Queue()
-        with self.reader_site(result) as site, tempfile.TemporaryDirectory() as tmp:
-            with subprocess.Popen([self.chrome, "--headless", "--no-first-run", "--disable-background-networking",
+        with chrome_profile() as tmp, cls.reader_site(result, site_root) as site:
+            with subprocess.Popen([cls.chrome, "--headless", "--no-first-run", "--disable-background-networking",
+                                   "--disable-background-timer-throttling", "--disable-renderer-backgrounding",
                                    f"--user-data-dir={tmp}", *options, site + path],
                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) as browser:
                 try:
@@ -842,6 +897,12 @@ class ReaderBrowser(unittest.TestCase):
     def test_prefetches_navigation_pages_before_click(self):
         self.assertEqual(self.run_animated_fixture("/prefetch.html"), "Navigation pages prefetched")
 
+    def test_section_previews_load_on_intent_and_discard_stale_requests(self):
+        self.assertEqual(self.run_animated_fixture("/section-preview.html"), "Section previews verified")
+
+    def test_site_wide_previews_handle_media_and_non_document_links(self):
+        self.assertEqual(self.run_animated_fixture("/link-preview.html"), "Site-wide link previews verified")
+
     def test_splash_dismisses_when_the_page_loads(self):
         self.assertEqual(self.run_animated_fixture("/splash.html", "--force-prefers-no-reduced-motion"),
                          "Splash timing verified")
@@ -855,21 +916,8 @@ class ReaderBrowser(unittest.TestCase):
                     self.assertIsNotNone(result)
                     self.assertEqual(result[1], "Selected " + title)
 
-    def test_margin_uses_the_width_left_for_reading(self):
-        chapter = BASE + "linear-algebra-i/kernel-image-and-rank/"
-        # The contents drawer frees up space below the two-column tablet layout.
-        with self.reader_site() as site, tempfile.TemporaryDirectory() as tmp:
-            for width, beside in ((1100, True), (820, False), (760, True), (390, False)):
-                with self.subTest(width=width):
-                    html = self.dump_dom(site + chapter, Path(tmp), f"--window-size={width},900",
-                                         "--virtual-time-budget=3000")
-                    doc = Document(html)
-                    notes = set(doc.note_references)
-                    self.assertTrue(notes)
-                    self.assertEqual(doc.margin_visible, beside)
-                    self.assertEqual(set(doc.inline_notes), set() if beside else notes)
-                    for note in notes:
-                        self.assertEqual(doc.ids[note], 1)
+    def test_margin_tracks_references_and_open_solutions_across_books(self):
+        self.assertEqual(self.run_animated_fixture("/margin-notes.html"), "Book margins verified")
 
     def test_wide_layout_only_moves_illustration_free_notes(self):
         with tempfile.TemporaryDirectory() as tmp:

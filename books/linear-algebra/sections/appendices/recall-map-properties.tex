@@ -22,7 +22,7 @@ inputs have distinct outputs. Equivalently,
   as a reminder to check the \emph{inputs}. Different inputs must
   remain distinguishable through their outputs.}
 Each codomain element has at most one input mapping to it. Some
-codomain elements may have no such input, as the top panel of
+codomain elements may have no such input, as the left panel of
 \autoref{fig:recall:map-properties} shows.
 
 \subsection{Surjectivity}
@@ -42,22 +42,21 @@ an arrow, and two inputs share an output.
 The map \(f\) is \emph{bijective} if it is both injective and surjective.
 Every codomain element then has exactly one input mapping to it.
 This gives a one-to-one correspondence between the entire domain
-and codomain, as in the bottom panel of
+and codomain, as in the right panel of
 \autoref{fig:recall:map-properties}. Bijectivity imposes both
 conditions, so it is stronger than either condition alone.
 
-\begin{figure}[htbp]
+\begin{figure*}[htbp]
   \centering
   \input{figures/map-properties}
-  \caption[Injective, surjective, and bijective maps]{Three maps between finite sets. Each dot is an element.
-    The top map is injective and leaves an output unused.
-    The middle map is surjective and reaches every output, but two inputs
-    share an output. The bottom map is bijective and reaches every output
-    exactly once.
-    These finite-set diagrams illustrate the definitions. The ellipses
-    are not pictures of vector subspaces.}
+  \caption[Injective, surjective, and bijective maps]{Three maps between
+    finite sets. Each dot is an element, and shading marks the image
+    \(f(A)\) in the codomain \(B\). The injective map on the left leaves
+    one output unused. In the middle, the surjective map reaches every
+    output, and two inputs share one. The bijective map on the right
+    reaches every output exactly once.}
   \label{fig:recall:map-properties}
-\end{figure}
+\end{figure*}
 
 \subsection{Examples in Euclidean spaces}
 
@@ -105,6 +104,7 @@ shows inputs differing in the \(x\)-direction sharing an output.
   \label{fig:recall:coordinate-projection}
 \end{figure}
 
+\Needspace{17\baselineskip}
 \paragraph{A bijective coordinate swap.}
 Consider
 \[

@@ -3,7 +3,7 @@ title: "Multilinear algebra and determinants"
 group: "Linear Algebra I"
 order: 11
 part: "Part I · Linear Algebra I"
-page: "65"
+page: "67"
 outline: [{"id": "sec:linear-algebra-i:oriented-area-and-volume", "title": "5.1 Oriented area and volume", "level": 2}, {"id": "parallelograms-and-their-area", "title": "Parallelograms and their area", "level": 3}, {"id": "oriented-area-and-bilinearity", "title": "Oriented area and bilinearity", "level": 3}, {"id": "the-determinant-of-a-two-by-two-matrix", "title": "The determinant of a two-by-two matrix", "level": 3}, {"id": "oriented-volume", "title": "Oriented volume", "level": 3}, {"id": "sec:linear-algebra-i:permutations", "title": "5.2 Permutations", "level": 2}, {"id": "permutations-and-composition", "title": "Permutations and composition", "level": 3}, {"id": "parity-and-the-sign-function", "title": "Parity and the sign function", "level": 3}, {"id": "extending-the-sign-to-all-maps", "title": "Extending the sign to all maps", "level": 3}, {"id": "sec:linear-algebra-i:antisymmetric-multilinear-functions", "title": "5.3 Antisymmetric multilinear functions", "level": 2}, {"id": "multilinearity-and-antisymmetry", "title": "Multilinearity and antisymmetry", "level": 3}, {"id": "expansion-in-a-basis", "title": "Expansion in a basis", "level": 3}, {"id": "normalization-and-uniqueness", "title": "Normalization and uniqueness", "level": 3}, {"id": "sec:linear-algebra-i:determinant", "title": "5.4 Determinant", "level": 2}, {"id": "sec:linear-algebra-i:determinant-computation", "title": "Computation of determinant", "level": 3}, {"id": "sec:linear-algebra-i:determinant-properties", "title": "Determinant properties", "level": 3}, {"id": "sec:linear-algebra-i:permutation-matrices", "title": "Permutation matrices", "level": 3}]
 ---
 
@@ -259,11 +259,11 @@ $$
 
 ::::figure{id="fig:linear-algebra-i:determinant-parallelepiped"}
 
-[![A parallelepiped with base spanned by a,b, shown schematically. The height coefficient is the e\_3-component of c. The drawing does not specify a Euclidean metric.](/notes/linear-algebra/figures/determinant-parallelepiped.svg){.tikz-diagram}](/notes/linear-algebra/figures/determinant-parallelepiped.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![In this example, e\_3 is perpendicular to the base spanned by a,b. The dashed segment from he\_3 to c runs parallel to the base, giving the marked right angle at he\_3. The volume formula also holds for oblique bases.](/notes/linear-algebra/figures/determinant-parallelepiped.svg){.tikz-diagram}](/notes/linear-algebra/figures/determinant-parallelepiped.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure 5.6. A parallelepiped with base spanned by $a,b$, shown schematically. The height coefficient is the $e_3$-component of $c$. The drawing does not specify a Euclidean metric.
+Figure 5.6. In this example, $e_3$ is perpendicular to the base spanned by $a,b$. The dashed segment from $he_3$ to $c$ runs parallel to the base, giving the marked right angle at $he_3$. The volume formula also holds for oblique bases.
 
 :::
 

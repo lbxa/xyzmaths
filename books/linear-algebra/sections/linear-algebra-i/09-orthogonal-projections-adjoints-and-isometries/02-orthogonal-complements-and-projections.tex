@@ -2,7 +2,7 @@
 \section{Orthogonal complements and projections}
 \label{sec:linear-algebra-i:orthogonal-complements-and-projections}
 
-% Sources: IMG_9517--9518.
+% Sources: IMG_9517--9518 and IMG_9532--9538.
 Let \(V\) be a finite-dimensional real or complex inner-product space.
 Two vectors \(v,w\) are orthogonal when \((v,w)=0\). Collecting the vectors
 orthogonal to every element of a subspace \(E\subseteq V\) gives its
@@ -14,27 +14,97 @@ The intersection is \(E\cap E^\perp=\{0\}\).
 \autoref{fig:linear-algebra-i:plane-orthogonal-complement} shows this
 intersection for a plane and its normal line.
 
-\begin{marginfigure}
+\begin{figure}[htbp]
   \centering
   \input{figures/plane-orthogonal-complement}
   \caption[An orthogonal complement]{A plane \(E\) and its orthogonal
     complement meet at the origin.}
   \label{fig:linear-algebra-i:plane-orthogonal-complement}
-\end{marginfigure}
+\end{figure}
+
+\subsection{The shadow on a line}
+
+Fix a nonzero vector \(v\). In \autoref{fig:linear-algebra-i:projection-shadow},
+parallel rays of sunlight meet the line spanned by \(v\) at right angles.
+Following a ray from the tip of \(w\) down to the line locates the tip of
+its \emph{orthogonal projection} \(\Pi_v(w)\). The projection lies on
+the line, so it has the form \(cv\). The displacement \(w-cv\) from the
+tip of the shadow back to the tip of \(w\) is perpendicular to \(v\).
+Thus \(0=(w-cv,v)=(w,v)-c(v,v)\), which determines both the coefficient
+and the projection,
+\[
+  c=\frac{(w,v)}{\lVert v\rVert^2},\qquad
+  \Pi_v(w)=\frac{(w,v)}{\lVert v\rVert^2}\,v.
+\]
+Here the first argument of the inner product is linear. In the real
+case we may equally write \((v,w)\) for the numerator.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/projection-shadow}
+  \caption[The shadow on a line]{The thick arrow on the line is the
+    shadow of \(w\). Adding the dashed perpendicular vector
+    \(w-\Pi_v(w)\) to the shadow recovers \(w\).}
+  \label{fig:linear-algebra-i:projection-shadow}
+\end{figure}
+
+Writing \(u=v/\lVert v\rVert\) gives the perpendicular component as
+\(w-\Pi_v(w)=w-(w,u)u\). Since \(\Pi_v(w)\) is perpendicular to this
+component, \((\Pi_v(w),w)=\lVert\Pi_v(w)\rVert^2\).
+If \(v,w\) are independent and \((w,v)\ne0\), the projection is a
+nonzero multiple of \(v\), so \(\Pi_v(w),w\) span the same plane as
+\(v,w\). If \(w\) is already perpendicular to \(v\), its shadow is zero.
+% IMG_9533 omits the nonzero-pairing condition in its span claim.
 
 \subsection{Extending an orthonormal basis}
 
+A family of mutually orthogonal nonzero vectors \(v_1,\ldots,v_k\) is
+linearly independent. Indeed, suppose \(\sum_{j=1}^k a^jv_j=0\).
+Taking the inner product with \(v_i\) gives \(a^i(v_i,v_i)=0\).
+Since \((v_i,v_i)>0\), each coefficient vanishes. Dividing each
+\(v_i\) by its norm makes the family orthonormal and preserves its span.
 A \emph{unitary basis} is an orthonormal basis. Its vectors satisfy
 \((e_j,e_k)=\delta_{jk}\), as in
 \autoref{sec:linear-algebra-i:orthogonality-and-coordinate-products}.
-The Gram--Schmidt process converts any ordered basis of \(V\) into an
-orthonormal basis for the given inner product. In particular, such a
-basis exists.
 
-Suppose \(e_1,\ldots,e_k\) already form an orthonormal basis of \(E\).
-Using Gram--Schmidt, one can extend them to an orthonormal basis
-\(e_1,\ldots,e_n\) of \(V\). The remaining vectors
-\(e_{k+1},\ldots,e_n\) form an orthonormal basis of \(E^\perp\).
+Suppose \(e_1,\ldots,e_k\) form an orthonormal basis of a proper
+subspace \(E_k\). Choose \(v\) outside \(E_k\), as in
+\autoref{fig:linear-algebra-i:extending-a-plane}. To find a new basis
+vector perpendicular to \(E_k\), subtract from \(v\) its component
+along each of the known basis vectors. The remainder is
+\[
+  r=v-\sum_{j=1}^k(v,e_j)e_j.
+\]
+For each \(1\le i\le k\), orthonormality gives
+\[
+  (r,e_i)=(v,e_i)-\sum_{j=1}^k(v,e_j)(e_j,e_i)
+          =(v,e_i)-(v,e_i)=0.
+\]
+Moreover, \(r\ne0\), since otherwise \(v\) would equal a linear
+combination of \(e_1,\ldots,e_k\). We can therefore take
+\(e_{k+1}=r/\lVert r\rVert\). Together with the first \(k\) vectors it
+forms an orthonormal basis of \(E_{k+1}=\operatorname{span}(E_k\cup\{v\})\).
+Indeed, the new vector belongs to this span, and adding the subtracted components
+back to \(r\) recovers \(v\).
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/extending-a-plane}
+  \caption[Extending a basis of a plane]{The unit vectors \(e_1\) and
+    \(e_2\) follow the two grid directions in \(E_2\). The dashed
+    segment from \(\Pi_{E_2}(v)\) to the tip of \(v\) shows the
+    nonzero perpendicular component \(r\).}
+  \label{fig:linear-algebra-i:extending-a-plane}
+\end{figure}
+
+This is the \emph{Gram--Schmidt process}. Starting with the first
+vector of an ordered basis and normalizing it, take the remaining
+vectors in order as the successive choices of \(v\). At each step
+the span of the vectors used so far is preserved. In \(n=\dim V\)
+steps this constructs an orthonormal basis of \(V\). Starting instead
+with an orthonormal basis of a subspace \(E\) extends that basis to
+one of \(V\). The added vectors then form an orthonormal basis of
+\(E^\perp\).
 
 \subsection{Projecting onto a subspace}
 
@@ -59,3 +129,58 @@ in \(E^\perp\). The two projections appear in
     of \(v\) along \(E\) and \(E^\perp\), shown schematically.}
   \label{fig:linear-algebra-i:orthogonal-projection-components}
 \end{marginfigure}
+
+\subsection{Orthogonal polynomials on an interval}
+\label{sec:linear-algebra-i:orthogonal-polynomials}
+
+Gram--Schmidt also constructs bases of polynomials. The choice of
+inner product determines which polynomials are orthogonal. On the
+space of real polynomials, take a nonnegative weight \(w\) for which
+\(\int_{-\infty}^{\infty}p(x)^2w(x)\,dx\) is finite for every
+polynomial \(p\) and positive whenever \(p\ne0\). The corresponding
+weighted inner product is
+\[
+  (p,q)_w=\int_{-\infty}^{\infty}p(x)q(x)w(x)\,dx.
+\]
+The Gaussian \(w(x)=e^{-x^2/2}\) is one such weight. Another is the
+weight equal to \(1\) on \([-1,1]\) and \(0\) elsewhere. The latter
+recovers the inner product \((p,q)=\int_{-1}^1p(x)q(x)\,dx\) from
+\autoref{sec:linear-algebra-i:examples-of-inner-products}. If
+\(\int_{-1}^1p(x)^2\,dx=0\), continuity and nonnegativity force
+\(p\) to vanish throughout the interval. A polynomial vanishing on
+an interval is the zero polynomial, which gives positive definiteness.
+
+\input{problems/lec08/02-weighted-polynomial-pairing/problem}
+
+For the interval weight, let \(E_k\) be the space of polynomials of
+degree at most \(k\). Apply Gram--Schmidt to \(1,x,x^2,\ldots\), so
+that the first \(k+1\) orthonormal polynomials \(p_0,\ldots,p_k\)
+span \(E_k\). A constant \(c\) has squared norm \(2c^2\), so we
+choose \(p_0(x)=1/\sqrt{2}\). To extend this basis to \(E_1\),
+write \(p_1(x)=a_1x+a_0\). Orthogonality to \(p_0\) requires
+\[
+  0=(p_0,p_1)=\frac{1}{\sqrt{2}}\int_{-1}^1(a_1x+a_0)\,dx
+    =\sqrt{2}\,a_0.
+\]
+Thus \(p_1(x)=a_1x\). Its squared norm is
+\(\int_{-1}^1a_1^2x^2\,dx=2a_1^2/3\), so choosing the positive
+leading coefficient gives \(p_1(x)=\sqrt{3/2}\,x\).
+
+Rescaling each \(p_k\) to have value \(1\) at the right endpoint
+gives the \emph{Legendre polynomials}
+\[
+  L_k(x)=\frac{p_k(x)}{p_k(1)},\qquad L_0(x)=1,\quad L_1(x)=x.
+\]
+This rescaling preserves orthogonality and degree. The linear
+operator \(D\) on polynomials defined by
+\[
+  D(p)=\frac{d}{dx}\left((1-x^2)\frac{dp}{dx}\right)
+\]
+has \(L_k\) as an eigenfunction with eigenvalue \(-k(k+1)\), so
+\(D(L_k)=-k(k+1)L_k\). An explicit expression for the polynomial
+of degree \(k\) is Rodrigues' formula
+\[
+  L_k(x)=\frac{1}{2^k k!}\frac{d^k}{dx^k}(x^2-1)^k.
+\]
+These orthogonal functions occur in problems with symmetry in
+electrostatics and fluid flow.

@@ -1,0 +1,15 @@
+% The two triangle sketches in Lucas Barbosa's LEC08 notebook, IMG_9530.
+\begin{tikzpicture}[x=8mm,y=8mm,font=\footnotesize,line width=0.45pt,
+  vector/.style={-{Latex[length=1.5mm,width=1mm]}}]
+  \foreach \shift/\topx in {0/0,2.9/0.65}{
+    \begin{scope}[xshift=\shift cm]
+      \coordinate (O) at (0,0);
+      \coordinate (V) at (1.65,0);
+      \coordinate (W) at (\topx,1.45);
+      \draw[vector] (O) -- node[below] {\(v\)} (V);
+      \draw[vector] (O) -- node[left] {\(w\)} (W);
+      \draw[vector] (V) -- node[above right,inner sep=1pt] {\(w-v\)} (W);
+    \end{scope}
+  }
+  \draw (0.19,0) -- (0.19,0.19) -- (0,0.19);
+\end{tikzpicture}

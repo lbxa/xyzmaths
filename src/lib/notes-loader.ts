@@ -5,8 +5,13 @@ import { readFile } from "node:fs/promises";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import ExerciseSolution from "../components/ExerciseSolution";
 import { books, type Book } from "./books";
+import { inlineSolutionMarkdown } from "./exercise-solution";
 import { readerLinkStyle } from "./reader-links";
+import { sectionExcerpts, type SectionPreview } from "./section-excerpts";
 import { createNoteRenderer, portableMarkdown, readNote } from "./note-markdown.mjs";
 
 const exec = promisify(execFile);
@@ -16,6 +21,7 @@ interface Exercise {
   assignment: string | null; question: number | null;
   statementPage: string; solutionPage: string; statement: string; solution: string;
   statementMarkdown: string; solutionMarkdown: string;
+  preview?: SectionPreview;
 }
 interface Item { id: string; data: Record<string, unknown>; html?: string; body?: string }
 type Kind = "pages" | "exercises" | "figures";
@@ -45,12 +51,17 @@ function escape(text: string) {
   return text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 }
 
+function exerciseTitle(ex: Pick<Exercise, "number" | "title">) {
+  return `Exercise ${ex.number}` + (ex.title === "Exercise" ? "" : ` (${ex.title})`);
+}
+
 function exercisePlacement(ex: Exercise, solution: boolean, origin: string, base: string) {
   const key = escape(ex.key);
-  const title = `Exercise ${ex.number}` + (ex.title === "Exercise" ? "" : ` (${ex.title})`);
+  const title = exerciseTitle(ex);
   const heading = `<h3>${escape(title)}</h3>`;
   const original = `${base}${ex.statementPage}/#ex:${ex.key}`;
-  const appendix = `${base}${ex.solutionPage}/#sol:${ex.key}`;
+  const appendixPage = `${base}${ex.solutionPage}/`;
+  const appendix = `${appendixPage}#sol:${ex.key}`;
   if (solution) {
     const restatement = ex.statement.replace(/(\s(?:id="|href="#))([^"]+)"/g, '$1restated-$2"');
     return {
@@ -59,8 +70,11 @@ function exercisePlacement(ex: Exercise, solution: boolean, origin: string, base
     };
   }
   return {
-    html: `<section class="exercise" id="ex:${key}">${heading}${ex.statement}<p><a class="${readerLinkStyle}" href="${escape(appendix)}">Solution in the appendix</a></p></section>`,
-    markdown: `### ${title}\n\n${ex.statementMarkdown.trimEnd()}\n\n[Solution in the appendix](${origin}${appendix})`,
+    get html() {
+      const disclosure = renderToStaticMarkup(createElement(ExerciseSolution, { exercise: ex, appendixPage }));
+      return `<section class="exercise" id="ex:${key}">${heading}${ex.statement}${disclosure}<p><a class="${readerLinkStyle}" href="${escape(appendix)}">Solution in the appendix</a></p></section>`;
+    },
+    markdown: `### ${title}\n\n${ex.statementMarkdown.trimEnd()}\n\n${inlineSolutionMarkdown(ex.solutionMarkdown)}\n\n[Solution in the appendix](${origin}${appendix})`,
   };
 }
 
@@ -94,12 +108,14 @@ function collections(files: Map<string, Buffer>, origin: string, base: string): 
         assignment: attrs.assignment ?? null, question: attrs.question ? Number(attrs.question) : null,
         statementPage: attrs["statement-page"], solutionPage: attrs["solution-page"],
         statement: render(markdown), solution: render(solution),
+        preview: sectionExcerpts(markdown, exerciseTitle({ number: attrs.number, title: attrs.title }))[""],
         statementMarkdown: portableMarkdown(markdown, origin + base + attrs["statement-page"] + "/"),
         solutionMarkdown: portableMarkdown(solution, origin + base + attrs["solution-page"] + "/"),
       });
     }
   }
   for (const page of pages) {
+    page.data.previews = sectionExcerpts(page.body, String(page.data.title), exercises);
     function placement(kind: string, key: string) {
       const exercise = exercises.get(key);
       if (!exercise) throw new Error(`Missing exercise ${key} in ${page.id}`);

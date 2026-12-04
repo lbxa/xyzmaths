@@ -53,16 +53,17 @@ The TikZ diagrams in [figures/kernel-to-zero.tex](figures/kernel-to-zero.tex)
 and [figures/kernel-image-linear-map.tex](figures/kernel-image-linear-map.tex)
 are inspired by Wikipedia's
 [Kernel (linear algebra)](https://en.wikipedia.org/wiki/Kernel_(linear_algebra))
-page and adapts
+page and adapt
 [Kernel and image of linear map](https://commons.wikimedia.org/wiki/File:Kernel_and_image_of_linear_map.svg),
 created by Pillsmarch on December 20, 2023.
 
 The original and these diagram adaptations are licensed under
 [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
 Changes include TikZ reconstruction, grayscale shading, and different geometry.
-The kernel-only version omits the surrounding spaces and the image; the
-companion version uses nested circular regions and separate paths for a
-general input and a kernel vector. Labels are repositioned for clearance.
+The kernel-only version was redrawn using the coordinate map $(x,y)\mapsto x$,
+with its kernel highlighted in the input plane and zero on the output line.
+The companion version uses nested circular regions and separate paths for a
+general input and a kernel vector.
 These diagrams retain CC BY 4.0 separately from the book's content licence.
 
 ## AMS-compatible bibliography styles

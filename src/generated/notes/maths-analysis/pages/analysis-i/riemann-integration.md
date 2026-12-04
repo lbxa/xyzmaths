@@ -3,7 +3,7 @@ title: "Riemann integration"
 group: "Analysis I"
 order: 12
 part: "Part I · Analysis I"
-page: "115"
+page: "119"
 outline: [{"id": "sec:analysis-i:integration", "title": "7.1 Integration", "level": 2}, {"id": "sec:analysis-i:upper-and-lower-sums", "title": "7.2 Upper and lower sums", "level": 2}, {"id": "sec:analysis-i:riemann-criterion", "title": "7.3 Riemann criterion", "level": 2}, {"id": "sec:analysis-i:riemann-sums", "title": "7.4 Riemann sums", "level": 2}, {"id": "sec:analysis-i:fundamental-theorem-of-calculus", "title": "7.5 Fundamental theorem of calculus", "level": 2}]
 ---
 

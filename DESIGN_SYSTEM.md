@@ -61,7 +61,9 @@ Use smaller intervals inside text and controls, middle intervals between related
 
 ### Surfaces and framing
 
-Frame the white reading surface with the display radius (26px). Give popups and the exposed corners of floating drawers the panel radius (10px). Docked sidebars share a straight divider with the manuscript.
+Below the `lg` breakpoint (64rem), the reading surface fills the viewport edge to edge. On larger screens, leave a 10px dark gutter around the viewport and round the reading surface to the display radius (26px). A single pool starts near the upper-left corner and follows the gutter as the manuscript scrolls. A two-dimensional fluid simulation carries teal, cobalt, violet, coral and amber dye through the pool. A flick stirs counter-rotating eddies that fold the ribbons of dye. The wake coasts after release and dissipates through viscosity and drag. A gentle circulation and a 14-second breath continue at rest. Reduced motion shows a still pool.
+
+Give popups and the exposed corners of floating drawers the panel radius (10px). Docked sidebars share a straight divider with the manuscript.
 
 On tablets and larger screens, readers resize the contents sidebar by dragging its divider or focusing it and using the arrow keys. Double-click the divider or press Enter while it has focus to restore the responsive default. Keep at least half the pane for the manuscript. Remember the preferred width across chapters and restore it when the window grows.
 
@@ -75,7 +77,11 @@ Use the control radius (6px) on buttons, selectors, menu items, and navigation h
 
 Use monochrome Hugeicons Stroke Rounded for interface actions. Copy and Close can stand alone as icons. Keep panel names and chapter destinations visible beside their icons. Use the same checkmark for a selected option or a successful copy, with an accessible name or announcement that identifies its meaning.
 
-Give reader controls a short action description with the shared Base UI tooltip. Use `ControlTooltip` inside React and the hydrated `TooltipButton` or `TooltipLink` in Astro. Keep each control’s accessible name available on touch and before hydration. Tooltips open on hover or keyboard focus. Escape dismisses the tooltip first when its control is inside an open panel.
+Give reader buttons a short action description with the shared Base UI tooltip. Use `ControlTooltip` inside React and the hydrated `TooltipButton` in Astro. Keep each control’s accessible name available on touch and before hydration. Tooltips open on hover or keyboard focus. Escape dismisses the tooltip first when its control is inside an open panel.
+
+Site links share one preview after a brief hover or keyboard focus. Show a short passage for a page or manuscript reference, a thumbnail and caption for a figure, and the filename and format for a download. External links identify their destination and use available citation or source text. Load a preview only when a reader pauses on its link. Use the reader’s type size and theme, including for mathematics. Readers can move the pointer onto the card or dismiss it with Escape. Touch taps follow links immediately.
+
+A bibliography preview gives the author and date, followed by the formatted reference and its DOI when available. Expand repeated-author dashes so each citation stands on its own. Links to a source within the References page show the same citation.
 
 Interaction should be immediate and restrained. Add motion only when it materially explains a spatial change, and respect reduced-motion preferences. For page navigation, crossfade the main content over 160ms and keep the surrounding frame steady. Readers who prefer reduced motion get an immediate swap.
 

@@ -5,8 +5,9 @@ Chapter 8 uses pages 4--6 of the six-page handwritten PDF
 2026. Its first three pages extend Chapter 7. See the root
 [page coverage and source issues](../../../README.md#october-22-eigenvalue-continuation-and-inner-products).
 
-- [Real inner products](01-real-inner-products.tex) includes the dot product,
-  abstract axioms, notation `(v,w)`, and the complex-bilinearity obstruction.
+- [Real and Hermitian inner products](01-real-inner-products.tex) includes
+  the dot product, the real axioms, the complex-bilinearity obstruction,
+  and the Hermitian axioms with linearity in the first argument.
 - [Examples](02-examples-of-inner-products.tex) preserves both integral
   pairings, the trace definition, and the real matrix pairing.
 - [Nondegeneracy](03-nondegeneracy.tex) contains the two supplied vector proofs
@@ -23,6 +24,17 @@ Question 3 belongs to section 7.6. All four solutions were supplied by Lucas
 on October 30 and are shared by the appendix and handout.
 
 ## Changelog
+
+### 2026-12-03
+
+- At Lucas's request, define Hermitian inner products after the calculation
+  with \(iv\). Use Chapter 9's scalar convention so that its polarization
+  identity and the trace pairing in Homework 8 Question 5 refer to the
+  same definition. Homework 8 Question 6 uses the subspace criterion and
+  the scalar rule for adjoints.
+- Use the Pythagorean calculation in [IMG_9530](../../../README.md#lecture-8-photo-coverage)
+  for the existing §8.5 exercise. It expands the squared difference.
+  Changing the sign of one orthogonal vector gives the requested sum.
 
 ### 2026-11-10
 

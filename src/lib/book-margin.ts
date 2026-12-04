@@ -15,6 +15,8 @@ interface MarginNote {
   placeholder: Comment;
 }
 
+const closedDisclosure = "details:not([open])";
+
 function fragmentId(hash: string) {
   try {
     return decodeURIComponent(hash.slice(1));
@@ -48,8 +50,8 @@ export function mountBookMargin(spread: HTMLElement) {
 
   const listeners = new AbortController();
   const { signal } = listeners;
-  const emptySources = new Map<HTMLElement, string | null>();
-  let active = false;
+  let marginNotes: MarginNote[] = [];
+  let wideMode: boolean | undefined;
   let printing = false;
   let frame = 0;
 
@@ -58,12 +60,12 @@ export function mountBookMargin(spread: HTMLElement) {
     const gap = parseFloat(getComputedStyle(list!).rowGap) || 0;
     // Read every box before writing. The list stays in normal flow even when
     // several notes must extend below the final lines of the manuscript.
-    const measurements = notes.map(({ reference, note }) => ({
+    const measurements = marginNotes.map(({ reference, note }) => ({
       top: reference.getBoundingClientRect().top - top,
       height: note.getBoundingClientRect().height,
     }));
     marginOffsets(measurements, gap).forEach((offset, index) => {
-      const style = notes[index].note.style;
+      const style = marginNotes[index].note.style;
       const value = `${offset}px`;
       if (style.getPropertyValue("--margin-offset") !== value) style.setProperty("--margin-offset", value);
     });
@@ -77,42 +79,40 @@ export function mountBookMargin(spread: HTMLElement) {
     });
   }
 
-  function setWide(wide: boolean) {
-    if (active === wide) return;
-    active = wide;
+  function placeNotes(wide: boolean) {
+    wideMode = wide;
     const focus = spread.ownerDocument.activeElement;
-    const restoreFocus = focus instanceof HTMLElement && notes.some(({ note }) => note.contains(focus));
-    if (wide) {
-      for (const { note, placeholder } of notes) {
-        note.replaceWith(placeholder);
-        list!.appendChild(note);
+    let movedFocus = false;
+    marginNotes = [];
+    for (const entry of notes) {
+      const { note, reference, placeholder } = entry;
+      // The placeholder preserves the note's disclosure ancestry while it is in the margin.
+      const source = placeholder.parentElement ?? note;
+      const show = wide && !source.closest(closedDisclosure) && !reference.closest(closedDisclosure);
+      if (show !== (note.parentElement === list)) {
+        movedFocus ||= note.contains(focus);
+        if (show) {
+          note.replaceWith(placeholder);
+          list!.insertBefore(note, list!.children.item(marginNotes.length));
+        } else {
+          placeholder.replaceWith(note);
+          note.style.removeProperty("--margin-offset");
+        }
       }
-      for (const section of body!.querySelectorAll<HTMLElement>(".footnotes:not(:has(li))")) {
-        emptySources.set(section, section.getAttribute("aria-hidden"));
-        section.setAttribute("aria-hidden", "true");
-      }
-      spread.setAttribute("data-margin-active", "");
-      rail!.hidden = false;
-    } else {
-      for (const { note, placeholder } of notes) {
-        placeholder.replaceWith(note);
-        note.style.removeProperty("--margin-offset");
-      }
-      for (const [section, previous] of emptySources) {
-        if (previous === null) section.removeAttribute("aria-hidden");
-        else section.setAttribute("aria-hidden", previous);
-      }
-      emptySources.clear();
-      rail!.hidden = true;
-      spread.removeAttribute("data-margin-active");
+      if (show) marginNotes.push(entry);
     }
-    if (restoreFocus && focus.isConnected) focus.focus({ preventScroll: true });
+    rail!.hidden = marginNotes.length === 0;
+    spread.toggleAttribute("data-margin-active", marginNotes.length > 0);
+    if (movedFocus && focus instanceof HTMLElement && focus.isConnected && !focus.closest(closedDisclosure)) {
+      focus.focus({ preventScroll: true });
+    }
   }
 
   function layout() {
     // The reader's container query decides whether the manuscript and notes fit side by side.
-    setWide(!printing && getComputedStyle(spread).display === "grid");
-    if (active) position();
+    const wide = !printing && getComputedStyle(spread).display === "grid";
+    if (wide !== wideMode) placeNotes(wide);
+    if (marginNotes.length) position();
   }
 
   const sizes = new ResizeObserver(schedule);
@@ -121,17 +121,21 @@ export function mountBookMargin(spread: HTMLElement) {
   const column = body.querySelector("#reading-column");
   if (column) sizes.observe(column);
   for (const { note } of notes) sizes.observe(note);
-  const readerLayout = new MutationObserver(schedule);
+  const readerLayout = new MutationObserver(() => {
+    wideMode = undefined;
+    schedule();
+  });
   readerLayout.observe(document.documentElement, {
     attributes: true,
     attributeFilter: ["data-reading-width", "data-reader-size", "data-reader-theme"],
   });
+  readerLayout.observe(body, { attributes: true, subtree: true, attributeFilter: ["open"] });
   spread.addEventListener("load", schedule, { capture: true, signal });
   spread.addEventListener("error", schedule, { capture: true, signal });
   document.fonts?.addEventListener("loadingdone", schedule, { signal });
   document.fonts?.ready.then(schedule);
   window.addEventListener("resize", schedule, { signal });
-  window.addEventListener("beforeprint", () => { printing = true; setWide(false); }, { signal });
+  window.addEventListener("beforeprint", () => { printing = true; placeNotes(false); }, { signal });
   window.addEventListener("afterprint", () => { printing = false; schedule(); }, { signal });
   layout();
 
@@ -140,6 +144,6 @@ export function mountBookMargin(spread: HTMLElement) {
     sizes.disconnect();
     readerLayout.disconnect();
     cancelAnimationFrame(frame);
-    setWide(false);
+    placeNotes(false);
   };
 }

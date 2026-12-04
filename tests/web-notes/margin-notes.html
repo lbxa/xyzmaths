@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Numbered notes in the book reader</title>
+<iframe width="1100" height="800" title="Book reader"></iframe>
+<script type="module">
+  const frame = document.querySelector("iframe");
+  const once = (target, event) => new Promise(resolve => target.addEventListener(event, resolve, { once: true }));
+  const loaded = once(frame, "load");
+  frame.src = "/notes/linear-algebra/linear-algebra-i/kernel-image-and-rank/";
+  await loaded;
+  const win = frame.contentWindow;
+  const doc = frame.contentDocument;
+
+  function check(condition, message) {
+    if (!condition) throw new Error(win.location.pathname + " at " + win.innerWidth + "px: " + message);
+  }
+  async function settle() {
+    await doc.fonts.ready;
+    for (let i = 0; i < 3; i++) await new Promise(resolve => win.requestAnimationFrame(resolve));
+  }
+  async function follow(path) {
+    const link = doc.querySelector('a[href="' + path + '"]');
+    check(link, "Missing link to " + path);
+    const navigated = once(doc, "astro:page-load");
+    link.click();
+    await navigated;
+    check(win.location.pathname === path, "Failed to navigate to " + path);
+    await settle();
+  }
+  function verify(beside) {
+    const rail = doc.querySelector("#right-aside");
+    const list = rail.querySelector("[data-margin-items]");
+    const body = doc.querySelector("[data-reading-body]");
+    const refs = Array.from(body.querySelectorAll("a.footnote-ref"));
+    check(refs.length, "Missing generated references");
+    const expected = [];
+    for (const ref of refs) {
+      const id = decodeURIComponent(ref.hash.slice(1));
+      const note = doc.getElementById(id);
+      check(note && doc.querySelectorAll("#" + CSS.escape(id)).length === 1, "Missing or duplicated " + id);
+      check(note.querySelector("a.footnote-back")?.hash === "#" + ref.id, "Broken backlink on " + id);
+      if (beside && !ref.closest("details:not([open])") && !note.querySelector("figure, img")) {
+        expected.push({ note, ref });
+      } else {
+        check(body.contains(note) && note.closest(".footnotes"), id + " lost its inline location");
+        check(note.closest("details") === ref.closest("details"), id + " escaped its solution");
+      }
+    }
+    check(rail.hidden === !expected.length && list.children.length === expected.length, "Wrong number of notes in the margin");
+    if (!expected.length) return;
+    check(rail.getBoundingClientRect().left >= body.getBoundingClientRect().right, "Margin overlaps the manuscript");
+    const gap = parseFloat(win.getComputedStyle(list).rowGap);
+    let nextTop = list.getBoundingClientRect().top;
+    for (const [i, { note, ref }] of expected.entries()) {
+      check(list.children[i] === note, note.id + " is out of order");
+      const rect = note.getBoundingClientRect();
+      check(Math.abs(rect.top - Math.max(ref.getBoundingClientRect().top, nextTop)) < 2, note.id + " is misaligned");
+      nextTop = rect.bottom + gap;
+    }
+  }
+  async function resizeReader() {
+    // Below the tablet breakpoint the contents drawer gives its width back to the reader.
+    for (const [width, beside] of [[1100, true], [820, false], [760, true], [390, false], [1100, true]]) {
+      frame.width = String(width);
+      await settle();
+      verify(beside);
+    }
+  }
+  async function toggleSolution() {
+    const ref = doc.querySelector("details a.footnote-ref");
+    check(ref, "Expected a solution containing a numbered note");
+    const solution = ref.closest("details");
+    for (const open of [true, false]) {
+      const toggled = once(solution, "toggle");
+      solution.querySelector("summary").click();
+      await toggled;
+      await settle();
+      check(solution.open === open, "Solution did not toggle");
+      verify(true);
+      if (open) {
+        const note = doc.getElementById(decodeURIComponent(ref.hash.slice(1)));
+        const back = note.querySelector("a.footnote-back");
+        back.focus({ preventScroll: true });
+        win.dispatchEvent(new win.Event("beforeprint"));
+        verify(false);
+        check(doc.activeElement === back, "Returning a note to its passage lost focus");
+        win.dispatchEvent(new win.Event("afterprint"));
+        await settle();
+        verify(true);
+        check(doc.activeElement === back, "Restoring the margin lost focus");
+      }
+    }
+  }
+
+  let result;
+  try {
+    await resizeReader();
+    await follow("/books/");
+    await follow("/notes/maths-analysis/");
+    await follow("/notes/maths-analysis/analysis-i/continuity/");
+    await resizeReader();
+    await follow("/notes/maths-analysis/analysis-i/sets-and-foundations/");
+    await toggleSolution();
+    await follow("/books/");
+    await follow("/notes/linear-algebra/");
+    await follow("/notes/linear-algebra/problems/");
+    verify(true);
+    await toggleSolution();
+    result = "Book margins verified";
+  } catch (error) {
+    result = error.message;
+  }
+  await fetch("/fixture-result", { method: "POST", body: result });
+</script>
+</html>

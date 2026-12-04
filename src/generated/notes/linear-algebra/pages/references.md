@@ -3,7 +3,7 @@ title: "References"
 group: "References"
 order: 16
 part: "Part I · Linear Algebra I"
-page: "121"
+page: "127"
 ---
 
 # References {id="references" class="unnumbered"}

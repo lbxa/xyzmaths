@@ -352,12 +352,11 @@
 \end{fullwidth}
 \clearpage
 \begin{fullwidth}
-  Here \(V\) is a real inner-product space. The norms below are induced by
-  its inner product.
+  The examples below use real scalars unless the complex field is specified.
 
   \begin{multicols}{2}
     \raggedcolumns
-    \section{Real inner products}
+    \section{Real and Hermitian inner products}
     \label{sec:appendix:formula-sheet-real-inner-products}
 
     \formulagroup{Defining properties}{sec:linear-algebra-i:real-inner-products}
@@ -369,6 +368,12 @@
       \end{gathered}
     \]
     It is bilinear. Also write \((v,w)=B(v,w)\).
+
+    \formulagroup{Hermitian inner products}{thm:linear-algebra-i:hermitian-inner-product}
+    Over \(\C\), the pairing is positive definite and satisfies
+    \((w,v)=\overline{(v,w)}\). It is linear in the first argument
+    and conjugate linear in the second, so
+    \((av,bw)=a\overline b\,(v,w)\).
 
     \formulagroup{Coordinate and integral examples}{sec:linear-algebra-i:examples-of-inner-products}
     For real coordinate columns,
@@ -477,6 +482,16 @@
     \]
     In finite dimensions \(v-\Pi_E(v)\in E^\perp\),
     \((E^\perp)^\perp=E\), and \(\dim E+\dim E^\perp=\dim V\).
+    For a line spanned by \(u\ne0\), the projection is
+    \(\Pi_u(v)=(v,u)u/\lVert u\rVert^2\). To extend the basis of \(E\),
+    take \(v\notin E\) and normalize \(v-\Pi_E(v)\).
+
+    \formulagroup{Legendre polynomials}{sec:linear-algebra-i:orthogonal-complements-and-projections}
+    For \((p,q)=\int_{-1}^1p(x)q(x)\,dx\), the orthogonal polynomial
+    of degree \(k\) with \(L_k(1)=1\) is
+    \[
+      L_k(x)=\frac{1}{2^k k!}\frac{d^k}{dx^k}(x^2-1)^k.
+    \]
 
     \columnbreak
     \section{Adjoints and isometries}

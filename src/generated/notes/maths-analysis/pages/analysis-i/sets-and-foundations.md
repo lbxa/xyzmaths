@@ -1102,21 +1102,17 @@ $$
 
 [Figure 1.19](/notes/maths-analysis/analysis-i/sets-and-foundations/#fig:newton-square-root) illustrates one step. This is a motivation from calculus. A general convergence theorem for Newton’s method is not being assumed.
 
-:::::div{class="margin-figure"}
-
 ::::figure{id="fig:newton-square-root"}
 
-[![For f(x)=x^2-2, the tangent at x\_0=2 meets the axis at x\_1=3/2. The parabola is shown for x\\geq0.](/notes/maths-analysis/figures/newton-square-root.svg){.tikz-diagram}](/notes/maths-analysis/figures/newton-square-root.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![The solid parabola y=x^2-2 crosses the axis at \\sqrt2. Its dashed tangent at x\_0=2 crosses a little farther right, giving x\_1=3/2.](/notes/maths-analysis/figures/newton-square-root.svg){.tikz-diagram}](/notes/maths-analysis/figures/newton-square-root.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure 1.19. For $f(x)=x^2-2$, the tangent at $x_0=2$ meets the axis at $x_1=3/2$. The parabola is shown for $x\geq0$.
+Figure 1.19. The solid parabola $y=x^2-2$ crosses the axis at $\sqrt2$. Its dashed tangent at $x_0=2$ crosses a little farther right, giving $x_1=3/2$.
 
 :::
 
 ::::
-
-:::::
 
 For $f(x)=x^2-a$, where $a>0$, [Equation 1.1](/notes/maths-analysis/analysis-i/sets-and-foundations/#eq:analysis-i:newton) becomes
 

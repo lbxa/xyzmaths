@@ -1,27 +1,35 @@
 % Kernel-only adaptation of Pillsmarch's kernel/image illustration.
 % Source: https://commons.wikimedia.org/wiki/File:Kernel_and_image_of_linear_map.svg
 % Original: Pillsmarch, December 20, 2023. License: CC BY 4.0.
-% This schematic omits the image and the surrounding domain/codomain.
+% The coordinate model specializes the collapsed grid in section 3.2 to u=1.
 % Diagram adaptation licensed under https://creativecommons.org/licenses/by/4.0/
 \begin{tikzpicture}[
-  x=1mm,
-  y=1mm,
-  font=\footnotesize,
-  line width=0.45pt,
-  every node/.style={inner sep=2pt},
-  map arrow/.style={line width=0.35pt,-{Latex[length=1.6mm,width=1.1mm]}}
+  x=13mm,y=10mm,font=\small,line cap=round,
+  >={Latex[length=1.8mm,width=1.25mm]},
+  axis/.style={->,black!60,line width=0.5pt},
+  trace/.style={->,densely dashed,line width=0.55pt,shorten >=2.5pt}
 ]
-  \filldraw[fill=black!15] (15,0) circle[radius=13mm];
-  \node at (15,0) {\(\ker L\)};
-  \node at (46,18) {\(L:V\to W\)};
+  \definecolor{kernelink}{HTML}{245C79}
+  \node[anchor=east] at (-1.75,0) {Input plane \(\mathbb R^2\)};
+  \draw[axis] (-1.5,0) -- (3.0,0) node[right=3pt,text=black] {\(x\)};
+  \draw[<->,kernelink,line width=1pt] (0,-1.52) -- (0,1.72)
+    node[above=3pt,text=black] {\(y\)};
+  \node[right=6pt,kernelink] at (0,1.48) {\(\ker L\)};
+  \foreach \y in {-1,1} {
+    \fill[kernelink] (0,\y) circle[radius=1.8pt]
+      node[left=4pt,text=black] {\((0,\y)\)};
+  }
+  \fill[kernelink] (0,0) circle[radius=1.8pt];
+  \fill (2,1) circle[radius=1.8pt] node[above right=3pt] {\((2,1)\)};
 
-  \coordinate (codomain-zero) at (73,0);
-  \draw[map arrow] (21.5,11.2583)
-    .. controls (39,11) and (56,5) .. (codomain-zero);
-  \draw[map arrow] (28,0) -- (codomain-zero);
-  \draw[map arrow] (21.5,-11.2583)
-    .. controls (39,-11) and (56,-5) .. (codomain-zero);
-
-  \fill (codomain-zero) circle[radius=1.6pt];
-  \node at (78,3) {\(0_W\)};
+  % The horizontal positions in both spaces use the same coordinate scale.
+  \coordinate (zero) at (0,-3.0);
+  \coordinate (two) at (2,-3.0);
+  \node[anchor=east] at (-1.75,-3.0) {Output line \(\mathbb R\)};
+  \node[anchor=east] at (-1.75,-1.65) {\(L(x,y)=x\)};
+  \draw[<->,black!60,line width=0.5pt] (-1.5,-3.0) -- (3.0,-3.0);
+  \draw[trace,kernelink] (0,-1.66) -- (zero);
+  \draw[trace,black!65] (2,0.89) -- (two);
+  \fill[kernelink] (zero) circle[radius=2pt] node[below=4pt] {\(0\)};
+  \fill (two) circle[radius=1.8pt] node[below=4pt] {\(2\)};
 \end{tikzpicture}

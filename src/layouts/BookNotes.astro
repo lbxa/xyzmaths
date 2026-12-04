@@ -6,7 +6,6 @@ import { ArrowLeftIcon, ArrowRightIcon } from "../components/ui/icons";
 import { getBookContents } from "../lib/book-contents";
 import type { Book } from "../lib/books";
 import { readerLinkStyle } from "../lib/reader-links";
-import { TooltipLink } from "../components/TooltipControls";
 import SiteLayout from "./SiteLayout.astro";
 import "katex/dist/katex.min.css";
 
@@ -58,14 +57,14 @@ const readingOrderLink = `${readerLinkStyle} inline-flex w-full min-w-0 max-w-fu
           <slot />
         </article>
         {(previous || next) && <nav aria-label="Reading order" class="mt-phi-5 grid grid-cols-2 border-t border-rule/50 pt-phi-2 sm:gap-x-phi-2 print:hidden">
-          {previous && <TooltipLink client:load tip="Read the previous page" href={previous.href} rel="prev" className={`${readingOrderLink} max-sm:pe-phi-0 sm:justify-self-start`}>
+          {previous && <a aria-description="Read the previous page" href={previous.href} rel="prev" class={`${readingOrderLink} max-sm:pe-phi-0 sm:justify-self-start`}>
             <ArrowLeftIcon />
             <span><span class="sr-only">Previous page, </span>{previous.title}</span>
-          </TooltipLink>}
-          {next && <TooltipLink client:load tip="Read the next page" href={next.href} rel="next" data-astro-prefetch="load" className={`${readingOrderLink} col-start-2 justify-end text-end max-sm:ps-phi-0 sm:justify-self-end`}>
+          </a>}
+          {next && <a aria-description="Read the next page" href={next.href} rel="next" data-astro-prefetch="load" class={`${readingOrderLink} col-start-2 justify-end text-end max-sm:ps-phi-0 sm:justify-self-end`}>
             <span><span class="sr-only">Next page, </span>{next.title}</span>
             <ArrowRightIcon />
-          </TooltipLink>}
+          </a>}
         </nav>}
       </div>
     </div>

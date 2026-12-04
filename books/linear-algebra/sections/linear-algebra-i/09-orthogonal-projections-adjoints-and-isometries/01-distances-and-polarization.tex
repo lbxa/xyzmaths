@@ -2,9 +2,28 @@
 \section{Distances and polarization}
 \label{sec:linear-algebra-i:distances-and-polarization}
 
-% Source: IMG_9516.
+% Sources: IMG_9529--9532 and IMG_9516.
 An inner product induces the norm \(\lVert v\rVert=\sqrt{(v,v)}\).
-Given any norm on a vector space, taking the norm of the difference
+One can also specify a norm directly. Such norms occur, for example,
+on the infinite-dimensional spaces studied in functional analysis.
+
+\begin{definition}[Normed vector space]
+  \label{thm:linear-algebra-i:normed-vector-space}
+  A \emph{norm} on a real vector space \(V\) is a function
+  \(N:V\to[0,\infty)\) such that for every \(v,w\in V\) and \(c\in\R\),
+  \begin{enumerate}
+    \item \(N(cv)=|c|N(v)\) (absolute homogeneity),
+    \item \(N(v)=0\) if and only if \(v=0\) (positive definiteness),
+    \item \(N(v+w)\le N(v)+N(w)\) (triangle inequality).
+  \end{enumerate}
+  The pair \((V,N)\) is a \emph{normed vector space}, and we often
+  write \(\lVert v\rVert\) for \(N(v)\).
+\end{definition}
+
+Applying the triangle inequality to \(w\) and \(-v\) gives
+\(\lVert w-v\rVert\le\lVert w\rVert+\lVert v\rVert\), as in
+\autoref{fig:linear-algebra-i:vector-triangles}.
+Given any norm, taking the norm of the difference
 between two vectors defines the distance function
 \[
   d(v,w)=\lVert v-w\rVert.
@@ -30,6 +49,8 @@ coordinate \(p\)-norms
   \lVert v\rVert_p=\left(\sum_{j=1}^n |v^j|^p\right)^{1/p}
   \quad(1\le p<\infty).
 \]
+Multiplying \(v\) by \(c\) multiplies the sum by \(|c|^p\).
+Taking the \(p\)th root gives the factor \(|c|\) required by homogeneity.
 
 Among positive exponents, \(1\le p\le\infty\) is precisely the range
 that gives a norm in every dimension.
@@ -54,6 +75,8 @@ For \(p=\infty\), the infinity norm or maximum norm is\marginnote{A computed sol
 \[
   \lVert v\rVert_\infty=\max_{1\le j\le n}|v^j|.
 \]
+For a fixed coordinate vector, this is the limit of \(\lVert v\rVert_p\)
+as \(p\to\infty\).
 % The source's "iff" for one unspecified dimension overlooks n=1.
 % The stated range is the range that gives norms in every positive dimension.
 
@@ -115,11 +138,9 @@ verify positive definiteness, symmetry, and bilinearity as required by
 
 % Source: IMG_9517. Its second expansion drops the square on the left;
 % the same quantity is squared in the final subtraction.
-For a complex inner product we use the convention that the first
-argument is linear and the second is conjugate linear. Interchanging
-the arguments conjugates the value. Write \(z=(v,w)\) and
-\(s=(v,v)+(w,w)\). Since \((w,v)=\overline z\), the first two
-expansions give
+Write \(z=(v,w)\) and \(s=(v,v)+(w,w)\). By conjugate symmetry in
+\autoref{thm:linear-algebra-i:hermitian-inner-product}, \((w,v)=\overline z\).
+Expanding the squared norms gives
 \[
   \lVert v+w\rVert^2=s+\overline z+z,\qquad
   \lVert v-w\rVert^2=s-\overline z-z.
