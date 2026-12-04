@@ -722,9 +722,11 @@ Source issues and scope:
   with the authorized completion of the equality alternatives. The November
   10 local proof deduces the norm formulation and dependent-pair condition
   from that shared argument without copying its source.
-- The notes restrict to real inner products. They explain why complex
-  bilinearity fails and ask about conjugation, but do not define the complex
-  replacement. The orthonormal-basis existence aside is expressly tentative.
+- The October 22 source explains why complex bilinearity fails and asks
+  about conjugation. On December 3 Lucas requested a formal Hermitian
+  definition in §8.1 for Homework 8. It uses the convention supplied by
+  the later polarization notes. The orthonormal-basis existence aside in
+  the October 22 source is expressly tentative.
 - The approximation/PDE motivation is retained, but its phonetic proper name,
   explicitly marked misspelled, remains unidentified rather than guessed.
 - Norms here are induced by inner products. No general norm axioms, triangle

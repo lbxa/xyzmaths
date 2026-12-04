@@ -2,7 +2,7 @@
 key: "hw07:tensor-inner-products"
 source: "problems/hw07/02-tensor-inner-products/problem"
 title: "Exercise"
-number: "8.1.3"
+number: "8.1.4"
 assignment: "hw07"
 question: 2
 statement-page: "linear-algebra-i/inner-products-and-norms"

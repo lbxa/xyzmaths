@@ -4,16 +4,16 @@ group: "Linear Algebra I"
 order: 14
 part: "Part I · Linear Algebra I"
 page: "105"
-outline: [{"id": "sec:linear-algebra-i:real-inner-products", "title": "8.1 Real inner products", "level": 2}, {"id": "the-dot-product", "title": "The dot product", "level": 3}, {"id": "the-abstract-definition", "title": "The abstract definition", "level": 3}, {"id": "why-the-real-field-matters", "title": "Why the real field matters", "level": 3}, {"id": "testing-the-defining-properties", "title": "Testing the defining properties", "level": 3}, {"id": "sec:linear-algebra-i:examples-of-inner-products", "title": "8.2 Examples of inner products", "level": 2}, {"id": "polynomials", "title": "Polynomials", "level": 3}, {"id": "trigonometric-polynomials", "title": "Trigonometric polynomials", "level": 3}, {"id": "matrices", "title": "Matrices", "level": 3}, {"id": "sec:linear-algebra-i:inner-product-nondegeneracy", "title": "8.3 Nondegeneracy", "level": 2}, {"id": "sec:linear-algebra-i:inner-product-norms-and-angles", "title": "8.4 Norms and angles", "level": 2}, {"id": "a-minimization-problem", "title": "A minimization problem", "level": 3}, {"id": "angles", "title": "Angles", "level": 3}, {"id": "sec:linear-algebra-i:orthogonality-and-coordinate-products", "title": "8.5 Orthogonality and coordinate inner products", "level": 2}, {"id": "an-inner-product-chosen-from-a-basis", "title": "An inner product chosen from a basis", "level": 3}]
+outline: [{"id": "sec:linear-algebra-i:real-inner-products", "title": "8.1 Real and Hermitian inner products", "level": 2}, {"id": "the-dot-product", "title": "The dot product", "level": 3}, {"id": "the-real-inner-product-axioms", "title": "The real inner-product axioms", "level": 3}, {"id": "why-the-real-field-matters", "title": "Why the real field matters", "level": 3}, {"id": "testing-real-inner-products", "title": "Testing real inner products", "level": 3}, {"id": "sec:linear-algebra-i:examples-of-inner-products", "title": "8.2 Examples of inner products", "level": 2}, {"id": "polynomials", "title": "Polynomials", "level": 3}, {"id": "trigonometric-polynomials", "title": "Trigonometric polynomials", "level": 3}, {"id": "matrices", "title": "Matrices", "level": 3}, {"id": "sec:linear-algebra-i:inner-product-nondegeneracy", "title": "8.3 Nondegeneracy", "level": 2}, {"id": "sec:linear-algebra-i:inner-product-norms-and-angles", "title": "8.4 Norms and angles", "level": 2}, {"id": "a-minimization-problem", "title": "A minimization problem", "level": 3}, {"id": "angles", "title": "Angles", "level": 3}, {"id": "sec:linear-algebra-i:orthogonality-and-coordinate-products", "title": "8.5 Orthogonality and coordinate inner products", "level": 2}, {"id": "an-inner-product-chosen-from-a-basis", "title": "An inner product chosen from a basis", "level": 3}]
 ---
 
 # Chapter 8. Inner products and norms {id="ch:linear-algebra-i:inner-products-and-norms"}
 
 An inner product gives a vector space additional structure. It allows us to measure lengths and angles and to speak of orthogonal vectors. The ordinary dot product is the prototype, but the same properties apply to spaces of polynomials, trigonometric polynomials, and matrices.
 
-This chapter concerns real vector spaces and real inner products.
+We begin with the real inner-product axioms and explain how conjugation adapts them to a complex vector space. The subsequent examples and angle calculations in this chapter use real scalars.
 
-## 8.1 Real inner products {id="sec:linear-algebra-i:real-inner-products"}
+## 8.1 Real and Hermitian inner products {id="sec:linear-algebra-i:real-inner-products"}
 
 ### The dot product {id="the-dot-product"}
 
@@ -25,7 +25,7 @@ $$
 
 The dot product is positive definite, symmetric, and linear in each input. These are the properties used to define an inner product on an abstract real vector space.
 
-### The abstract definition {id="the-abstract-definition"}
+### The real inner-product axioms {id="the-real-inner-product-axioms"}
 
 [^9]
 
@@ -73,7 +73,7 @@ with the following properties.
 
 :::
 
-We also write $(v,w)$ for $B(v,w)$. In this notation, parentheses denote an inner product when their value is a real scalar. The context distinguishes them from an ordered pair. In the multilinear terminology of [§ 5.3](/notes/linear-algebra/linear-algebra-i/determinants/#sec:linear-algebra-i:antisymmetric-multilinear-functions), an inner product is a tensor with two inputs. Both inner products and determinant functions are examples of multilinear functions.
+We also write $(v,w)$ for the scalar $B(v,w)$. The context distinguishes the inner product from an ordered pair. In the multilinear terminology of [§ 5.3](/notes/linear-algebra/linear-algebra-i/determinants/#sec:linear-algebra-i:antisymmetric-multilinear-functions), a real inner product is a tensor with two inputs. Both real inner products and determinant functions are examples of multilinear functions.
 
 ### Why the real field matters {id="why-the-real-field-matters"}
 
@@ -83,9 +83,30 @@ $$
 (iv,iv)=i^2(v,v)=-(v,v)<0.
 $$
 
-Thus the real definition cannot be carried over unchanged to a nonzero complex vector space.
+Conjugating the scalar in the second argument resolves the sign problem.
 
-### Testing the defining properties {id="testing-the-defining-properties"}
+:::div{id="thm:linear-algebra-i:hermitian-inner-product" class="result definition"}
+
+**Definition 8.1.2 (Hermitian inner product).** A *Hermitian inner product* on a complex vector space $V$ is a function $V\times V\to\mathbb{C}$, written $(v,w)$, with the following properties for all $u,v,w\in V$ and $a,b\in\mathbb{C}$.
+
+1.  It is positive definite. The scalar $(v,v)$ is real and nonnegative, and $(v,v)=0$ exactly when $v=0$.
+
+2.  It is conjugate symmetric, so $(w,v)=\overline{(v,w)}$.
+
+3.  It is linear in the first argument and conjugate linear in the second. These two rules, together called *sesquilinearity*, give
+
+    $$
+    \begin{aligned}
+              (au+bv,w)&=a(u,w)+b(v,w),\\
+              (u,av+bw)&=\overline a\,(u,v)+\overline b\,(u,w).
+            \end{aligned}
+    $$
+
+:::
+
+Thus $(iv,iv)=i\overline{i}\,(v,v)=(v,v)$.
+
+### Testing real inner products {id="testing-real-inner-products"}
 
 ::statement{key="hw07:coordinate-inner-products"}
 

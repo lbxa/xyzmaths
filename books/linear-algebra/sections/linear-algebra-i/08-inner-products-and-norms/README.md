@@ -5,8 +5,9 @@ Chapter 8 uses pages 4--6 of the six-page handwritten PDF
 2026. Its first three pages extend Chapter 7. See the root
 [page coverage and source issues](../../../README.md#october-22-eigenvalue-continuation-and-inner-products).
 
-- [Real inner products](01-real-inner-products.tex) includes the dot product,
-  abstract axioms, notation `(v,w)`, and the complex-bilinearity obstruction.
+- [Real and Hermitian inner products](01-real-inner-products.tex) includes
+  the dot product, the real axioms, the complex-bilinearity obstruction,
+  and the Hermitian axioms with linearity in the first argument.
 - [Examples](02-examples-of-inner-products.tex) preserves both integral
   pairings, the trace definition, and the real matrix pairing.
 - [Nondegeneracy](03-nondegeneracy.tex) contains the two supplied vector proofs

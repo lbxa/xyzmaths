@@ -130,7 +130,7 @@ Starting with an arbitrary norm gives a candidate pairing by the same formula. T
 
 ### Recovering a complex inner product {id="recovering-a-complex-inner-product"}
 
-For a complex inner product we use the convention that the first argument is linear and the second is conjugate linear. Interchanging the arguments conjugates the value. Write $z=(v,w)$ and $s=(v,v)+(w,w)$. Since $(w,v)=\overline z$, the first two expansions give
+Write $z=(v,w)$ and $s=(v,v)+(w,w)$. By conjugate symmetry in [Definition 8.1.2](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#thm:linear-algebra-i:hermitian-inner-product), $(w,v)=\overline z$. Expanding the squared norms gives
 
 $$
 \lVert v+w\rVert^2=s+\overline z+z,\qquad
@@ -270,9 +270,13 @@ For a real matrix, $M^*=M^T$.
 
 For maps $L_1,L_2:V\to W$ and a scalar $s$, taking adjoints gives
 
+:::div{id="eq:linear-algebra-i:adjoint-sum-and-scalar" class="equation"}
+
 $$
-(L_1+L_2)^*=L_1^*+L_2^*,\qquad (sL_1)^*=\overline s\,L_1^*.
+(L_1+L_2)^*=L_1^*+L_2^*,\qquad (sL_1)^*=\overline s\,L_1^*.\tag{9.1}
 $$
+
+:::
 
 If $L_1:V\to W$ and $L_2:W\to X$, the order reverses,
 
@@ -305,7 +309,11 @@ Since the pairings agree for every $w$, nondegeneracy gives $(L^*)^*(v)=L(v)$ fo
 
 ::statement{key="hw08:self-adjoint-idempotent"}
 
+For the trace pairing in [Exercise 9.3.5](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#ex:hw08:hermitian-trace-product), use the axioms in [Definition 8.1.2](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#thm:linear-algebra-i:hermitian-inner-product).
+
 ::statement{key="hw08:hermitian-trace-product"}
+
+For [Exercise 9.3.6](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#ex:hw08:self-adjoint-complex-matrices), recall the subspace criterion in [Definition 1.2.8](/notes/linear-algebra/linear-algebra-i/vector-spaces-and-bases/#thm:linear-algebra-i:subspace) and the rule for the adjoint of a scalar multiple in [Equation 9.1](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#eq:linear-algebra-i:adjoint-sum-and-scalar).
 
 ::statement{key="hw08:self-adjoint-complex-matrices"}
 

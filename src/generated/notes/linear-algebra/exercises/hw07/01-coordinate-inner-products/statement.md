@@ -2,7 +2,7 @@
 key: "hw07:coordinate-inner-products"
 source: "problems/hw07/01-coordinate-inner-products/problem"
 title: "Exercise"
-number: "8.1.2"
+number: "8.1.3"
 assignment: "hw07"
 question: 1
 statement-page: "linear-algebra-i/inner-products-and-norms"

@@ -1,11 +1,11 @@
-# inputs decd77b09bc2dc2f32fbb38c79a792ef45825a683ecaaf7d839a9ed113c0348b
-# epoch 1795480041
+# inputs c876de057882d97d08b4393f078946f7a6c6e9ed3a403cb5154421a28aae2383
+# epoch 1796272401
 # pandoc pandoc 3.6.4
 # pdflatex pdfTeX 3.141592653-2.6-1.40.27 (TeX Live 2025)
 # pdftocairo pdftocairo version 26.11.0
 # latexmk Latexmk, John Collins, 27 Dec. 2024. Version 4.86a
 # biber biber version: 2.20
-# outputs 978fa52eec0a3ae477f2b2f809ffd89cbe64958a10ef8d1279f917bc612e23a9
+# outputs 2bdc9227b3db4011a24669d48c5c89011bd128951c234b5268a8f88c91f77b7b
 b74f439d631f7edf572bde1c18581c7bfaa3855b9c46b1004a05c6cea5ec7c83  exercises/hw01/01-axiom-consequences/solution.md
 87c7027426167d81cfed09748d12c4bb5b07ea7a228951ad073ccf2c52239af6  exercises/hw01/01-axiom-consequences/statement.md
 b74f439d631f7edf572bde1c18581c7bfaa3855b9c46b1004a05c6cea5ec7c83  exercises/hw01/02-positive-real-vector-space/solution.md
@@ -101,9 +101,9 @@ b74f439d631f7edf572bde1c18581c7bfaa3855b9c46b1004a05c6cea5ec7c83  exercises/hw06
 b74f439d631f7edf572bde1c18581c7bfaa3855b9c46b1004a05c6cea5ec7c83  exercises/hw06/06-nilpotent-eigenvalues/solution.md
 6418ca3d1273fe632937b55d58042571acaa2654b55ab5ea640861f000001d43  exercises/hw06/06-nilpotent-eigenvalues/statement.md
 7b018847324aa17e7a5597512ae12f91e896ee17efffb18ef2dbd48d36cb1b09  exercises/hw07/01-coordinate-inner-products/solution.md
-c4756b6c7b7160b58d76feb8c051d263034d4b70ca4af30dd6cbc871d1c03a7b  exercises/hw07/01-coordinate-inner-products/statement.md
+a42bb3d3e11d0bdbb7e28033ec356825458bcff14c96541c1a43d0f2643fc0c8  exercises/hw07/01-coordinate-inner-products/statement.md
 b5add8cc4333cb3f60b258e579a7d4ad98b2f1c5b3837dda12fda3777e591407  exercises/hw07/02-tensor-inner-products/solution.md
-b55eabae9723696568813cf5f5bf9eacdbfb9ac10a2feb3bac11ac853d7ce51e  exercises/hw07/02-tensor-inner-products/statement.md
+1266d127533f8f92bd4d82b93af7154c62145290274f512747d33e2f651c09de  exercises/hw07/02-tensor-inner-products/statement.md
 42f007b4c4b9a9cb70448c3f058fbc2914422aadad8473bef45eb14160793a9b  exercises/hw07/03-disjoint-subspaces-independence/solution.md
 22e29eeeda0ad51239fb9a6c9ce2f475f2c5d754546e445ed72f80b79cfaab0d  exercises/hw07/03-disjoint-subspaces-independence/statement.md
 9e6094d2f028dfea8eea5123b7287761defc594991a98a3cee523abe9937fdf0  exercises/hw07/04-minimization-and-cauchy-schwarz/solution.md
@@ -176,11 +176,11 @@ a29468d418ebd708fb49ec69f73d66229e8bbb3c7467abb948fd926bd70f779d  figures/three-
 a095ed4caaaad6b3b734cd0fcf2cc97845be37ce0ce2ae1f1a4eecd0a9b6ec3f  figures/vector-basis-coordinates.svg
 f71b4fe105dba65676edeb0aee5d6f3d5dc51a91d7b6157c463b0202ec840c79  pages/appendices/assumed-knowledge.md
 537888fd21d48f958126893944213b7f421e1cdeb0a5c17ac0cacf14075b8aed  pages/appendices/exercise-solutions.md
-13826c9874136cbc85d9f631915324f0e71ab3b441825d3daf683b85e9ee88f4  pages/appendices/formula-sheet.md
+66ac318d534ab8aabfb1aefec89ab289b9ce2e334defed990011d6ebc3e08a90  pages/appendices/formula-sheet.md
 2ca258b3b55198c5b46544feb11f06ad6fe122fd4170045f617649669a4f1755  pages/appendices/notation.md
 0c4cf6c522f9851c38baf32f00f486382ce488bd11d8f408ccce7a62bb94a544  pages/front-matter/about-this-book.md
 da9082a55f1875c025a7eb787958627ada3cf3fbeafe1fdcc3e95d17e31aadf0  pages/front-matter/acknowledgements.md
-0f7b9828bc1b74c52dc6586495323adf28d461783b7ac1e6951269be2254643d  pages/front-matter/copyright.md
+3adca55c786c14d599420cfaa42b136b35b6be32d56090cabf83d26c88858ded  pages/front-matter/copyright.md
 b946dbfc6e3a937d37abfd2f3414e188cf01d5f7546f083c4f6180b234de86c6  pages/front-matter/introduction-to-linear-algebra.md
 4fe4e504d270b4e3c568f096d64b870af0e430afed8cfa66239bd6c56905bc98  pages/front-matter/list-of-figures.md
 3cc1c9d5f2f6215098bf3eea48dfa81a715c775c120fb138f4151e8971d96280  pages/front-matter/list-of-tables.md
@@ -188,10 +188,10 @@ e945074e4f2a21a5ce2c143e18900192d3fcdabcd8ec14ebf7297a460ee45aa4  pages/front-ma
 b32b3d60b39f4a982db5bb5dcf27495272d79990a026e452a59f3c59ff4bc16c  pages/linear-algebra-i/determinants-of-linear-maps.md
 311692766ef99e0a1c0e169af1945708f6698ec40ef10ed1981db4efea51fca1  pages/linear-algebra-i/determinants.md
 b82b20c7bffeac116ca5fa4cb92fe7f6740e3da8440cad900a83694409ba073c  pages/linear-algebra-i/eigenvalues-and-diagonalization.md
-8bd5ec5a57325fc39f23e9895ea198a13af69cb6b0f273876e1a03496a11c16b  pages/linear-algebra-i/inner-products-and-norms.md
+19012baa89408828aac9aac4e6eb62047dedfd5d7f0f0f9b9f66d4299a58aa91  pages/linear-algebra-i/inner-products-and-norms.md
 78d1aaf117d940e25753c46496200217f07f1844080095aef981439881d359d9  pages/linear-algebra-i/kernel-image-and-rank.md
 7c3416ec19f19fcd6bc30089c9924fa25364a054bb14ff3d979c4e86738c6a7b  pages/linear-algebra-i/linear-equations-and-maps.md
 b3dfa90170824948c370a16b859d273f34c5d0af43690549b8796d7f3cabd180  pages/linear-algebra-i/matrices-and-vector-coordinates.md
-bc6961af875e31679fa160b3750a24ce802495b812f4b1841f249b4c659cd2e0  pages/linear-algebra-i/orthogonal-projections-adjoints-and-isometries.md
-7b3b91dda6956299b5dfb26ae5312a6ca29ab47e58e4843f95ee8a51a755680e  pages/linear-algebra-i/vector-spaces-and-bases.md
+8dd69b2ce10dbb3bee9998bd81c422bae8888c284d6e43a3c236be800449f756  pages/linear-algebra-i/orthogonal-projections-adjoints-and-isometries.md
+01045a5d831a7cf4c0ab36b730b1b9f95337612c865a8c80de394bf678a9caf6  pages/linear-algebra-i/vector-spaces-and-bases.md
 f52ef726046ec070451b95c20d165852044cebdb7438f9ac1eb98d5972eac060  pages/references.md

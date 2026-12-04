@@ -52,9 +52,10 @@ For a real matrix, \(M^*=M^T\).
 \subsection{Operations on adjoints}
 
 For maps \(L_1,L_2:V\to W\) and a scalar \(s\), taking adjoints gives
-\[
+\begin{equation}
+  \label{eq:linear-algebra-i:adjoint-sum-and-scalar}
   (L_1+L_2)^*=L_1^*+L_2^*,\qquad (sL_1)^*=\overline s\,L_1^*.
-\]
+\end{equation}
 If \(L_1:V\to W\) and \(L_2:W\to X\), the order reverses,
 \[
   (L_2\circ L_1)^*=L_1^*\circ L_2^*.
@@ -81,6 +82,14 @@ If \(L_1:V\to W\) and \(L_2:W\to X\), the order reverses,
 
 \input{problems/hw08/01-skew-adjoint-quadratic-form/problem}
 \input{problems/hw08/02-self-adjoint-idempotent/problem}
+
+\Needspace{6\baselineskip}
+For the trace pairing in \autoref{ex:hw08:hermitian-trace-product},
+use the axioms in \autoref{thm:linear-algebra-i:hermitian-inner-product}.
 \input{problems/hw08/05-hermitian-trace-product/problem}
+
+For \autoref{ex:hw08:self-adjoint-complex-matrices}, recall the subspace
+criterion in \autoref{thm:linear-algebra-i:subspace} and the rule for the
+adjoint of a scalar multiple in \autoref{eq:linear-algebra-i:adjoint-sum-and-scalar}.
 \input{problems/hw08/06-self-adjoint-complex-matrices/problem}
 \input{problems/hw08/07-real-spaces-of-complex-matrices/problem}

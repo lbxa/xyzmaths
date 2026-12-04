@@ -3,7 +3,7 @@ title: "Formula sheet"
 group: "Appendices"
 order: 20
 page: "165"
-outline: [{"id": "sec:appendix:formula-sheet-coordinates-and-maps", "title": "D.1 Coordinates and maps", "level": 2}, {"id": "sec:appendix:formula-sheet-kernel-and-image", "title": "D.2 Kernel and image", "level": 2}, {"id": "sec:appendix:formula-sheet-area-and-signs", "title": "D.3 Area and signs", "level": 2}, {"id": "sec:appendix:formula-sheet-determinants", "title": "D.4 Determinant formulas", "level": 2}, {"id": "sec:appendix:formula-sheet-determinants-of-maps", "title": "D.5 Determinants of maps", "level": 2}, {"id": "sec:appendix:formula-sheet-eigenvalues-and-bases", "title": "D.6 Eigenvalues and bases", "level": 2}, {"id": "sec:appendix:formula-sheet-real-inner-products", "title": "D.7 Real inner products", "level": 2}, {"id": "sec:appendix:formula-sheet-norms-and-orthogonality", "title": "D.8 Norms and orthogonality", "level": 2}, {"id": "sec:appendix:formula-sheet-distances-and-projections", "title": "D.9 Distances and projections", "level": 2}, {"id": "sec:appendix:formula-sheet-adjoints-and-isometries", "title": "D.10 Adjoints and isometries", "level": 2}]
+outline: [{"id": "sec:appendix:formula-sheet-coordinates-and-maps", "title": "D.1 Coordinates and maps", "level": 2}, {"id": "sec:appendix:formula-sheet-kernel-and-image", "title": "D.2 Kernel and image", "level": 2}, {"id": "sec:appendix:formula-sheet-area-and-signs", "title": "D.3 Area and signs", "level": 2}, {"id": "sec:appendix:formula-sheet-determinants", "title": "D.4 Determinant formulas", "level": 2}, {"id": "sec:appendix:formula-sheet-determinants-of-maps", "title": "D.5 Determinants of maps", "level": 2}, {"id": "sec:appendix:formula-sheet-eigenvalues-and-bases", "title": "D.6 Eigenvalues and bases", "level": 2}, {"id": "sec:appendix:formula-sheet-real-inner-products", "title": "D.7 Real and Hermitian inner products", "level": 2}, {"id": "sec:appendix:formula-sheet-norms-and-orthogonality", "title": "D.8 Norms and orthogonality", "level": 2}, {"id": "sec:appendix:formula-sheet-distances-and-projections", "title": "D.9 Distances and projections", "level": 2}, {"id": "sec:appendix:formula-sheet-adjoints-and-isometries", "title": "D.10 Adjoints and isometries", "level": 2}]
 ---
 
 # Appendix D. Formula sheet {id="ch:appendix:formula-sheet"}
@@ -365,9 +365,9 @@ $$
 
 Each vector has a unique decomposition with one component in each $S_j$. Distinct eigenspaces are transversal. A map is diagonalizable exactly when its eigenspaces span the whole space.
 
-Here $V$ is a real inner-product space. The norms below are induced by its inner product.
+The examples below use real scalars unless the complex field is specified.
 
-## D.7 Real inner products {id="sec:appendix:formula-sheet-real-inner-products"}
+## D.7 Real and Hermitian inner products {id="sec:appendix:formula-sheet-real-inner-products"}
 
 **Defining properties** [§ 8.1](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#sec:linear-algebra-i:real-inner-products)
 
@@ -381,6 +381,10 @@ $$
 $$
 
 It is bilinear. Also write $(v,w)=B(v,w)$.
+
+**Hermitian inner products** [Definition 8.1.2](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#thm:linear-algebra-i:hermitian-inner-product)
+
+Over $\mathbb{C}$, the pairing is positive definite and satisfies $(w,v)=\overline{(v,w)}$. It is linear in the first argument and conjugate linear in the second, so $(av,bw)=a\overline b\,(v,w)$.
 
 **Coordinate and integral examples** [§ 8.2](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#sec:linear-algebra-i:examples-of-inner-products)
 

@@ -352,12 +352,11 @@
 \end{fullwidth}
 \clearpage
 \begin{fullwidth}
-  Here \(V\) is a real inner-product space. The norms below are induced by
-  its inner product.
+  The examples below use real scalars unless the complex field is specified.
 
   \begin{multicols}{2}
     \raggedcolumns
-    \section{Real inner products}
+    \section{Real and Hermitian inner products}
     \label{sec:appendix:formula-sheet-real-inner-products}
 
     \formulagroup{Defining properties}{sec:linear-algebra-i:real-inner-products}
@@ -369,6 +368,12 @@
       \end{gathered}
     \]
     It is bilinear. Also write \((v,w)=B(v,w)\).
+
+    \formulagroup{Hermitian inner products}{thm:linear-algebra-i:hermitian-inner-product}
+    Over \(\C\), the pairing is positive definite and satisfies
+    \((w,v)=\overline{(v,w)}\). It is linear in the first argument
+    and conjugate linear in the second, so
+    \((av,bw)=a\overline b\,(v,w)\).
 
     \formulagroup{Coordinate and integral examples}{sec:linear-algebra-i:examples-of-inner-products}
     For real coordinate columns,
