@@ -61,7 +61,9 @@ Use smaller intervals inside text and controls, middle intervals between related
 
 ### Surfaces and framing
 
-Frame the white reading surface with the display radius (26px). Give popups and the exposed corners of floating drawers the panel radius (10px). Docked sidebars share a straight divider with the manuscript.
+Below the `lg` breakpoint (64rem), the reading surface fills the viewport edge to edge. On larger screens, leave a 10px dark gutter around the viewport and round the reading surface to the display radius (26px). A single pool starts near the upper-left corner and follows the gutter as the manuscript scrolls. A two-dimensional fluid simulation carries teal, cobalt, violet, coral and amber dye through the pool. A flick stirs counter-rotating eddies that fold the ribbons of dye. The wake coasts after release and dissipates through viscosity and drag. A gentle circulation and a 14-second breath continue at rest. Reduced motion shows a still pool.
+
+Give popups and the exposed corners of floating drawers the panel radius (10px). Docked sidebars share a straight divider with the manuscript.
 
 On tablets and larger screens, readers resize the contents sidebar by dragging its divider or focusing it and using the arrow keys. Double-click the divider or press Enter while it has focus to restore the responsive default. Keep at least half the pane for the manuscript. Remember the preferred width across chapters and restore it when the window grows.
 

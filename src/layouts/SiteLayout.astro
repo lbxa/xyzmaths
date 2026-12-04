@@ -4,6 +4,7 @@ import { ClientRouter, fade } from "astro:transitions";
 import HeaderLogo from "../../public/favicon.svg";
 import BookSelector from "../components/BookSelector";
 import BrandText from "../components/BrandText";
+import DisplayFrame from "../components/DisplayFrame.astro";
 import ReadingSettings from "../components/ReadingSettings";
 import SeoHead from "../components/SeoHead.astro";
 import { TooltipButton, TooltipLink } from "../components/TooltipControls";
@@ -58,7 +59,7 @@ const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${tit
 ---
 
 <!doctype html>
-<html lang="en" transition:name="root" transition:animate="none">
+<html lang="en" class="overflow-clip print:overflow-visible" transition:name="root" transition:animate="none">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -99,7 +100,7 @@ const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${tit
     />
     <ClientRouter />
   </head>
-  <body class="flex h-dvh overflow-hidden bg-frame p-phi-0 text-ink sm:p-phi-2 print:block print:h-auto print:overflow-visible print:bg-canvas print:p-0">
+  <body class="flex h-dvh overflow-clip bg-canvas text-ink lg:bg-frame lg:p-phi-1 print:block print:h-auto print:overflow-visible print:bg-canvas print:p-0">
     <div
       data-brand-intro
       aria-hidden="true"
@@ -124,10 +125,7 @@ const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${tit
       }
     </script>
     <a href="#main-content" class:list={[readerLinkStyle, "sr-only focus:fixed focus:start-phi-2 focus:top-phi-2 focus:z-50 focus:not-sr-only focus:bg-canvas focus:px-phi-tight focus:py-phi-fine"]}>Skip to content</a>
-    <div
-      data-site-shell
-      class="mx-auto flex min-h-0 w-full max-w-display flex-col overflow-hidden rounded-display border border-rule bg-canvas shadow-display print:block print:overflow-visible print:rounded-none print:border-0 print:shadow-none"
-    >
+    <DisplayFrame>
       <header data-site-header class="grid shrink-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-phi-2 gap-y-phi-1 border-b border-ink px-phi-2 py-phi-0 pointer-coarse:py-phi-1 sm:px-phi-3 md:flex md:min-h-phi-4 print:hidden">
         <TooltipLink client:load tip="Go to the XYZ Maths homepage" href="/" aria-label={activeSection ? `${siteTitle}, XYZ Maths home` : "XYZ Maths home"} className={readerLinkStyle + " inline-flex w-fit items-center gap-phi-1 whitespace-nowrap font-serif text-lede font-bold leading-none tracking-tight sm:text-heading"}>
           <HeaderLogo aria-hidden="true" focusable="false" class="size-phi-3 shrink-0 fill-current max-[24rem]:hidden" />
@@ -213,7 +211,7 @@ const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${tit
           <slot />
         </main>
       </div>
-    </div>
+    </DisplayFrame>
 
     <script>
       import { currentFragment } from "../lib/contents-location";
@@ -337,6 +335,7 @@ const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${tit
       document.addEventListener("astro:before-swap", (event) => {
         drawerController?.abort();
         event.newDocument.documentElement.style.setProperty(contentsWidthProperty,
+      window.matchMedia("(min-width: 64rem)").addEventListener("change", syncBrowserChrome);
           document.documentElement.style.getPropertyValue(contentsWidthProperty));
         Object.assign(event.newDocument.documentElement.dataset, getReaderPreferences());
         event.newDocument.documentElement.dataset.readingWidth = getReadingWidth();

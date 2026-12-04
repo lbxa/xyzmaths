@@ -37,7 +37,6 @@
 
   --container-reading: 72ch;
   --container-directory: 60rem;
-  --container-display: 100rem;
 
   --color-on-frame: #ffffff;
   --container-settings: 20rem;
@@ -49,6 +48,12 @@
   --radius-swatch: var(--spacing-phi-2);
   --shadow-display: 0 0 0 1px rgb(255 255 255 / 0.12);
   --shadow-settings: 0 var(--spacing-phi-tight) var(--spacing-phi-3) rgb(0 0 0 / 0.18);
+
+  --animate-frame-breathe: frame-breathe 14s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  @keyframes frame-breathe {
+    0%, 100% { scale: 0.96; }
+    50% { scale: 1.04; }
+  }
 }
 
 @theme inline {
@@ -57,6 +62,10 @@
   --color-link: var(--link);
   --color-link-visited: var(--visited);
   --color-frame: var(--frame);
+  --background-image-frame-light:
+    radial-gradient(ellipse 39% 56% at 32% 10%, transparent 45%, var(--frame-mint) 63%, transparent 90%),
+    radial-gradient(ellipse 32% 55% at 65% 78%, transparent 29%, var(--frame-amber) 46%, transparent 79%),
+    linear-gradient(100deg, var(--frame), var(--frame-teal) 24%, var(--frame-cobalt) 42%, var(--frame-violet) 57%, var(--frame-coral) 76%, var(--frame));
   --color-rule: var(--rule);
   --color-pending-review: var(--pending);
   --color-settings-panel: light-dark(color-mix(in srgb, var(--paper) 96%, var(--ink)), color-mix(in srgb, var(--paper) 72%, black));
@@ -78,6 +87,12 @@
 
 :root {
   color-scheme: light dark;
+  --frame-teal: #13b9ac;
+  --frame-mint: #95f9d9;
+  --frame-cobalt: #347fcd;
+  --frame-violet: #7850cb;
+  --frame-coral: #fa798a;
+  --frame-amber: #ffd18c;
   --layout-contents: clamp(var(--spacing-phi-7), 25vw, var(--spacing-phi-8));
   --layout-margin: clamp(var(--spacing-phi-7), 18vw, var(--spacing-phi-8));
 }

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<title>Reader page transitions</title>
+<title>Reader frame and page transitions</title>
 <iframe width="1100" height="800" title="Book reader"></iframe>
 <script type="module">
   const frame = document.querySelector("iframe");
@@ -37,9 +37,42 @@
     }
 
     const main = doc.querySelector("main");
-    main.scrollTop = 350;
+    const shell = doc.querySelector("[data-site-shell]");
+    const light = doc.querySelector("[data-frame-light]");
+    const dye = light.querySelector("canvas");
+    const paint = () => new Promise(resolve => win.requestAnimationFrame(resolve));
+    frame.width = "1023";
+    await paint();
+    const tablet = shell.getBoundingClientRect();
+    check(tablet.width === win.innerWidth && tablet.height === win.innerHeight && !light.getClientRects().length && dye.hidden,
+      "The tablet manuscript should fill the viewport");
+    frame.width = "1920";
+    await paint();
+    const desktop = shell.getBoundingClientRect();
+    check([desktop.left, desktop.top, win.innerWidth - desktop.right, win.innerHeight - desktop.bottom].every(gap => gap === 10),
+      "The wide desktop gutter should measure 10px on every edge");
+    check(dye.hidden === reduced, "The fluid simulation should follow the desktop motion preference");
+    frame.width = "1100";
+    await paint();
+    const lightY = () => {
+      const rect = light.getBoundingClientRect();
+      return rect.top + rect.height / 2;
+    };
+    const startY = lightY();
+    main.scrollTop = (main.scrollHeight - main.clientHeight) * 0.45;
     const savedTop = main.scrollTop;
     check(savedTop > 0, "Chapter should be scrolled before navigation");
+    const deadline = performance.now() + 3000;
+    do {
+      await paint();
+      check(doc.documentElement.scrollHeight === win.innerHeight && doc.documentElement.scrollWidth === win.innerWidth,
+        "The light extended the document beyond the fixed frame");
+      if (reduced) {
+        check(lightY() === startY && !light.getAnimations({ subtree: true }).length, "The reduced-motion light moved");
+        break;
+      }
+      check(performance.now() < deadline, "The light did not follow the manuscript to the lower gutter");
+    } while (Math.abs(lightY() - shell.getBoundingClientRect().bottom) > 1);
     const next = doc.querySelector('a[rel="next"]');
     await navigate(() => next.click(), next.pathname);
     await navigate(() => win.history.back(), chapter);
