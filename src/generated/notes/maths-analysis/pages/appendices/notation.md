@@ -2,7 +2,7 @@
 title: "Notation"
 group: "Appendices"
 order: 16
-page: "145"
+page: "149"
 outline: [{"id": "sets-and-number-systems", "title": "Sets and number systems", "level": 2}, {"id": "order-and-approximation", "title": "Order and approximation", "level": 2}, {"id": "sequences-and-series", "title": "Sequences and series", "level": 2}, {"id": "functions-and-calculus", "title": "Functions and calculus", "level": 2}]
 ---
 

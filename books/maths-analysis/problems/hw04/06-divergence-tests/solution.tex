@@ -29,6 +29,18 @@
   This violates the necessary condition for a
   convergent series, which requires $a_n\to0$.
 
+  \autoref{fig:hw04:divergence-convergence-band}
+  recalls the tail condition used in the contradiction.
+  \begin{figure}[htbp]
+    \centering
+    \input{figures/sequences/convergence-band}
+    \caption[The tail condition for convergence.]{From $N$ onward,
+      every term lies strictly between $L-\varepsilon$ and $L+\varepsilon$.
+      The plotted sequence has limit $L=1$. The proof tests convergence
+      to $0$ with the same tail condition.}
+    \label{fig:hw04:divergence-convergence-band}
+  \end{figure}
+
   To see the contradiction directly, take $\varepsilon=a_N/2$.
   If $a_n\to0$, there would be $N'\in\N$ such that
   \[
@@ -38,17 +50,6 @@
   This would give $a_n<a_N/2$.
   For $n\ge\max\{N,N'\}$, this contradicts $a_n\ge a_N$.
   Therefore the series does not converge.
-  \autoref{fig:hw04:divergence-convergence-band}
-  recalls the tail condition used in this contradiction.
-  \begin{marginfigure}
-    \centering
-    \input{figures/sequences/convergence-band}
-    \caption[The tail condition for convergence.]{A convergence-band recall.
-      Beyond $N$, every term must lie strictly between $L-\varepsilon$
-      and $L+\varepsilon$. This example has limit $L=1$;
-      the proof above tests convergence to $0$.}
-    \label{fig:hw04:divergence-convergence-band}
-  \end{marginfigure}
 
   \emph{Part (ii).} Suppose $R_2>1$. Choose $L$ such that
   \[

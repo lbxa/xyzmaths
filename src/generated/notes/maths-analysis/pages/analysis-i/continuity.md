@@ -3,7 +3,7 @@ title: "Continuity"
 group: "Analysis I"
 order: 10
 part: "Part I · Analysis I"
-page: "81"
+page: "83"
 outline: [{"id": "sec:analysis-i:continuity", "title": "5.1 Continuity", "level": 2}, {"id": "limits-and-continuity-at-a-point", "title": "Limits and continuity at a point", "level": 3}, {"id": "algebra-of-limits", "title": "Algebra of limits", "level": 3}, {"id": "testing-continuity-with-sequences", "title": "Testing continuity with sequences", "level": 3}, {"id": "examples-of-discontinuity", "title": "Examples of discontinuity", "level": 3}, {"id": "composition", "title": "Composition", "level": 3}, {"id": "sec:analysis-i:extreme-value-theorem", "title": "5.2 Maximum (extreme value theorem)", "level": 2}, {"id": "intermediate-value-theorem", "title": "Intermediate value theorem", "level": 2}, {"id": "roots-as-an-application", "title": "Roots as an application", "level": 3}, {"id": "continuity-of-an-inverse", "title": "Continuity of an inverse", "level": 3}, {"id": "sec:analysis-i:uniform-continuity", "title": "5.4 Uniform continuity", "level": 2}, {"id": "exercises-on-uniform-continuity", "title": "Exercises on uniform continuity", "level": 3}, {"id": "piecewise-linear-approximation", "title": "Piecewise linear approximation", "level": 3}]
 ---
 
@@ -80,8 +80,6 @@ $$
 
 Each condition is considered when $c$ can be approached from that side through the domain. At an endpoint of $I$, only inputs belonging to $I$ are considered. Thus continuity on $[a,b]$ means ordinary continuity in $(a,b)$, right continuity at $a$, and left continuity at $b$. [Figure 5.1](/notes/maths-analysis/analysis-i/continuity/#fig:analysis-i:continuity-basic-neighbourhood) shows how an input neighbourhood is chosen to fit a prescribed output neighbourhood.
 
-:::::div{class="margin-figure"}
-
 ::::figure{id="fig:analysis-i:continuity-basic-neighbourhood"}
 
 [![ A schematic continuous graph. Inputs within \\delta of c have outputs within \\varepsilon of f(c). The graph over the shaded input strip lies inside the horizontal output band. The arrows measure 2\\delta and 2\\varepsilon.](/notes/maths-analysis/figures/continuity-basic-neighbourhood.svg){.tikz-diagram}](/notes/maths-analysis/figures/continuity-basic-neighbourhood.svg "Open original SVG"){.diagram-link data-astro-reload=""}
@@ -93,8 +91,6 @@ Figure 5.1. A schematic continuous graph. Inputs within $\delta$ of $c$ have out
 :::
 
 ::::
-
-:::::
 
 ### Algebra of limits {id="algebra-of-limits"}
 
@@ -245,7 +241,7 @@ Consequently $H$ is discontinuous at $a$, although it is constant near every oth
 
 :::
 
-::::div{id="web:sections/analysis-i/05-continuity/01-continuity:7589" class="result example"}
+::::div{id="web:sections/analysis-i/05-continuity/01-continuity:7583" class="result example"}
 
 **Example 5.1.9 (The Dirichlet function).** [^34] :anchor[]{id="thm:analysis-i:dirichlet-function"} The *Dirichlet function* is
 
@@ -269,7 +265,7 @@ Every neighbourhood of a real number contains both rational and irrational numbe
 
 ::::
 
-::::::div{id="web:sections/analysis-i/05-continuity/01-continuity:8452" class="result example"}
+::::::div{id="web:sections/analysis-i/05-continuity/01-continuity:8446" class="result example"}
 
 **Example 5.1.10 (Thomae’s function).** [^35]
 
@@ -521,8 +517,6 @@ is continuous.
 
 Strict increase makes $f$ injective, and [Theorem 5.3.1](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:intermediate-value) shows that its image is exactly $[c,d]$. Together these facts justify the existence of $g$. The graphs of $f$ and $g$ interchange their coordinates, as [Figure 5.6](/notes/maths-analysis/analysis-i/continuity/#fig:continuity:inverse-reflection) illustrates.
 
-:::::div{class="margin-figure"}
-
 ::::figure{id="fig:continuity:inverse-reflection"}
 
 [![The graphs of y=x^2 and y=\\sqrt\{x\} for nonnegative inputs are reflections in y=x. A point (u,v) on one graph corresponds to (v,u) on the other.](/notes/maths-analysis/figures/inverse-reflection.svg){.tikz-diagram}](/notes/maths-analysis/figures/inverse-reflection.svg "Open original SVG"){.diagram-link data-astro-reload=""}
@@ -534,8 +528,6 @@ Figure 5.6. The graphs of $y=x^2$ and $y=\sqrt{x}$ for nonnegative inputs are re
 :::
 
 ::::
-
-:::::
 
 :::div{class="proof"}
 

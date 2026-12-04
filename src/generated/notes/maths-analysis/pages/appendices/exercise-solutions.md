@@ -2,7 +2,7 @@
 title: "Solutions to exercises"
 group: "Appendices"
 order: 18
-page: "153"
+page: "157"
 outline: [{"id": "sec:appendix:foundations-solutions", "title": "C.1 Sets and foundations of real analysis", "level": 2}, {"id": "sec:appendix:sequences-solutions", "title": "C.2 Sequences of real numbers", "level": 2}, {"id": "sec:appendix:series-solutions", "title": "C.3 Infinite series of numbers", "level": 2}, {"id": "sec:appendix:continuity-solutions", "title": "C.4 Continuity", "level": 2}, {"id": "sec:appendix:differentiation-solutions", "title": "C.5 Differentiation and its applications", "level": 2}, {"id": "sec:appendix:function-series-solutions", "title": "C.6 Sequences and series of functions", "level": 2}]
 ---
 

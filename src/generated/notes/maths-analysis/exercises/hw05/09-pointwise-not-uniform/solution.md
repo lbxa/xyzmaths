@@ -1,4 +1,4 @@
-::::::div{class="proof"}
+:::::div{class="proof"}
 
 *Solution.* *(i)* First consider $x=0$. For every $n\in\mathbb{N}$,
 
@@ -27,7 +27,19 @@ $$
 |f_n(x)-0|=\frac12>\varepsilon_0.
 $$
 
-Hence there is no $N$ after which all the values of $f_n$ are within $\varepsilon_0$ of zero. The convergence is not uniform.
+Hence there is no $N$ after which all the values of $f_n$ are within $\varepsilon_0$ of zero. The convergence is not uniform. In [Figure C.33](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw05:moving-peaks), the peaks move towards zero while their height stays fixed.
+
+::::figure{id="fig:hw05:moving-peaks"}
+
+[![ The graphs for n=2,4,8 have peaks at (1/n,1/2). The shaded strip has height \\varepsilon\_0=1/4, so every peak lies above it.](/notes/maths-analysis/figures/moving-peaks.svg){.tikz-diagram}](/notes/maths-analysis/figures/moving-peaks.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+
+:::figcaption
+
+Figure C.33. The graphs for $n=2,4,8$ have peaks at $(1/n,1/2)$. The shaded strip has height $\varepsilon_0=1/4$, so every peak lies above it.
+
+:::
+
+::::
 
 We can also see exactly how large the largest error is. Since $(nx-1)^2\ge0$, we have $2nx\le1+n^2x^2$ and therefore
 
@@ -41,24 +53,6 @@ $$
 \sup_{x\in[0,1]}|f_n(x)-0|=\frac12
 $$
 
-for every $n$. As [Figure C.33](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw05:moving-peaks) shows, the peak moves towards zero while its height stays fixed. This does not contradict pointwise convergence, since a fixed positive input does not follow the moving peak, and $f_n(0)$ is always zero.
-
-:::::div{class="margin-figure"}
-
-::::figure{id="fig:hw05:moving-peaks"}
-
-[![ The graphs for n=2,4,8 have peaks at (1/n,1/2). The peaks move towards the origin without losing height. Uniform convergence to zero would require the entire graph eventually to lie in every horizontal band about the x-axis.](/notes/maths-analysis/figures/moving-peaks.svg){.tikz-diagram}](/notes/maths-analysis/figures/moving-peaks.svg "Open original SVG"){.diagram-link data-astro-reload=""}
-
-:::figcaption
-
-Figure C.33. The graphs for $n=2,4,8$ have peaks at $(1/n,1/2)$. The peaks move towards the origin without losing height. Uniform convergence to zero would require the entire graph eventually to lie in every horizontal band about the $x$-axis.
-
-:::
-
-::::
+for every $n$. At a fixed positive input the peak eventually passes to the left, and at the origin $f_n(0)$ is always zero. ◻
 
 :::::
-
- ◻
-
-::::::

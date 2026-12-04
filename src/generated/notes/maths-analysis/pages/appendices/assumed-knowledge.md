@@ -2,7 +2,7 @@
 title: "Assumed knowledge"
 group: "Appendices"
 order: 17
-page: "147"
+page: "151"
 outline: [{"id": "sec:appendix:map-properties", "title": "B.1 Injective, surjective, and bijective maps", "level": 2}, {"id": "functions-domains-and-codomains", "title": "Functions, domains, and codomains", "level": 3}, {"id": "surjectivity", "title": "Surjectivity", "level": 3}, {"id": "injectivity", "title": "Injectivity", "level": 3}, {"id": "bijectivity", "title": "Bijectivity", "level": 3}, {"id": "examples-in-euclidean-spaces", "title": "Examples in Euclidean spaces", "level": 3}, {"id": "an-injective-inclusion-of-a-plane.", "title": "An injective inclusion of a plane.", "level": 5}, {"id": "a-surjective-coordinate-projection.", "title": "A surjective coordinate projection.", "level": 5}, {"id": "a-bijective-coordinate-swap.", "title": "A bijective coordinate swap.", "level": 5}, {"id": "sec:appendix:divisibility", "title": "B.2 Divisibility, primes, and greatest common divisors", "level": 2}, {"id": "divisibility-and-multiples", "title": "Divisibility and multiples", "level": 3}, {"id": "greatest-common-divisors-and-lowest-terms", "title": "Greatest common divisors and lowest terms", "level": 3}, {"id": "prime-divisors-and-euclids-lemma", "title": "Prime divisors and Euclid’s lemma", "level": 3}, {"id": "how-the-prime-root-contradiction-uses-gcd", "title": "How the prime-root contradiction uses GCD", "level": 3}]
 ---
 

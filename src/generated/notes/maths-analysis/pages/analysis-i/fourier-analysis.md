@@ -3,7 +3,7 @@ title: "Fourier analysis"
 group: "Analysis I"
 order: 14
 part: "Part I · Analysis I"
-page: "135"
+page: "139"
 outline: [{"id": "sec:analysis-i:fourier-series", "title": "9.1 Fourier series", "level": 2}, {"id": "sec:analysis-i:convergence-of-fourier-series", "title": "9.2 Convergence of Fourier series", "level": 2}]
 ---
 

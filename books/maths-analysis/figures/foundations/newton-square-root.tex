@@ -1,9 +1,10 @@
-\begin{tikzpicture}[analysis diagram,x=14mm,y=7mm]
-  \draw[->] (-0.15,0) -- (2.8,0) node[right] {$x$};
-  \draw[->] (0,-2.5) -- (0,4.2) node[above] {$y$};
-  \draw[analysis curve,->,domain=0:2.4,samples=60]
+\begin{tikzpicture}[analysis diagram,x=17mm,y=8mm,
+  tangent/.style={black!65,dashed}]
+  \draw[->] (-0.15,0) -- (2.65,0) node[right=3pt] {$x$};
+  \draw[->] (0,-2.5) -- (0,4.2) node[above=3pt] {$y$};
+  \draw[->,domain=0:2.4,samples=60]
     plot (\x,{\x*\x-2});
-  \draw[gray,domain=1:2.5] plot (\x,{4*\x-6});
+  \draw[tangent,domain=1.05:2.41] plot (\x,{4*\x-6});
   \draw[analysis guide] (2,0) -- (2,2);
   \fill (2,2) circle[radius=1.6pt];
   \fill (1.414214,0) circle[radius=1.6pt];
@@ -11,9 +12,20 @@
   \fill (0,-2) circle[radius=1.6pt];
   \node[left] at (0,-2) {$-2$};
   \node[below left,analysis label] at (0,0) {$0$};
-  \node[above left,analysis label] at (1.414214,0) {$\sqrt2$};
-  \node[below,analysis label] at (1.7,-0.2) {$\tfrac32$};
-  \draw[gray] (1.5,-0.1) -- (1.7,-0.35);
-  \node[below,analysis label] at (2,0) {$2$};
-  \node[left,analysis label] at (1.9,2.9) {$x^2-2$};
+  \node[below=4pt] at (2,0) {$x_0=2$};
+  \node[left=4pt] at (2,2) {$(2,2)$};
+  \node (overview title) at (1.28,-3.9) {Tangent at the starting point};
+
+  % Expand x near the two intercepts. Here t = x - 1.4.
+  \begin{scope}[xshift=62mm,x=17cm,y=43mm]
+    \draw[->] (-0.045,0) -- (0.19,0) node[right=2pt] {$x$};
+    \draw[domain=-0.035:0.165,samples=40,variable=\t]
+      plot (\t,{(1.4+\t)^2-2});
+    \draw[tangent,domain=-0.035:0.165,variable=\t]
+      plot (\t,{4*(1.4+\t)-6});
+    \fill (0.014214,0) circle[radius=1.6pt] node[above left=3pt] {$\sqrt2$};
+    \fill (0.1,0) circle[radius=1.6pt] node[below right=3pt] {$\tfrac32$};
+    \coordinate (zoom centre) at (0.073,0);
+  \end{scope}
+  \node at (zoom centre |- overview title) {The two intercepts, enlarged};
 \end{tikzpicture}
