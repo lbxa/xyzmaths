@@ -5,7 +5,11 @@ import { readFile } from "node:fs/promises";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import ExerciseSolution from "../components/ExerciseSolution";
 import { books, type Book } from "./books";
+import { inlineSolutionMarkdown } from "./exercise-solution";
 import { readerLinkStyle } from "./reader-links";
 import { createNoteRenderer, portableMarkdown, readNote } from "./note-markdown.mjs";
 
@@ -50,7 +54,8 @@ function exercisePlacement(ex: Exercise, solution: boolean, origin: string, base
   const title = `Exercise ${ex.number}` + (ex.title === "Exercise" ? "" : ` (${ex.title})`);
   const heading = `<h3>${escape(title)}</h3>`;
   const original = `${base}${ex.statementPage}/#ex:${ex.key}`;
-  const appendix = `${base}${ex.solutionPage}/#sol:${ex.key}`;
+  const appendixPage = `${base}${ex.solutionPage}/`;
+  const appendix = `${appendixPage}#sol:${ex.key}`;
   if (solution) {
     const restatement = ex.statement.replace(/(\s(?:id="|href="#))([^"]+)"/g, '$1restated-$2"');
     return {
@@ -59,8 +64,11 @@ function exercisePlacement(ex: Exercise, solution: boolean, origin: string, base
     };
   }
   return {
-    html: `<section class="exercise" id="ex:${key}">${heading}${ex.statement}<p><a class="${readerLinkStyle}" href="${escape(appendix)}">Solution in the appendix</a></p></section>`,
-    markdown: `### ${title}\n\n${ex.statementMarkdown.trimEnd()}\n\n[Solution in the appendix](${origin}${appendix})`,
+    get html() {
+      const disclosure = renderToStaticMarkup(createElement(ExerciseSolution, { exercise: ex, appendixPage }));
+      return `<section class="exercise" id="ex:${key}">${heading}${ex.statement}${disclosure}<p><a class="${readerLinkStyle}" href="${escape(appendix)}">Solution in the appendix</a></p></section>`;
+    },
+    markdown: `### ${title}\n\n${ex.statementMarkdown.trimEnd()}\n\n${inlineSolutionMarkdown(ex.solutionMarkdown)}\n\n[Solution in the appendix](${origin}${appendix})`,
   };
 }
 

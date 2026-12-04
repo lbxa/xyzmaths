@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import { getBookAssignments, getBookOverview, getBookPagePaths, getBookPaths } from "../../../lib/book-contents";
 import type { Book } from "../../../lib/books";
+import { inlineSolutionMarkdown } from "../../../lib/exercise-solution";
 
 export const prerender = true;
 
@@ -34,7 +35,7 @@ export const GET: APIRoute = async ({ params, props, site, url }) => {
     const sections = assignments.map(({ title, problems }) => {
       const items = problems.map(({ title, entry }) => {
         const { key, number, statementPage, solutionPage } = entry.data;
-        return [`### ${title}`, entry.body!.trimEnd(),
+        return [`### ${title}`, entry.body!.trimEnd(), inlineSolutionMarkdown(entry.data.solutionMarkdown),
           `[Exercise ${number} in the chapter](${base}${statementPage}/#ex:${key}) · [Appendix solution](${base}${solutionPage}/#sol:${key})`].join("\n\n");
       });
       return [`## ${title}`, ...items].join("\n\n");

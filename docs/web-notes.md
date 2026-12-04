@@ -33,8 +33,10 @@ in assignment order.
 Figures appear in the main reading column with their captions, including those
 printed in the book’s margin. If a print figure separates a sentence from the
 equation it introduces, the web edition places the figure after the equation.
-Numbered text notes sit beside their references when the reading pane has
-at least 42rem of usable width. In a narrower pane, in print, or with
+Every book places numbered text notes beside their references when the reading
+pane has at least 42rem of usable width. Opening a solution shows its notes
+beside their references too. Closing it hides them with the solution.
+In a narrower pane, in print, or with
 JavaScript disabled, each note follows its source passage. The note number
 and return link work in both layouts. Pages without text notes use the full pane.
 
@@ -125,7 +127,11 @@ The static notes and graphics are written under
    `bookFigures`. Satteri parses the Markdown, including the book’s directives
    for numbered results, captions and exercise placements. KaTeX renders
    accessible HTML and MathML at build time. The chapter, appendix and problem
-   index each use the same exercise statements. The standalone handouts supply
+   index each use the same exercise statements. Chapters and the problem index
+   put each supplied solution in a disclosure that starts closed, with a
+   separate link to the open solution in the appendix. Pending exercises show
+   the manuscript’s notice. The Markdown editions preserve the same disclosures.
+   The standalone handouts supply
    assignment order. The loader also expands each page as portable Markdown
    with absolute reader and figure links for the public `.md` route.
 

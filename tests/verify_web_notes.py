@@ -99,6 +99,8 @@ class Document(HTMLParser):
         self.section_text = defaultdict(list)
         self.article_headings = []
         self.article_figures = []
+        self.disclosures = defaultdict(list)
+        self.disclosure = None
         self.in_article = False
         self.in_article_header_or_footer = False
         self.in_article_paragraph = False
@@ -162,6 +164,9 @@ class Document(HTMLParser):
             self.stack.append(key)
         if tag == "template":
             if "data-title" in attrs:
+        if tag == "details" and self.in_article and self.stack:
+            self.disclosure = {"open": "open" in attrs, "text": [], "links": []}
+            self.disclosures[self.stack[-1]].append(self.disclosure)
                 self.metadata = {k.removeprefix("data-"): v for k, v in attrs.items()}
             for role in ("statement", "solution"):
                 if "data-" + role in attrs:
@@ -170,6 +175,8 @@ class Document(HTMLParser):
             self.links.append(attrs["href"])
             if self.in_main:
                 self.main_links.append(attrs["href"])
+            if self.disclosure is not None:
+                self.disclosure["links"].append(attrs["href"])
             if self.nav_links is not None:
                 self.nav_link = ElementTree.Element("a", attrs)
                 self.nav_links.append(self.nav_link)
@@ -200,6 +207,8 @@ class Document(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "title":
             self.in_document_title = False
+        if tag == "details":
+            self.disclosure = None
         if tag == "main":
             self.in_main = False
         if tag == "nav":
@@ -229,6 +238,8 @@ class Document(HTMLParser):
     def handle_data(self, data):
         if self.in_document_title:
             self.document_title += data
+        if self.disclosure is not None:
+            self.disclosure["text"].append(data)
         if self.in_main:
             self.main_text.append(data)
         if self.in_book_selector:
@@ -573,7 +584,19 @@ class ReadingEditionChecks:
                 self.assertIn(solution, compact(appendix.section_text["sol:" + key]))
                 self.assertEqual("Awaitingsolution." in solution,
                                  "Awaiting solution." in source(Path(ex["source"]).with_name("solution"), self.book))
-                self.assertIn(self.base + ex["solution-page"] + "/#sol:" + key, chapter.links)
+                self.assertFalse(appendix.disclosures["sol:" + key])
+                appendix_link = self.base + ex["solution-page"] + "/#sol:" + key
+                for doc, placement in ((chapter, "ex:" + key), (index, key)):
+                    disclosures = doc.disclosures[placement]
+                    if solution in ("Awaitingsolution.", "Awaitingsolution.Asolutionhasnotyetbeensupplied."):
+                        self.assertFalse(disclosures)
+                        self.assertIn(solution, compact(doc.section_text[placement]))
+                    else:
+                        self.assertEqual(len(disclosures), 1)
+                        self.assertFalse(disclosures[0]["open"])
+                        self.assertIn(solution, compact(disclosures[0]["text"]))
+                        self.assertNotIn(appendix_link, disclosures[0]["links"])
+                    self.assertIn(appendix_link, doc.links)
                 self.assertIn(self.base + ex["statement-page"] + "/#ex:" + key, appendix.links)
 
     def test_internal_destinations_and_artwork(self):
@@ -654,9 +677,10 @@ class ReadingEditionChecks:
             labelled.append((pair.start(), "fig:portrait:" + pair[1]))
         manuscript = [label for _, label in sorted(labelled)]
         pages = sorted(self.pages, key=lambda slug: int(self.pages[slug].metadata["order"]))
-        # The appendix gives a restated exercise's figures local HTML IDs.
+        # The appendix restates the exercise. Disclosures add secondary copies of solution figures.
         articles = [figure.removeprefix("restated-") if figure else figure
-                    for slug in pages for figure in self.docs[self.base + slug + "/"].article_figures]
+                    for slug in pages for figure in self.docs[self.base + slug + "/"].article_figures
+                    if not (figure or "").startswith("inline-")]
         self.assertEqual(articles, manuscript)
 
     def test_margin_notes_keep_an_inline_copy_and_a_link_back_to_the_passage(self):
@@ -678,6 +702,7 @@ class ReadingEditionChecks:
             self.assertEqual(doc.copy_markdown_url, resource)
             self.assertEqual(doc.document_links["alternate", "text/markdown"], resource)
             self.assertNotIn(resource, doc.reader_links)
+                    self.assertIs(doc.margin_visible, False)
             self.assertIn("Copy for LLM", doc.text)
             text = (SITE / resource.lstrip("/")).read_text()
             self.assertTrue(text.startswith("# "), resource)
@@ -779,7 +804,8 @@ class ReaderBrowser(unittest.TestCase):
         class ReaderFiles(SimpleHTTPRequestHandler):
             def translate_path(self, path):
                 if path in ("/copy-markdown.html", "/book-switcher.html", "/reading-settings.html",
-                            "/contents-width.html", "/page-transitions.html", "/prefetch.html", "/splash.html"):
+                            "/contents-width.html", "/margin-notes.html", "/page-transitions.html", "/prefetch.html",
+                            "/section-preview.html", "/link-preview.html", "/splash.html"):
                     return str(ROOT / "tests/web-notes" / path.lstrip("/"))
                 return super().translate_path(path)
 
@@ -855,21 +881,8 @@ class ReaderBrowser(unittest.TestCase):
                     self.assertIsNotNone(result)
                     self.assertEqual(result[1], "Selected " + title)
 
-    def test_margin_uses_the_width_left_for_reading(self):
-        chapter = BASE + "linear-algebra-i/kernel-image-and-rank/"
-        # The contents drawer frees up space below the two-column tablet layout.
-        with self.reader_site() as site, tempfile.TemporaryDirectory() as tmp:
-            for width, beside in ((1100, True), (820, False), (760, True), (390, False)):
-                with self.subTest(width=width):
-                    html = self.dump_dom(site + chapter, Path(tmp), f"--window-size={width},900",
-                                         "--virtual-time-budget=3000")
-                    doc = Document(html)
-                    notes = set(doc.note_references)
-                    self.assertTrue(notes)
-                    self.assertEqual(doc.margin_visible, beside)
-                    self.assertEqual(set(doc.inline_notes), set() if beside else notes)
-                    for note in notes:
-                        self.assertEqual(doc.ids[note], 1)
+    def test_margin_tracks_references_and_open_solutions_across_books(self):
+        self.assertEqual(self.run_animated_fixture("/margin-notes.html"), "Book margins verified")
 
     def test_wide_layout_only_moves_illustration_free_notes(self):
         with tempfile.TemporaryDirectory() as tmp:
