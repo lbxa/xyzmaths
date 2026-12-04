@@ -264,6 +264,8 @@ $$
   \lVert v\rVert=0\quad\Longleftrightarrow\quad v=0.
 $$
 
+The axioms for a norm specified independently of an inner product appear in [Definition 9.1.1](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#thm:linear-algebra-i:normed-vector-space).
+
 :::div{id="thm:linear-algebra-i:cauchy-schwarz" class="result theorem"}
 
 **Theorem 8.4.2 (Cauchy–Schwarz inequality).** For any $v,w$ in a real inner-product space,
@@ -352,7 +354,23 @@ It is orthonormal if it is mutually orthogonal and $(v_j,v_j)=1$ for every $j$.
 
 :::
 
-The Pythagorean identity can be expressed using only the properties of an inner product.
+The Pythagorean identity can be expressed using only the properties of an inner product. In [Figure 8.2](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#fig:linear-algebra-i:vector-triangles), the vector joining the tips of $v$ and $w$ is $w-v$. When $v$ and $w$ are orthogonal, this vector is the hypotenuse of a right triangle.
+
+:::::div{class="margin-figure"}
+
+::::figure{id="fig:linear-algebra-i:vector-triangles"}
+
+[![The side w-v runs from the tip of v to the tip of w. The left triangle has a right angle at their common origin.](/notes/linear-algebra/figures/vector-triangles.svg){.tikz-diagram}](/notes/linear-algebra/figures/vector-triangles.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+
+:::figcaption
+
+Figure 8.2. The side $w-v$ runs from the tip of $v$ to the tip of $w$. The left triangle has a right angle at their common origin.
+
+:::
+
+::::
+
+:::::
 
 ::statement{key="lec08:pythagorean-theorem"}
 

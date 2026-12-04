@@ -80,15 +80,21 @@ order: 1
 
 - [Figure 8.1](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#fig:linear-algebra-i:inner-product-angle) Lengths and angle from an inner product
 
+- [Figure 8.2](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#fig:linear-algebra-i:vector-triangles) The difference of two vectors
+
 - [Figure 9.1](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#fig:linear-algebra-i:taxicab-distance) Manhattan and Euclidean distances on a street grid.
 
 - [Figure 9.2](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#fig:linear-algebra-i:barcode-counts) Comparing DNA barcodes.
 
 - [Figure 9.3](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#fig:linear-algebra-i:plane-orthogonal-complement) An orthogonal complement
 
-- [Figure 9.4](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#fig:linear-algebra-i:orthogonal-projection-components) Components of an orthogonal projection
+- [Figure 9.4](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#fig:linear-algebra-i:projection-shadow) The shadow on a line
 
-- [Figure 9.5](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#fig:linear-algebra-i:adjoint-subspaces) The subspaces of a map and its adjoint
+- [Figure 9.5](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#fig:linear-algebra-i:extending-a-plane) Extending a basis of a plane
+
+- [Figure 9.6](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#fig:linear-algebra-i:orthogonal-projection-components) Components of an orthogonal projection
+
+- [Figure 9.7](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#fig:linear-algebra-i:adjoint-subspaces) The subspaces of a map and its adjoint
 
 - [Figure B.1](/notes/linear-algebra/appendices/assumed-knowledge/#fig:linear-algebra-i:set-equality-proof-tree) Proving equality by two inclusions
 

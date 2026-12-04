@@ -2,7 +2,7 @@
 title: "Formula sheet"
 group: "Appendices"
 order: 20
-page: "167"
+page: "171"
 outline: [{"id": "sec:appendix:formula-sheet-coordinates-and-maps", "title": "D.1 Coordinates and maps", "level": 2}, {"id": "sec:appendix:formula-sheet-kernel-and-image", "title": "D.2 Kernel and image", "level": 2}, {"id": "sec:appendix:formula-sheet-area-and-signs", "title": "D.3 Area and signs", "level": 2}, {"id": "sec:appendix:formula-sheet-determinants", "title": "D.4 Determinant formulas", "level": 2}, {"id": "sec:appendix:formula-sheet-determinants-of-maps", "title": "D.5 Determinants of maps", "level": 2}, {"id": "sec:appendix:formula-sheet-eigenvalues-and-bases", "title": "D.6 Eigenvalues and bases", "level": 2}, {"id": "sec:appendix:formula-sheet-real-inner-products", "title": "D.7 Real and Hermitian inner products", "level": 2}, {"id": "sec:appendix:formula-sheet-norms-and-orthogonality", "title": "D.8 Norms and orthogonality", "level": 2}, {"id": "sec:appendix:formula-sheet-distances-and-projections", "title": "D.9 Distances and projections", "level": 2}, {"id": "sec:appendix:formula-sheet-adjoints-and-isometries", "title": "D.10 Adjoints and isometries", "level": 2}]
 ---
 
@@ -513,7 +513,15 @@ $$
 \Pi_E(v)=\sum_{j=1}^k(v,e_j)e_j.
 $$
 
-In finite dimensions $v-\Pi_E(v)\in E^\perp$, $(E^\perp)^\perp=E$, and $\dim E+\dim E^\perp=\dim V$.
+In finite dimensions $v-\Pi_E(v)\in E^\perp$, $(E^\perp)^\perp=E$, and $\dim E+\dim E^\perp=\dim V$. For a line spanned by $u\ne0$, the projection is $\Pi_u(v)=(v,u)u/\lVert u\rVert^2$. To extend the basis of $E$, take $v\notin E$ and normalize $v-\Pi_E(v)$.
+
+**Legendre polynomials** [§ 9.2](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#sec:linear-algebra-i:orthogonal-complements-and-projections)
+
+For $(p,q)=\int_{-1}^1p(x)q(x)\,dx$, the orthogonal polynomial of degree $k$ with $L_k(1)=1$ is
+
+$$
+L_k(x)=\frac{1}{2^k k!}\frac{d^k}{dx^k}(x^2-1)^k.
+$$
 
 ## D.10 Adjoints and isometries {id="sec:appendix:formula-sheet-adjoints-and-isometries"}
 

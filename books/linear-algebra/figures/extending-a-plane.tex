@@ -1,0 +1,29 @@
+% Redrawn from Lucas Barbosa's LEC08 notebook, IMG_9534.
+% Orthographic view of an orthonormal frame. The plane is z=0.
+\begin{tikzpicture}[
+  x={(2.122cm,0.6125cm)},y={(-1.225cm,1.061cm)},z={(0cm,2.122cm)},
+  font=\small,line cap=round,line join=round,
+  vector/.style={-{Latex[length=2.6mm,width=1.7mm]},line width=0.95pt}]
+  \coordinate (O) at (0,0,0);
+  \path (1.4,0.65,0) coordinate (foot) ++(0,0,1.45) coordinate (tip);
+
+  \filldraw[fill=black!5,draw=black!65,line width=0.6pt]
+    (-0.95,-0.9,0) -- (2.1,-0.9,0) -- (2.1,1.55,0) -- (-0.95,1.55,0) -- cycle;
+  \foreach \i in {0,1}{
+    \draw[black!22,line width=0.4pt] (\i,-0.9,0) -- (\i,1.55,0);
+    \draw[black!22,line width=0.4pt] (-0.95,\i,0) -- (2.1,\i,0);
+  }
+  \node at (-0.68,1.15,0) {\(E_2\)};
+
+  \draw[black!55,densely dotted] (O) -- (foot);
+  \draw[vector] (O) -- node[pos=0.68,below=4pt] {\(e_1\)} (1,0,0);
+  \draw[vector] (O) -- node[pos=0.68,above right=2pt] {\(e_2\)} (0,1,0);
+  \draw[dashed,line width=0.7pt] (foot) -- node[pos=0.72,right=4pt] {\(r\)} (tip);
+  % Mark the right angle in the vertical slice through O, foot and tip.
+  \coordinate (base mark) at ($(foot)!0.12!(O)$);
+  \draw[line width=0.55pt] (base mark) -- ++(0,0,0.185)
+    -- ($(foot)+(0,0,0.185)$);
+  \fill (foot) circle[radius=1.3pt] node[below right=3pt] {\(\Pi_{E_2}(v)\)};
+  \draw[vector,line width=1.2pt] (O) -- (tip) node[above=3pt] {\(v\)};
+  \fill (O) circle[radius=1.45pt] node[below=3pt] {\(0\)};
+\end{tikzpicture}

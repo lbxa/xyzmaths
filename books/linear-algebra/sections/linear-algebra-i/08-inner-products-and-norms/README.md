@@ -25,6 +25,17 @@ on October 30 and are shared by the appendix and handout.
 
 ## Changelog
 
+### 2026-12-03
+
+- At Lucas's request, define Hermitian inner products after the calculation
+  with \(iv\). Use Chapter 9's scalar convention so that its polarization
+  identity and the trace pairing in Homework 8 Question 5 refer to the
+  same definition. Homework 8 Question 6 uses the subspace criterion and
+  the scalar rule for adjoints.
+- Use the Pythagorean calculation in [IMG_9530](../../../README.md#lecture-8-photo-coverage)
+  for the existing §8.5 exercise. It expands the squared difference.
+  Changing the sign of one orthogonal vector gives the requested sum.
+
 ### 2026-11-10
 
 - Complete the map corollary and give Cauchy--Schwarz an attached proof at

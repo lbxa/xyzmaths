@@ -37,7 +37,10 @@ manage transcription, organization, LaTeX, diagrams, homework reuse, and builds.
   characteristic polynomials, similarity, complex eigenvalues, diagonalization,
   and direct sums. Chapter 8 covers real inner products, integral and matrix
   examples, nondegeneracy, induced norms and angles, and orthogonality.
-  Its Pythagorean proof request is a shared pending lecture exercise.
+  Its shared Pythagorean exercise has the proof supplied in IMG_9530.
+  The Lecture 8 photographs also develop the Gram–Schmidt and Legendre
+  polynomial material in Chapter 9. Its weighted-pairing exercise has a
+  pending solution.
   The energy critical-point claim in IMG_9267 remains flagged
   at Lucas's explicit request; do not insert a symmetry hypothesis or its proof.
   Unfilled topics remain

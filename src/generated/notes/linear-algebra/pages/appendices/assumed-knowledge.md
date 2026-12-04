@@ -2,7 +2,7 @@
 title: "Assumed knowledge"
 group: "Appendices"
 order: 18
-page: "133"
+page: "137"
 outline: [{"id": "sec:appendix:set-theory", "title": "B.1 Set theory", "level": 2}, {"id": "sec:linear-algebra-i:set-equality-proofs", "title": "Proving equality of sets", "level": 3}, {"id": "sec:appendix:map-properties", "title": "B.2 Injective, surjective, and bijective maps", "level": 2}, {"id": "injectivity-1", "title": "Injectivity", "level": 3}, {"id": "surjectivity", "title": "Surjectivity", "level": 3}, {"id": "bijectivity", "title": "Bijectivity", "level": 3}, {"id": "examples-in-euclidean-spaces-1", "title": "Examples in Euclidean spaces", "level": 3}, {"id": "an-injective-plane-inclusion.", "title": "An injective plane inclusion.", "level": 5}, {"id": "a-surjective-coordinate-projection.", "title": "A surjective coordinate projection.", "level": 5}, {"id": "a-bijective-coordinate-swap.", "title": "A bijective coordinate swap.", "level": 5}]
 ---
 

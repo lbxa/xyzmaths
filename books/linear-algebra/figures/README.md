@@ -143,3 +143,8 @@ schematics for the supplied material:
   author's three-lines-in-a-plane example.
 - [inner-product-angle.tex](inner-product-angle.tex) in §8.4 illustrates the
   supplied real-plane cosine relation with consistent lengths and angle arc.
+
+The Lecture 8 notebook supplies three further diagrams. The
+[two triangles](vector-triangles.tex) in §8.5 follow IMG_9530. In §9.2,
+the [shadow on a line](projection-shadow.tex) follows IMG_9532 and the
+[vector outside a plane](extending-a-plane.tex) follows IMG_9534.

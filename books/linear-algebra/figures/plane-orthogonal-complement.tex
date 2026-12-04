@@ -1,10 +1,17 @@
 % Redrawn from Lucas Barbosa's LEC10 notebook, IMG_9517.
-\begin{tikzpicture}[x=9mm,y=9mm,font=\footnotesize,line width=0.45pt]
-  \draw[fill=black!5] (-1.7,-0.50) -- (0.75,-0.50) --
-    (1.65,0.50) -- (-0.80,0.50) -- cycle;
-  \node at (1.03,0.25) {\(E\)};
-  \draw[dashed] (0,-1.25) -- (0,0);
-  \draw (0,0) -- (0,1.30) node[right] {\(E^\perp\)};
-  \draw (0.18,0) -- (0.18,0.18) -- (0,0.18);
-  \fill (0,0) circle[radius=1.3pt] node[below left] {\(0\)};
+% Orthographic view. The plane is z=0 and the normal is the z-axis.
+\begin{tikzpicture}[x={(21mm,8mm)},y={(-21mm,8mm)},z={(0mm,27.46mm)},
+  font=\small,line join=round,line cap=round]
+  \coordinate (O) at (0,0,0);
+  \coordinate (front) at (-0.7,-0.7,0);
+  \draw[fill=black!5,draw=black!65] (-1.1,-0.7,0) -- (1.25,-0.7,0) --
+    (1.25,0.95,0) -- (-1.1,0.95,0) -- cycle;
+  \draw[black!40] (-0.80,0,0) -- (0.85,0,0);
+  \draw[black!40] (0,-0.55,0) -- (0,0.70,0);
+  \node at (1.02,-0.42,0) {\(E\)};
+  \draw[line width=0.85pt] (0,0,-0.76) -- (front);
+  \draw[dashed,black!65] (front) -- (O);
+  \draw[line width=0.85pt] (O) -- (0,0,1.04) node[right=4pt] {\(E^\perp\)};
+  \draw (0.19,0,0) -- (0.19,0,0.19) -- (0,0,0.19);
+  \fill (O) circle[radius=1.5pt] node[below left=4pt] {\(0\)};
 \end{tikzpicture}

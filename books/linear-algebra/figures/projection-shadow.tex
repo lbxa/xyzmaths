@@ -1,0 +1,41 @@
+% Redrawn from Lucas Barbosa's LEC08 notebook, IMG_9532.
+% A rigid rotation keeps the sunlight normal to the receiving line.
+\begin{tikzpicture}[rotate=12,font=\small,line cap=round,line join=round,
+  vector/.style={-{Latex[length=2.4mm,width=1.6mm]}},
+  sunlight/.style={black!48,line width=0.55pt,-{Stealth[length=1.8mm]}}]
+  \coordinate (O) at (0,0);
+  \coordinate (V) at (8.5,0);
+  \coordinate (W) at (4.75,3.05);
+  \coordinate (P) at ($(O)!(W)!(V)$);
+  \fill[black!6] (O) -- (W) -- (P) -- cycle;
+
+  \coordinate (Sun) at (-0.10,5.85);
+  \definecolor{sunrim}{HTML}{986B0B}
+  \draw[sunrim,line width=0.8pt,fill=yellow!80!orange] (Sun) circle[radius=3.7mm];
+  \foreach \angle in {0,30,...,330}
+    \draw[sunrim,line width=0.7pt] ($(Sun)+(\angle:4.9mm)$) -- ++(\angle:2mm);
+
+  % Each intercepted ray ends on w. Its continuation locates the shadow.
+  \def\rayheight{4.05}
+  \foreach \fraction in {0.32,0.66}{
+    \coordinate (foot) at ($(O)!\fraction!(P)$);
+    \coordinate (hit) at ($(O)!\fraction!(W)$);
+    \draw[sunlight,shorten >=1.4pt] ($(foot)+(0,\rayheight)$) -- (hit);
+    \draw[densely dotted,black!45] (hit) -- (foot);
+  }
+  \draw[sunlight,shorten >=3.5mm] ($(P)+(0,\rayheight)$) -- (W);
+  \foreach \x in {6.85,8.05}
+    \draw[sunlight] (\x,\rayheight) -- (\x,0);
+
+  \draw[black!50] (-0.7,0) -- (9.05,0);
+  \draw[vector,line width=0.65pt] (O) -- (V) node[above right=2pt] {\(v\)};
+  \node[below=3pt] at (8.15,-0.18) {\(\operatorname{span}\{v\}\)};
+  \draw[vector,line width=1.35pt] (O) -- (W) node[above left=4pt] {\(w\)};
+  \draw[vector,line width=1.8pt] (O) -- (P)
+    node[midway,below=7pt] {\(\Pi_v(w)\)};
+  \draw[dashed,line width=0.75pt] (P) -- (W)
+    node[midway,right=6pt] {\(w-\Pi_v(w)\)};
+  \draw[vector,line width=0.75pt] ($(P)!0.50!(W)$) -- ($(P)!0.63!(W)$);
+  \draw[line width=0.6pt] ($(P)+(-0.34,0)$) -- ++(0,0.34) -- ++(0.34,0);
+  \fill (O) circle[radius=1.3pt] node[below=3pt] {\(0\)};
+\end{tikzpicture}

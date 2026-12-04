@@ -6,6 +6,16 @@ discrepancies. The [chapter entry](chapter.tex) gives their reading order.
 
 ## Changelog
 
+### 2026-12-03
+
+- Integrate the [Lecture 8 photographs](../../../README.md#lecture-8-photo-coverage)
+  in §§9.1–9.2. Project onto a line before subtracting the components along
+  a whole orthonormal family. Introduce the Legendre polynomials by applying
+  that construction to successive polynomial spaces.
+- Use the Gaussian on the real line as confirmed by Lucas. The indicator of
+  the interval supplies the separate Legendre example. Keep the request to
+  check bilinearity and symmetry as a lecture exercise.
+
 ### 2026-12-02
 
 - Append Lecture 10 as Chapter 9. The first sheet identifies the lecture,
