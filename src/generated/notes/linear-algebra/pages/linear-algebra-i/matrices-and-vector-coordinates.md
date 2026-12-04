@@ -74,25 +74,21 @@ The identity matrix provides the corresponding unchanged grid. Its columns are $
 
 ## 2.2 Change of basis formula for vectors {id="sec:linear-algebra-i:change-of-basis-for-vectors"}
 
-The coordinates introduced by a basis describe a vector relative to that basis. A second basis gives a second description of the same vector. The matrix in this section translates between those descriptions. When a linear transformation is applied, it produces an output vector, as in the shear of [Figure 1.4](/notes/linear-algebra/linear-algebra-i/vector-spaces-and-bases/#fig:linear-algebra-i:shear-grid-overview). Both calculations use matrices because both reconstruct vectors from linear combinations.
-
-Let $E=[e_1,\ldots,e_n]$ and $F=[f_1,\ldots,f_n]$ be two ordered bases of $V$. Each vector $f_j$ has coordinates in the basis $E$, so there is a matrix $M\in\mathbb F^{n\times n}$ whose $j$-th column contains those coordinates. In matrix notation,
-
-:::::div{class="margin-figure"}
+The coordinates introduced by a basis describe a vector relative to that basis. A second basis gives a second description of the same vector. The matrix in this section translates between those descriptions. When a linear transformation is applied, it produces an output vector, as in the shear of [Figure 1.4](/notes/linear-algebra/linear-algebra-i/vector-spaces-and-bases/#fig:linear-algebra-i:shear-grid-overview). Both calculations use matrices because both reconstruct vectors from linear combinations. In [Figure 2.1](/notes/linear-algebra/linear-algebra-i/matrices-and-vector-coordinates/#fig:linear-algebra-i:vector-basis-coordinates), the vector stays fixed while its coordinate column changes.
 
 ::::figure{id="fig:linear-algebra-i:vector-basis-coordinates"}
 
-[![The same vector v in two bases of the real plane, shown schematically. Dashed lines complete the components. The coordinates satisfy a=Mb when F=EM.](/notes/linear-algebra/figures/vector-basis-coordinates.svg){.tikz-diagram}](/notes/linear-algebra/figures/vector-basis-coordinates.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![The arrow v has the same length and direction in both panels. The dots mark its components along each basis, and the dashed parallels complete the two parallelograms.](/notes/linear-algebra/figures/vector-basis-coordinates.svg){.tikz-diagram}](/notes/linear-algebra/figures/vector-basis-coordinates.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure 2.1. The same vector $v$ in two bases of the real plane, shown schematically. Dashed lines complete the components. The coordinates satisfy $a=Mb$ when $F=EM$.
+Figure 2.1. The arrow $v$ has the same length and direction in both panels. The dots mark its components along each basis, and the dashed parallels complete the two parallelograms.
 
 :::
 
 ::::
 
-:::::
+Let $E=[e_1,\ldots,e_n]$ and $F=[f_1,\ldots,f_n]$ be two ordered bases of $V$. Each vector $f_j$ has coordinates in the basis $E$, so there is a matrix $M\in\mathbb F^{n\times n}$ whose $j$-th column contains those coordinates. In matrix notation,
 
 $$
 F=EM.
@@ -109,5 +105,3 @@ v=Fb=EMb,
 $$
 
 Thus $M$ converts $F$-coordinates to $E$-coordinates, and $M^{-1}$ converts $E$-coordinates to $F$-coordinates.
-
-The vector stays fixed while its coordinate column changes. [Figure 2.1](/notes/linear-algebra/linear-algebra-i/matrices-and-vector-coordinates/#fig:linear-algebra-i:vector-basis-coordinates) shows the two decompositions in the real plane.

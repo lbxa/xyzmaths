@@ -54,24 +54,24 @@ conversion, copied unchanged from Maths Analysis. These identify the book's
 content licence; their source and trademark terms are recorded in
 [third-party notices](../THIRD_PARTY_NOTICES.md#creative-commons-license-badge).
 
-[kernel-to-zero.tex](kernel-to-zero.tex) is the focused schematic in §4.1:
-one shaded kernel circle and paths converging at the zero output.
+[kernel-to-zero.tex](kernel-to-zero.tex) returns to the coordinate map from
+§3.2. Its input plane and output number line share a horizontal scale, so a
+reader can trace the vertical axis to zero and an off-axis input to two.
 
 [kernel-image-linear-map.tex](kernel-image-linear-map.tex) is the companion
 schematic in §4.2. It places the kernel inside the domain and the image
 inside the codomain, with separate paths for a general input and a kernel
-vector. Both diagrams use grayscale, leave space around labels, and give
-the map label no separate arrow.
+vector. The coordinate diagram highlights the kernel and its zero output in
+blue. The set diagram uses grayscale.
 
 Both redraw Pillsmarch's kernel/image illustration. Source and license
 information are recorded in [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
 
-The Assumed knowledge appendix uses four original TikZ sources for the
-author's requested recall of map properties:
+The Assumed knowledge appendix keeps local copies of the four function
+diagrams from *Introduction to Mathematical Analysis*.
 
 - [map-properties.tex](map-properties.tex) compares injective, surjective,
-  and bijective maps between finite sets, using vertical ellipses for
-  the domain and codomain.
+  and bijective maps side by side. Shading marks the image in each codomain.
 - [map-plane-inclusion.tex](map-plane-inclusion.tex) depicts an injective
   inclusion of the plane into three-dimensional space.
 - [map-coordinate-projection.tex](map-coordinate-projection.tex) depicts a

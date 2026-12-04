@@ -3,7 +3,7 @@ title: "Linear equations and maps"
 group: "Linear Algebra I"
 order: 9
 part: "Part I · Linear Algebra I"
-page: "33"
+page: "35"
 outline: [{"id": "sec:linear-algebra-i:systems-of-linear-equations", "title": "3.1 Systems of linear equations", "level": 2}, {"id": "matrix-form", "title": "Matrix form", "level": 3}, {"id": "augmented-matrices-and-row-operations", "title": "Augmented matrices and row operations", "level": 3}, {"id": "triangular-systems-and-factorization", "title": "Triangular systems and factorization", "level": 3}, {"id": "normalized-systems", "title": "Normalized systems", "level": 3}, {"id": "sec:linear-algebra-i:linear-functions-and-maps", "title": "3.2 Linear functions and maps", "level": 2}, {"id": "linearity-and-linear-functionals", "title": "Linearity and linear functionals", "level": 3}, {"id": "sec:linear-algebra-i:linear-map-grids", "title": "Why a linear map preserves grid structure", "level": 3}, {"id": "prescribing-a-map-on-a-basis", "title": "Prescribing a map on a basis", "level": 3}, {"id": "differentiation", "title": "Differentiation", "level": 3}, {"id": "the-vector-space-of-linear-maps", "title": "The vector space of linear maps", "level": 3}, {"id": "sec:linear-algebra-i:change-of-basis-for-functions-and-maps", "title": "3.3 Change of basis formula for functions and maps", "level": 2}, {"id": "matrices-in-standard-bases", "title": "Matrices in standard bases", "level": 3}, {"id": "matrices-in-arbitrary-bases", "title": "Matrices in arbitrary bases", "level": 3}, {"id": "composition", "title": "Composition", "level": 3}, {"id": "invertible-maps-and-inverse-matrices", "title": "Invertible maps and inverse matrices", "level": 3}, {"id": "changing-both-bases", "title": "Changing both bases", "level": 3}]
 ---
 
@@ -345,21 +345,17 @@ $$
 
 The output retains the first coefficient, while every change in the second coefficient gives the same output. This case is shown in [Figure 3.4](/notes/linear-algebra/linear-algebra-i/linear-equations-and-maps/#fig:linear-algebra-i:collapsed-grid).
 
-:::::div{class="margin-figure"}
-
 ::::figure{id="fig:linear-algebra-i:collapsed-grid"}
 
-[![Schematic with L(e\_1)=u\\ne0 and L(e\_2)=0. Each vertical input line collapses to one point. Equal horizontal steps still give equal steps along the image line.](/notes/linear-algebra/figures/collapsed-grid.svg){.tikz-diagram}](/notes/linear-algebra/figures/collapsed-grid.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![Schematic with L(e\_1)=u\\ne0 and L(e\_2)=0. Every point on the dashed line e\_1+t e\_2 maps to u. Equal horizontal steps give equal steps along the image line.](/notes/linear-algebra/figures/collapsed-grid.svg){.tikz-diagram}](/notes/linear-algebra/figures/collapsed-grid.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure 3.4. Schematic with $L(e_1)=u\ne0$ and $L(e_2)=0$. Each vertical input line collapses to one point. Equal horizontal steps still give equal steps along the image line.
+Figure 3.4. Schematic with $L(e_1)=u\ne0$ and $L(e_2)=0$. Every point on the dashed line $e_1+t e_2$ maps to $u$. Equal horizontal steps give equal steps along the image line.
 
 :::
 
 ::::
-
-:::::
 
 ### Prescribing a map on a basis {id="prescribing-a-map-on-a-basis"}
 

@@ -17,6 +17,24 @@
   mapped to the zero vector.
 \end{definition}
 
+Recall the map in \autoref{fig:linear-algebra-i:collapsed-grid} that
+keeps the first coordinate. Taking \(u=1\) gives
+\(L:\mathbb R^2\to\mathbb R\) with \(L(x,y)=x\).
+Which inputs give zero? We need \(x=0\), and \(y\) is free to take any
+real value. Hence \(\ker L=\{(0,y):y\in\mathbb R\}\), the entire
+vertical axis in \autoref{fig:linear-algebra-i:kernel-to-zero}.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/kernel-to-zero}
+  \caption[Kernel of a linear map]{Read down to find the output.
+    Both \((0,1)\) and \((0,-1)\) give \(0\), as does every input
+    on the vertical axis. The input \((2,1)\) gives \(2\).
+    Adapted from Pillsmarch \cite{PillsmarchKernelImage}
+    (\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}).}
+  \label{fig:linear-algebra-i:kernel-to-zero}
+\end{figure}
+
 % Closure verification authorized by the November 10, 2026 proof request.
 \begin{pendingreview}
 To verify the subspace assertion, linearity gives \(L(0_V)=0_W\),
@@ -27,24 +45,6 @@ so the kernel is nonempty. If \(v_1,v_2\in\ker L\) and
 \]
 Thus \(av_1+bv_2\in\ker L\), proving closure under linear combinations.
 \end{pendingreview}
-
-\autoref{fig:linear-algebra-i:kernel-to-zero} emphasizes the defining
-property of the kernel. Every input in this subspace has the same output,
-the zero vector \(0_W\).
-
-\begin{figure}[htbp]
-  \centering
-  \input{figures/kernel-to-zero}
-  \caption[Kernel of a linear map]{The kernel of \(L:V\to W\), shown schematically.
-    All vectors in the shaded region map to \(0_W\).
-    The circle indicates a set, not a bounded vector space.
-    TikZ redrawing inspired by
-    Wikipedia's \emph{Kernel (linear algebra)} page
-    \cite{WikipediaKernel} and Pillsmarch's illustration
-    \cite{PillsmarchKernelImage},
-    licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
-  \label{fig:linear-algebra-i:kernel-to-zero}
-\end{figure}
 
 \subsection{Null space, nullity, and homogeneous equations}
 

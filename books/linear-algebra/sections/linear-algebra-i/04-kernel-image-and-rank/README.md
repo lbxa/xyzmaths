@@ -2,6 +2,12 @@
 
 ## Changelog
 
+### 2026-12-03
+
+- Redraw Figure 4.1 with the first-coordinate map from §3.2. The common
+  horizontal scale shows why the entire vertical axis maps to zero and how
+  to test whether a given input belongs to the kernel.
+
 ### 2026-11-11
 
 - Rewrite the image and rank definition lead-ins so their displayed formulas

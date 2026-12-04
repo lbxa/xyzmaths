@@ -3,7 +3,7 @@ title: "Kernel, image, and rank"
 group: "Linear Algebra I"
 order: 10
 part: "Part I · Linear Algebra I"
-page: "49"
+page: "51"
 outline: [{"id": "sec:linear-algebra-i:kernel", "title": "4.1 Kernel", "level": 2}, {"id": "null-space-nullity-and-homogeneous-equations", "title": "Null space, nullity, and homogeneous equations", "level": 3}, {"id": "information-lost-by-the-map", "title": "Information lost by the map", "level": 3}, {"id": "injectivity", "title": "Injectivity", "level": 3}, {"id": "sec:linear-algebra-i:image", "title": "4.2 Image", "level": 2}, {"id": "sec:linear-algebra-i:rank", "title": "4.3 Rank", "level": 2}, {"id": "rank-of-a-matrix", "title": "Rank of a matrix", "level": 3}, {"id": "examples-in-euclidean-spaces", "title": "Examples in Euclidean spaces", "level": 3}, {"id": "adapted-bases-and-ranknullity", "title": "Adapted bases and rank–nullity", "level": 3}, {"id": "isomorphisms", "title": "Isomorphisms", "level": 3}, {"id": "a-matrix-adapted-to-the-kernel-and-image", "title": "A matrix adapted to the kernel and image", "level": 3}, {"id": "using-the-identity-lefm", "title": "Using the identity L(E)=FM", "level": 3}, {"id": "sec:linear-algebra-i:differentiation", "title": "4.4 Differentiation as a linear map", "level": 2}, {"id": "polynomial-differentiation", "title": "Polynomial differentiation", "level": 3}]
 ---
 
@@ -31,6 +31,20 @@ The kernel is a subspace of the domain $V$, consisting of the inputs mapped to t
 
 ::::
 
+Recall the map in [Figure 3.4](/notes/linear-algebra/linear-algebra-i/linear-equations-and-maps/#fig:linear-algebra-i:collapsed-grid) that keeps the first coordinate. Taking $u=1$ gives $L:\mathbb R^2\to\mathbb R$ with $L(x,y)=x$. Which inputs give zero? We need $x=0$, and $y$ is free to take any real value. Hence $\ker L=\{(0,y):y\in\mathbb R\}$, the entire vertical axis in [Figure 4.1](/notes/linear-algebra/linear-algebra-i/kernel-image-and-rank/#fig:linear-algebra-i:kernel-to-zero).
+
+::::figure{id="fig:linear-algebra-i:kernel-to-zero"}
+
+[![Read down to find the output. Both (0,1) and (0,-1) give 0, as does every input on the vertical axis. The input (2,1) gives 2. Adapted from Pillsmarch (Pillsmarch 2023) (CC BY 4.0).](/notes/linear-algebra/figures/kernel-to-zero.svg){.tikz-diagram}](/notes/linear-algebra/figures/kernel-to-zero.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+
+:::figcaption
+
+Figure 4.1. Read down to find the output. Both $(0,1)$ and $(0,-1)$ give $0$, as does every input on the vertical axis. The input $(2,1)$ gives $2$. Adapted from Pillsmarch ([Pillsmarch 2023](/notes/linear-algebra/references/#ref-PillsmarchKernelImage)) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+
+:::
+
+::::
+
 :::div{class="pending-review"}
 
 To verify the subspace assertion, linearity gives $L(0_V)=0_W$, so the kernel is nonempty. If $v_1,v_2\in\ker L$ and $a,b\in\mathbb F$, then
@@ -42,20 +56,6 @@ $$
 Thus $av_1+bv_2\in\ker L$, proving closure under linear combinations.
 
 :::
-
-[Figure 4.1](/notes/linear-algebra/linear-algebra-i/kernel-image-and-rank/#fig:linear-algebra-i:kernel-to-zero) emphasizes the defining property of the kernel. Every input in this subspace has the same output, the zero vector $0_W$.
-
-::::figure{id="fig:linear-algebra-i:kernel-to-zero"}
-
-[![The kernel of L\:V\\to W, shown schematically. All vectors in the shaded region map to 0\_W. The circle indicates a set, not a bounded vector space. TikZ redrawing inspired by Wikipedia’s Kernel (linear algebra) page (Wikipedia contributors n.d.) and Pillsmarch’s illustration (Pillsmarch 2023), licensed under CC BY 4.0.](/notes/linear-algebra/figures/kernel-to-zero.svg){.tikz-diagram}](/notes/linear-algebra/figures/kernel-to-zero.svg "Open original SVG"){.diagram-link data-astro-reload=""}
-
-:::figcaption
-
-Figure 4.1. The kernel of $L:V\to W$, shown schematically. All vectors in the shaded region map to $0_W$. The circle indicates a set, not a bounded vector space. TikZ redrawing inspired by Wikipedia’s *Kernel (linear algebra)* page ([Wikipedia contributors n.d.](/notes/linear-algebra/references/#ref-WikipediaKernel)) and Pillsmarch’s illustration ([Pillsmarch 2023](/notes/linear-algebra/references/#ref-PillsmarchKernelImage)), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-
-:::
-
-::::
 
 ### Null space, nullity, and homogeneous equations {id="null-space-nullity-and-homogeneous-equations"}
 

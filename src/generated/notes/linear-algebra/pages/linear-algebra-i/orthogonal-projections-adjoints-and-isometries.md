@@ -3,7 +3,7 @@ title: "Orthogonal projections, adjoints, and isometries"
 group: "Linear Algebra I"
 order: 15
 part: "Part I · Linear Algebra I"
-page: "113"
+page: "115"
 outline: [{"id": "sec:linear-algebra-i:distances-and-polarization", "title": "9.1 Distances and polarization", "level": 2}, {"id": "recovering-a-real-inner-product", "title": "Recovering a real inner product", "level": 3}, {"id": "recovering-a-complex-inner-product", "title": "Recovering a complex inner product", "level": 3}, {"id": "sec:linear-algebra-i:orthogonal-complements-and-projections", "title": "9.2 Orthogonal complements and projections", "level": 2}, {"id": "extending-an-orthonormal-basis", "title": "Extending an orthonormal basis", "level": 3}, {"id": "projecting-onto-a-subspace", "title": "Projecting onto a subspace", "level": 3}, {"id": "sec:linear-algebra-i:adjoints", "title": "9.3 The adjoint of a linear map", "level": 2}, {"id": "the-matrix-in-orthonormal-bases", "title": "The matrix in orthonormal bases", "level": 3}, {"id": "operations-on-adjoints", "title": "Operations on adjoints", "level": 3}, {"id": "sec:linear-algebra-i:kernels-and-images-of-adjoints", "title": "9.4 Kernels and images of adjoints", "level": 2}, {"id": "sec:linear-algebra-i:isometries-and-translations", "title": "9.5 Isometries and translations", "level": 2}, {"id": "sec:linear-algebra-i:unitary-maps", "title": "9.6 Unitary maps and transformations", "level": 2}]
 ---
 
@@ -347,15 +347,15 @@ $$
   (\ker L^*)^\perp=\operatorname{im}L.
 $$
 
-The arrows in [Figure 9.5](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#fig:linear-algebra-i:adjoint-subspaces) identify the ambient space for each pair of complements.
+In [Figure 9.5](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#fig:linear-algebra-i:adjoint-subspaces), the horizontal directions represent the two images. Each stands perpendicular to the kernel in its own space.
 
 ::::figure{id="fig:linear-algebra-i:adjoint-subspaces"}
 
-[![The kernel of each map is orthogonal to the image of the other. Each crossing schematically represents two complementary subspaces.](/notes/linear-algebra/figures/adjoint-subspaces.svg){.tikz-diagram}](/notes/linear-algebra/figures/adjoint-subspaces.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![The kernel of each map is orthogonal to the image of the other. The arrows show how L maps \\operatorname\{im\}L^\* onto \\operatorname\{im\}L and L^\* maps \\operatorname\{im\}L onto \\operatorname\{im\}L^\*.](/notes/linear-algebra/figures/adjoint-subspaces.svg){.tikz-diagram}](/notes/linear-algebra/figures/adjoint-subspaces.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure 9.5. The kernel of each map is orthogonal to the image of the other. Each crossing schematically represents two complementary subspaces.
+Figure 9.5. The kernel of each map is orthogonal to the image of the other. The arrows show how $L$ maps $\operatorname{im}L^*$ onto $\operatorname{im}L$ and $L^*$ maps $\operatorname{im}L$ onto $\operatorname{im}L^*$.
 
 :::
 

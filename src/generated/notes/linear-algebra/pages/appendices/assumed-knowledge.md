@@ -2,7 +2,7 @@
 title: "Assumed knowledge"
 group: "Appendices"
 order: 18
-page: "131"
+page: "133"
 outline: [{"id": "sec:appendix:set-theory", "title": "B.1 Set theory", "level": 2}, {"id": "sec:linear-algebra-i:set-equality-proofs", "title": "Proving equality of sets", "level": 3}, {"id": "sec:appendix:map-properties", "title": "B.2 Injective, surjective, and bijective maps", "level": 2}, {"id": "injectivity-1", "title": "Injectivity", "level": 3}, {"id": "surjectivity", "title": "Surjectivity", "level": 3}, {"id": "bijectivity", "title": "Bijectivity", "level": 3}, {"id": "examples-in-euclidean-spaces-1", "title": "Examples in Euclidean spaces", "level": 3}, {"id": "an-injective-plane-inclusion.", "title": "An injective plane inclusion.", "level": 5}, {"id": "a-surjective-coordinate-projection.", "title": "A surjective coordinate projection.", "level": 5}, {"id": "a-bijective-coordinate-swap.", "title": "A bijective coordinate swap.", "level": 5}]
 ---
 
@@ -53,7 +53,7 @@ $$
 f(a_1)=f(a_2)\quad\Longrightarrow\quad a_1=a_2.
 $$
 
-[^13] Each codomain element has at most one input mapping to it. Some codomain elements may have no such input, as the top panel of [Figure B.2](/notes/linear-algebra/appendices/assumed-knowledge/#fig:recall:map-properties) shows.
+[^13] Each codomain element has at most one input mapping to it. Some codomain elements may have no such input, as the left panel of [Figure B.2](/notes/linear-algebra/appendices/assumed-knowledge/#fig:recall:map-properties) shows.
 
 :::notes{id="footnotes-12"}
 
@@ -74,15 +74,15 @@ Different inputs may have the same output. In the middle panel of [Figure B.2](/
 
 ### Bijectivity {id="bijectivity"}
 
-The map $f$ is *bijective* if it is both injective and surjective. Every codomain element then has exactly one input mapping to it. This gives a one-to-one correspondence between the entire domain and codomain, as in the bottom panel of [Figure B.2](/notes/linear-algebra/appendices/assumed-knowledge/#fig:recall:map-properties). Bijectivity imposes both conditions, so it is stronger than either condition alone.
+The map $f$ is *bijective* if it is both injective and surjective. Every codomain element then has exactly one input mapping to it. This gives a one-to-one correspondence between the entire domain and codomain, as in the right panel of [Figure B.2](/notes/linear-algebra/appendices/assumed-knowledge/#fig:recall:map-properties). Bijectivity imposes both conditions, so it is stronger than either condition alone.
 
 ::::figure{id="fig:recall:map-properties"}
 
-[![Three maps between finite sets. Each dot is an element. The top map is injective and leaves an output unused. The middle map is surjective and reaches every output, but two inputs share an output. The bottom map is bijective and reaches every output exactly once. These finite-set diagrams illustrate the definitions. The ellipses are not pictures of vector subspaces.](/notes/linear-algebra/figures/map-properties.svg){.tikz-diagram}](/notes/linear-algebra/figures/map-properties.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![Three maps between finite sets. Each dot is an element, and shading marks the image f(A) in the codomain B. The injective map on the left leaves one output unused. In the middle, the surjective map reaches every output, and two inputs share one. The bijective map on the right reaches every output exactly once.](/notes/linear-algebra/figures/map-properties.svg){.tikz-diagram}](/notes/linear-algebra/figures/map-properties.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure B.2. Three maps between finite sets. Each dot is an element. The top map is injective and leaves an output unused. The middle map is surjective and reaches every output, but two inputs share an output. The bottom map is bijective and reaches every output exactly once. These finite-set diagrams illustrate the definitions. The ellipses are not pictures of vector subspaces.
+Figure B.2. Three maps between finite sets. Each dot is an element, and shading marks the image $f(A)$ in the codomain $B$. The injective map on the left leaves one output unused. In the middle, the surjective map reaches every output, and two inputs share one. The bijective map on the right reaches every output exactly once.
 
 :::
 

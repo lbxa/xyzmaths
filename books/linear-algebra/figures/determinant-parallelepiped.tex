@@ -1,31 +1,35 @@
-% Supplied October 1 PDF, pp. 15--17, and IMG_9208; schematic projection.
+% Supplied October 1 PDF, pp. 15--17, and IMG_9208.
+% Parallel projection of a Euclidean example with base z=0 and e_3=(0,0,1).
 \begin{tikzpicture}[
-  x=1cm,y=1cm,font=\footnotesize,line width=0.5pt,
+  x={(1.15cm,0cm)},y={(-0.575cm,0.575cm)},z={(0cm,1.15cm)},
+  font=\small,line width=0.6pt,
   line cap=round,line join=round,
-  vector/.style={-{Latex[length=1.6mm,width=1.1mm]}},
-  guide/.style={black!55,dashed}
+  vector/.style={-{Latex[length=2.4mm,width=1.6mm]},line width=0.95pt},
+  hidden edge/.style={black!48,densely dotted}
 ]
-  \coordinate (O) at (0,0);
-  \coordinate (A) at (-0.95,-0.65);
-  \coordinate (B) at (3.1,0);
-  \coordinate (C) at (0.65,2.3);
+  \coordinate (O) at (0,0,0);
+  \coordinate (A) at (-0.85,2.6,0);
+  \coordinate (B) at (4.75,1.1,0);
+  \coordinate (H) at (0,0,2.65);
+  \coordinate (D) at (2,1.5,0);
+  \coordinate (C) at ($(D)+(H)$);
   \coordinate (AB) at ($(A)+(B)$);
   \coordinate (AC) at ($(A)+(C)$);
   \coordinate (BC) at ($(B)+(C)$);
   \coordinate (ABC) at ($(A)+(B)+(C)$);
-  \coordinate (E3) at (0,0.85);
-  \coordinate (H) at (O |- C);
-  \fill[black!8] (O) -- (B) -- (AB) -- (A) -- cycle;
+  \fill[black!9] (O) -- (B) -- (AB) -- (A) -- cycle;
   \fill[black!4] (C) -- (BC) -- (ABC) -- (AC) -- cycle;
-  \draw (A) -- (AB) -- (B);
-  \draw (A) -- (AC) -- (ABC) -- (AB);
-  \draw (B) -- (BC) -- (ABC);
+  \draw[hidden edge] (A) -- (AB) -- (B) (AB) -- (ABC);
+  \draw (A) -- (AC) -- (ABC) -- (BC) -- (B);
   \draw (AC) -- (C) -- (BC);
-  \draw[guide] (O) -- (H) -- (C);
-  \draw[vector] (O) -- (A) node[midway,left=16pt] {\(a\)};
-  \draw[vector] (O) -- (B) node[midway,below=5pt] {\(b\)};
-  \draw[vector] (O) -- (C) node[midway,right=5pt] {\(c\)};
-  \draw[vector,black!55] (O) -- (E3) node[pos=0.6,left=5pt] {\(e_3\)};
-  \node[above left=5pt] at (H) {\(he_3\)};
+  \draw[black!60,dashed] (O) -- (H) -- (C);
+  % HC has length 2.5. Both sides of the angle mark have length 0.4.
+  \coordinate (mark) at ($(H)!0.16!(C)$);
+  \draw[black!75] ($(H)+(0,0,-0.4)$) -- ($(mark)+(0,0,-0.4)$) -- (mark);
+  \draw[vector] (O) -- (A) node[midway,below left=3pt] {\(a\)};
+  \draw[vector] (O) -- (B) node[midway,below=4pt] {\(b\)};
+  \draw[vector] (O) -- (C) node[pos=0.66,right=4pt] {\(c\)};
+  \draw[vector,black!70] (O) -- (0,0,1) node[pos=0.8,left=3pt,text=black] {\(e_3\)};
+  \fill (H) circle[radius=1.4pt] node[left=3pt] {\(he_3\)};
   \node[below=5pt] at (O) {\(0\)};
 \end{tikzpicture}

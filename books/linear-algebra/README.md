@@ -904,10 +904,11 @@ On September 30, 2026, Lucas authorized additional kernel context in §4.1:
 the name's etymology and its distinction from image-processing kernels,
 null-space and nullity terminology, homogeneous equations, measurement
 ambiguity, and uniqueness of solutions, with a forward link to the
-rank--nullity theorem. A focused kernel-to-zero schematic appears in §4.1;
-§4.2 contains its companion showing the domain, kernel, image, and codomain.
-Both are inspired by Wikipedia and Pillsmarch's Commons illustration. These
-additions are sourced in the bibliography; diagram attribution and licenses are in
+rank--nullity theorem. The §4.1 diagram uses the coordinate map from §3.2
+to identify every input that maps to zero. Its §4.2 companion shows the
+domain, kernel, image, and codomain. The original schematics were inspired
+by Wikipedia and Pillsmarch's Commons illustration. The bibliography records
+the sources, and the diagram attribution and licences appear in
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Lucas also supplied the matrix-rank notes in §4.3 on September 30, 2026:

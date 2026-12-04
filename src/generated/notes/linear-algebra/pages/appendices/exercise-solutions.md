@@ -2,7 +2,7 @@
 title: "Solutions to exercises"
 group: "Appendices"
 order: 19
-page: "135"
+page: "137"
 outline: [{"id": "vector-spaces-and-bases", "title": "Vector spaces and bases", "level": 2}, {"id": "matrices-and-vector-coordinates", "title": "Matrices and vector coordinates", "level": 2}, {"id": "linear-equations-and-maps", "title": "Linear equations and maps", "level": 2}, {"id": "kernel-image-and-rank", "title": "Kernel, image, and rank", "level": 2}, {"id": "multilinear-algebra-and-determinants", "title": "Multilinear algebra and determinants", "level": 2}, {"id": "eigenvalues-and-diagonalization", "title": "Eigenvalues and diagonalization", "level": 2}, {"id": "inner-products-and-norms", "title": "Inner products and norms", "level": 2}, {"id": "orthogonal-projections-adjoints-and-isometries", "title": "Orthogonal projections, adjoints, and isometries", "level": 2}]
 ---
 

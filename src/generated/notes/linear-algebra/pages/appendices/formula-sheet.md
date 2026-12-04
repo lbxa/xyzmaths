@@ -2,7 +2,7 @@
 title: "Formula sheet"
 group: "Appendices"
 order: 20
-page: "165"
+page: "167"
 outline: [{"id": "sec:appendix:formula-sheet-coordinates-and-maps", "title": "D.1 Coordinates and maps", "level": 2}, {"id": "sec:appendix:formula-sheet-kernel-and-image", "title": "D.2 Kernel and image", "level": 2}, {"id": "sec:appendix:formula-sheet-area-and-signs", "title": "D.3 Area and signs", "level": 2}, {"id": "sec:appendix:formula-sheet-determinants", "title": "D.4 Determinant formulas", "level": 2}, {"id": "sec:appendix:formula-sheet-determinants-of-maps", "title": "D.5 Determinants of maps", "level": 2}, {"id": "sec:appendix:formula-sheet-eigenvalues-and-bases", "title": "D.6 Eigenvalues and bases", "level": 2}, {"id": "sec:appendix:formula-sheet-real-inner-products", "title": "D.7 Real and Hermitian inner products", "level": 2}, {"id": "sec:appendix:formula-sheet-norms-and-orthogonality", "title": "D.8 Norms and orthogonality", "level": 2}, {"id": "sec:appendix:formula-sheet-distances-and-projections", "title": "D.9 Distances and projections", "level": 2}, {"id": "sec:appendix:formula-sheet-adjoints-and-isometries", "title": "D.10 Adjoints and isometries", "level": 2}]
 ---
 
