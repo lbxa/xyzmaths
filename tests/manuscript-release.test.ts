@@ -17,7 +17,8 @@ function release(tag: string, filename: string, state = "uploaded") {
   return { tag_name: tag, draft: false, prerelease: false, assets: [{ name: filename, state, browser_download_url: url }] };
 }
 
-test("each book switches from its own archived PDF to its newest complete public release", async () => {
+test("a cold feed outage serves published editions and a recovered feed selects each book's newest PDF", async () => {
+  let unavailable = true;
   let published = false;
   let now = Date.now();
   const originalClock = Date.now;
@@ -35,6 +36,7 @@ test("each book switches from its own archived PDF to its newest complete public
   globalThis.fetch = async input => {
     const page = new URL(input instanceof Request ? input.url : input).searchParams.get("page")!;
     pages.push(page);
+    if (unavailable) return new Response(null, { status: 503 });
     if (!published) return new Response(null, { status: 404 });
     if (page === "2") return Response.json([
       { ...newest, body, published_at: "2026-12-01T00:00:00Z" },
@@ -52,6 +54,19 @@ test("each book switches from its own archived PDF to its newest complete public
   };
 
   try {
+    for (const book of [linearAlgebra, mathematicalAnalysis]) {
+      const editions = await publishedEditions(book);
+      assert.ok(editions.length && editions[0].version >= 3);
+      assert.ok(manuscriptChanges(editions.find(edition => edition.version === 3)!.notes).length);
+      const response = await download(book.slug);
+      assert.equal(response.headers.get("Location"), editions[0].pdf);
+      assert.ok(editions[0].pdf.startsWith("https://github.com/lbxa/xyzmaths/releases/download/"));
+    }
+    assert.deepEqual(pages, ["1"]);
+    unavailable = false;
+    now += 60_001;
+    pages.length = 0;
+
     const archived = await download("linear-algebra");
     assert.equal(archived.status, 302);
     assert.equal(archived.headers.get("Location"), "https://github.com/lbxa/linear-algebra/releases/download/v3/linear-algebra-v3.pdf");
