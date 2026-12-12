@@ -1,7 +1,7 @@
 # Contributing
 
-Help turn this shared outline into reliable notes for Introduction to
-Mathematical Analysis. Contributions can be small: clarify an argument, fix a
+Help turn this shared outline into reliable notes for Mathematical Analysis.
+Contributions can be small: clarify an argument, fix a
 symbol, add an example, or improve a diagram.
 
 ## Choose a topic

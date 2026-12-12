@@ -68,7 +68,7 @@ Both redraw Pillsmarch's kernel/image illustration. Source and license
 information are recorded in [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
 
 The Assumed knowledge appendix keeps local copies of the four function
-diagrams from *Introduction to Mathematical Analysis*.
+diagrams from *Mathematical Analysis*.
 
 - [map-properties.tex](map-properties.tex) compares injective, surjective,
   and bijective maps side by side. Shading marks the image in each codomain.

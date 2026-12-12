@@ -1,4 +1,4 @@
-# Introduction to Mathematical Analysis
+# Mathematical Analysis
 
 Collaborative student notes for Analysis I and II, typeset as a Tufte-style
 LaTeX book with margin notes, figures, and shared mathematical notation.

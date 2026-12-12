@@ -1,4 +1,4 @@
-# Introduction to Mathematical Analysis
+# Mathematical Analysis
 
 Use the [XYZ Maths book conventions and skills](../../AGENTS.md#books) along
 with this guide. Paths below are relative to `books/maths-analysis/`.

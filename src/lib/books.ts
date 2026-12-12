@@ -33,7 +33,7 @@ export const linearAlgebra: Book = {
 
 export const mathematicalAnalysis: Book = {
   slug: "maths-analysis",
-  title: "Introduction to Mathematical Analysis",
+  title: "Mathematical Analysis",
   href: "/notes/maths-analysis/",
   author: "Lucas Barbosa",
   description: "Graduate course notes on real analysis, from countability and completeness to limits, differentiation, and the convergence of sequences of functions.",

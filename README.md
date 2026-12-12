@@ -8,7 +8,7 @@ editorials, and the source for [xyzmaths.org](https://xyzmaths.org).
 | Book                                                                    | Build from the repository root      |
 | ----------------------------------------------------------------------- | ----------------------------------- |
 | [Linear Algebra](books/linear-algebra/README.md)                        | `make -C books/linear-algebra book` |
-| [Introduction to Mathematical Analysis](books/maths-analysis/README.md) | `make -C books/maths-analysis book` |
+| [Mathematical Analysis](books/maths-analysis/README.md)                 | `make -C books/maths-analysis book` |
 
 `make books` builds both PDFs. Each is written to `build/main.pdf` inside
 its book directory. `make check` also builds both formula sheets and the
@@ -18,7 +18,7 @@ for prerequisites, editor setup, and release artifacts.
 The homepage links to two collections.
 
 - **XYZ Books** at `/books/` lists _Linear Algebra_ at `/notes/linear-algebra/`
-  and _Introduction to Mathematical Analysis_ at `/notes/maths-analysis/`.
+  and _Mathematical Analysis_ at `/notes/maths-analysis/`.
   Each has a web reader, an exercise index, and its own manuscript PDF on
   GitHub Releases. The [web notes guide](docs/web-notes.md) covers both editions.
 - **XYZ PoW** at `/pow/` gives each Problem of the Week a statement, a
