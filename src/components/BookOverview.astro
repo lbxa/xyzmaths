@@ -1,39 +1,51 @@
 ---
 import BookNotes from "../layouts/BookNotes.astro";
-import { ArrowRightIcon } from "./ui/icons";
+import BookActions from "./BookActions.astro";
+import BookCover from "./BookCover.astro";
+import { BookContentsIcon, PageIcon } from "@/components/ui/icons";
 import { getBookOverview } from "../lib/book-contents";
 import type { Book } from "../lib/books";
-import { readerLinkStyle } from "../lib/reader-links";
+import { bookActionStyle, readerLinkStyle } from "../lib/reader-links";
 
 interface Props { book: Book }
 const { book } = Astro.props;
 const { groups: overviewGroups, firstChapter } = await getBookOverview(book);
 ---
 <BookNotes book={book} title={book.title}>
-  <header class="border-b border-rule/50 pb-phi-3">
-    <h1>{book.title}</h1>
-    <p class="text-lede italic">{book.author}</p>
-    <p>{book.description}</p>
-    <nav aria-label="Start reading" class="flex flex-wrap items-baseline gap-x-phi-3 gap-y-phi-1">
-      {firstChapter && <a href={book.href + firstChapter.data.path + "/"} data-astro-prefetch="load" class={readerLinkStyle + " inline-flex items-center gap-phi-tight font-bold [&_svg]:size-phi-2"}>Start reading <ArrowRightIcon /></a>}
-      <a href={book.manuscript.href} data-preview-title={book.title} aria-description="Open the published PDF from GitHub Releases" class={readerLinkStyle} data-astro-reload data-astro-prefetch="false">Download manuscript (PDF)</a>
-      <a href={`/books/${book.slug}/changelog/`} class={readerLinkStyle}>Changelog</a>
-      <a href={book.href + "problems/"} class={readerLinkStyle}>Browse all problems by assignment</a>
+  <header class="@container border-b border-rule/50 pb-phi-3">
+    <div class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-phi-2 @lg:gap-x-phi-3">
+      <BookCover book={book} preview class="w-phi-5 @sm:w-phi-6 @lg:row-span-2 @lg:w-phi-7" />
+      <div class="@lg:self-end">
+        <h1 class="mb-phi-1! text-heading! @sm:text-title!">{book.title}</h1>
+        <div class="text-lede italic">{book.author}</div>
+      </div>
+      <p class="col-span-full @lg:col-span-1 @lg:self-start">{book.description}</p>
+    </div>
+    <nav aria-label="Start reading" class="grid items-center justify-items-start gap-x-phi-2 gap-y-phi-0 text-base @2xs:grid-cols-2 @lg:mt-phi-2 @lg:flex @xl:gap-x-phi-3 [&_a]:px-phi-tight [&_a]:py-phi-fine">
+      {firstChapter && <a href={book.href + firstChapter.data.path + "/"} data-astro-prefetch="load" class:list={[bookActionStyle, "font-bold"]}>
+        <BookContentsIcon /> Start reading
+      </a>}
+      <a href={book.href + "problems/"} class={bookActionStyle} aria-description="Browse problems by assignment">
+        <PageIcon /> All problems
+      </a>
+      <BookActions book={book} compact />
     </nav>
   </header>
 
-  {book.frontispiece && <figure class="text-center">
-    <a href={book.href + book.frontispiece.destination} class:list={[readerLinkStyle, "inline-block max-w-full"]}>
-      <img src={book.href + book.frontispiece.image} alt={book.frontispiece.alt} />
-    </a>
-    <figcaption><a href={book.href + book.frontispiece.destination} class={readerLinkStyle}>{book.frontispiece.caption}</a></figcaption>
-  </figure>}
-
   {overviewGroups.map(({ id, title, numbered, entries }) => {
     const List = numbered ? "ol" : "ul";
-    return <section>
+    const figure = book.frontispiece?.destination.startsWith(id + "/") && book.frontispiece;
+    return <section class="@container">
       <h2 id={id}>{title}</h2>
-      <List>{entries.map(({ data }) => <li><a href={book.href + data.path + "/"} class={readerLinkStyle}>{data.title}</a></li>)}</List>
+      <div class:list={[figure && "grid items-start @4xl:grid-cols-2 @4xl:gap-phi-4"]}>
+        <List>{entries.map(({ data }) => <li><a href={book.href + data.path + "/"} class={readerLinkStyle}>{data.title}</a></li>)}</List>
+        {figure && <figure class="min-w-0 text-center @4xl:mt-phi-0!">
+          <a href={book.href + figure.destination} class:list={[readerLinkStyle, "block"]}>
+            <img src={book.href + figure.image} alt={figure.alt} class="w-full max-h-none! object-contain" />
+          </a>
+          <figcaption><a href={book.href + figure.destination} class={readerLinkStyle}>{figure.caption}</a></figcaption>
+        </figure>}
+      </div>
     </section>;
   })}
 </BookNotes>

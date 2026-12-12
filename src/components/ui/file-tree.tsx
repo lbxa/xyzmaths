@@ -1,7 +1,7 @@
 import { cn } from "cn";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import { ChevronRightIcon, FolderIcon, PageIcon, SectionIcon } from "@/components/ui/icons";
+import { ChevronRightIcon } from "@/components/ui/icons";
 import { ControlTooltip } from "@/components/ui/tooltip";
 import type { ContentsEntry } from "@/lib/book-contents";
 import { readerLinkStyle } from "@/lib/reader-links";
@@ -12,7 +12,6 @@ interface FileTreeState {
   onToggle: (entry: ContentsEntry, open: boolean) => void;
 }
 
-const icons = { group: FolderIcon, page: PageIcon, section: SectionIcon };
 const columns = "grid grid-cols-[var(--tree-disclosure)_minmax(0,1fr)]";
 const rowStyle = "min-h-(--tree-disclosure) w-full min-w-0 border-0 text-start font-serif text-base leading-snug font-normal whitespace-normal";
 const linkStyle = cn(buttonVariants({ variant: "ghost", size: "sm" }), readerLinkStyle, rowStyle,
@@ -21,10 +20,8 @@ const rootListStyle = "flex flex-col gap-phi-0 [--tree-disclosure:var(--spacing-
 const childListStyle = "relative ps-phi-2 before:pointer-events-none before:absolute before:inset-y-0 before:start-[calc(var(--tree-disclosure)/2)] before:border-s before:border-rule/30";
 
 function FileTreeNode({ entry, ...state }: FileTreeState & { entry: ContentsEntry }) {
-  const Icon = icons[entry.kind];
   const label = (
     <span className="flex w-full min-w-0 items-baseline gap-phi-0">
-      <Icon data-icon="inline-start" className="mt-phi-tight self-start text-rule" />
       <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{entry.title}</span>
       {entry.page && (
         <span aria-hidden="true" className="shrink-0 font-mono text-meta font-normal tabular-nums text-rule">{entry.page}</span>
@@ -41,7 +38,7 @@ function FileTreeNode({ entry, ...state }: FileTreeState & { entry: ContentsEntr
   if (!entry.children?.length) {
     return (
       <li data-entry-kind={entry.kind} className={columns}>
-        {link || <span className="col-start-2 [&_svg]:size-phi-2">{label}</span>}
+        {link || <span className="col-start-2">{label}</span>}
       </li>
     );
   }

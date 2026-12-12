@@ -1,0 +1,14 @@
+---
+import type { Book } from "@/lib/books";
+import { readerLinkStyle } from "@/lib/reader-links";
+
+interface Props { book: Book; class: string; preview?: boolean }
+const { book, class: sizing, preview } = Astro.props;
+---
+<a href={preview ? book.manuscript.href : book.href}
+  data-preview-title={preview ? book.title : undefined}
+  data-astro-reload={preview}
+  data-astro-prefetch={preview ? "false" : undefined}
+  class:list={[readerLinkStyle, "block overflow-hidden border border-rule/50 hover:border-ink", sizing]}>
+  <img src={`/books/${book.slug}.png`} width="612" height="792" alt={preview ? `Open ${book.title} (PDF)` : `Read ${book.title}`} />
+</a>

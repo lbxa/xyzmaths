@@ -1,11 +1,13 @@
 ---
 import BrandText from "@/components/BrandText";
+import BookActions from "@/components/BookActions.astro";
+import BookCover from "@/components/BookCover.astro";
 import WeeklyProblemPreview from "@/components/WeeklyProblemPreview.astro";
-import { ArrowRightIcon } from "@/components/ui/icons";
+import { ArrowRightIcon, BookContentsIcon } from "@/components/ui/icons";
 import CollectionLayout from "@/layouts/CollectionLayout.astro";
 import { books } from "@/lib/books";
 import { sitePages } from "@/lib/site-pages";
-import { readerLinkStyle } from "@/lib/reader-links";
+import { bookActionStyle, readerLinkStyle } from "@/lib/reader-links";
 import { getWeeklyProblems } from "@/lib/weekly-problems";
 
 export const prerender = true;
@@ -23,19 +25,18 @@ const sectionLink = readerLinkStyle + " inline-flex items-center gap-phi-1 [&_sv
   <div class="grid items-start gap-phi-4 md:grid-cols-[3fr_2fr] md:gap-phi-5">
     <section aria-labelledby="books" class="min-w-0 border-t border-ink pt-phi-2">
       <h2 id="books" class="text-heading font-bold"><a href="/books/" class={sectionLink}><BrandText text="XYZ Books" /> <ArrowRightIcon /></a></h2>
-      {books.map(book => <section class="mt-phi-3">
-        <h3 class="text-lede font-bold"><a href={book.href} class={readerLinkStyle}>{book.title}</a></h3>
-        <p class="mt-phi-0 leading-copy">{book.description}</p>
-        <nav aria-label={book.title + " editions"} class="mt-phi-2 flex flex-wrap gap-x-phi-2 gap-y-phi-1 font-mono text-meta">
-          <a href={book.href} class:list={[readerLinkStyle, "inline-flex items-center font-bold pointer-coarse:min-h-touch-target"]}>Read online</a>
-          <a href={book.manuscript.href} data-preview-title={book.title} data-astro-reload data-astro-prefetch="false" class:list={[readerLinkStyle, "inline-flex items-center pointer-coarse:min-h-touch-target"]}>Download manuscript (PDF)</a>
+      {books.map(book => <section class="mt-phi-3 not-first-of-type:border-t not-first-of-type:border-rule/50 not-first-of-type:pt-phi-3">
+        <div class="grid grid-cols-[1fr_2fr] items-center gap-phi-2 sm:gap-phi-3">
+          <BookCover book={book} class="w-full max-w-phi-7" />
+          <div>
+            <h3 class="text-lede font-bold"><a href={book.href} class={readerLinkStyle}>{book.title}</a></h3>
+            <p class="mt-phi-1 leading-copy">{book.description}</p>
+          </div>
+        </div>
+        <nav aria-label={book.title + " editions"} class="mt-phi-2 flex flex-wrap items-center gap-x-phi-1 gap-y-phi-1 sm:gap-x-phi-2">
+          <a href={book.href} class:list={[bookActionStyle, "font-bold"]}><BookContentsIcon /> Read online</a>
+          <BookActions book={book} compact />
         </nav>
-        {book.frontispiece && <figure class="mt-phi-3">
-          <a href={book.href + book.frontispiece.destination} class:list={[readerLinkStyle, "inline-block max-w-full"]}>
-            <img src={book.href + book.frontispiece.image} alt={book.frontispiece.alt} class="h-auto max-h-phi-7 max-w-full" />
-          </a>
-          <figcaption class="mt-phi-0 text-sidenote italic">{book.frontispiece.caption}</figcaption>
-        </figure>}
       </section>)}
     </section>
     <section aria-labelledby="pow" class="min-w-0 border-t border-ink pt-phi-2">

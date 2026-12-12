@@ -345,15 +345,16 @@ class WebNotes(unittest.TestCase):
                 self.assertIn(base, home.main_links)
                 self.assertIn(title, books.main_text)
                 for doc in (home, books, overview):
+                    self.assertIn(f"/books/{slug}.png", [src for src, _ in doc.images])
                     self.assertIn(manuscript, doc.main_links)
                     self.assertIn(manuscript, doc.native_links)
                 for doc in (books, overview):
                     self.assertIn(f"/books/{slug}/changelog/", doc.main_links)
                 self.assertIn(base + "problems/", overview.main_links)
                 image, target = diagrams[slug]
-                for doc in (home, overview):
-                    self.assertIn(base + "figures/" + image, [src for src, _ in doc.images])
-                    self.assertIn(base + target, doc.main_links)
+                self.assertNotIn(base + "figures/" + image, [src for src, _ in home.images])
+                self.assertIn(base + "figures/" + image, [src for src, _ in overview.images])
+                self.assertIn(base + target, overview.main_links)
                 chapter, anchor = (base + target).split("#")
                 self.assertIn(chapter, overview.main_links)
                 self.assertIn(anchor, self.docs[chapter].article_figures)
@@ -617,8 +618,13 @@ class ReadingEditionChecks:
                     self.assertIn(unquote(url.fragment), target.ids, f"{path} -> {link}")
             for src, alt in doc.images:
                 self.assertTrue(alt.strip() and alt != "image", (path, src))
-                self.assertTrue(src.startswith(self.base + "figures/"), (path, src))
+                if path == self.base and src == f"/books/{self.slug}.png":
+                    cover = (self.fragments / "cover.png").read_bytes()
+                    self.assertTrue(cover.startswith(b"\x89PNG\r\n\x1a\n"))
+                    self.assertTrue(any(asset.read_bytes() == cover for asset in (SITE / "_astro").glob("cover.*.png")))
+                    continue
                 self.assertTrue((SITE / src.lstrip("/")).is_file(), src)
+                self.assertTrue(src.startswith(self.base + "figures/"), (path, src))
                 images.add(Path(src).name)
         self.assertEqual(images, {f.name for f in (self.fragments / "figures").glob("*") if f.suffix in ARTWORK})
         for name in images:
@@ -717,6 +723,8 @@ class ReadingEditionChecks:
             self.assertTrue(text.startswith("# "), resource)
             self.assertNotRegex(text, r'(?m)^::|:span\[|\{id="|<template|<span class="katex|\]\(/notes/')
             for src, _ in doc.images:
+                if route == self.base and src == f"/books/{self.slug}.png":
+                    continue
                 self.assertIn("https://xyzmaths.org" + src, text, resource)
             copies[route] = text
         math = inspect_markdown(list(copies.values()), "equations")
@@ -1021,8 +1029,6 @@ class ContentsList(HTMLParser):
             self.in_contents = tag == "article" or attrs.get("aria-label") == "Book contents"
         if self.in_contents and tag in {"li", "a", "button", "svg"}:
             self.stack.append(ElementTree.SubElement(self.stack[-1], tag, attrs))
-        elif self.in_contents and tag == "path" and self.stack[-1].tag == "svg":
-            ElementTree.SubElement(self.stack[-1], tag, attrs)
 
     def handle_endtag(self, tag):
         if tag == self.container:
@@ -1037,11 +1043,7 @@ class ContentsList(HTMLParser):
 
 
 class PublishedBookContents(unittest.TestCase):
-    def test_contents_labels_distinguish_groups_pages_and_sections(self):
-        artwork = {}
-        for kind, name in (("group", "folder"), ("page", "page"), ("section", "section")):
-            svg = ElementTree.parse(ROOT / "src/assets/icons" / f"{name}.svg")
-            artwork[kind] = [path.get("d") for path in svg.findall("{*}path")]
+    def test_contents_labels_use_icons_only_for_disclosure(self):
         for slug in ("linear-algebra-i/vector-spaces-and-bases", "front-matter/copyright",
                      "appendices/notation", "problems"):
             route = BASE + slug + "/"
@@ -1061,11 +1063,12 @@ class PublishedBookContents(unittest.TestCase):
                 self.assertIsNotNone(label, route)
                 with self.subTest(route=route, label=label.text):
                     self.assertEqual(item.get("data-entry-kind"), expected)
-                    icons = label.findall("svg[@data-icon='inline-start']")
-                    self.assertEqual(len(icons), 1)
-                    self.assertEqual([path.get("d") for path in icons[0].findall("path")], artwork[expected])
-                    self.assertEqual(icons[0].get("aria-hidden"), "true")
-                    self.assertEqual(icons[0].get("focusable"), "false")
+                    self.assertEqual(item.findall("a/svg"), [])
+                    for button in item.findall("button"):
+                        self.assertIsNotNone(button.get("aria-expanded"))
+                        icon, = button.findall("svg")
+                        self.assertEqual(icon.get("aria-hidden"), "true")
+                        self.assertEqual(icon.get("focusable"), "false")
 
     def test_chapter_contents_follow_the_manuscript_hierarchy(self):
         for base, part, chapter in [(BASE, "linear-algebra-i", "vector-spaces-and-bases"),

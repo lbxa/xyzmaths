@@ -4,6 +4,11 @@ Hugeicons supplies the Stroke Rounded artwork for the reader’s controls and na
 
 | Local asset | Gallery | Original SVG |
 | --- | --- | --- |
+| `books-01.svg` | [Books 01](https://hugeicons.com/icon/books-01) | [Source](https://github.com/hugeicons/hugeicons/blob/81a4218a4e9c209285d579d97fd6da75a2cfb48f/icons/books-01.svg) |
+| `puzzle.svg` | [Puzzle](https://hugeicons.com/icon/puzzle) | [Source](https://github.com/hugeicons/hugeicons/blob/81a4218a4e9c209285d579d97fd6da75a2cfb48f/icons/puzzle.svg) |
+| `megaphone-01.svg` | [Megaphone 01](https://hugeicons.com/icon/megaphone-01) | [Source](https://github.com/hugeicons/hugeicons/blob/81a4218a4e9c209285d579d97fd6da75a2cfb48f/icons/megaphone-01.svg) |
+| `download.svg` | [Download 01](https://hugeicons.com/icon/download-01) | [Source](https://github.com/hugeicons/hugeicons/blob/81a4218a4e9c209285d579d97fd6da75a2cfb48f/icons/download-01.svg) |
+| `history.svg` | [History](https://hugeicons.com/icon/history) | [Source](https://github.com/hugeicons/hugeicons/blob/81a4218a4e9c209285d579d97fd6da75a2cfb48f/icons/history.svg) |
 | `reading-centered.svg` | [Fold Horizontal](https://hugeicons.com/icon/fold-horizontal) | [Source](https://github.com/hugeicons/hugeicons/blob/81a4218a4e9c209285d579d97fd6da75a2cfb48f/icons/fold-horizontal.svg) |
 | `reading-wide.svg` | [Unfold Horizontal](https://hugeicons.com/icon/unfold-horizontal) | [Source](https://github.com/hugeicons/hugeicons/blob/81a4218a4e9c209285d579d97fd6da75a2cfb48f/icons/unfold-horizontal.svg) |
 | `copy.svg` | [Copy 01](https://hugeicons.com/icon/copy-01) | [Source](https://github.com/hugeicons/hugeicons/blob/81a4218a4e9c209285d579d97fd6da75a2cfb48f/icons/copy-01.svg) |
