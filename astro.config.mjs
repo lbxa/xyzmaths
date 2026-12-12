@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { localManuscripts } from './src/lib/local-manuscripts.mjs';
 import cloudflare from '@astrojs/cloudflare';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
@@ -23,6 +24,7 @@ export default defineConfig({
 		// Astro substitutes the configured prefetch strategy when it transforms this module.
 		optimizeDeps: { exclude: ['astro/virtual-modules/prefetch.js'] },
 		plugins: [
+			localManuscripts,
 			tailwindcss(),
 			svgr({
 				include: '**/src/assets/icons/*.svg?react',

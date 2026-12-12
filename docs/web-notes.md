@@ -1,7 +1,7 @@
 # XYZ Books on the web
 
 The XYZ Books catalog at `/books/` links to *Linear Algebra* at
-`/notes/linear-algebra/` and *Introduction to Mathematical Analysis* at
+`/notes/linear-algebra/` and *Mathematical Analysis* at
 `/notes/maths-analysis/`. Each reading edition follows the active inputs in
 its manuscript’s `main.tex`. Chapters, appendices and front matter have static
 HTML and Markdown editions. Each book’s `problems/` page collects its assignments.
@@ -12,11 +12,18 @@ Until then each link uses the last public edition from the original repository,
 v3 for Linear Algebra and v6 for Analysis. Publishing a new PDF takes effect
 independently of the website build.
 
+Each new release pairs its PDF with a PNG of the first page. The homepage,
+catalog and overview request `/books/<book>.png` from the same release feed.
+For older editions or an unavailable image the site serves the fingerprinted
+title page from the web export. The reader renders thumbnails and full pages
+from one pinned PDF per session. Reopen Thumbnails to pick up a newer edition
+after the release cache refreshes.
+
 If GitHub’s API is unavailable, the site serves its last successful listing.
 A newly started Worker uses the public release metadata bundled in
 [`published-book-releases.json`](../src/data/published-book-releases.json)
 and retries the live feed after one minute. The snapshot records published
-tags, dates, release notes and uploaded PDF assets.
+tags, dates, release notes and uploaded PDF and PNG assets.
 
 To refresh that snapshot after an edition is published, run the following
 from the repository root and review the resulting diff.
@@ -25,7 +32,7 @@ from the repository root and review the resulting diff.
 gh api --paginate --slurp 'repos/lbxa/xyzmaths/releases?per_page=100' |
   jq -e 'add | map(select(.draft == false and .prerelease == false) |
     {tag_name, draft, prerelease, published_at, body,
-     assets: [.assets[] | select(.state == "uploaded" and (.name | endswith(".pdf"))) |
+     assets: [.assets[] | select(.state == "uploaded" and (.name | test("\\.(pdf|png)$"))) |
        {name, state, browser_download_url}]}) | sort_by(.tag_name) | select(length > 0)' \
     > src/data/published-book-releases.json.tmp &&
   mv src/data/published-book-releases.json.tmp src/data/published-book-releases.json
@@ -38,9 +45,11 @@ credit the authors recorded by the release workflow. Older editions link
 to their original release. The site caches the feed for five minutes.
 
 The [Whats new timeline](whats-new-timeline.png) combines these editions
-with dated website announcements in `src/data/website-updates/`. In the
-[desktop reader](book-reader-contents.png), the divider resizes the
-contents with the mouse or arrow keys.
+with dated website announcements in `src/data/website-updates/`. From
+the [book overview](book-overview.png), open the sidebar menu and choose
+[Thumbnails](book-reader-thumbnails.png) to browse the printed edition.
+Select **Book contents** to return to the web edition. The divider resizes
+the sidebar with the mouse or arrow keys.
 
 Hover or focus a figure reference to see its illustration and caption in place.
 [Figure 9.4 in the reader](reader-figure-preview.webp) · [Projection and Newton iteration in print](projection-and-newton-pages.webp)
@@ -79,7 +88,7 @@ bun run build
 ```
 
 After changing the manuscript or the converter, make Pandoc, latexmk, Biber,
-pdfLaTeX, and Poppler’s `pdftocairo` available. The TeX installation needs the book’s
+pdfLaTeX, and Poppler’s `pdftocairo` and `pdftoppm` available. The TeX installation needs the book’s
 ordinary packages, TikZ and the `standalone` class. The first export used
 Pandoc 3.6.4 and TeX Live 2025. The converter looks for Pandoc on `PATH` or
 at `.tools/pandoc`. Set `PANDOC` to use a different executable.
@@ -116,6 +125,17 @@ fresh export on a build or when a manuscript input changes in development.
 The static notes and graphics are written under
 `dist/client/notes/<book>/`.
 
+Successful `make book` and `make watch` builds and fresh web conversions save
+the finished PDF to the book’s ignored `build/reader.pdf`. The adjacent
+`reader.json` records SHA-256 hashes of the PDF, title image and web export
+manifest. The development server verifies the set before serving downloads,
+thumbnails and full pages. Identical rebuilds keep the same preview URL.
+If a preview is missing or inconsistent, the server falls back to the release
+endpoint. Run `bun run notes:check` to detect damage to an existing set or
+`bun run notes:generate --book linear-algebra --force` to recreate a missing
+local preview even when the committed export is current. Production never
+bundles these draft PDFs.
+
 ## How the manuscript becomes a collection
 
 1. For each book the converter fingerprints its manuscript inputs, converter sources,
@@ -126,6 +146,7 @@ The static notes and graphics are written under
    installed versions. A website-only checkout uses the recorded versions.
 2. A clean latexmk build in a temporary copy supplies the sidebar’s printed
    chapter and appendix page numbers from the finished table of contents.
+   Poppler renders the title page from this same PDF before instrumentation.
    The subsequent draft pdfLaTeX pass supplies counters for unlabelled results
    and the lists of figures, tables and theorems. Active TeX inputs supply the
    reading order. The adapter recognizes the book’s Tufte commands, theorem
@@ -165,6 +186,7 @@ The static notes and graphics are written under
 | `exercises/<assignment-or-lecture>/<problem>/statement.md` | One canonical Markdown statement with its manuscript key, source, number and placements in frontmatter. |
 | `exercises/<assignment-or-lecture>/<problem>/solution.md` | The supplied Markdown solution or the manuscript’s pending notice. |
 | `figures/<asset>` | Individual SVGs and any original raster image files, ready to serve at the existing figure URLs. |
+| `cover.png` | The first PDF page at 72 dpi. The export checksum detects a missing or modified image. |
 | `checksums.sha256` | The inputs fingerprint, rendering date, tool versions and a checksum of the entire file list, followed by a SHA-256 checksum and relative path per file. |
 
 Use `getCollection("bookExercises", ({ data }) => data.book === book.slug)`

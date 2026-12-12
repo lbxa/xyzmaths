@@ -50,6 +50,10 @@ def fragments(pages, exercises, figures):
 
 def inventory(directory):
     hashes = {}
+    try:
+        hashes["cover.png"] = hashlib.sha256((directory / "cover.png").read_bytes()).hexdigest()
+    except FileNotFoundError:
+        pass
     # The previous edition used HTML fragments. Retire them with the same transactional inventory.
     for area, extensions in (("pages", {".md", ".html"}), ("exercises", {".md", ".html"}), ("figures", ARTWORK)):
         for path in (directory / area).rglob("*"):

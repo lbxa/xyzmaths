@@ -23,6 +23,7 @@ jobs:
       tag: ${{ steps.book.outputs.tag }}
       title: ${{ steps.book.outputs.title }}
       filename: ${{ steps.book.outputs.filename }}
+      cover: ${{ steps.book.outputs.cover }}
     steps:
       - name: Check out sources and release tags
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -51,7 +52,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install --yes --no-install-recommends \
-            latexmk biber texlive-bibtex-extra texlive-fonts-recommended \
+            poppler-utils latexmk biber texlive-bibtex-extra texlive-fonts-recommended \
             texlive-latex-extra texlive-pictures texlive-science
 
       - name: Prepare PDF if the manuscript changed
@@ -63,13 +64,14 @@ jobs:
           PUSH_BEFORE: ${{ github.event.before }}
         run: python3 scripts/prepare-book-release.py "$BOOK"
 
-      - name: Upload edition PDF and release notes
+      - name: Upload edition PDF, title page and release notes
         if: steps.book.outputs.tag != ''
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: ${{ steps.book.outputs.tag }}
           path: |
             books/${{ inputs.book }}/build/release/${{ steps.book.outputs.filename }}
+            books/${{ inputs.book }}/build/release/${{ steps.book.outputs.cover }}
             books/${{ inputs.book }}/build/release/release-notes.md
           if-no-files-found: error
           retention-days: 90
@@ -83,7 +85,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Download edition PDF and release notes
+      - name: Download edition PDF, title page and release notes
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: ${{ needs.build.outputs.tag }}
@@ -95,12 +97,13 @@ jobs:
           TAG: ${{ needs.build.outputs.tag }}
           TITLE: ${{ needs.build.outputs.title }}
           FILENAME: ${{ needs.build.outputs.filename }}
+          COVER: ${{ needs.build.outputs.cover }}
         run: |
           if draft=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" \
               --json isDraft --jq '.isDraft' 2>/dev/null) && [[ "$draft" == false ]]; then
             echo "$TAG is already published."
             exit 0
           fi
-          gh release create "$TAG" "release/$FILENAME" \
+          gh release create "$TAG" "release/$FILENAME" "release/$COVER" \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title "$TITLE" --notes-file release/release-notes.md

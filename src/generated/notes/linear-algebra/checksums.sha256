@@ -1,11 +1,13 @@
-# inputs 53129ddf40c85295806054379ba6484de706211f2b7b1f7ad3dfbd21ec7088d9
-# epoch 1796272401
+# inputs db905752fde831fa0c3bc2186559fe433633337d18dad28520e9be8e46ef5126
+# epoch 1796411353
 # pandoc pandoc 3.6.4
 # pdflatex pdfTeX 3.141592653-2.6-1.40.27 (TeX Live 2025)
 # pdftocairo pdftocairo version 26.11.0
+# pdftoppm pdftoppm version 26.11.0
 # latexmk Latexmk, John Collins, 27 Dec. 2024. Version 4.86a
 # biber biber version: 2.20
-# outputs ae1f5167f8382c36a76422fb6edb25ff9d04b903f6cc68356813e5f9fb95201c
+# outputs 7d4b0bc69f92298ab81ad8a9c2c485c0e97cdeca193d3b037d1941d9a87a4d83
+2a9df8f0efa223176905e0265ee05e3dc59c4a8bb56f0a28736cd5e4ddd51bdf  cover.png
 b74f439d631f7edf572bde1c18581c7bfaa3855b9c46b1004a05c6cea5ec7c83  exercises/hw01/01-axiom-consequences/solution.md
 87c7027426167d81cfed09748d12c4bb5b07ea7a228951ad073ccf2c52239af6  exercises/hw01/01-axiom-consequences/statement.md
 b74f439d631f7edf572bde1c18581c7bfaa3855b9c46b1004a05c6cea5ec7c83  exercises/hw01/02-positive-real-vector-space/solution.md

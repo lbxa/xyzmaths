@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import tempfile
 
+from cover import preview_current, publication_lock, publish_preview, title_page
 from fragments import ARTWORK, MANIFEST, atomic_write, fragments, inventory, manifest, publish
 from manuscript import Manuscript, chapter_pages, instrument, notation, tex_labels
 from render import render
@@ -61,7 +62,7 @@ def biber_version_cache(command):
 def toolchain(previous, tool_env):
     pandoc = os.environ.get("PANDOC") or shutil.which("pandoc") or str(ROOT / ".tools/pandoc")
     commands = {"pandoc": pandoc, "pdflatex": "pdflatex", "pdftocairo": "pdftocairo",
-                "latexmk": "latexmk", "biber": "biber"}
+                "pdftoppm": "pdftoppm", "latexmk": "latexmk", "biber": "biber"}
     # A site-only checkout can verify the published export without installing the TeX toolchain.
     if not all(shutil.which(command) for command in commands.values()):
         return pandoc, {tool: previous.get(tool, "") for tool in commands}
@@ -77,7 +78,7 @@ def toolchain(previous, tool_env):
                     continue
             except (OSError, UnicodeError):
                 pass
-        flag = "-v" if tool == "pdftocairo" else "--version"
+        flag = "-v" if tool in {"pdftocairo", "pdftoppm"} else "--version"
         version = subprocess.check_output([command, flag], env=tool_env, text=True, stderr=subprocess.STDOUT)
         versions[tool] = version.splitlines()[0].strip()
         if cache:
@@ -122,7 +123,7 @@ def graphics(manuscript, work, env):
 
 
 def generate(book, files, binary, epoch, tool_env):
-    for executable in (binary, "pdflatex", "pdftocairo", "latexmk", "biber"):
+    for executable in (binary, "pdflatex", "pdftocairo", "pdftoppm", "latexmk", "biber"):
         if not shutil.which(executable):
             raise SystemExit(f"Missing {executable}. See docs/web-notes.md for the web note build prerequisites.")
     with tempfile.TemporaryDirectory(prefix="xyzmaths-notes-") as temp:
@@ -137,6 +138,8 @@ def generate(book, files, binary, epoch, tool_env):
         run(["latexmk", "-pdf", "-no-shell-escape", "-interaction=nonstopmode",
              "-halt-on-error", "main.tex"], work, env)
         pagination = chapter_pages(work / "main.toc")
+        pdf = (work / "main.pdf").read_bytes()
+        cover = title_page(pdf)
         instrument(work)
         run(["pdflatex", "-draftmode", "-no-shell-escape", "-interaction=nonstopmode",
              "-halt-on-error", "main.tex"], work, env)
@@ -146,7 +149,7 @@ def generate(book, files, binary, epoch, tool_env):
         manuscript.print_date = date.strftime("%B %Y")
         pages = render(manuscript, binary, pagination)
         figures = graphics(manuscript, work, env)
-        return fragments(pages, manuscript.problems.values(), figures)
+        return {"cover.png": cover, **fragments(pages, manuscript.problems.values(), figures)}, pdf
 
 
 def build_book(book, opts, tool_env):
@@ -169,23 +172,20 @@ def build_book(book, opts, tool_env):
         epoch = committed or max(p.stat().st_mtime for p in files)
     epoch = int(epoch)
     metadata = {"inputs": checksum, "epoch": epoch, **versions}
-    if not opts.force and previous.get("inputs") == checksum and manifest(metadata, inventory(directory)) == stamp:
+    reader = book / "build/reader.pdf"
+    if (not opts.force and previous.get("inputs") == checksum and manifest(metadata, inventory(directory)) == stamp
+            and preview_current(reader, directory, stamp)):
         return
     if opts.check:
         raise SystemExit(f"{book.name} fragments are missing, modified or stale. Run bun run notes:generate --book {book.name}.")
-    output = generate(book, files, pandoc, epoch, tool_env)
-    # Competing CLI and dev-server exports may render concurrently. Serialize the short
-    # publication step on this existing file, and recheck the sources after acquiring it.
-    with Path(__file__).open("rb") as lock:
-        if os.name == "nt":
-            import msvcrt
-            msvcrt.locking(lock.fileno(), msvcrt.LK_LOCK, 1)
-        else:
-            import fcntl
-            fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
+    output, pdf = generate(book, files, pandoc, epoch, tool_env)
+    # Render concurrently, then recheck the inputs under the shared publication lock.
+    with publication_lock():
         if fingerprint(list(sources(book)), versions) != checksum:
             raise SystemExit("Manuscript or converter changed during generation. Run notes:generate again.")
         changed, removed = publish(directory, output, metadata)
+        # Keep a complete local preview outside both the tracked export and the deployed site.
+        publish_preview(reader, pdf, output["cover.png"], marker.read_bytes())
     print(f"{book.name}: {len(output)} files, {changed} written, {removed} removed.")
 
 

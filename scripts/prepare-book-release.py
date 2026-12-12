@@ -174,6 +174,9 @@ def prepare(book):
         release_dir = book_dir / "build/release"
         release_dir.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(candidate, release_dir / filename)
+        cover = Path(filename).with_suffix(".png").name
+        subprocess.run([sys.executable, "-B", Path(__file__).parent / "web-notes/cover.py",
+                        candidate, release_dir / cover], check=True)
         notes = release_notes(book_dir, inputs, baseline, commit, checksum)
         (release_dir / "release-notes.md").write_text(notes, encoding="utf-8")
 
@@ -181,6 +184,7 @@ def prepare(book):
         print(f"tag={book}-{version}", file=outputs)
         print(f"title={title} {version}", file=outputs)
         print(f"filename={filename}", file=outputs)
+        print(f"cover={cover}", file=outputs)
 
 
 if __name__ == "__main__":

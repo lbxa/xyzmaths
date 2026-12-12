@@ -31,7 +31,8 @@ async function publicReleases() {
       if (page === 1 && response.status === 404) break;
       if (!response.ok) throw new Error(`GitHub releases returned HTTP ${response.status}`);
       const batch: Release[] = await response.json();
-      releases.push(...batch.filter(release => !release.draft && !release.prerelease));
+      releases.push(...batch.filter(release => release && !release.draft && !release.prerelease
+        && typeof release.tag_name === "string" && Array.isArray(release.assets)));
       if (!response.headers.get("Link")?.includes('rel="next"')) break;
     }
   } catch {
@@ -53,15 +54,41 @@ export async function publishedEditions(book?: Book) {
     const editionBook = selected.find(entry => entry.slug === tag[1]);
     if (!editionBook) continue;
     const version = Number(tag[2]);
-    const filename = `${editionBook.manuscript.assetStem}-v${tag[2]}.pdf`;
-    const asset = release.assets.find(item => item.name === filename && item.state === "uploaded");
+    const uploaded = new Map(release.assets.filter(item => item?.state === "uploaded" && item.browser_download_url)
+      .map(item => [item.name, item.browser_download_url]));
+    const asset = editionBook.manuscript.assetStems.map(stem => `${stem}-v${tag[2]}`)
+      .find(name => uploaded.has(name + ".pdf"));
     if (asset) editions.push({
-      book: editionBook, version, pdf: asset.browser_download_url, publishedAt: release.published_at,
+      book: editionBook, version, pdf: uploaded.get(asset + ".pdf")!, cover: uploaded.get(asset + ".png"),
+      publishedAt: release.published_at,
       href: `${repositoryUrl}/releases/tag/${release.tag_name}`, notes: release.body ?? "",
     });
   }
   if (book) return editions.sort((a, b) => b.version - a.version);
   return editions.sort((a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""));
+}
+
+// Only accept complete title images. A proxy can return an HTML error page
+// with status 200, or drop the connection partway through a successful fetch.
+export async function publishedCover(book: Book, signal: AbortSignal) {
+  const [edition] = await publishedEditions(book);
+  if (!edition?.cover) return;
+  try {
+    const image = await fetch(edition.cover, {
+      headers: { "User-Agent": "XYZ-Maths-Books" },
+      signal: AbortSignal.any([signal, AbortSignal.timeout(5000)]),
+    });
+    if (image.status !== 200) return;
+    const bytes = await image.arrayBuffer();
+    if (bytes.byteLength < 45) return;
+    const png = new DataView(bytes);
+    if (png.getUint32(0) === 0x89504e47 && png.getUint32(4) === 0x0d0a1a0a &&
+        png.getUint32(bytes.byteLength - 8) === 0x49454e44 && png.getUint32(bytes.byteLength - 4) === 0xae426082) {
+      return bytes;
+    }
+  } catch {
+    // The route falls back to the verified web export.
+  }
 }
 
 // Read the linked bullets written by prepare-book-release.py. Astro renders their

@@ -12,7 +12,7 @@ Published by XYZ Maths
 
 [ ![Creative Commons BY-NC-ND](/notes/maths-analysis/figures/cc-by-nc-nd.svg)](https://creativecommons.org/licenses/by-nc-nd/4.0/)
 
-Except where otherwise indicated, the original text and illustrations in *Introduction to Mathematical Analysis* by Lucas Barbosa and contributors are licensed under the Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License (CC BY-NC-ND 4.0).:span[]{id="index:license:1"}
+Except where otherwise indicated, the original text and illustrations in *Mathematical Analysis* by Lucas Barbosa and contributors are licensed under the Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License (CC BY-NC-ND 4.0).:span[]{id="index:license:1"}
 
 You may copy and share this material for noncommercial purposes, provided you give appropriate credit and link to the license. This license does not permit commercial use or distribution of modified versions. Exceptions and limitations under applicable law remain unaffected. License terms are available at <https://creativecommons.org/licenses/by-nc-nd/4.0/>.
 

@@ -11,7 +11,7 @@ notation, bibliography, and source records with the book.
 | Book | Instructions | Outline and placement maps |
 | --- | --- | --- |
 | Linear Algebra | [Book guide](books/linear-algebra/AGENTS.md) | [Book README](books/linear-algebra/README.md) |
-| Introduction to Mathematical Analysis | [Book guide](books/maths-analysis/AGENTS.md) | [Book README](books/maths-analysis/README.md) |
+| Mathematical Analysis | [Book guide](books/maths-analysis/AGENTS.md) | [Book README](books/maths-analysis/README.md) |
 
 ### Authoring workflows
 

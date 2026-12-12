@@ -15,6 +15,7 @@ from urllib.parse import quote, urljoin
 
 from verify_web_notes import BASE, BOOK, Document, ROOT, compact, inspect_markdown, markdown_parts
 from build import sources
+from cover import preview_current
 from fragments import MANIFEST, fragments, inventory
 from render import render
 
@@ -104,6 +105,57 @@ class StructuralOutline(unittest.TestCase):
         ])
         for heading in headings:
             self.assertEqual(page.ids[heading["id"]], 1)
+
+
+class PrintPreview(unittest.TestCase):
+    """Exercise the print and watch post-build hook without a running site."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory(prefix="xyz preview ")
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        self.pdf = root / "build/main.pdf"
+        self.cover = root / "export/cover.png"
+        self.reader = root / "build/reader.pdf"
+        self.command = [sys.executable, "-B", ROOT / "scripts/web-notes/cover.py",
+                        self.pdf, self.cover, self.reader]
+        shutil.copytree(ROOT / "tests/book-release", root / "source")
+        self.pdf.parent.mkdir()
+        subprocess.run(["pdflatex", "-halt-on-error", "-interaction=nonstopmode", "-output-directory=../build", "main.tex"],
+                       cwd=root / "source", stdout=subprocess.PIPE, check=True)
+        subprocess.run(self.command, check=True)
+
+    def test_identical_rebuild_keeps_the_open_edition(self):
+        identity = self.reader.stat()
+        subprocess.run(self.command, check=True)
+        self.assertEqual(self.reader.stat().st_ino, identity.st_ino)
+        self.assertEqual(self.reader.stat().st_mtime_ns, identity.st_mtime_ns)
+        self.assertEqual(self.reader.read_bytes(), self.pdf.read_bytes())
+
+    def test_interrupted_pdf_does_not_replace_either_good_asset(self):
+        original = self.reader.read_bytes()
+        image = self.cover.read_bytes()
+        # Poppler can salvage a PDF whose trailer is missing during a rebuild.
+        self.pdf.write_bytes(original[:original.rindex(b"startxref")])
+        attempt = subprocess.run(self.command, capture_output=True)
+        self.assertNotEqual(attempt.returncode, 0)
+        self.assertEqual(self.reader.read_bytes(), original)
+        self.assertEqual(self.cover.read_bytes(), image)
+
+    def test_partial_preview_publication_and_same_size_corruption(self):
+        record = self.reader.with_suffix(".json")
+        self.assertTrue(preview_current(self.reader, self.cover.parent, b""))
+        for path in (self.reader, record, self.cover):
+            with self.subTest(path=path.name):
+                original = path.read_bytes()
+                path.write_bytes(original[:-1] + b"!")
+                self.assertFalse(preview_current(self.reader, self.cover.parent, b""))
+                path.unlink()
+                self.assertFalse(preview_current(self.reader, self.cover.parent, b""))
+                subprocess.run(self.command, check=True)
+                self.assertEqual(path.read_bytes(), original)
+                self.assertTrue(preview_current(self.reader, self.cover.parent, b""))
+        self.assertFalse(preview_current(self.reader, self.cover.parent, b"changed checkout"))
 
 
 class BookChanges(unittest.TestCase):
@@ -406,6 +458,9 @@ class BookChanges(unittest.TestCase):
         self.assertEqual(self.marker.read_bytes(), stamp)
 
     def test_invalid_edits_preserve_last_good_export(self):
+        self.generate("--force")
+        preview = self.book / "build/reader.pdf"
+        last_good = preview.read_bytes()
         before = {file: file.stat().st_mtime_ns for file in self.export.rglob("*") if file.is_file()}
         hashes = inventory(self.export)
         chapter = self.book / RANK
@@ -420,8 +475,35 @@ class BookChanges(unittest.TestCase):
                 chapter.write_text(original + "\n" + edit + "\n")
                 self.assertIn(error, self.generate(success=False))
                 self.assertEqual(inventory(self.export), hashes)
+                self.assertEqual(preview.read_bytes(), last_good)
+                self.assertTrue(preview_current(preview, self.export, self.marker.read_bytes()))
                 self.assertEqual({file: file.stat().st_mtime_ns for file in before}, before)
         chapter.write_text(original)
+        self.generate("--check")
+
+    def test_title_page_tracks_the_manuscript_and_repairs_damage(self):
+        cover = self.export / "cover.png"
+        original = cover.read_bytes()
+        self.replace(self.book / "main.tex", r"\date{Class notes}", r"\date{Revised notes}")
+        self.generate("--check", success=False)
+        self.generate()
+        revised = cover.read_bytes()
+        self.assertNotEqual(original, revised)
+        preview = self.book / "build/reader.pdf"
+        self.assertEqual(revised, subprocess.check_output(["pdftoppm", "-singlefile", "-png", "-r", "72", preview]))
+        self.assertIn("  cover.png\n", self.marker.read_text())
+        cover.write_bytes(original)
+        self.generate("--check", success=False)
+        cover.unlink()
+        self.generate("--check", success=False)
+        preview.write_bytes(b"%PDF-1.7\ntruncated")
+        self.generate()
+        self.assertEqual(cover.read_bytes(), revised)
+        self.assertTrue(preview_current(preview, self.export, self.marker.read_bytes()))
+        self.assertEqual(revised, subprocess.check_output(["pdftoppm", "-singlefile", "-png", "-r", "72", preview]))
+        preview.unlink()
+        self.generate("--check", success=False)
+        preview.with_suffix(".json").unlink()
         self.generate("--check")
 
     def test_incomplete_export_and_competing_repairs(self):
@@ -440,6 +522,7 @@ class BookChanges(unittest.TestCase):
         self.assertEqual(sum(int(re.search(r"(\d+) removed", log)[1]) for log in logs), 1)
         self.assertEqual(inventory(self.export), before)
         self.assertEqual(self.marker.read_bytes(), stamp)
+        self.assertTrue(preview_current(self.book / "build/reader.pdf", self.export, stamp))
         self.generate("--check", env={**self.env, "PANDOC": str(self.root / "uninstalled-pandoc")})
 
 

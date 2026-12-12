@@ -1,11 +1,13 @@
-# inputs a955629eaeb25398120e475af5361d73963bcc33b9d036fd3f756f1785bbaa9c
-# epoch 1796272401
+# inputs 97b531567fecdd71d7ac7b4349ba1c5b5b00759b84f340d869c0e8dfcf3be8df
+# epoch 1796411061
 # pandoc pandoc 3.6.4
 # pdflatex pdfTeX 3.141592653-2.6-1.40.27 (TeX Live 2025)
 # pdftocairo pdftocairo version 26.11.0
+# pdftoppm pdftoppm version 26.11.0
 # latexmk Latexmk, John Collins, 27 Dec. 2024. Version 4.86a
 # biber biber version: 2.20
-# outputs e8dc6cded2b6902fceb2afcd3c71c9b0fbf163039841b40f9f9dc672a4369ca3
+# outputs f4846d3f4944206ee0110bf0caf517a44e2eac381351b5f48920666d55caf19b
+d587a5ee9a9e8707c634a3284721f069c1428940ee04d25ed0d74f86dc6f6948  cover.png
 a7035f5fe1706626e0d9b5c210e8b7a3775baeb071769e000ab365ae3f2e57b0  exercises/hw01/01-de-morgan/solution.md
 023f82d7693a674a75597d8d05b80719ed760ad7489f1ea2423b2ea3eb75fd96  exercises/hw01/01-de-morgan/statement.md
 b182fcd6dfa57d1c14f5ca76f3737a3411db9a11fd7b051a348e0b801f21d643  exercises/hw01/02-power-set/solution.md
@@ -261,7 +263,7 @@ f04055809a6f5e6b9f16fc08075c3e2cd841598020193f9f5774f90fae4052a5  pages/appendic
 2a19223679b74a51544e68385c80fd88d52a9cff83db128d06e88f176b853909  pages/back-matter/index.md
 7a15e534024ae3c4ba540df4e63b8500963e87f99d301ba3f6df4357a815903e  pages/front-matter/about-these-notes.md
 f6eddd364fe5df3e3497606e81561b3d10dad43927e8c87b169097bfd936fcbd  pages/front-matter/acknowledgements.md
-d58e90ee0a61facd7bd480ea5683d586b8851c9f776e9dc1e06aa21de3a2fdc7  pages/front-matter/copyright.md
+ce10abb409b7d46fd900b0b0c451806be5201a9578cb5101b94d807f81b79f90  pages/front-matter/copyright.md
 54cad688ce737bd6a952c20180be26d1923e32cedcd69e739c6131c58a01512e  pages/front-matter/introduction-to-analysis.md
 d3f7236202c796276a2edbee32784b97862365b7b5601fbbe104c6ed2098f600  pages/front-matter/list-of-figures.md
 541f3f72cc57d992b398512ef02b78c6f7dc90df4e00c46fa29de45416f04ecf  pages/front-matter/list-of-theorems.md

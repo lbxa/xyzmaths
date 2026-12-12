@@ -55,7 +55,7 @@
     source.removeAttribute("download");
     await example("/recording.mp4", "Talk", "MP4 video");
     check(requests.length === 1 && !card.querySelector("video,audio,iframe"), "A metadata card requested its destination");
-    await hover(doc.querySelector("main figure a"), "Figure");
+    await example("/notes/linear-algebra/linear-algebra-i/vector-spaces-and-bases/#fig:linear-algebra-i:shear-grid-overview", "A shear", "Figure");
     await until(() => card.querySelector("img")?.naturalWidth > 0, "Linked figure did not load its thumbnail");
     check(card.querySelector("[data-preview-excerpt]").textContent.trim().length > 15, "Figure caption is empty");
     source.title = "Open original SVG";

@@ -1,4 +1,4 @@
-# Introduction to Mathematical Analysis
+# Mathematical Analysis
 
 Collaborative student notes for Analysis I and II, typeset as a Tufte-style
 LaTeX book with margin notes, figures, and shared mathematical notation.
@@ -353,7 +353,8 @@ directives and path setup for both supported working directories.
 
 Use a LaTeX installation with pdfLaTeX, Tufte-LaTeX, hyperref, aliascnt,
 caption, marginfix, needspace, biblatex, Biber, xurl, latexmk, and
-makeindex, plus Make. The project has been built with TeX Live 2025.
+makeindex, plus Make, Python 3 and Poppler’s `pdftoppm`. The project has
+been built with TeX Live 2025.
 
 Run in `books/maths-analysis/`.
 
@@ -460,6 +461,14 @@ with Biber-generated author/year labels and an author/year/title-ordered
 bibliography. Publication details and links use structured BibLaTeX metadata.
 
 ## Changelog
+
+### 2026-12-12
+
+- Keep the `maths-analysis` address and release tags for *Mathematical Analysis*.
+  The PDF filename follows the printed title, so the reader must also recognise
+  `introduction-to-mathematical-analysis-vN.pdf` for earlier editions.
+- Follow the [shared title page and preview rules](../linear-algebra/README.md#2026-12-12)
+  when regenerating this book or publishing a new edition.
 
 ### 2026-12-02
 

@@ -9,7 +9,7 @@
   const output = document.querySelector("output");
   const selector = '[role="combobox"][aria-label="Book"]';
   const algebra = { title: "Linear Algebra", slug: "linear-algebra", chapter: "linear-algebra-i/vector-spaces-and-bases/" };
-  const analysis = { title: "Introduction to Mathematical Analysis", slug: "maths-analysis", chapter: "analysis-i/sets-and-foundations/" };
+  const analysis = { title: "Mathematical Analysis", slug: "maths-analysis", chapter: "analysis-i/sets-and-foundations/" };
   const [from, to] = location.hash === "#maths-analysis" ? [algebra, analysis] : [analysis, algebra];
 
   try {

@@ -62,6 +62,10 @@ class BookReleaseTest(unittest.TestCase):
         self.assertRegex(notes, r"(?m)^<!-- xyzmaths-inputs-v1: [0-9a-f]{64} -->$")
         self.assertIn(f"Built from commit {os.environ['GITHUB_SHA']} on main.", notes)
         self.assertTrue((artifacts / values["filename"]).read_bytes().startswith(b"%PDF"))
+        self.assertEqual(values["cover"], Path(values["filename"]).with_suffix(".png").name)
+        rendered = subprocess.check_output(["pdftoppm", "-png", "-r", "72", "-singlefile",
+                                            artifacts / values["filename"]])
+        self.assertEqual((artifacts / values["cover"]).read_bytes(), rendered)
         subprocess.run(["git", "-c", "tag.gpgsign=false", "tag", tag], check=True)
         self.release_notes[tag] = notes
         return tag
