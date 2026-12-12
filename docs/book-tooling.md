@@ -9,14 +9,15 @@ their editorial conventions.
 ## Build commands
 
 Install Make and a TeX Live or MacTeX distribution with pdfLaTeX, Tufte-LaTeX,
-latexmk, Biber, makeindex, biblatex, marginfix, and needspace. From XYZ Maths,
+latexmk, Biber, makeindex, biblatex, marginfix, and needspace. Install Python 3
+and Poppler’s `pdftoppm` for the title images. From XYZ Maths,
 `make books` builds both main PDFs and `make check` checks both books.
 For one book, run the commands below in its directory, or use Make's
 `-C` option, for example `make -C books/maths-analysis problem HW=hw02`.
 
 | From the book directory | Result |
 | --- | --- |
-| `make` or `make book` | Builds `build/main.pdf` with its references and bibliography. |
+| `make` or `make book` | Builds `build/main.pdf`, refreshes the local reader PDF and renders page one to the web edition’s `cover.png`. |
 | `make formula-sheet` | Builds `build/formula-sheet.pdf` from the shared appendix. |
 | `make problem HW=hw02` | Builds `build/problems/hw02.pdf`. The default assignment is `hw01`. |
 | `make problems` | Builds all existing `problems/hw*.tex` entries, including variants. |
@@ -24,6 +25,11 @@ For one book, run the commands below in its directory, or use Make's
 | `make check-texshop` | Builds every handout from `problems/` with output beside the source. |
 | `make watch` or `make watch-problems HW=hw02` | Rebuilds the selected document while editing. Stop with Ctrl-C. |
 | `make clean` | Removes generated document and auxiliary files for these builds. |
+
+After a manuscript change, run `bun run notes:generate` at the repository
+root to refresh the full web export and its checksums. Verify with
+`bun run notes:check`. Commit the changed [web assets](web-notes.md) alongside
+the manuscript. A local build does not publish a release.
 
 Common recipes live in [mk/book.mk](../mk/book.mk). Linear Algebra also has
 `make export-problem HW=hw04`, which uses latexpand to write a portable copy
@@ -97,12 +103,13 @@ check reports its log in Codex. Review and trust the root hook through
 ## Published PDFs
 
 Each book has its own GitHub release series. Every edition contains that
-book's main PDF and uses the next version in its series.
+book's main PDF and uses the next version in its series. New releases also
+include a matching PNG rendered from the first page of the exact release PDF.
 
 | Book | Publication workflow | Release tags |
 | --- | --- | --- |
 | Linear Algebra | [Publish Linear Algebra](../.github/workflows/publish-linear-algebra.yml) | [linear-algebra-vN](https://github.com/lbxa/xyzmaths/releases?q=tag%3Alinear-algebra-v) |
-| Introduction to Mathematical Analysis | [Publish Mathematical Analysis](../.github/workflows/publish-maths-analysis.yml) | [maths-analysis-vN](https://github.com/lbxa/xyzmaths/releases?q=tag%3Amaths-analysis-v) |
+| Mathematical Analysis | [Publish Mathematical Analysis](../.github/workflows/publish-maths-analysis.yml) | [maths-analysis-vN](https://github.com/lbxa/xyzmaths/releases?q=tag%3Amaths-analysis-v) |
 
 On a push to `main`, each workflow first compares the Git tree IDs of its
 book directory before and after the push. A website-only push stops here.

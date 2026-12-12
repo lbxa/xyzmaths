@@ -1305,7 +1305,8 @@ basename differs; do not overwrite Part I files when Part II begins.
 ## Build the notes
 
 Use a LaTeX installation with pdfLaTeX, Tufte-LaTeX, biblatex, Biber, latexmk,
-makeindex, marginfix, and needspace, plus Make. Run in `books/linear-algebra/`.
+makeindex, marginfix, and needspace, plus Make, Python 3 and Poppler’s
+`pdftoppm`. Run in `books/linear-algebra/`.
 
 ```sh
 make check
@@ -1410,6 +1411,15 @@ terms. [Third-party notices](THIRD_PARTY_NOTICES.md) record these exceptions and
 source credits. The imported specimen prose and graphics remain removed.
 
 ## Changelog
+
+### 2026-12-12
+
+- For both books, render the title image from page one of the finished PDF
+  before instrumenting the TeX for web export. A separate title-page build
+  can drift from the edition readers download.
+- Keep the [local reader preview](../../docs/web-notes.md#build-and-verify)
+  tied to the hashes of the PDF, title image and export manifest. An unchanged
+  rebuild keeps the same page URLs, while a partial rebuild cannot mix editions.
 
 ### 2026-12-03
 

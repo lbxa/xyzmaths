@@ -6,7 +6,7 @@ export interface Book {
   description: string;
   manuscript: {
     href: string;
-    assetStem: string;
+    assetStems: readonly string[];
     archivedPdf?: string;
   };
   frontispiece?: { image: string; destination: string; caption: string; alt: string };
@@ -20,7 +20,7 @@ export const linearAlgebra: Book = {
   description: "Graduate course notes on vector spaces and linear maps, from bases and coordinates to determinants, eigenvalues, and inner products.",
   manuscript: {
     href: "/books/linear-algebra/manuscript.pdf",
-    assetStem: "linear-algebra",
+    assetStems: ["linear-algebra"],
     archivedPdf: "https://github.com/lbxa/linear-algebra/releases/download/v3/linear-algebra-v3.pdf",
   },
   frontispiece: {
@@ -39,7 +39,7 @@ export const mathematicalAnalysis: Book = {
   description: "Graduate course notes on real analysis, from countability and completeness to limits, differentiation, and the convergence of sequences of functions.",
   manuscript: {
     href: "/books/maths-analysis/manuscript.pdf",
-    assetStem: "introduction-to-mathematical-analysis",
+    assetStems: ["mathematical-analysis", "introduction-to-mathematical-analysis"],
     archivedPdf: "https://github.com/lbxa/maths-analysis/releases/download/v6/introduction-to-mathematical-analysis-v6.pdf",
   },
   frontispiece: {
