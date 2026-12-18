@@ -1,0 +1,21 @@
+% !TEX root = ../../../main.tex
+% Source: IMG_9605--9611.
+\chapter{Singular value decomposition}
+\label{ch:linear-algebra-i:singular-value-decomposition}
+
+Let \(L:V\to W\) be a linear map between finite-dimensional real
+inner-product spaces, with \(\dim V=m\) and \(\dim W=n\).
+The eigenvector equation \(L(v)=\lambda v\) makes sense for an
+endomorphism. Here \(L(v)\) belongs to \(W\) and \(v\) to \(V\).
+How can we still find directions in which \(L\) acts by a simple
+change of scale?
+
+The adjoint takes us back to \(V\). We will use the spectral theorem
+on \(L^*L\) to choose a basis of \(V\), then use \(L\) itself to
+choose a basis of \(W\). The two bases will also tell us how to solve
+\(L(v)=b\) as closely as possible when \(b\) lies outside the image.
+
+\input{sections/linear-algebra-i/12-singular-value-decomposition/01-nonnegative-square-roots}
+\input{sections/linear-algebra-i/12-singular-value-decomposition/02-singular-values}
+\input{sections/linear-algebra-i/12-singular-value-decomposition/03-singular-vectors}
+\input{sections/linear-algebra-i/12-singular-value-decomposition/04-least-squares}

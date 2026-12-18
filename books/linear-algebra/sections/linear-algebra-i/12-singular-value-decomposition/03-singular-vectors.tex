@@ -1,0 +1,84 @@
+% !TEX root = ../../../main.tex
+% IMG_9607--9610. Use e_1,...,e_m in V and f_1,...,f_n in W.
+\section{Singular vectors and the matrix factorization}
+\label{sec:linear-algebra-i:singular-vectors}
+
+Choose an orthonormal eigenbasis \(e_1,\ldots,e_m\) of
+\(\lvert L\rvert\) in the order just described. These are the
+\emph{right singular vectors}. The last \(m-r\) form a basis of
+\(\ker L\), and the first \(r\) form a basis of \((\ker L)^\perp\).
+
+For \(1\le j\le r\), put \(\widetilde f_j=L(e_j)\).
+These vectors form a basis of the image because \(L\) restricts to
+an isomorphism from \((\ker L)^\perp\) onto \(\operatorname{im}L\),
+as in \autoref{ex:hw08:kernel-complement-restriction}.
+The reason for using the eigenvectors of \(\lvert L\rvert\) becomes
+apparent when we pair two of their images. Since
+\(\lvert L\rvert\) is self-adjoint, we get
+\[
+  \begin{aligned}
+    (\widetilde f_j,\widetilde f_k)_W
+      &=(L(e_j),L(e_k))_W=(L^*L(e_j),e_k)_V\\
+      &=(\lvert L\rvert(e_j),\lvert L\rvert(e_k))_V\\
+      &=s_js_k(e_j,e_k)_V
+       =\begin{cases}
+          s_k^2&\text{if }j=k,\\
+          0&\text{if }j\ne k.
+        \end{cases}
+  \end{aligned}
+\]
+Thus the images are orthogonal, and their lengths are the singular
+values. Normalizing gives the \emph{left singular vectors}
+\[
+  f_j=\frac{\widetilde f_j}{\lVert\widetilde f_j\rVert}
+     =\frac{L(e_j)}{s_j},\qquad 1\le j\le r.
+\]
+Extend this orthonormal basis of the image to an orthonormal basis
+\(f_1,\ldots,f_n\) of \(W\) as in
+\autoref{sec:linear-algebra-i:orthogonal-complements-and-projections}.
+The added vectors span \((\operatorname{im}L)^\perp\).
+
+In these bases \(L(e_j)=s_j f_j\) for \(j\le r\) and \(L(e_j)=0\)
+for \(j>r\). By linearity,
+\[
+  L\left(\sum_{j=1}^m a^j e_j\right)=\sum_{j=1}^r a^j s_j f_j.
+\]
+The two decompositions in
+\autoref{fig:linear-algebra-i:singular-subspaces} show where the
+coordinates go. The dimension counts are \(r+\dim\ker L=m\)
+and \(r+\dim(\operatorname{im}L)^\perp=n\).
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/singular-subspaces}
+  \caption[The singular vector bases]{In this schematic the first
+    \(r\) directions in \(V\) map to the image in \(W\). The remaining directions
+    in \(V\) map to zero. The vertical directions in \(W\) lie
+    outside the image except at the origin.}
+  \label{fig:linear-algebra-i:singular-subspaces}
+\end{figure}
+
+\subsection{Writing the decomposition in coordinates}
+
+Let \(u_1,\ldots,u_m\) and \(v_1,\ldots,v_n\) be the standard bases
+of \(\R^m\) and \(\R^n\). Define isometries \(S:\R^m\to V\) and
+\(T:\R^n\to W\) by \(S(u_j)=e_j\) and \(T(v_k)=f_k\).
+The adjoint \(S^*\) takes a vector of \(V\) back to its column of
+coordinates in the \(e_j\) basis.
+
+Let \(D\) be the \(n\)-by-\(m\) matrix whose first \(r\) diagonal
+entries are \(s_1,\ldots,s_r\), with all other entries zero.
+The coordinate calculation above gives the \emph{singular value
+decomposition}, or SVD,
+\[
+  L=TDS^*,\qquad
+  D=\begin{bmatrix}
+    \operatorname{diag}(s_1,\ldots,s_r)&0\\
+    0&0
+  \end{bmatrix}.
+\]
+Reading from right to left, \(S^*\) finds the input coordinates,
+\(D\) scales the first \(r\) and discards the rest, and \(T\) assembles
+the output from the \(f_k\). For \(V=\R^m\) and \(W=\R^n\) with
+their standard dot products, \(S\in\mathrm O(m)\) and
+\(T\in\mathrm O(n)\), so the matrix factorization is \(L=TDS^T\).

@@ -1,0 +1,80 @@
+% !TEX root = ../../../main.tex
+% IMG_9610--9611, with the projection sketch from IMG_9581.
+\section{Least squares and the pseudoinverse}
+\label{sec:linear-algebra-i:least-squares}
+
+Given \(b\in W\), how small can we make the error
+\(\varepsilon_v=\lVert L(v)-b\rVert\)? Adding a vector
+\(w\in\ker L\) leaves the error unchanged, since
+\[
+  \varepsilon_{v+w}=\lVert L(v+w)-b\rVert
+                   =\lVert L(v)-b\rVert=\varepsilon_v.
+\]
+Among the inputs with least error we seek the one of smallest norm.
+
+% Lucas authorized the two minimum arguments on December 16, 2026.
+\begin{marginfigure}
+  \centering
+  \input{figures/nearest-output}
+  \caption[The nearest point in the image]{In this schematic the
+    perpendicular from \(b\) to \(S\) ends at \(p\). Moving to another point \(s\) in
+    \(S\) increases the squared distance by \(\lVert p-s\rVert^2\).}
+  \label{fig:linear-algebra-i:nearest-output}
+\end{marginfigure}
+
+\begin{pendingreview}
+\subsection{Choosing the nearest output}
+
+Write \(S=\operatorname{im}L\) and let \(p=\Pi_S(b)\).
+For every \(s\in S\), the vector \(b-p\) is perpendicular to
+\(p-s\), as in \autoref{fig:linear-algebra-i:nearest-output}.
+By the Pythagorean identity in
+\autoref{ex:lec08:pythagorean-theorem},
+\[
+  \lVert b-s\rVert^2=\lVert b-p\rVert^2+\lVert p-s\rVert^2.
+\]
+Only the second term varies. It vanishes at \(s=p\), so the
+minimizers are precisely the inputs with \(L(v)=p\).
+
+\subsection{Choosing the shortest input}
+
+By \autoref{ex:hw08:kernel-complement-restriction}, restricting \(L\)
+to \((\ker L)^\perp\) gives a bijection onto \(S\).
+Thus exactly one \(v_0\in(\ker L)^\perp\) satisfies \(L(v_0)=p\).
+All solutions have the form \(v_0+w\) with \(w\in\ker L\), so
+\[
+  \lVert v_0+w\rVert^2=\lVert v_0\rVert^2+\lVert w\rVert^2.
+\]
+The minimum occurs only at \(w=0\). Thus \(v_0\) is the unique
+shortest vector among the least-squares solutions.
+\end{pendingreview}
+
+The \emph{Moore--Penrose pseudoinverse} \(L^\dagger:W\to V\)
+sends \(b\) to this \(v_0\). The projection and inverse in
+\autoref{fig:linear-algebra-i:pseudoinverse} give the formula
+\[
+  L^\dagger b=\left(L\big|_{(\ker L)^\perp}\right)^{-1}
+              \bigl(\Pi_{\operatorname{im}L}(b)\bigr).
+\]
+Both steps are linear, so \(L^\dagger\) is linear. We write \(L^*\)
+for the adjoint.
+
+\begin{pendingreview}
+In the singular vector bases, projection keeps the first \(r\)
+coordinates of \(b\). Since \(L(e_j)=s_j f_j\) for \(j\le r\),
+inverting the restriction divides each of these by \(s_j\). Thus
+\[
+  L^\dagger b=\sum_{j=1}^r\frac{(b,f_j)_W}{s_j}\,e_j.
+\]
+\end{pendingreview}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/pseudoinverse}
+  \caption[The minimum-norm least-squares solution]{A schematic of
+    the two steps. In \(W\) the dashed segment gives the residual
+    \(b-p\). In \(V\) the dashed
+    line represents all inputs with output \(p\). Its intersection
+    with \((\ker L)^\perp\) is \(v_0=L^\dagger b\).}
+  \label{fig:linear-algebra-i:pseudoinverse}
+\end{figure}
