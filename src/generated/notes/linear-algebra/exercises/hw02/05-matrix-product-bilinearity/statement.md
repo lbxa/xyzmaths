@@ -19,7 +19,7 @@ $$
     \end{gathered}
 $$
 
-This problem shows that matrix multiplication is a bilinear map.
+This exercise shows that matrix multiplication is a bilinear map.
 
 :::list
 

@@ -7,8 +7,11 @@ Part I begins with vector spaces, bases, and coordinates, then uses linear
 maps to connect matrices, systems of equations, kernel, image, and rank.
 Multilinear algebra leads to determinants of matrices and maps. Eigenvalues,
 eigenspaces, diagonalization, and direct sums describe the structure of
-endomorphisms. Real inner products then provide lengths, angles, and
-orthogonality. Part II is reserved for Linear Algebra II.
+endomorphisms. Inner products give us orthogonal projections and adjoints.
+The real spectral theorem supplies orthonormal eigenbases for self-adjoint
+maps. We use these bases to construct the singular value decomposition
+and find the shortest least-squares solution of a linear system.
+Part II is reserved for Linear Algebra II.
 
 Italic links at the ends of exercises lead to the solutions appendix,
 where the full exercise statement precedes its solution. The repeated
@@ -22,5 +25,267 @@ observations and visual guidance.
 \label{ch:introduction-to-linear-algebra}
 \addcontentsline{toc}{chapter}{Introduction}
 
-% Reserved for the author's broad introduction to linear algebra and the
-% common tools and techniques to know before beginning the course material.
+% The camera gives the two measurements in IMG_9588--9590 a task.
+% The applications are editorial framing requested by Lucas.
+When is one measurement worth more than two?
+
+Suppose we want to train a neural network to count the white pixels
+in a black-and-white photograph. Our camera has just three pixels.
+Write \(1\) for white and \(0\) for black. For a photograph
+\((x,y,z)\), the camera sends the network two numbers,
+\[
+  M(x,y,z)=(x+z,y+z).
+\]
+A photograph and its negative differ at every pixel. Our camera
+can miss every one of those changes, since
+\[
+  M(0,0,1)=(1,1)=M(1,1,0).
+\]
+The network must answer one in the first case and two in the
+second. It gets the same input both times. Before training even
+begins, we know it cannot always be right.%
+\marginnote{Training might tell us which of the two photographs
+  is more likely. The readings cannot tell us which one the
+  camera saw.}
+
+A \emph{single} reading, \(x+y+z\), would have solved the problem.
+It discards the positions of the white pixels. For counting, their
+positions are exactly what we can afford to forget.
+
+Statistical mechanics gives us a similar choice. In the Ising model
+of a magnet each spin points up (\(+1\)) or down (\(-1\)). The
+average gives the magnetization per spin.%
+\marginnote{Both rows have zero magnetization,
+  \[
+    \begin{gathered}
+      \uparrow\ \uparrow\ \downarrow\ \downarrow\\
+      \uparrow\ \downarrow\ \uparrow\ \downarrow
+    \end{gathered}
+  \]
+  but only the first has neighbours that point the same way.}
+Exchanging two spins leaves the average unchanged. It can change
+the energy, which depends on how many neighbouring pairs agree.
+
+How do we find \emph{all} the changes a measurement misses?
+With sums and averages we can subtract before or after we measure.
+For two photographs \(p\) and \(q\), the camera's formula gives%
+\marginnote{The entries of \(p-q\) can be negative. A white pixel
+  turning black contributes \(0-1=-1\).}
+\[
+  M(p-q)=M(p)-M(q).
+\]
+Two photographs give the same readings precisely when their
+difference gives zero.
+
+This is our first use of \emph{linearity}. The same principle tells
+us how a quantum state evolves and helps us train a neural network.
+We can see it at work by following just two arrows in the plane.
+
+\newpage
+\section*{Two arrows determine a linear map}
+
+% Lucas's Linear I review, IMG_9584--9587.
+Let \(e_1=(1,0)\) point right and \(e_2=(0,1)\) point up.
+The \emph{linear combination} \(xe_1+ye_2\) takes us from the
+origin to \((x,y)\). These combinations fill the plane, so we say
+that the arrows \emph{span} it. They form a \emph{basis} because
+every point has exactly one such description.
+
+For a \emph{linear transformation}, or \emph{linear map}, we can
+combine the arrows first and then transform the result, or transform
+each arrow and combine the results with the same coefficients.
+In particular, for all real \(x,y\) a linear map \(L\) satisfies
+\[
+  L(xe_1+ye_2)=xL(e_1)+yL(e_2).
+\]
+Once we know \(L(e_1)\) and \(L(e_2)\), this formula tells us
+where every point goes.\marginnote{If both arrows stay put,
+  then \(L(x,y)=(x,y)\) for every point. The two arrows are the
+  columns of the identity matrix
+  \(\left[\begin{smallmatrix}1&0\\0&1\end{smallmatrix}\right]\).}
+
+Suppose the rightward step stays put while the upward step becomes
+a diagonal step to \((1,1)\). This gives the \emph{shear}%
+% IMG_9587, lower half. The rightmost factor acts first.
+\marginnote{What if we first rotate the plane a quarter turn
+  counterclockwise? The product \(SR\) applies the rotation \(R\)
+  and then the shear \(S\). \autoref{fig:linear-algebra-i:rotation-shear-grid}
+  follows the arrows through both steps.}
+\[
+  S(x,y)=x(1,0)+y(1,1)=(x+y,y).
+\]
+Follow the dots in \autoref{fig:introduction:diagonal-grid-steps}.
+Each step along the diagonal goes one unit right and one up.
+The shear turns each step into \((2,1)\).
+
+\begin{figure*}[htbp]
+  \centering
+  \input{figures/diagonal-grid-steps}
+  \caption[Following a diagonal through a grid]{Both maps fix the
+    origin and keep each family of grid lines parallel. In the last
+    grid the unequal spacing bends the diagonal.}
+  \label{fig:introduction:diagonal-grid-steps}
+\end{figure*}
+
+In the last grid the same step \(v\) gives different displacements.
+This rules out linearity, since a linear map gives
+\(L(p+v)-L(p)=L(v)\) at every starting point \(p\).
+
+The images of the two arrows form the columns of the shear matrix.
+Multiplication combines them with coefficients \(x\) and \(y\), giving
+\[
+  \begin{bmatrix}1&1\\0&1\end{bmatrix}
+  \begin{bmatrix}x\\y\end{bmatrix}
+  =x\begin{bmatrix}1\\0\end{bmatrix}
+   +y\begin{bmatrix}1\\1\end{bmatrix}
+  =\begin{bmatrix}x+y\\y\end{bmatrix}.
+\]
+
+The shear leaves \(y\) unchanged. Subtracting it from \(x+y\) recovers \(x\).%
+% IMG_9587 reuses S for a different map with the columns interchanged.
+\marginnote{Column order matters. Interchanging the two columns gives
+  \(\left[\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right]\),
+  which sends \((x,y)\) to \((x+y,x)\). Now we can read off \(x\)
+  directly.}
+What prevents us from working backwards with the camera?
+
+\newpage
+\section*{What the camera cannot see}
+
+% IMG_9588--9590. Use the multiplication order and column interpretation
+% of the same example in the chapter on kernel, image, and rank.
+Light up one pixel at a time. The three pairs of readings give us
+the columns of the camera's matrix, just as the two arrows gave us
+the columns of the shear. For any real \(x,y,z\) the readings are
+\[
+  M(x,y,z)=
+  \begin{bmatrix}1&0&1\\0&1&1\end{bmatrix}
+  \begin{bmatrix}x\\y\\z\end{bmatrix}
+  =\begin{bmatrix}x+z\\y+z\end{bmatrix}.
+\]
+The third column is the sum of the first two. That is why lighting
+the third pixel has exactly the same effect as lighting the first
+two together.
+
+We can find every such ambiguity at once. Let the entries range
+over all real numbers so that we can add, subtract and scale freely.
+If we subtract \(t\) from \(z\), we must add \(t\) to both \(x\)
+and \(y\) to keep the readings unchanged. Thus the changes the
+camera misses are precisely
+\[
+  (t,t,-t)=t(1,1,-1),\qquad t\in\R.
+\]
+They give zero in both readings. The set of inputs that a linear map
+sends to zero is called its \emph{kernel}.
+
+We can recover a quantity from the readings alone only if it stays
+fixed under every change the camera misses. The sum \(x+y+z\) changes
+by \(t+t-t=t\). Taking \(t=1\) carries our first photograph to its
+negative and changes the count by one.
+
+Which pairs of readings can the map on real triples produce?%
+\marginnote{A map is
+  \emph{surjective} if it reaches every point of its target and
+  \emph{injective} if distinct inputs give distinct outputs.
+  A map with both properties is \emph{bijective}.}
+Every pair \((u,v)\) occurs, since we can take \((x,y,z)=(u,v,0)\).
+The set of possible outputs, called the \emph{image}, is the whole
+plane.\marginnote{The first two columns already span the plane.
+  The map has rank \(2\), the
+  dimension of its image. This is full rank for a two-row matrix
+  with three columns. \autoref{ex:linear-algebra-i:full-rank-dependent-columns}
+  returns to these columns.}
+No pair determines a unique real triple.
+
+% The polynomial example is the author's worked application in §4.4.
+% The general argument is in §4.1, Information lost by the map.
+\section*{The missing constant}
+
+Suppose we know the derivative of a polynomial at every point.
+We still cannot recover its constant term. What does this familiar
+fact from calculus have to do with our photographs?
+
+The rule \((ap+bq)'=ap'+bq'\) for polynomials \(p,q\) and real
+numbers \(a,b\) says exactly that differentiation is linear.
+Its kernel consists of the constant polynomials.\marginnote{In
+  \autoref{sec:linear-algebra-i:differentiation}, knowing the
+  derivatives of the individual powers of \(x\) plays the same
+  role as knowing where the two basis arrows go.}
+
+Let \(L\) be either map. Given one input \(v\), how do we find
+\emph{all} the inputs with the same output?
+Adding any element of the kernel to \(v\) leaves \(L(v)\) unchanged.
+Conversely, if \(L(w)=L(v)\), then
+\[
+  L(w-v)=L(w)-L(v)=0.
+\]
+So every such \(w\) differs from \(v\) by an element of the kernel.
+For the camera we can add any multiple of \((1,1,-1)\). For the
+polynomial we can add any constant.
+
+\newpage
+\input{sections/front-matter/01-matrix-hierarchy}
+
+\newpage
+\section*{Why does linearity reach so far?}
+
+We chose what our camera would add up. Sometimes the rule for
+combining inputs comes from a law of physics.
+
+Consider a single bit of quantum information, a \emph{qubit}.
+Its two standard basis states \(u\) and \(v\) play the part of our
+two arrows. A qubit can be in a \emph{superposition}
+\(au+bv\), where the coefficients are now complex numbers with
+\(\lvert a\rvert^2+\lvert b\rvert^2=1\). An ideal quantum gate \(U\)
+acts on this state by the rule
+\[
+  U(au+bv)=aU(u)+bU(v).
+\]
+As with the shear, knowing where two vectors go tells us what
+happens to every combination of them.
+
+Could two different states give the same output, as our two
+photographs did? An ideal gate preserves the length of every
+vector, including the difference between two states.%
+\marginnote{An ideal gate takes an orthonormal basis to another
+  orthonormal basis. Such a transformation is called \emph{unitary}.
+  In \autoref{sec:linear-algebra-i:unitary-maps} we find its inverse.}
+Its kernel contains only zero, so distinct inputs stay distinct.
+In fact, another gate can undo the first.
+
+\section*{What if the rule is nonlinear?}
+
+Training a neural network is a problem in optimization. How should
+we adjust millions of weights to reduce an error that depends
+nonlinearly on them?%
+\marginnote{Part I ends with an optimization problem we can solve
+  exactly. If \(L(v)=b\) has no solution, which point in the image
+  of \(L\) comes closest to \(b\)? See
+  \autoref{sec:linear-algebra-i:least-squares}.}
+
+Write \(w\) for the current list of weights and \(F(w)\) for the
+error. Suppose \(F\) is differentiable at \(w\). For a small
+change \(h\) in the weights, the derivative gives the approximation
+\[
+  F(w+h)-F(w)\approx DF(w)h.
+\]
+For fixed \(w\), the derivative \(DF(w)\) is a linear map of \(h\).
+To estimate the effect of changing all the weights at once, we add
+the contributions of the individual changes.%
+\marginnote{Compare the last grid in
+  \autoref{fig:introduction:diagonal-grid-steps}. The effect of a
+  step depends on where it starts. As \(w\) changes, so can
+  \(DF(w)\).}
+If \(DF(w)h<0\), a sufficiently small step in the direction \(h\)
+reduces the error. If \(h\) lies in the kernel, the first-order change
+vanishes, though the error itself may still change.
+
+Linear algebra has entered our learning problem twice. A local
+approximation helps us adjust the weights. The kernel of \(M\) tells
+us exactly why no adjustment can separate our two photographs.
+
+How did a calculation about two arrows take us so far? We could
+add and scale the arrows. We can do the same with polynomials,
+matrices and lists of weights. To prove a result once and use it
+in all these settings, we begin by writing down the laws those
+operations share. They are the axioms of a \emph{vector space}.

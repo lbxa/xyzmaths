@@ -14,11 +14,39 @@ The root [formula-sheet.tex](../../formula-sheet.tex) builds the same formulas
 separately through `make formula-sheet`. Its standalone version omits links to
 book sections and does not require the book's auxiliary files or bibliography.
 
-The root [homework placement map](../../README.md#homework-placement-map) and
-[lecture exercise placement map](../../README.md#lecture-exercise-placement-map)
-remain authoritative for exercise inclusion and solution order.
+The placement maps for [problem sets](../../README.md#problem-set-placement-map),
+[lecture exercises](../../README.md#lecture-exercise-placement-map) and
+[review exercises](../../README.md#review-exercise-placement-map)
+record exercise inclusion and solution order.
 
 ## Changelog
+
+### 2026-12-17
+
+- Add the column operations from §5.5 to the shared formula sheet.
+  Distinguish scaling one column from scaling the entire matrix.
+- Place the six additional review exercises in §§C.8–C.10. Reuse the
+  eleven shared Set 9 solutions and keep Review 18 with Set 3, Problem 6.
+  Reviews 17 and 18 remain pending. Appendix C contains 79 entries in
+  reading order. Keep the seven matrices in Review 17 on one page.
+- Add self-adjointness to the notation table and page five of the shared
+  formula sheet. Specify the orthonormal basis in the matrix criterion.
+
+### 2026-12-16
+
+- Record projections, the adjoint, matrix groups, the Rayleigh quotient
+  and singular values together in the notation appendix. Distinguish the
+  dagger in the physics aside from its use for the pseudoinverse.
+- Group the weighted polynomial exercise with orthogonal projections.
+  The Lecture 9 adjoint verification opens the Chapter 10 group.
+- Add [Problem Set 9](../../README.md#homework-9-source-coverage) in reading
+  order, including new groups for Chapters 6, 11 and 12. The appendix
+  now repeats 69 exercises from problem sets and four additional exercises.
+  Each Set 9 statement has a pending notice and a link back to its chapter.
+- Pair projections with adjoints on page five of the shared formula
+  sheet and the spectral theorem with the SVD on page six. Keep real
+  splitting explicit in Schur's theorem. Use the same Fourier factor
+  and minimum-norm coordinates as in the text.
 
 ### 2026-11-11
 

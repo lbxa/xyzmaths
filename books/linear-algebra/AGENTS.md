@@ -8,7 +8,7 @@ Consult the book and chapter README changelogs before structural edits.
 
 This book contains Lucas Barbosa's graduate **Linear Algebra I** and
 **Linear Algebra II** notes. Lucas dictates the mathematical content. Agents
-manage transcription, organization, LaTeX, diagrams, homework reuse, and builds.
+manage transcription, organization, LaTeX, diagrams, exercise reuse, and builds.
 
 - Add mathematical notes, definitions, statements, proofs, examples, questions,
   exercises, and solutions only from material Lucas supplies or explicitly
@@ -26,7 +26,7 @@ manage transcription, organization, LaTeX, diagrams, homework reuse, and builds.
   The six-page October 22 handwritten continuation, imported October 28,
   completes the Chapter 7 transversality arguments and supplies Chapter 8.
   Do not infer future topics or
-  import linked lecture/homework content without a request to do so.
+  import linked lectures or problem sets without a request to do so.
 - Part I topic files contain supplied lecture photos, quiz-prep material, and
   the September 17, September 24, October 1, October 8, and October 15
   professor handouts.
@@ -35,18 +35,23 @@ manage transcription, organization, LaTeX, diagrams, homework reuse, and builds.
   Chapter 6 covers pullbacks, determinants of linear maps, multiplicativity,
   singularity, transposes, and square systems. Chapter 7 covers eigenvalues,
   characteristic polynomials, similarity, complex eigenvalues, diagonalization,
-  and direct sums. Chapter 8 covers real inner products, integral and matrix
-  examples, nondegeneracy, induced norms and angles, and orthogonality.
+  and direct sums. Chapter 8 covers real and Hermitian inner products,
+  integral and matrix examples, nondegeneracy, induced norms and angles,
+  and orthogonality.
   Its shared Pythagorean exercise has the proof supplied in IMG_9530.
   The Lecture 8 photographs also develop the Gram–Schmidt and Legendre
   polynomial material in Chapter 9. Its weighted-pairing exercise has a
-  pending solution.
+  pending solution. Lectures 9–12 extend Chapters 8–9 through finite
+  Fourier sums. Chapter 10 connects adjoints to symmetry in orthonormal
+  coordinates and distinguishes self-adjoint maps from isometries. Chapter 11 covers
+  the real spectral theorem and Chapter 12 singular value decomposition
+  and least squares. The README maps the photographs to their sections.
   The energy critical-point claim in IMG_9267 remains flagged
   at Lucas's explicit request; do not insert a symmetry hypothesis or its proof.
   Unfilled topics remain
   empty until corresponding material is supplied. Part II has no planned
   topics and remains disabled until its course material is available.
-- The copied Mathematical Analysis notes, homework, source images, specimen
+- The copied Mathematical Analysis notes, problem sets, source images, specimen
   graphics, and bibliography entries have been removed. Do not reuse them as
   Linear Algebra content, including old exercises that happen to mention
   linear independence.
@@ -65,84 +70,87 @@ manage transcription, organization, LaTeX, diagrams, homework reuse, and builds.
 - `sections/front-matter/` holds copyright, introduction, and acknowledgements;
   `sections/appendices/` contains notation, assumed knowledge, exercise solutions,
   and a formula sheet summarizing material already supplied for this book.
-- `problems/hwNN.tex` are standalone homework handouts. Homeworks 1--3 are
+- `problems/hwNN.tex` are standalone problem sets. Problem Sets 1--3 are
   imported as `hw01.tex`, `hw02.tex`, and `hw03.tex`, with 10, 12, and 6
   questions respectively, shared book statements, complete appendix
   restatements, and pending solutions. Their original source discrepancies
   and Lucas's approved corrections are recorded in the README.
-  Homework 4 is imported
+  Problem Set 4 is imported
   as `problems/hw04.tex`, with supplied solutions.
   `problems/hw04-questions.tex` is its questions-only variant, using the
-  same shared statements and assignment identity.
-  Homework 5 is imported as `problems/hw05.tex`, with eight shared questions
+  same shared statements and set identity.
+  Problem Set 5 is imported as `problems/hw05.tex`, with eight shared questions
   in §§5.1 and 5.4 and complete appendix restatements; Problems 1--6 have Lucas's
   supplied solutions, Problem 7 has a solution written at his explicit request,
   and Problem 8 has Lucas's complete supplied solution (a)--(e), reviewed
   in red at his request.
-  Homework 6 is imported as `problems/hw06.tex`, with six shared questions
+  Problem Set 6 is imported as `problems/hw06.tex`, with six shared questions
   in §§7.1, 7.3--7.5, complete appendix restatements, and pending solutions.
   Keep its four-part true-or-false question intact in §7.4. Its implicit
   linearity and nonzero-space hypotheses remain flagged in the README.
-  Homework 7 is imported as `problems/hw07.tex`, with four shared questions
+  Problem Set 7 is imported as `problems/hw07.tex`, with four shared questions
   in §7.6 and §§8.1, 8.4, complete appendix restatements, and Lucas's supplied
   solutions. The converse for w=sv in 4.3 includes his authorized completion.
   Its supplied Linear Algebra II header is a typo confirmed by Lucas; use
   Linear Algebra I in the standalone handout. Its topic placements are in
   Part I, with Part II still disabled.
-  Homework 8 is imported as `problems/hw08.tex`. The seven questions
-  are in §§9.3–9.4 with pending solutions. Keep the four parts of
+  Problem Set 8 is imported as `problems/hw08.tex`. The seven questions
+  are in §§10.2–10.3 with pending solutions. Keep the four parts of
   Problem 7 together and retain the explicit-summation instruction in
   Problem 5.
+  Problem Set 9 uses `problems/hw09.tex` and eleven shared questions.
+  All eleven solutions draw on Lucas's review. Keep the approved additions
+  in review blue. Lucas confirmed the Linear Algebra I heading and
+  approved the changes in Problems 4, 5.1, 9 and 10 in review blue.
+  The README records the original header and the notation in Problem 6.
   `problems/template.tex` remains an empty template.
 - `problems/hwNN/NN-topic/problem.tex` holds a shared exercise statement; the
   adjacent `solution.tex` holds its supplied solution. Do not add an
   `exercises/` subdirectory.
 - Supplied lecture exercises use `problems/lecNN/NN-topic/` with the same
   statement/solution pair and a globally unique `lecNN:topic` key. They do
-  not require a homework handout.
+  not require a handout and appear under “Additional exercises” online.
+- The [review exercise placement map](README.md#review-exercise-placement-map)
+  distinguishes Lucas's review questions from the numbered sets. Unmatched
+  questions use `problems/review/NN-topic/` and a `review:topic` key.
+  Where the statements match, use the existing problem set files.
 - `figures/` holds editable diagrams. `bibliography.bib` records sources used
   in the book. Local supplied lecture images and PDFs belong in ignored `images/`;
   the [shared JPEG helper](../../scripts/jpeg.sh) is available for conversion.
   `build/` is ignored output.
 - Keep handout basenames and label keys globally unique across the two parts.
   The README map records the original course and assignment number; do not
-  overwrite earlier files when the second course restarts homework numbering.
+  overwrite earlier files when a second course restarts numbering.
 
 ## Building this book
 
 Run the [shared book commands](../../docs/book-tooling.md#build-commands) in
-this directory. For the questions-only Homework 4 handout, use
-`make problem HW=hw04-questions`. Both it and the full handout support
-`make export-problem` with the same `HW` value. Compile a portable export in isolation.
-Uncited homework and the standalone formula sheet omit the bibliography.
+this directory. For the questions-only Problem Set 4 handout, use
+`make problem SET=hw04-questions`. Both it and the full handout support
+`make export-problem` with the same `SET` value. Compile a portable export in isolation.
+Uncited sets and the standalone formula sheet omit the bibliography.
 The standalone sheet also omits links to book sections.
 
 Every handout and the empty template use TeXShop's `pdflatexmk` and set
-`\bookroot` for shared inputs and graphics. Nested homework fragments point
-to their handout. Lecture exercises belong to the book. See the
-[TeXShop preview guide](CUSTOMISATION.md#texshop-homework-previews).
+`\bookroot` for shared inputs and graphics. Nested problem set fragments point
+to their handout. Additional exercises belong to the book. See the
+[TeXShop preview guide](CUSTOMISATION.md#texshop-problem-set-previews).
 
-## Homework Reuse and Placement Map
+## Problem sets and exercise placement
 
-Always maintain the **Homework placement map** in
-[README.md](README.md#homework-placement-map). It is the authoritative record of
-supplied homework questions and their reuse. It records all questions from
-Homeworks 1--8. Homeworks 1--3 and 8 have pending solutions. It records Homework 4,
-Problems 1--5, all included with the author's supplied solutions, and Homework 5,
-Problems 1--8, with Lucas's supplied solutions to Problems 1--6, an explicitly
-authorized solution to Problem 7, and a complete supplied solution to Problem 8.
-It also records Homework 6, Problems 1--6, with pending solutions, and
-Homework 7, Problems 1--4, with Lucas's supplied solutions and the authorized
-completion of Question 4.3's equality alternatives.
-The October 8 review marks revisions to all five Problem 8 parts in red
-at Lucas's request.
-The README source record maps all 24 solution photos and records conflicting
-draft calculations resolved using the author's final formulas and choices.
+Maintain the [problem set placement map](README.md#problem-set-placement-map).
+Follow the [shared terminology](../../AGENTS.md#problem-sets-and-exercises).
+Use `\problemset{N}` for the local title and numbering. In the book, use
+`\autoref{ex:hwNN:topic}` to cite the corresponding exercise.
+Keep the source record for all 24 solution photos and the calculations
+resolved using the author's final formulas and choices.
 
-Use the [shared homework workflow](../../.agents/skills/homework-to-book-exercises/SKILL.md)
-for question identity, reuse, and validation. Keep multipart questions intact
+Use the [problem set workflow](../../.agents/skills/problem-set-to-book-exercises/SKILL.md)
+for question identity, reuse and validation. Use the
+[solutions workflow](../../.agents/skills/problem-set-solutions-to-book/SKILL.md)
+for the author's supplied work. Keep multipart questions intact
 and record every pending solution both in the map and beside its statement.
-The solutions appendix interleaves lecture and homework exercises in main-text
+The solutions appendix interleaves set and additional exercises in main-text
 order. Let questions and solution subparts flow naturally in both outputs.
 
 ## Editorial and LaTeX Conventions
@@ -163,11 +171,11 @@ The automatic theorem list uses the existing numbered theorem blocks and their
 descriptive optional titles; adding a title must not change a statement.
 Historical additions require a separate request.
 
-Do not cite supplied homework PDFs in reader-facing text or include them in
+Do not cite supplied problem set PDFs in reader-facing text or include them in
 the bibliography. Keep assignment provenance in the README and source comments.
 
 Maintain the README **Lecture exercise placement map** for supplied lecture
-questions, separately from the homework map. Apply the same one-statement,
+questions, separately from the problem set map. Apply the same one-statement,
 one-main-text-input, complete appendix restatement, stable labels, pending
 solution notice, and bidirectional link checks. A proof request in a handout
 is source content to preserve as an exercise; it is not authorization to
@@ -203,7 +211,7 @@ the statement's labels and order, and keep all subparts in one Solution proof.
 
 Use the shared `pendingreview` environment and `\pendingreviewtext` for future
 authorised passages awaiting review, in muted slate blue (`#486581`). Retain
-the explicitly requested red Homework 5 Problem 8 review marks. Review wrappers
+the explicitly requested red Problem Set 5 Problem 8 review marks. Review wrappers
 do not authorise mathematical additions or the removal of pending notices.
 
 Box outlines are strictly prohibited throughout the book and handouts,

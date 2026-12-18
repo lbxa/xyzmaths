@@ -2,13 +2,13 @@
 title: "Solutions to exercises"
 group: "Appendices"
 order: 18
-page: "157"
+page: "155"
 outline: [{"id": "sec:appendix:foundations-solutions", "title": "C.1 Sets and foundations of real analysis", "level": 2}, {"id": "sec:appendix:sequences-solutions", "title": "C.2 Sequences of real numbers", "level": 2}, {"id": "sec:appendix:series-solutions", "title": "C.3 Infinite series of numbers", "level": 2}, {"id": "sec:appendix:continuity-solutions", "title": "C.4 Continuity", "level": 2}, {"id": "sec:appendix:differentiation-solutions", "title": "C.5 Differentiation and its applications", "level": 2}, {"id": "sec:appendix:function-series-solutions", "title": "C.6 Sequences and series of functions", "level": 2}]
 ---
 
 # Appendix C. Solutions to exercises {id="ch:appendix:exercise-solutions"}
 
-Each problem is repeated before its solution, in the order of the exercises in the main text. Each exercise number links back to the original exercise. The italic link at the end of that exercise returns to its entry here. Entries without a supplied solution are marked *Awaiting solution.*
+Each exercise appears before its solution, in the order of the main text. Each exercise number links back to the original exercise. The italic link at the end of that exercise returns to its entry here. Entries without a supplied solution are marked *Awaiting solution.*
 
 ## C.1 Sets and foundations of real analysis {id="sec:appendix:foundations-solutions"}
 

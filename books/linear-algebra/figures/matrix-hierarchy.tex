@@ -1,0 +1,43 @@
+% Lucas Barbosa, IMG_9612. The base and the next layer use the camera
+% and shear. The next three examples all have eigenvalues 1 and 3.
+\begin{tikzpicture}[
+  x=1mm,y=-1mm,
+  every node/.style={inner sep=0pt,outer sep=0pt,align=center},
+  class name/.style={font=\large\bfseries},
+  example/.style={font=\large}
+]
+  % The half-width at depth t is 6t/11. Leave extra room at the apex.
+  \foreach \depth/\tone in {154/12,130.5/10,107/8,83.5/6,60/4,36.5/0} {
+    \fill[black!\tone] (0,0) -- ({-6*\depth/11},\depth)
+      -- ({6*\depth/11},\depth) -- cycle;
+  }
+  \foreach \depth in {36.5,60,83.5,107,130.5} {
+    \draw[black!70,line width=0.55pt]
+      ({-6*\depth/11},\depth) -- ({6*\depth/11},\depth);
+  }
+  \draw[line width=0.85pt,line join=round]
+    (0,0) -- (-84,154) -- (84,154) -- cycle;
+
+  \draw[-{Latex[length=3.2mm,width=2.2mm]},line width=0.8pt]
+    (-74,125) -- (-74,30);
+  \node[anchor=west,align=left,font=\large\itshape]
+    at (-69,37) {Nicer to\\work with};
+
+  \node[class name] at (0,18.5) {Identity};
+  \node[example] at (0,28) {\(\begin{bmatrix}1&0\\0&1\end{bmatrix}\)};
+
+  \node[class name] at (0,42) {Diagonal};
+  \node[example] at (0,51.5) {\(\begin{bmatrix}1&0\\0&3\end{bmatrix}\)};
+
+  \node[class name] at (0,65.5) {Symmetric};
+  \node[example] at (0,75) {\(\begin{bmatrix}2&1\\1&2\end{bmatrix}\)};
+
+  \node[class name] at (0,89) {Diagonalizable};
+  \node[example] at (0,98.5) {\(\begin{bmatrix}1&2\\0&3\end{bmatrix}\)};
+
+  \node[class name] at (0,112.5) {Square};
+  \node[example] at (0,122) {\(\begin{bmatrix}1&1\\0&1\end{bmatrix}\)};
+
+  \node[class name] at (0,136) {Rectangular};
+  \node[example] at (0,145.5) {\(\begin{bmatrix}1&0&1\\0&1&1\end{bmatrix}\)};
+\end{tikzpicture}

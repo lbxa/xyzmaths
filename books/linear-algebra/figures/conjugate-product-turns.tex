@@ -1,0 +1,15 @@
+% Lucas's review, Problems 1 and 2. Both products start at i.
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,line cap=round,
+  turn/.style={line width=.65pt,-{Latex[length=2mm,width=1.4mm]}}]
+  \draw[black!40] (-14,0) -- (14,0) (0,-14) -- (0,14);
+  \draw[black!40,dashed] (-14,0) arc[start angle=180,delta angle=180,radius=14mm];
+  \draw[turn] (0,14) arc[start angle=90,delta angle=84,radius=14mm];
+  \draw[turn] (0,14) arc[start angle=90,delta angle=-84,radius=14mm];
+  \node at (135:20) {\(\times i\)};
+  \node at (45:20) {\(\times\overline{i}\)};
+  \fill (0,14) circle[radius=1.35pt] node[above=1pt] {\(i\)};
+  \fill (-14,0) circle[radius=1.35pt] node[left=1pt] {\(-1\)};
+  \fill (14,0) circle[radius=1.35pt] node[right=1pt] {\(1\)};
+  \fill[black!60] (0,-14) circle[radius=1.35pt]
+    node[below=1pt,black] {\(\overline{i}=-i\)};
+\end{tikzpicture}

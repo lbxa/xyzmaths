@@ -1,9 +1,10 @@
 ---
 title: "Continuity"
-group: "Analysis I"
+group: "Part I"
 order: 10
-part: "Part I · Analysis I"
-page: "83"
+part: "Part I"
+chapter: 5
+page: "81"
 outline: [{"id": "sec:analysis-i:continuity", "title": "5.1 Continuity", "level": 2}, {"id": "limits-and-continuity-at-a-point", "title": "Limits and continuity at a point", "level": 3}, {"id": "algebra-of-limits", "title": "Algebra of limits", "level": 3}, {"id": "testing-continuity-with-sequences", "title": "Testing continuity with sequences", "level": 3}, {"id": "examples-of-discontinuity", "title": "Examples of discontinuity", "level": 3}, {"id": "composition", "title": "Composition", "level": 3}, {"id": "sec:analysis-i:extreme-value-theorem", "title": "5.2 Maximum (extreme value theorem)", "level": 2}, {"id": "intermediate-value-theorem", "title": "Intermediate value theorem", "level": 2}, {"id": "roots-as-an-application", "title": "Roots as an application", "level": 3}, {"id": "continuity-of-an-inverse", "title": "Continuity of an inverse", "level": 3}, {"id": "sec:analysis-i:uniform-continuity", "title": "5.4 Uniform continuity", "level": 2}, {"id": "exercises-on-uniform-continuity", "title": "Exercises on uniform continuity", "level": 3}, {"id": "piecewise-linear-approximation", "title": "Piecewise linear approximation", "level": 3}]
 ---
 

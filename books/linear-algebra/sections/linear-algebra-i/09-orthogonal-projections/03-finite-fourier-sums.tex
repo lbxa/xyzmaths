@@ -1,0 +1,59 @@
+% !TEX root = ../../../main.tex
+% IMG_9577--9580. The two-sided frequency range begins on IMG_9579.
+\Needspace{12\baselineskip}
+\section{Finite Fourier sums}
+\label{sec:linear-algebra-i:finite-fourier-sums}
+
+For the Legendre polynomials we subtracted projections to obtain
+orthogonal functions. On \([0,2\pi]\) the complex exponentials of
+integer frequency are already orthogonal. This lets us isolate a
+single frequency in a sum by taking one inner product.
+
+Fix a nonnegative integer \(N\). For each integer \(k\) from \(-N\)
+to \(N\), let \(v_k(x)=e^{ikx}\). On the complex vector space
+\[
+  V_N=\operatorname{span}\{v_{-N},\ldots,v_N\}
+\]
+use the pairing \((f,g)=\int_0^{2\pi}f(x)\overline{g(x)}\,dx\)
+from \autoref{sec:linear-algebra-i:examples-of-inner-products}.
+Conjugation reverses the sign of the second frequency, so
+\[
+  (v_j,v_k)=\int_0^{2\pi}e^{ijx}e^{-ikx}\,dx
+            =\int_0^{2\pi}e^{i(j-k)x}\,dx.
+\]
+If \(j=k\), the integrand is \(1\) and the integral is \(2\pi\).
+If \(j\ne k\), then \(j-k\) is a nonzero integer, and we obtain
+\[
+  \left.\frac{e^{i(j-k)x}}{i(j-k)}\right|_0^{2\pi}
+  =\frac{e^{2\pi i(j-k)}-1}{i(j-k)}=0.
+\]
+\marginnote{Euler's formula \(e^{ix}=\cos x+i\sin x\) gives
+  \(e^{2\pi i m}=1\) for every integer \(m\).}
+Each \(v_k\) has norm \(\sqrt{2\pi}\). Thus the functions
+\[
+  u_k(x)=\frac{e^{ikx}}{\sqrt{2\pi}},\qquad -N\le k\le N,
+\]
+form an orthonormal basis of \(V_N\).
+
+% IMG_9580 drops the two normalization factors on expansion.
+% Lucas authorized the correction and explanation on December 16, 2026.
+For \(f\in V_N\) the coordinate expansion is
+\[
+  f(x)=\sum_{k=-N}^N(f,u_k)u_k(x).
+\]
+\begin{pendingreview}
+One factor of \(1/\sqrt{2\pi}\) occurs inside the inner product and
+another in \(u_k(x)\). Writing the sum in terms of the original
+exponentials therefore gives
+\[
+  f(x)=\sum_{k=-N}^N a_k e^{ikx},\qquad
+  a_k=\frac{1}{2\pi}\int_0^{2\pi}f(t)e^{-ikt}\,dt.
+\]
+\end{pendingreview}
+
+The coefficient integrals still make sense for an integrable
+\(2\pi\)-periodic function \(f\). How well does the finite sum
+approximate such a function? In what sense, and for which functions,
+does the sum converge to \(f\) as \(N\) tends to infinity?
+These questions lead from finite-dimensional projections to harmonic
+analysis.

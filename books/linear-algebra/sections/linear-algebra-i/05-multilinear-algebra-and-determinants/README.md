@@ -12,8 +12,23 @@ maps every photo and PDF page, including source issues and proof gaps.
   develops the coordinate expansion and normalization.
 - [Determinant](04-determinant.tex) defines the normalized function on standard
   coordinate space and its value on matrix columns.
+- [Basic properties of the determinant](05-basic-properties-of-the-determinant.tex)
+  follows a unit square through two maps and uses the normalized volume
+  function to explain the product rule. It collects the column and row
+  rules, the invertibility test and the determinant of the inverse.
 
 ## Changelog
+
+### 2026-12-17
+
+- Lucas requested an introduction to determinant properties. Keep the
+  exercises in §5.4 and use §5.5 to connect them to the proofs in Chapter 6.
+  The matrix from the Introduction triples oriented area. Applying it
+  after the reflection and stretch makes the two factors visible.
+  The new calculation for arbitrary edges is in review blue.
+- The column rules use antisymmetry and multilinearity from §5.3.
+  The product, inverse and transpose results draw on the October 8 notes,
+  pages 5–10. The full arguments remain in §§6.3–6.4.
 
 ### 2026-11-10
 

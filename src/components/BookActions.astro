@@ -3,11 +3,11 @@ import { DownloadIcon, HistoryIcon } from "@/components/ui/icons";
 import type { Book } from "@/lib/books";
 import { bookActionStyle } from "@/lib/reader-links";
 
-interface Props { book: Book; compact?: boolean }
-const { book, compact } = Astro.props;
+interface Props { book: Book; pdfLabel?: string }
+const { book, pdfLabel = "Download manuscript (PDF)" } = Astro.props;
 ---
 <a href={book.manuscript.href} data-preview-title={book.title} aria-description="Open the published PDF from GitHub Releases" class={bookActionStyle} data-astro-reload data-astro-prefetch="false">
-  <DownloadIcon /> {compact ? "Download PDF" : "Download manuscript (PDF)"}<span class="sr-only"> for {book.title}</span>
+  <DownloadIcon /> {pdfLabel}<span class="sr-only"> for {book.title}</span>
 </a>
 <a href={`/books/${book.slug}/changelog/`} class={bookActionStyle}>
   <HistoryIcon /> Changelog<span class="sr-only"> for {book.title}</span>

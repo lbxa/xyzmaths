@@ -16,29 +16,33 @@ function PopoverClose(props: PopoverPrimitive.Close.Props) {
 
 function PopoverContent({
   className,
+  mobileSheet = false,
   align = "center",
   alignOffset = 0,
   side = "bottom",
   sideOffset = 4,
   ...props
-}: PopoverPrimitive.Popup.Props &
+}: PopoverPrimitive.Popup.Props & { mobileSheet?: boolean } &
   Pick<
     PopoverPrimitive.Positioner.Props,
     "align" | "alignOffset" | "side" | "sideOffset"
   >) {
   return (
     <PopoverPrimitive.Portal>
+      {mobileSheet && <PopoverPrimitive.Backdrop className="fixed inset-0 z-50 bg-black/20 sm:hidden" />}
       <PopoverPrimitive.Positioner
         align={align}
         alignOffset={alignOffset}
         side={side}
         sideOffset={sideOffset}
-        className="isolate z-50"
+        className={cn("isolate z-50", mobileSheet &&
+          "max-sm:fixed! max-sm:inset-x-0! max-sm:top-auto! max-sm:bottom-phi-2! max-sm:mx-auto max-sm:w-fit max-sm:transform-none!")}
       >
         <PopoverPrimitive.Popup
           data-slot="popover-content"
           className={cn(
-            "flex max-h-(--available-height) w-settings max-w-(--available-width) flex-col gap-phi-2 overflow-y-auto overscroll-contain rounded-display border border-ink/20 bg-settings-panel p-phi-2 font-interface text-(length:--text-meta)/(--text-meta--line-height) text-ink shadow-settings outline-hidden print:hidden",
+            "max-h-(--available-height) w-settings max-w-(--available-width) overflow-y-auto overscroll-contain rounded-panel border border-rule bg-canvas p-phi-2 font-serif text-base text-ink shadow-settings outline-hidden print:hidden",
+            mobileSheet && "max-sm:max-h-[calc(100dvh-2*var(--spacing-phi-2))] max-sm:max-w-[calc(100vw-2*var(--spacing-phi-1))]",
             className
           )}
           {...props}
@@ -52,7 +56,7 @@ function PopoverHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="popover-header"
-      className={cn("relative flex min-h-phi-3 items-center justify-center gap-phi-tight", className)}
+      className={cn("flex items-center justify-between gap-phi-1 pb-phi-1", className)}
       {...props}
     />
   )
@@ -62,7 +66,7 @@ function PopoverTitle({ className, ...props }: PopoverPrimitive.Title.Props) {
   return (
     <PopoverPrimitive.Title
       data-slot="popover-title"
-      className={cn("px-phi-3 text-(length:--text-lede)/(--text-lede--line-height) font-semibold text-ink/80", className)}
+      className={cn("text-lede leading-tight font-bold", className)}
       {...props}
     />
   )

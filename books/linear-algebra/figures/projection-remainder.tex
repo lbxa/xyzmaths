@@ -1,0 +1,10 @@
+% The two terms in the self-adjoint idempotent exercise, shown schematically.
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,line width=.65pt,
+  arrow/.style={-{Latex[length=2.1mm,width=1.4mm]}}]
+  \draw[black!55] (23,0) -- (23,3) -- (26,3);
+  \draw[arrow] (0,0) -- (26,0) node[midway,below=2pt] {\(L(v)\)};
+  \draw[arrow,black!70,dashed,shorten >=1.9mm] (26,0) -- (26,21)
+    node[midway,right=1pt] {\(v-L(v)\)};
+  \draw[arrow] (0,0) -- (26,21) node[midway,above left=1pt] {\(v\)};
+  \fill (0,0) circle[radius=1.3pt];
+\end{tikzpicture}

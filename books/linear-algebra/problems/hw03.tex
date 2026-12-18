@@ -11,20 +11,7 @@
 \input{preamble}
 \input{macros}
 
-\counterwithout{theorem}{section}
-\renewcommand{\thetheorem}{\arabic{theorem}}
-\theoremstyle{definition}
-\newaliascnt{homeworkproblem}{theorem}
-\newtheorem{homeworkproblem}[homeworkproblem]{Problem}
-\aliascntresetthe{homeworkproblem}
-\renewenvironment{exercise}{\begin{homeworkproblem}}{\end{homeworkproblem}}
-
-\title[MA-GY7033 Linear Algebra I, Homework 3]{MA-GY7033 Linear Algebra I\\Homework 3}
-\author[Lucas Barbosa, lc6424]{Lucas Barbosa, \texttt{lc6424}}
-\date{}
-
-\fancyhead{}
-\fancyhead[LE,RO]{\footnotesize MA-GY7033 Linear Algebra I, Homework 3\quad\thepage}
+\problemset{3}
 
 \begin{document}
 \maketitle

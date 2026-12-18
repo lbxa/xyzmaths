@@ -1,8 +1,8 @@
 ---
 title: "Assumed knowledge"
 group: "Appendices"
-order: 18
-page: "137"
+order: 21
+page: "177"
 outline: [{"id": "sec:appendix:set-theory", "title": "B.1 Set theory", "level": 2}, {"id": "sec:linear-algebra-i:set-equality-proofs", "title": "Proving equality of sets", "level": 3}, {"id": "sec:appendix:map-properties", "title": "B.2 Injective, surjective, and bijective maps", "level": 2}, {"id": "injectivity-1", "title": "Injectivity", "level": 3}, {"id": "surjectivity", "title": "Surjectivity", "level": 3}, {"id": "bijectivity", "title": "Bijectivity", "level": 3}, {"id": "examples-in-euclidean-spaces-1", "title": "Examples in Euclidean spaces", "level": 3}, {"id": "an-injective-plane-inclusion.", "title": "An injective plane inclusion.", "level": 5}, {"id": "a-surjective-coordinate-projection.", "title": "A surjective coordinate projection.", "level": 5}, {"id": "a-bijective-coordinate-swap.", "title": "A bijective coordinate swap.", "level": 5}]
 ---
 
@@ -53,11 +53,11 @@ $$
 f(a_1)=f(a_2)\quad\Longrightarrow\quad a_1=a_2.
 $$
 
-[^13] Each codomain element has at most one input mapping to it. Some codomain elements may have no such input, as the left panel of [Figure B.2](/notes/linear-algebra/appendices/assumed-knowledge/#fig:recall:map-properties) shows.
+[^50] Each codomain element has at most one input mapping to it. Some codomain elements may have no such input, as the left panel of [Figure B.2](/notes/linear-algebra/appendices/assumed-knowledge/#fig:recall:map-properties) shows.
 
-:::notes{id="footnotes-12"}
+:::notes{id="footnotes-48"}
 
-[^13]: As a mnemonic, think of the *in* in *injective* as a reminder to check the *inputs*. Different inputs must remain distinguishable through their outputs.
+[^50]: As a mnemonic, think of the *in* in *injective* as a reminder to check the *inputs*. Different inputs must remain distinguishable through their outputs.
 
 :::
 

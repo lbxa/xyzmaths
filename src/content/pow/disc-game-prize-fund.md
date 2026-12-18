@@ -1,6 +1,7 @@
 ---
 title: "Disc Game Prize Fund"
 description: "Compute the maximum fair prize fund for a 15-turn disc game using probability DP."
+teaser: "You stake £1 on drawing more blue discs than red in 15 turns. How much can the banker pay a winner without an expected loss?"
 date: "2026-07-08"
 source: "https://projecteuler.net/problem=121"
 sourceLabel: "Project Euler 121"

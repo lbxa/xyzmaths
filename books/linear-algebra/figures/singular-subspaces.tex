@@ -1,0 +1,23 @@
+% Redrawn from Lucas Barbosa's IMG_9609. Align with the axes in IMG_9521.
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,line width=0.55pt,
+  map/.style={-{Latex[length=2mm,width=1.4mm]}}]
+  \foreach \origin/\ambient in {0/V,60/W} {
+    \begin{scope}[xshift=\origin mm]
+      \node at (-10,15) {\(\ambient\)};
+      \draw[black!65] (0,-5) -- (0,15);
+      \draw[black!65] (-13,0) -- (13,0);
+      \draw (0,2) -- (2,2) -- (2,0);
+      \fill (0,0) circle[radius=1.2pt] node[below left] {\(0\)};
+    \end{scope}
+  }
+  \node[right] at (0,15) {\(\ker L\)};
+  \node[right] at (0,10) {\(e_{r+1},\ldots,e_m\)};
+  \node[right] at (60,15) {\((\operatorname{im}L)^\perp\)};
+  \node[right] at (60,10) {\(f_{r+1},\ldots,f_n\)};
+  \node at (0,-9) {\((\ker L)^\perp\)};
+  \node at (0,-14) {\(e_1,\ldots,e_r\)};
+  \node at (60,-9) {\(\operatorname{im}L\)};
+  \node at (60,-14) {\(f_1,\ldots,f_r\)};
+  \draw[map] (15,0) -- (45,0) node[midway,above=2pt] {\(L\)};
+  \node at (30,-5) {\(e_j\mapsto s_j f_j\)};
+\end{tikzpicture}

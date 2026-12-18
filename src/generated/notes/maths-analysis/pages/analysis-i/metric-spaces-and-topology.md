@@ -1,9 +1,10 @@
 ---
 title: "Metric spaces and topology"
-group: "Analysis I"
+group: "Part I"
 order: 7
-part: "Part I · Analysis I"
-page: "63"
+part: "Part I"
+chapter: 2
+page: "61"
 outline: [{"id": "sec:analysis-i:metric-spaces", "title": "2.1 Metric spaces", "level": 2}, {"id": "sec:analysis-i:open-closed-and-compact-sets", "title": "2.2 Open, closed, and compact sets", "level": 2}, {"id": "sec:analysis-i:limit-points", "title": "2.3 Limit points", "level": 2}, {"id": "sec:analysis-i:heine-borel-theorem", "title": "2.4 Heine–Borel theorem", "level": 2}]
 ---
 

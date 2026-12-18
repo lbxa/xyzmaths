@@ -31,7 +31,7 @@ an abstract real vector space.
   \]
 }
 
-\begin{definition}
+\begin{definition}[Real inner product]
   \label{thm:linear-algebra-i:real-inner-product}
   An inner product on a real vector space \(V\) is a function
   \[
@@ -63,14 +63,41 @@ and determinant functions are examples of multilinear functions.
 
 \subsection{Why the real field matters}
 
-For a nonzero vector, complex bilinearity conflicts with positive
-definiteness. If a
-complex bilinear function satisfied \((v,v)>0\) for a nonzero \(v\),
-then
+% IMG_9574--9576. The value -1 is for the coordinate example.
+For \(z=(i,0,\ldots,0)^T\) the real dot product formula gives
+\(z^Tz=i^2=-1\).
+The problem persists for any complex bilinear pairing. If
+\((v,v)>0\) for a nonzero \(v\), then bilinearity gives
 \[
   (iv,iv)=i^2(v,v)=-(v,v)<0.
 \]
-Conjugating the scalar in the second argument resolves the sign problem.
+Conjugating the second factor resolves the sign problem. For a complex
+number \(z=x+iy\) we have \(z\overline z=x^2+y^2\), which is positive
+unless \(z=0\). The \emph{standard Hermitian product} on \(\C^n\)
+uses this observation in each coordinate. It is given by
+\[
+  (v,w)=\sum_{k=1}^n v^k\overline{w^k}.
+\]
+Writing \(v^k=a^k+ib^k\) with real \(a^k,b^k\), we obtain
+\[
+  (v,v)=\sum_{k=1}^n\bigl((a^k)^2+(b^k)^2\bigr).
+\]
+This is the squared Euclidean length of the column of \(2n\) real
+coordinates \(a^1,b^1,\ldots,a^n,b^n\).
+
+The sum is additive in each argument. A scalar \(c\) comes out of
+the first argument unchanged, giving \((cv,w)=c(v,w)\). In the second
+argument it lies under the conjugation sign, so
+\[
+  (v,cw)=\sum_{k=1}^n v^k\overline{cw^k}
+         =\overline c\,(v,w).
+\]
+Interchanging the vectors also introduces a conjugate, since
+\[
+  (w,v)=\sum_{k=1}^n w^k\overline{v^k}
+       =\overline{\sum_{k=1}^n v^k\overline{w^k}}
+       =\overline{(v,w)}.
+\]
 
 % Author-requested definition for Homework 8, using the convention in IMG_9517.
 \begin{definition}[Hermitian inner product]
@@ -93,7 +120,11 @@ Conjugating the scalar in the second argument resolves the sign problem.
   \end{enumerate}
 \end{definition}
 
-Thus \((iv,iv)=i\overline{i}\,(v,v)=(v,v)\).
+Thus \((iv,iv)=i\overline{i}\,(v,v)=(v,v)\), so multiplication by
+\(i\) preserves length. Since conjugation fixes every real number,
+the same rules over \(\R\) give the real inner-product axioms.
+We use \emph{inner product} for either pairing, according to the
+scalar field.
 
 \subsection{Testing real inner products}
 

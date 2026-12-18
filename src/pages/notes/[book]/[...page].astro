@@ -9,5 +9,7 @@ const { book, entry } = Astro.props;
 const { Content } = await render(entry);
 ---
 <BookNotes book={book} title={entry.data.title}>
-  <div class={manuscriptLinkStyles}><Content /></div>
+  <div class:list={[manuscriptLinkStyles, entry.data.chapter && "[&_h1]:leading-tight [&_h1]:text-balance"]}>
+    <Content />
+  </div>
 </BookNotes>

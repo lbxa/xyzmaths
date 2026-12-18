@@ -25,7 +25,7 @@ export const GET: APIRoute = async ({ site, url }) => {
     item("Book catalogue", "/books/"),
     ...books.flatMap(book => [
       item(book.title, book.href + "index.md", book.description),
-      item(`${book.title} exercises by assignment`, book.href + "problems.md"),
+      item(`${book.title} problem sets`, book.href + "problems.md"),
     ]),
     "",
     "## XYZ PoW",

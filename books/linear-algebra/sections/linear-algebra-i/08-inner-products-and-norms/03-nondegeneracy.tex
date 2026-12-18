@@ -17,8 +17,8 @@ other vectors.
 
 \begin{proof}
   If every pairing is zero, take \(w=v\). Then \((v,v)=0\), so
-  positive definiteness gives \(v=0\). Conversely, bilinearity gives
-  \((0,w)=0\) for every \(w\).
+  positive definiteness gives \(v=0\). Conversely, linearity in the
+  first argument gives \((0,w)=0\) for every \(w\).
 \end{proof}
 
 \begin{proposition}[A vector is determined by its pairings]
@@ -31,7 +31,7 @@ other vectors.
 \end{proposition}
 
 \begin{proof}
-  Bilinearity gives \((v_1-v_2,w)=0\) for every \(w\in V\).
+  Linearity in the first argument gives \((v_1-v_2,w)=0\) for every \(w\in V\).
   By \autoref{thm:linear-algebra-i:inner-product-nondegeneracy},
   \(v_1-v_2=0\), hence \(v_1=v_2\).
 \end{proof}
@@ -61,3 +61,13 @@ other vectors.
 
 Such comparisons are useful in the calculus of variations, where an
 identity can be tested by pairing with arbitrary vectors or functions.
+
+\subsection{Nondegeneracy and positivity}
+
+In the proof of \autoref{thm:linear-algebra-i:inner-product-nondegeneracy}
+we used positivity to deduce nondegeneracy. Can a pairing distinguish
+every vector from zero even if it fails the positivity test?
+Compare the two pairings below. Only the second argument changes.
+
+\input{problems/review/01-complex-bilinear-pairing/problem}
+\input{problems/review/02-hermitian-positivity/problem}

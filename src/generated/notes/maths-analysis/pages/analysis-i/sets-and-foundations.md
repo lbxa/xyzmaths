@@ -1,9 +1,10 @@
 ---
 title: "Sets and foundations of real analysis"
-group: "Analysis I"
+group: "Part I"
 order: 6
-part: "Part I · Analysis I"
-page: "19"
+part: "Part I"
+chapter: 1
+page: "17"
 outline: [{"id": "sec:analysis-i:sets-and-countable-sets", "title": "1.1 Sets and countable sets", "level": 2}, {"id": "sets-operations-and-maps", "title": "Sets, operations, and maps", "level": 3}, {"id": "induction-and-the-least-natural-number", "title": "Induction and the least natural number", "level": 3}, {"id": "combining-countable-sets", "title": "Combining countable sets", "level": 3}, {"id": "counting-the-rationals", "title": "Counting the rationals", "level": 3}, {"id": "exercise-on-enumeration", "title": "Exercise on enumeration", "level": 3}, {"id": "sec:analysis-i:rational-gaps", "title": "1.2 Rational gaps and irrational numbers", "level": 2}, {"id": "a-gap-in-the-rational-line", "title": "A gap in the rational line", "level": 3}, {"id": "limits-can-reveal-further-gaps", "title": "Limits can reveal further gaps", "level": 3}, {"id": "sec:analysis-i:power-sets", "title": "1.3 Power sets and the size of the real line", "level": 2}, {"id": "digits-as-subsets", "title": "Digits as subsets", "level": 3}, {"id": "from-the-unit-interval-to-the-real-line", "title": "From the unit interval to the real line", "level": 3}, {"id": "from-an-interval-to-a-square", "title": "From an interval to a square", "level": 3}, {"id": "sec:analysis-i:algebraic-transcendental", "title": "Algebraic and transcendental numbers", "level": 3}, {"id": "exercises-on-transcendence", "title": "Exercises on transcendence", "level": 3}, {"id": "sec:analysis-i:jacobian-conjecture", "title": "The Jacobian conjecture", "level": 3}, {"id": "sec:analysis-i:convergence-preview", "title": "1.4 Convergence and iteration", "level": 2}, {"id": "distance-and-the-triangle-inequality", "title": "Distance and the triangle inequality", "level": 3}, {"id": "convergence-and-its-elementary-rules", "title": "Convergence and its elementary rules", "level": 3}, {"id": "newtons-idea", "title": "Newton’s idea", "level": 3}, {"id": "what-kind-of-limit-can-a-recurrence-produce", "title": "What kind of limit can a recurrence produce?", "level": 3}, {"id": "sec:analysis-i:fields-and-order", "title": "1.5 Fields and order", "level": 2}, {"id": "ordering-the-arithmetic", "title": "Ordering the arithmetic", "level": 3}, {"id": "sec:analysis-i:supremum", "title": "1.6 Supremum and completeness", "level": 2}, {"id": "an-immediate-consequence-of-lubp", "title": "An immediate consequence of LUBP", "level": 3}, {"id": "six-forms-of-completeness", "title": "Six forms of completeness", "level": 3}, {"id": "sec:analysis-i:completeness-equivalences", "title": "1.7 The completeness proof chain", "level": 2}, {"id": "lubp-implies-mct", "title": "LUBP implies MCT", "level": 3}, {"id": "mct-implies-nip", "title": "MCT implies NIP", "level": 3}, {"id": "nip-implies-bwt", "title": "NIP implies BWT", "level": 3}, {"id": "bwt-implies-cc", "title": "BWT implies CC", "level": 3}, {"id": "cc-implies-dc", "title": "CC implies DC", "level": 3}, {"id": "dc-implies-lubp", "title": "DC implies LUBP", "level": 3}, {"id": "exercise-on-the-greatest-lower-bound-property", "title": "Exercise on the greatest lower bound property", "level": 3}, {"id": "exercises-on-the-nested-interval-hypotheses", "title": "Exercises on the nested interval hypotheses", "level": 3}, {"id": "sec:analysis-i:mathematical-induction", "title": "1.8 Induction and the Archimedean property", "level": 2}, {"id": "the-natural-number-tools", "title": "The natural-number tools", "level": 3}, {"id": "small-steps-eventually-pass-any-bound", "title": "Small steps eventually pass any bound", "level": 3}, {"id": "the-integer-part", "title": "The integer part", "level": 3}, {"id": "exercise-on-bounds-and-convergence", "title": "Exercise on bounds and convergence", "level": 3}, {"id": "sec:analysis-i:denseness", "title": "1.9 Denseness, closure, and completion", "level": 2}, {"id": "upper-and-lower-limits", "title": "Upper and lower limits", "level": 3}, {"id": "which-points-can-a-set-approach", "title": "Which points can a set approach?", "level": 3}, {"id": "rationals-occur-in-every-interval", "title": "Rationals occur in every interval", "level": 3}, {"id": "closure-is-relative-to-an-ambient-space", "title": "Closure is relative to an ambient space", "level": 3}, {"id": "exercises-on-the-missing-limits-in-mathbbq", "title": "Exercises on the missing limits in \\mathbb{Q}", "level": 3}, {"id": "geometric-sums-and-factorial-limits", "title": "Geometric sums and factorial limits", "level": 3}, {"id": "completeness-justifies-positional-notation", "title": "Completeness justifies positional notation", "level": 3}, {"id": "the-irrationality-of-e", "title": "The irrationality of e", "level": 3}, {"id": "exercise-on-small-interval-covers", "title": "Exercise on small interval covers", "level": 3}, {"id": "sec:analysis-i:elementary-functions", "title": "1.10 Polynomial functions and absolute value", "level": 2}, {"id": "absolute-value-and-distance", "title": "Absolute value and distance", "level": 3}, {"id": "positive-and-negative-parts", "title": "Positive and negative parts", "level": 3}, {"id": "sec:analysis-i:roots-and-powers", "title": "1.11 Roots and rational powers", "level": 2}, {"id": "a-difference-of-powers", "title": "A difference of powers", "level": 3}, {"id": "completeness-supplies-every-root", "title": "Completeness supplies every root", "level": 3}, {"id": "exercises-on-roots-and-boundaries", "title": "Exercises on roots and boundaries", "level": 3}, {"id": "a-rational-exponent-must-be-well-defined", "title": "A rational exponent must be well defined", "level": 3}, {"id": "exercise-on-odd-roots-of-real-numbers", "title": "Exercise on odd roots of real numbers", "level": 3}, {"id": "returning-to-iteration", "title": "Returning to iteration", "level": 3}, {"id": "exercise-on-fibonacci-ratios", "title": "Exercise on Fibonacci ratios", "level": 3}, {"id": "sec:analysis-i:number-systems", "title": "1.12 Number systems and cardinalities", "level": 2}, {"id": "where-algebraic-and-transcendental-numbers-belong", "title": "Where algebraic and transcendental numbers belong", "level": 3}, {"id": "their-infinite-sizes", "title": "Their infinite sizes", "level": 3}, {"id": "aleph-one-and-beyond", "title": "Aleph one and beyond", "level": 3}]
 ---
 
@@ -128,7 +129,7 @@ The map is *injective* if $f(a)=f(a')$ implies $a=a'$, and *surjective* if every
 
 :::div{id="web:sections/analysis-i/01-sets-and-foundations/01-sets-and-countable-sets:3486" class="result definition"}
 
-**Definition 1.1.2.** Two sets have the same *cardinality*, written $|A|=|B|$, when there is a bijection between them. A set is *countably infinite* if it has the same cardinality as $\mathbb{N}$. It is *countable* if it is finite or countably infinite, and *uncountable* otherwise.
+**Definition 1.1.2 (Cardinality and countability).** Two sets have the same *cardinality*, written $|A|=|B|$, when there is a bijection between them. A set is *countably infinite* if it has the same cardinality as $\mathbb{N}$. It is *countable* if it is finite or countably infinite, and *uncountable* otherwise.
 
 :::
 
@@ -206,7 +207,7 @@ Every element of $A\cup B$ appears. If the sets overlap, discard repeated appear
 
 What happens when there are two indices? The sum $m+n$ alone will not distinguish $(m,n)$ from $(n,m)$. The following encoding retains both pieces of information.
 
-:::div{id="web:sections/analysis-i/01-sets-and-foundations/01-sets-and-countable-sets:7936" class="result proposition"}
+:::div{id="web:sections/analysis-i/01-sets-and-foundations/01-sets-and-countable-sets:7966" class="result proposition"}
 
 **Proposition 1.1.4.** The map $h:\mathbb{N}^2\to\mathbb{N}$ given by
 
@@ -226,7 +227,7 @@ is injective. Consequently, the Cartesian product of two countable sets is count
 
 For the next argument, we use the axiom of countable choice to select one enumeration for each nonempty set in a countable family.
 
-:::div{id="web:sections/analysis-i/01-sets-and-foundations/01-sets-and-countable-sets:8699" class="result proposition"}
+:::div{id="web:sections/analysis-i/01-sets-and-foundations/01-sets-and-countable-sets:8729" class="result proposition"}
 
 **Proposition 1.1.5.** A countable union of countable sets is countable.
 
@@ -996,7 +997,7 @@ The definition of absolute value now gives the triangle inequality. ◻
 
 :::div{id="web:sections/analysis-i/01-sets-and-foundations/04-convergence-and-iteration:1618" class="result definition"}
 
-**Definition 1.4.2.** A sequence $(x_n)$ of real numbers *converges* to $L\in\mathbb{R}$ if, for every $\varepsilon>0$, there exists $N\in\mathbb{N}$ such that
+**Definition 1.4.2 (Convergence of a sequence).** A sequence $(x_n)$ of real numbers *converges* to $L\in\mathbb{R}$ if, for every $\varepsilon>0$, there exists $N\in\mathbb{N}$ such that
 
 $$
 n\geq N\quad\Longrightarrow\quad |x_n-L|<\varepsilon.
@@ -1176,7 +1177,7 @@ Before asking which limits exist, we separate the algebra from the order. A set 
 
 :::div{id="web:sections/analysis-i/01-sets-and-foundations/05-fields-and-order:361" class="result definition"}
 
-**Definition 1.5.1.** A *field* $K$ has two distinct elements $0$ and $1$, and operations of addition and multiplication, such that $(K,+)$ and $(K\setminus\{0\},\cdot)$ are abelian groups and multiplication distributes over addition.
+**Definition 1.5.1 (Field).** A *field* $K$ has two distinct elements $0$ and $1$, and operations of addition and multiplication, such that $(K,+)$ and $(K\setminus\{0\},\cdot)$ are abelian groups and multiplication distributes over addition.
 
 :::
 
@@ -1184,7 +1185,7 @@ These are structures on sets, rather than a literal containment chain of “sets
 
 The *characteristic* of a field is the least positive integer $n$ such that $n\cdot1=0$, if there is one, and is zero otherwise. Here $n\cdot1$ means adding $1$ to itself $n$ times.
 
-:::div{id="web:sections/analysis-i/01-sets-and-foundations/05-fields-and-order:988" class="result proposition"}
+:::div{id="web:sections/analysis-i/01-sets-and-foundations/05-fields-and-order:995" class="result proposition"}
 
 **Proposition 1.5.2.** Every field of characteristic zero contains a unique smallest subfield, canonically isomorphic to $\mathbb{Q}$.
 
@@ -1206,9 +1207,9 @@ The denominator is nonzero. If $m/n=p/q$, then $mq=np$, and the same equality ho
 
 A partial order is a reflexive, antisymmetric, transitive relation $\leq$. It is a *total order* if any two elements are comparable. For example, coordinatewise order on $\mathbb{Q}^2$ is partial, but not total. The pairs $(0,1)$ and $(1,0)$ are incomparable. The usual order on $\mathbb{Q}$ is total.
 
-:::div{id="web:sections/analysis-i/01-sets-and-foundations/05-fields-and-order:2346" class="result definition"}
+:::div{id="web:sections/analysis-i/01-sets-and-foundations/05-fields-and-order:2353" class="result definition"}
 
-**Definition 1.5.3.** An *ordered field* is a field with a total order satisfying
+**Definition 1.5.3 (Ordered field).** An *ordered field* is a field with a total order satisfying
 
 $$
 a<b\ \Longrightarrow\ a+c<b+c,
@@ -1224,7 +1225,7 @@ Every nonzero square is positive, so $1>0$. Consequently every positive integer 
 
 :::div{id="web:sections/analysis-i/01-sets-and-foundations/06-supremum:69" class="result definition"}
 
-**Definition 1.6.1.** A number $u$ is an *upper bound* of $S\subseteq\mathbb{R}$ if $s\leq u$ for all $s\in S$. The *supremum*, or least upper bound, is an upper bound $L$ such that $L\leq u$ for every upper bound $u$. We write $L=\sup S$. Lower bounds and the *infimum* $\inf S$ are defined with the inequalities reversed.
+**Definition 1.6.1 (Bounds, supremum and infimum).** A number $u$ is an *upper bound* of $S\subseteq\mathbb{R}$ if $s\leq u$ for all $s\in S$. The *supremum*, or least upper bound, is an upper bound $L$ such that $L\leq u$ for every upper bound $u$. We write $L=\sup S$. Lower bounds and the *infimum* $\inf S$ are defined with the inequalities reversed.
 
 :::
 
@@ -1514,7 +1515,7 @@ Before returning to sets, recall that $x_n\to L$ means that all sufficiently lat
 
 :::div{id="web:sections/analysis-i/01-sets-and-foundations/09-denseness-and-closure:248" class="result definition"}
 
-**Definition 1.9.1.** A *subsequence* of $(x_n)$ is a sequence $(x_{n_k})$ with $n_1<n_2<\cdots$. A real number $\ell$ is a *limit point of the sequence* if some subsequence converges to $\ell$.
+**Definition 1.9.1 (Subsequences and limit points).** A *subsequence* of $(x_n)$ is a sequence $(x_{n_k})$ with $n_1<n_2<\cdots$. A real number $\ell$ is a *limit point of the sequence* if some subsequence converges to $\ell$.
 
 :::
 
@@ -1599,9 +1600,9 @@ together with $\sin(t+2\pi k)=\sin t$ for integers $k$.
 
 ### Which points can a set approach? {id="which-points-can-a-set-approach"}
 
-:::div{id="web:sections/analysis-i/01-sets-and-foundations/09-denseness-and-closure:5934" class="result definition"}
+:::div{id="web:sections/analysis-i/01-sets-and-foundations/09-denseness-and-closure:5965" class="result definition"}
 
-**Definition 1.9.4.** The *closure* of $E\subseteq\mathbb{R}$ is
+**Definition 1.9.4 (Closure of a set).** The *closure* of $E\subseteq\mathbb{R}$ is
 
 $$
 \overline E=\{x\in\mathbb{R}\mid (x-\varepsilon,x+\varepsilon)\cap E
@@ -1626,7 +1627,7 @@ Figure 1.24. Schematic Venn views on a number line. The solid interval and fille
 
 ::::
 
-:::div{id="web:sections/analysis-i/01-sets-and-foundations/09-denseness-and-closure:7268" class="result proposition"}
+:::div{id="web:sections/analysis-i/01-sets-and-foundations/09-denseness-and-closure:7317" class="result proposition"}
 
 **Proposition 1.9.5.** A point $x$ belongs to $\overline E$ if and only if there is a sequence $(a_n)$ in $E$ converging to $x$.
 
@@ -1642,9 +1643,9 @@ For $a<b$, we have $\overline{(a,b)}=[a,b]$. Interior points already lie in the 
 
 ### Rationals occur in every interval {id="rationals-occur-in-every-interval"}
 
-:::div{id="web:sections/analysis-i/01-sets-and-foundations/09-denseness-and-closure:8016" class="result definition"}
+:::div{id="web:sections/analysis-i/01-sets-and-foundations/09-denseness-and-closure:8065" class="result definition"}
 
-**Definition 1.9.6.** A set $E\subseteq\mathbb{R}$ is *dense in $\mathbb{R}$* if $\overline E=\mathbb{R}$. Equivalently, every nonempty open interval contains a point of $E$.
+**Definition 1.9.6 (Dense subset of the real line).** A set $E\subseteq\mathbb{R}$ is *dense in $\mathbb{R}$* if $\overline E=\mathbb{R}$. Equivalently, every nonempty open interval contains a point of $E$.
 
 :::
 

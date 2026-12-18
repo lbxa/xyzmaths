@@ -301,7 +301,7 @@ conjugate and \(|z|=\sqrt{x^2+y^2}\) is its modulus. The symbol
 \(i\) here satisfies \(i^2=-1\). It is distinct from an index named
 \(i\) in a matrix entry. See \autoref{sec:linear-algebra-i:complex-eigenvalues}.
 
-% The preceding forms table fills the previous page; keep this final
+% The preceding forms table fills the previous page. Keep this
 % section heading with its table rather than leaving it before a float page.
 \clearpage
 \section{Inner products and norms}
@@ -361,4 +361,57 @@ In \autoref{ex:hw07:minimization-and-cauchy-schwarz}, the original
 single-bar notation \(\lvert v\rvert\) instead denotes the induced
 vector norm, as stated in
 \autoref{sec:linear-algebra-i:inner-product-norms-and-angles}.
+
+\clearpage
+\section{Projections, adjoints, and singular values}
+\label{sec:appendix:notation-adjoints}
+
+On a complex space, \((v,w)\) is linear in \(v\) and conjugate
+linear in \(w\). In an \emph{orthonormal basis} the vectors satisfy
+\((e_j,e_k)=\delta_{jk}\), so the coefficient of \(e_j\) in \(v\)
+is \((v,e_j)\). This basis is also called a \emph{unitary basis}.%
+\index{orthonormal basis}
+
+For a linear map \(L:V\to W\), the space on which a symbol acts helps
+distinguish its meaning. In \autoref{tab:appendix:notation-adjoints},
+\(V,W\) are finite-dimensional inner-product spaces. The spectral
+theorem and singular value decomposition here use real spaces.
+
+\begin{table}[htbp]
+  \centering
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{@{}p{0.23\linewidth}p{0.72\linewidth}@{}}
+    \toprule
+    Symbol & Meaning \\
+    \midrule
+    \(E^\perp\) & \notationmeaning{The subspace of vectors orthogonal
+      to every vector of \(E\).} \\
+    \(\Pi_E\) & \notationmeaning{Orthogonal projection onto the subspace
+      \(E\). The residual \(v-\Pi_E(v)\) belongs to \(E^\perp\).} \\
+    \(L^*:W\to V\) & \notationmeaning{The adjoint, determined by
+      \((L(v),w)_W=(v,L^*(w))_V\).} \\
+    \(M^*\) & \notationmeaning{The conjugate transpose \(\overline M^{\,T}\).
+      For a real matrix this is \(M^T\).} \\
+    \(L=L^*\) & \notationmeaning{Self-adjointness. In a real orthonormal
+      basis this means that the matrix of \(L\) is symmetric.} \\
+    \(\mathrm O(n),\mathrm U(n)\) & \notationmeaning{The orthogonal and
+      unitary matrix groups, respectively.} \\
+    \(q(v)\) & \notationmeaning{For a self-adjoint \(A:V\to V\),
+      the Rayleigh quotient \((A(v),v)/(v,v)\) for \(v\ne0\).} \\
+    \(\lvert L\rvert\) & \notationmeaning{The nonnegative self-adjoint
+      square root of \(L^*L\), acting on \(V\).} \\
+    \(s_1,\ldots,s_r\) & \notationmeaning{The positive eigenvalues of
+      \(\lvert L\rvert\) with repetitions, where \(r=\operatorname{rank}L\).} \\
+    \(L^\dagger:W\to V\) & \notationmeaning{The Moore--Penrose pseudoinverse.
+      It selects the minimum-norm least-squares solution.} \\
+    \bottomrule
+  \end{tabular}
+  \caption{Projections, adjoints, and singular values.}
+  \label{tab:appendix:notation-adjoints}
+\end{table}
+
+The dagger has two uses. In the quantum mechanics notation mentioned
+in \autoref{sec:linear-algebra-i:adjoints}, \(M^\dagger\) denotes the
+conjugate transpose. In \autoref{sec:linear-algebra-i:least-squares},
+\(L^\dagger\) denotes the pseudoinverse.
 \endgroup

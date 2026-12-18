@@ -1,0 +1,21 @@
+% Lucas's review, Problem 9.2. Read successive powers on each standard vector.
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,inner sep=1pt,
+  apply N/.style={black!72,line width=.55pt,-{Latex[length=1.8mm,width=1.2mm]}}]
+  \node at (0,25) {\(I\)};
+  \node at (13,25) {\(N\)};
+  \node at (28,25) {\(N^2\)};
+  \node at (42,25) {\(N^3\)};
+  \draw[black!40,line width=.4pt] (-3,21) -- (45,21);
+  \node (a) at (0,16) {\(e_1\)};
+  \node (a1) at (13,16) {\(0\)};
+  \node (b) at (0,8) {\(e_2\)};
+  \node (b1) at (13,8) {\(-a e_1\)};
+  \node (b2) at (28,8) {\(0\)};
+  \node (c) at (0,0) {\(e_3\)};
+  \node (c1) at (13,0) {\(-b e_2\)};
+  \node (c2) at (28,0) {\(ab e_1\)};
+  \node (c3) at (42,0) {\(0\)};
+  \foreach \startnode/\endnode in {a/a1,b/b1,b1/b2,c/c1,c1/c2,c2/c3}
+    \draw[apply N] (\startnode) -- (\endnode);
+  \path (0,-3.5);
+\end{tikzpicture}

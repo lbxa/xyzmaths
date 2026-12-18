@@ -127,7 +127,10 @@ export function mountBookMargin(spread: HTMLElement) {
   });
   readerLayout.observe(document.documentElement, {
     attributes: true,
-    attributeFilter: ["data-reading-width", "data-reader-size", "data-reader-theme"],
+    attributeFilter: [
+      "data-reading-width", "data-reader-size", "data-reader-theme",
+      "data-reader-face", "data-reader-leading", "data-reader-flow",
+    ],
   });
   readerLayout.observe(body, { attributes: true, subtree: true, attributeFilter: ["open"] });
   spread.addEventListener("load", schedule, { capture: true, signal });

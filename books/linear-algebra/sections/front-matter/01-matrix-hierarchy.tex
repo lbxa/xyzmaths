@@ -1,0 +1,86 @@
+% !TEX root = ../../main.tex
+% Lucas's matrix hierarchy, IMG_9612. The three intermediate examples
+% isolate the effect of choosing a basis while keeping the scales fixed.
+\section*{What makes a matrix nice?}
+
+Can we predict the result of applying a matrix a hundred times?
+The camera returns two numbers and needs three to start again.
+The shear's matrix is \emph{square}. It has as many rows as columns,
+so its output can serve as its next input.%
+\marginnote{At the base, \emph{rectangular} means any
+  \(m\)-by-\(n\) matrix. We allow \(m=n\).}
+
+As we climb the pyramid of real matrices in
+\autoref{fig:introduction:matrix-hierarchy}, it gets easier
+to do the calculation one coordinate at a time.
+
+\begin{figure*}[htbp]
+  \centering
+  \input{figures/matrix-hierarchy}
+  \caption[The matrix hierarchy]{Every class contains the one
+    above it. Each matrix appears in the highest layer it reaches.}
+  \label{fig:introduction:matrix-hierarchy}
+\end{figure*}
+
+\newpage
+The shear \(S\) adds \(y\) to \(x\) and leaves \(y\) alone.
+Each application adds the same amount, so after a hundred steps
+we have\marginnote{The superscript in \(S^{100}\) counts how
+  many times we apply \(S\).}
+\[
+  S^{100}(x,y)=(x+100y,y).
+\]
+For the shear we spotted a shortcut by inspection. We would like
+one that works for a whole class of matrices. Suppose we could
+find a basis in which the matrix just scales each coordinate.
+Then we could raise each scale factor to the hundredth power.
+A matrix that admits such a basis is \emph{diagonalizable}.
+
+Why does the shear stop at the square layer? It fixes every
+horizontal arrow. For any other arrow we have \(y\ne 0\).
+If \((x+y,y)=c(x,y)\), the second coordinate forces \(c=1\).
+The first would then give \(x+y=x\), which is impossible.
+All the arrows that work lie on one line. They cannot span the plane.
+
+Move up one layer and call the matrix there \(A\).
+It fixes \(u=(1,0)\) and triples \(v=(1,1)\), since
+\[
+  \begin{bmatrix}1&2\\0&3\end{bmatrix}
+  \begin{bmatrix}1\\0\end{bmatrix}=\begin{bmatrix}1\\0\end{bmatrix},
+  \qquad
+  \begin{bmatrix}1&2\\0&3\end{bmatrix}
+  \begin{bmatrix}1\\1\end{bmatrix}=3\begin{bmatrix}1\\1\end{bmatrix}.
+\]
+These two arrows form a basis. Repeating the same two scalings gives%
+\marginnote{The arrows \(u\) and \(v\) are \emph{eigenvectors}.
+  Their scale factors \(1\) and \(3\) are the corresponding
+  \emph{eigenvalues}. \autoref{sec:linear-algebra-i:diagonalization}
+  develops this change of basis.}
+\[
+  A^{100}(au+bv)=au+3^{100}bv.
+\]
+The next two examples have exactly the same scale factors.
+What changes is the geometry of the basis.
+
+The next matrix \(B\) is \emph{symmetric}. Its entries match across
+the main diagonal. Along the two diagonals of the grid we find
+\[
+  B(1,-1)=(1,-1),\qquad B(1,1)=3(1,1).
+\]
+The arrows for \(A\) meet at \(45^\circ\). Those for \(B\) meet at
+\(90^\circ\). Divide each arrow for \(B\) by its length, \(\sqrt{2}\),
+and we have two perpendicular unit vectors. They still have scale
+factors \(1\) and \(3\). The real spectral theorem guarantees an
+\emph{orthonormal} basis of eigenvectors for every real
+symmetric matrix.\marginnote{Choosing perpendicular unit vectors
+  lets us measure lengths and angles in the new coordinates just
+  as we did in the old ones. See
+  \autoref{thm:linear-algebra-i:real-spectral-theorem}.}
+
+In a \emph{diagonal} square matrix all entries off the main diagonal
+vanish. The standard axes already do the job. Our example sends
+\((x,y)\) to \((x,3y)\), so its hundredth power sends \((x,y)\)
+to \((x,3^{100}y)\).
+
+At the top, the \emph{identity} fixes every vector. Every basis
+works, and a hundred applications leave us where we started.

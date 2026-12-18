@@ -26,6 +26,7 @@ const buttonVariants = cva(
       },
       size: {
         default: "gap-phi-tight px-phi-0",
+        header: "min-h-phi-3 gap-phi-tight px-phi-tight",
         xs: "gap-phi-fine px-phi-tight [&_svg:not([width])]:size-(--text-meta)",
         sm: "gap-phi-fine px-phi-tight [&_svg:not([width])]:size-phi-2",
         lg: "gap-phi-0 px-phi-0 text-base",

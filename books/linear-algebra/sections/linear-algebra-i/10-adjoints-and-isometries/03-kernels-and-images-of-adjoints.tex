@@ -1,0 +1,116 @@
+% !TEX root = ../../../main.tex
+\Needspace{11\baselineskip}
+\section{Kernels and images of adjoints}
+\label{sec:linear-algebra-i:kernels-and-images-of-adjoints}
+
+The two photographs \(p=(0,0,1)\) and \(q=(1,1,0)\) give the
+same readings. Their difference \(q-p=(1,1,-1)\) spans the
+kernel of the camera, since \(x+z=y+z=0\) forces \(x=y=-z\).
+Any measurement we can recover from the readings must stay fixed
+as we move along the line through \(p\) and \(q\).%
+\marginnote{Only \(p\) and \(q\) on this line have all their
+  entries in \(\{0,1\}\). Allowing real pixel values lets us
+  follow the whole line.}
+
+For a linear measurement this requirement has a geometric meaning.
+Every vector of weights \(M^*(a,b)\) is perpendicular to the change
+the camera misses, since
+\[
+  ((a,b,a+b),(1,1,-1))=a+b-(a+b)=0.
+\]
+Conversely, if \((s,t,u)\) is perpendicular to \((1,1,-1)\),
+then \(u=s+t\). These are precisely the weights \(M^*(s,t)\).
+Thus the plane in \autoref{fig:linear-algebra-i:camera-kernel-and-weights}
+contains every recoverable linear measurement.
+
+\begin{figure*}[htbp]
+  \centering
+  \input{figures/camera-kernel-and-weights}
+  \caption[The camera's kernel and the image of its adjoint]{The line
+    through \(p\) and \(q\) runs parallel to \(\ker M\). Every point
+    on it gives the same readings, including the point where the
+    line meets \(\operatorname{im}M^*\). The view of \(\R^3\)
+    is schematic.}
+  \label{fig:linear-algebra-i:camera-kernel-and-weights}
+\end{figure*}
+
+\subsection{Two orthogonal decompositions}
+
+% Sources: IMG_9520--9522. The displayed identities in IMG_9521 govern
+% the labels of the sketch. Its forward calculations give the containments.
+Now let \(L:V\to W\) be any linear map between finite-dimensional
+inner-product spaces. If \(v\in\ker L\), then for every \(w\in W\),
+\[
+  0=(L(v),w)_W=(v,L^*(w))_V.
+\]
+Thus \(v\) is orthogonal to every vector in \(\operatorname{im}L^*\).
+Similarly, if \(w\in\ker L^*\), then for every \(v\in V\),
+\[
+  0=(v,L^*(w))_V=(L(v),w)_W.
+\]
+Here it is \(w\) that is orthogonal to the image of \(L\).
+
+% Reverse implications approved with the Chapter 10 revision plan.
+\begin{pendingreview}
+Conversely, suppose \(v\) is orthogonal to \(\operatorname{im}L^*\).
+Then \((L(v),w)_W=(v,L^*(w))_V=0\) for every \(w\in W\).
+By \autoref{thm:linear-algebra-i:inner-product-nondegeneracy},
+\(L(v)=0\). Applying this argument to \(L^*\) and using
+\((L^*)^*=L\) gives the reverse implication in \(W\) as well.
+\end{pendingreview}
+
+We have proved both identities%
+\marginnote{\normalcolor For a self-adjoint map the two decompositions
+  coincide. In particular, \(V=\operatorname{im}L\oplus\ker L\) is an
+  orthogonal sum.}
+\[
+  \ker L=(\operatorname{im}L^*)^\perp,\qquad
+  \ker L^*=(\operatorname{im}L)^\perp.
+\]
+For any subspace \(E\) of a finite-dimensional inner-product space,
+\((E^\perp)^\perp=E\). Taking orthogonal complements therefore gives
+\[
+  (\ker L)^\perp=\operatorname{im}L^*,\qquad
+  (\ker L^*)^\perp=\operatorname{im}L.
+\]
+In \autoref{fig:linear-algebra-i:adjoint-subspaces}, each horizontal
+direction represents an image. It stands perpendicular to the
+kernel in its own space.
+
+\begin{figure*}[htbp]
+  \centering
+  \input{figures/adjoint-subspaces}
+  \caption[The subspaces of a map and its adjoint]{In this schematic
+    each axis represents a subspace. The arrows show how
+    \(L\) maps \(\operatorname{im}L^*\) onto \(\operatorname{im}L\)
+    and \(L^*\) maps \(\operatorname{im}L\) onto \(\operatorname{im}L^*\).}
+  \label{fig:linear-algebra-i:adjoint-subspaces}
+\end{figure*}
+
+For a subspace \(E\subseteq V\), the dimensions satisfy
+\(\dim E+\dim E^\perp=\dim V\). In particular,
+\[
+  \dim\ker L+\dim(\ker L)^\perp=\dim V.
+\]
+The ranks of \(L\) and \(L^*\) agree. Indeed,
+\(\dim\operatorname{im}L=\dim(\ker L^*)^\perp\). In \(W\) the latter
+dimension is \(\dim W-\dim\ker L^*\), which equals
+\(\dim\operatorname{im}L^*\) by \autoref{thm:linear-algebra-i:rank-nullity}.
+Thus \(\operatorname{rank}L=\operatorname{rank}L^*\).
+% IMG_9522 repeats (im L*)-perp twice in a sum and assigns it to W.
+% The general dimension formula and its kernel specialization above are legible.
+
+\input{problems/review/19-adjoint-orthogonal-complements/problem}
+
+For the camera, every line of inputs with the same readings meets
+the plane \((\ker M)^\perp\) in just one point. Can we choose one
+input for each attainable output in the same way for \(L\)?
+
+\input{problems/hw08/03-kernel-complement-restriction/problem}
+
+The order of the two maps matters. The composite \(LL^*\) acts
+on the output space \(W\), as \(MM^*\) did for the camera. The
+composite \(L^*L\) acts on \(V\). Does applying \(L^*\) after
+\(L\) lose any more input directions?
+
+\input{problems/hw08/04-kernel-of-adjoint-composition/problem}

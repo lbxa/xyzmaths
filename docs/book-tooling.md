@@ -1,7 +1,7 @@
 # Working on the books
 
 Open the XYZ Maths directory as your editor workspace. Each book has its own
-`main.tex`, formula sheet, homework entries, and output directory. The
+`main.tex`, formula sheet, problem sets, and output directory. The
 [Linear Algebra guide](../books/linear-algebra/AGENTS.md) and the
 [Mathematical Analysis guide](../books/maths-analysis/AGENTS.md) describe
 their editorial conventions.
@@ -13,18 +13,24 @@ latexmk, Biber, makeindex, biblatex, marginfix, and needspace. Install Python 3
 and Poppler’s `pdftoppm` for the title images. From XYZ Maths,
 `make books` builds both main PDFs and `make check` checks both books.
 For one book, run the commands below in its directory, or use Make's
-`-C` option, for example `make -C books/maths-analysis problem HW=hw02`.
+`-C` option, for example `make -C books/maths-analysis problem SET=hw02`.
 
 | From the book directory | Result |
 | --- | --- |
 | `make` or `make book` | Builds `build/main.pdf`, refreshes the local reader PDF and renders page one to the web edition’s `cover.png`. |
 | `make formula-sheet` | Builds `build/formula-sheet.pdf` from the shared appendix. |
-| `make problem HW=hw02` | Builds `build/problems/hw02.pdf`. The default assignment is `hw01`. |
-| `make problems` | Builds all existing `problems/hw*.tex` entries, including variants. |
+| `make problem SET=hw02` | Builds Problem Set 2 at `build/problems/hw02.pdf`. The default is `hw01`. |
+| `make problems` | Builds all problem sets in `problems/hw*.tex`, including variants. |
 | `make check` | Builds the book, formula sheet, and every handout in both supported working directories. |
 | `make check-texshop` | Builds every handout from `problems/` with output beside the source. |
-| `make watch` or `make watch-problems HW=hw02` | Rebuilds the selected document while editing. Stop with Ctrl-C. |
+| `make watch` or `make watch-problems SET=hw02` | Rebuilds the selected document while editing. Stop with Ctrl-C. |
 | `make clean` | Removes generated document and auxiliary files for these builds. |
+
+Use the existing file stem as the value of `SET`. Older commands with
+`HW=hw02` still work. If both selectors are present, `SET` takes priority.
+In a handout, `\problemset{2}` selects the printed title and local problem
+numbers. The book's [exercise numbers](../AGENTS.md#problem-sets-and-exercises)
+remain independent of this order.
 
 After a manuscript change, run `bun run notes:generate` at the repository
 root to refresh the full web export and its checksums. Verify with
@@ -32,7 +38,7 @@ root to refresh the full web export and its checksums. Verify with
 the manuscript. A local build does not publish a release.
 
 Common recipes live in [mk/book.mk](../mk/book.mk). Linear Algebra also has
-`make export-problem HW=hw04`, which uses latexpand to write a portable copy
+`make export-problem SET=hw04`, which uses latexpand to write a portable copy
 to `build/export/hw04.tex`. Edit the shared sources and regenerate the export.
 For Overleaf, upload the selected book directory and use `main.tex` with
 pdfLaTeX. Each book includes its own project styles, figures, and bibliography.
@@ -67,7 +73,7 @@ The formatter needs its Perl dependencies installed locally. See the
 [LaTeX Workshop formatting guide](https://github.com/James-Yu/LaTeX-Workshop/wiki/Format)
 and [recipe working-directory documentation](https://github.com/James-Yu/LaTeX-Workshop/wiki/Compile#latex-workshoplatexbuildfromfolder).
 
-## TeXShop homework previews
+## TeXShop problem set previews
 
 Open a book's `problems/hwNN.tex` in TeXShop and choose **Typeset**. Its
 `pdflatexmk` directive runs the required passes and writes the PDF beside the
@@ -94,10 +100,14 @@ The [workspace hook](../.codex/hooks.json) calls the
 [book check script](../scripts/codex-stop-check.sh). It checks the book
 containing the session's working directory and any book with staged,
 unstaged, or untracked changes. Changes to the root Makefile or common book
-recipes check both. A site-only change from the repository root skips TeX.
+recipes or the build lock check both. A site-only change from the repository
+root skips TeX.
 
-Each checked book writes its own `build/codex-stop-check.log`. A failed
-check reports its log in Codex. Review and trust the root hook through
+Concurrent checks and manual builds take turns using each book’s TeX files.
+Continuous previews keep their intermediate files under `build/watch/` and
+wait for the same lock only to copy finished output. Each hook replaces
+`build/codex-stop-check.log` with its complete log when the check finishes.
+A failed check reports its log in Codex. Review and trust the root hook through
 `/hooks` to enable it for this checkout.
 
 ## Published PDFs

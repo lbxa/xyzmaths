@@ -17,7 +17,7 @@ Capture a decision when future agents would otherwise need to rediscover it:
 - Chapter order, prerequisite dependencies, proof treatment, or intended detail.
 - Author clarifications of notation, course scope, examples, or exercises.
 - Deliberate forward references, deferred topics, or unresolved source issues.
-- Layout workarounds, shared exercise rules, or diagram conventions with a
+- Layout workarounds, [problem set and exercise conventions](../../../AGENTS.md#problem-sets-and-exercises), or diagram conventions with a
   non-obvious rationale.
 
 Do not record transient build status, generic advice, tentative suggestions,

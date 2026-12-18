@@ -13,23 +13,28 @@ interface FileTreeState {
 }
 
 const columns = "grid grid-cols-[var(--tree-disclosure)_minmax(0,1fr)]";
-const rowStyle = "min-h-(--tree-disclosure) w-full min-w-0 border-0 text-start font-serif text-base leading-snug font-normal whitespace-normal";
+const rowStyle = "min-h-(--tree-disclosure) w-full min-w-0 border-0 text-start font-serif text-base font-normal whitespace-normal";
 const linkStyle = cn(buttonVariants({ variant: "ghost", size: "sm" }), readerLinkStyle, rowStyle,
   "col-start-2 justify-start pointer-coarse:items-start pointer-coarse:pt-phi-1");
 const rootListStyle = "flex flex-col gap-phi-0 [--tree-disclosure:var(--spacing-phi-3)] pointer-coarse:[--tree-disclosure:var(--spacing-touch-target)]";
 const childListStyle = "relative ps-phi-2 before:pointer-events-none before:absolute before:inset-y-0 before:start-[calc(var(--tree-disclosure)/2)] before:border-s before:border-rule/30";
 
 function FileTreeNode({ entry, ...state }: FileTreeState & { entry: ContentsEntry }) {
+  const chapter = entry.chapter;
   const label = (
     <span className="flex w-full min-w-0 items-baseline gap-phi-0">
-      <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{entry.title}</span>
+      <span className={cn("min-w-0 flex-1 [overflow-wrap:anywhere]",
+        chapter && "@3xs:grid @3xs:grid-cols-[2.5ch_minmax(0,1fr)] @3xs:gap-phi-tight")}>
+        {chapter && <span className="text-end tabular-nums">{chapter}. </span>}
+        {entry.title}
+      </span>
       {entry.page && (
         <span aria-hidden="true" className="shrink-0 font-mono text-meta font-normal tabular-nums text-rule">{entry.page}</span>
       )}
     </span>
   );
   const link = entry.href && (
-    <a href={entry.href} className={linkStyle}
+    <a href={entry.href} className={cn(linkStyle, chapter ? "leading-copy" : "leading-snug")}
       aria-description={entry.page ? `Print page ${entry.page}` : undefined}
       aria-current={state.selected === entry ? (entry.kind === "page" ? "page" : "location") : undefined}
     >{label}</a>
@@ -44,7 +49,8 @@ function FileTreeNode({ entry, ...state }: FileTreeState & { entry: ContentsEntr
   }
 
   const open = state.expanded.has(entry);
-  const action = `${open ? "Collapse" : "Expand"} ${entry.title}`;
+  const title = chapter ? `Chapter ${chapter}. ${entry.title}` : entry.title;
+  const action = `${open ? "Collapse" : "Expand"} ${title}`;
   const disclosure = (
     <ControlTooltip tip={action}>
       <CollapsibleTrigger
@@ -52,7 +58,7 @@ function FileTreeNode({ entry, ...state }: FileTreeState & { entry: ContentsEntr
         render={<Button variant="ghost" size={link ? "icon-sm" : "sm"} />}
         className={cn("border-0 hover:bg-ink/5 [&_svg]:size-phi-2", link
           ? "size-(--tree-disclosure) p-phi-fine"
-          : cn(rowStyle, columns, "items-center gap-0! px-0!"))}
+          : cn(rowStyle, columns, "items-center gap-0! px-0! leading-snug"))}
       >
         <ChevronRightIcon className={cn("justify-self-center text-rule", open && "rotate-90")} />
         {!link && <span className="min-w-0 px-phi-tight">{label}</span>}

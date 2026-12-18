@@ -2,26 +2,26 @@
 
 - [Notation](notation.tex) collects the book's shared symbols.
 - [Assumed knowledge](assumed-knowledge.tex) recalls elementary mathematical background.
-- [Solutions to exercises](exercise-solutions.tex) repeats each shared problem before its solution, in book exercise order.
+- [Solutions to exercises](exercise-solutions.tex) repeats each exercise before its solution in book order.
 - [Formula sheet](formula-sheet.tex) follows book topic order through sets and cardinality, bounds and algebra, sequences, series, and power series, followed by common proof moves. Its portrait, two-column layout and explicit topic inputs are shared with the standalone version.
 
 The root [formula-sheet.tex](../../formula-sheet.tex) builds the same content
 as a standalone document, through `make formula-sheet` or TeXShop.
 
-The [homework placement map](../../README.md#homework-placement-map) remains
+The [problem set placement map](../../README.md#problem-set-placement-map) remains
 the authoritative record of exercise inclusion and solution order.
 
 ## Formula-sheet coverage audit
 
-This audit uses the shared problem statements and solutions. It does not
-change the homework placement map or reproduce the exercise solutions.
+This audit connects the shared exercises to the formula sheet. The problem
+set placement map records where the exercises and their solutions appear.
 
-| Assignment | Question coverage in the shared reference |
+| Problem set | Question coverage in the shared reference |
 | --- | --- |
-| [Homework 01](../../problems/hw01.tex) | Q1 membership and De Morgan; Q2 power sets; Q3 and Q9 divisibility and root contradictions; Q4--Q5 interval maps; Q6 algebraic/transcendental cardinalities and CH; Q7 polynomial contradiction and clearing denominators; Q8 digit encoding and Cantor--Bernstein; Q10 countable unions and diagonal enumeration. |
-| [Homework 02](../../problems/hw02.tex) | Q1--Q3 nested-interval hypotheses and missing rational limits; Q4 arithmetic sums, monotonicity, Cauchy estimates, and extrema; Q5 factorial comparison, bounds, and the scaled remainder for e; Q6 Newton's formula, invariant intervals, sign factorisation, and fixed-point limits. |
-| [Homework 03](../../problems/hw03.tex) | Q1--Q2 direct Dedekind-cut and boundary arguments; Q3 residue classes and upper/lower limits; Q4 recurrence bounds and Fibonacci ratios; Q5 geometric covering sums, density, and incompleteness; Q6 and Q8 powers and root uniqueness; Q7 reverse triangle inequality and equality. |
-| [Homework 04](../../problems/hw04.tex) | Q1--Q2 standard root limits and dominant terms; Q3 alternating tails and Cauchy convergence; Q4 rationalisation, comparison, and telescoping; Q5 lower/upper limit comparison; Q6 ratio/root divergence; Q7 power-series radii and endpoints, including nonpositive integer powers; Q8 AM--GM and its equality condition. |
+| [Problem Set 1](../../problems/hw01.tex) | Q1 membership and De Morgan; Q2 power sets; Q3 and Q9 divisibility and root contradictions; Q4--Q5 interval maps; Q6 algebraic/transcendental cardinalities and CH; Q7 polynomial contradiction and clearing denominators; Q8 digit encoding and Cantor--Bernstein; Q10 countable unions and diagonal enumeration. |
+| [Problem Set 2](../../problems/hw02.tex) | Q1--Q3 nested-interval hypotheses and missing rational limits; Q4 arithmetic sums, monotonicity, Cauchy estimates, and extrema; Q5 factorial comparison, bounds, and the scaled remainder for e; Q6 Newton's formula, invariant intervals, sign factorisation, and fixed-point limits. |
+| [Problem Set 3](../../problems/hw03.tex) | Q1--Q2 direct Dedekind-cut and boundary arguments; Q3 residue classes and upper/lower limits; Q4 recurrence bounds and Fibonacci ratios; Q5 geometric covering sums, density, and incompleteness; Q6 and Q8 powers and root uniqueness; Q7 reverse triangle inequality and equality. |
+| [Problem Set 4](../../problems/hw04.tex) | Q1--Q2 standard root limits and dominant terms; Q3 alternating tails and Cauchy convergence; Q4 rationalisation, comparison, and telescoping; Q5 lower/upper limit comparison; Q6 ratio/root divergence; Q7 power-series radii and endpoints, including nonpositive integer powers; Q8 AM--GM and its equality condition. |
 
 ## Changelog
 

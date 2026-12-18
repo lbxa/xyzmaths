@@ -1,0 +1,45 @@
+% !TEX root = ../../../main.tex
+% IMG_9605--9607. The domain dimension m counts the eigenvalues of |L|.
+\section{Singular values}
+\label{sec:linear-algebra-i:singular-values}
+
+Return to \(L:V\to W\). For any \(v\in V\) the squared length of its
+image is a pairing in the domain,
+\[
+  \lVert L(v)\rVert^2=(L(v),L(v))_W=(L^*L(v),v)_V.
+\]
+In particular \(L^*L\) is nonnegative. It is also self-adjoint,
+since \((L^*L)^*=L^*(L^*)^*=L^*L\). Hence we can form
+\[
+  \lvert L\rvert=\sqrt{L^*L}:V\longrightarrow V.
+\]
+\marginnote{The single bars in \(\lvert L\rvert\) denote a map.
+  The double bars in \(\lVert L(v)\rVert\) denote a number.}
+
+Let \(s_1,\ldots,s_m\) be the eigenvalues of \(\lvert L\rvert\),
+counted with multiplicity. They are nonnegative, and the eigenvalues
+of \(L^*L\) in the same basis are \(s_1^2,\ldots,s_m^2\).
+How many of the \(s_k\) are positive?
+
+The kernel identity in
+\autoref{ex:hw08:kernel-of-adjoint-composition} gives
+\(\ker(L^*L)=\ker L\). Squaring the eigenvalues leaves precisely
+the same zeros. Thus the number of zero entries in the list is
+\[
+  \dim\ker\lvert L\rvert=\dim\ker(L^*L)=\dim\ker L.
+\]
+By \autoref{thm:linear-algebra-i:rank-nullity},
+\[
+  \operatorname{rank}\lvert L\rvert=m-\dim\ker L
+      =\operatorname{rank}L.
+\]
+
+\begin{definition}[Singular values]
+  Put \(r=\operatorname{rank}L\) and list the positive eigenvalues
+  first, so \(s_j>0\) for \(1\le j\le r\) and \(s_j=0\) for
+  \(r<j\le m\). We call \(s_1,\ldots,s_r\) the \emph{singular values}
+  of \(L\), counting repetitions.
+\end{definition}
+
+This convention lists only the positive values. The remaining
+\(m-r\) directions belong to the kernel.

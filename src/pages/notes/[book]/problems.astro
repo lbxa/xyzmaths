@@ -2,16 +2,16 @@
 import { render } from "astro:content";
 import ExerciseSolution from "../../../components/ExerciseSolution";
 import BookNotes from "../../../layouts/BookNotes.astro";
-import { getBookAssignments, getBookPaths } from "../../../lib/book-contents";
+import { getBookPaths, getBookProblemSets, problemSetsTitle } from "../../../lib/book-contents";
 import { manuscriptLinkStyles, readerLinkStyle } from "../../../lib/reader-links";
 export const prerender = true;
 export const getStaticPaths = getBookPaths;
 const { book } = Astro.props;
-const assignments = await getBookAssignments(book);
+const problemSets = await getBookProblemSets(book);
 ---
-<BookNotes book={book} title="All problems">
-  <h1>All problems</h1>
-  {assignments.map(({ id, title, problems }) => <section id={id}>
+<BookNotes book={book} title={problemSetsTitle}>
+  <h1>{problemSetsTitle}</h1>
+  {problemSets.map(({ id, title, problems }) => <section id={id}>
     <h2>{title}</h2>
     {problems.map(async ({ entry, title }) => {
       const { key, number, statementPage, solutionPage } = entry.data;

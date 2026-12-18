@@ -1,9 +1,10 @@
 ---
 title: "Kernel, image, and rank"
-group: "Linear Algebra I"
+group: "Part I"
 order: 10
-part: "Part I · Linear Algebra I"
-page: "51"
+part: "Part I"
+chapter: 4
+page: "57"
 outline: [{"id": "sec:linear-algebra-i:kernel", "title": "4.1 Kernel", "level": 2}, {"id": "null-space-nullity-and-homogeneous-equations", "title": "Null space, nullity, and homogeneous equations", "level": 3}, {"id": "information-lost-by-the-map", "title": "Information lost by the map", "level": 3}, {"id": "injectivity", "title": "Injectivity", "level": 3}, {"id": "sec:linear-algebra-i:image", "title": "4.2 Image", "level": 2}, {"id": "sec:linear-algebra-i:rank", "title": "4.3 Rank", "level": 2}, {"id": "rank-of-a-matrix", "title": "Rank of a matrix", "level": 3}, {"id": "examples-in-euclidean-spaces", "title": "Examples in Euclidean spaces", "level": 3}, {"id": "adapted-bases-and-ranknullity", "title": "Adapted bases and rank–nullity", "level": 3}, {"id": "isomorphisms", "title": "Isomorphisms", "level": 3}, {"id": "a-matrix-adapted-to-the-kernel-and-image", "title": "A matrix adapted to the kernel and image", "level": 3}, {"id": "using-the-identity-lefm", "title": "Using the identity L(E)=FM", "level": 3}, {"id": "sec:linear-algebra-i:differentiation", "title": "4.4 Differentiation as a linear map", "level": 2}, {"id": "polynomial-differentiation", "title": "Polynomial differentiation", "level": 3}]
 ---
 
@@ -15,7 +16,7 @@ Two questions organize the study of a linear map. Which inputs have the same out
 
 ::::div{id="web:sections/linear-algebra-i/04-kernel-image-and-rank/01-kernel:54" class="result definition"}
 
-**Definition 4.1.1.** Let $V$ and $W$ be vector spaces and $L:V\to W$ a linear map. Its kernel is[^1]
+**Definition 4.1.1 (Kernel of a linear map).** Let $V$ and $W$ be vector spaces and $L:V\to W$ a linear map. Its kernel is[^17]
 
 $$
 \ker L=\{v\in V:L(v)=0_W\} \subseteq V.
@@ -23,9 +24,9 @@ $$
 
 The kernel is a subspace of the domain $V$, consisting of the inputs mapped to the zero vector.
 
-:::notes{id="footnotes"}
+:::notes{id="footnotes-16"}
 
-[^1]: *Kernel* comes from Old English *cyrnel*, meaning a seed or pip, related to *corn* with a diminutive ending. The word later acquired the figurative sense of a central core ([Harper n.d.](/notes/linear-algebra/references/#ref-EtymologyKernel)). Its technical meaning depends on the context.
+[^17]: *Kernel* comes from Old English *cyrnel*, meaning a seed or pip, related to *corn* with a diminutive ending. The word later acquired the figurative sense of a central core ([Harper n.d.](/notes/linear-algebra/references/#ref-EtymologyKernel)). Its technical meaning depends on the context.
 
 :::
 
@@ -100,7 +101,7 @@ $$
 
 so $v_1-v_2\in\ker L$. Two inputs are indistinguishable under $L$ exactly when their difference lies in its kernel.
 
-This matters whenever a linear map models measurements. An input can change by any vector in the kernel without changing the observed data. [^2] Nullity therefore counts the independent directions of this ambiguity. [§ 4.3](/notes/linear-algebra/linear-algebra-i/kernel-image-and-rank/#sec:linear-algebra-i:rank) defines rank as the dimension of the image. For finite-dimensional $V$, the rank–nullity theorem ([Theorem 4.3.10](/notes/linear-algebra/linear-algebra-i/kernel-image-and-rank/#thm:linear-algebra-i:rank-nullity)) gives
+This matters whenever a linear map models measurements. An input can change by any vector in the kernel without changing the observed data. [^18] Nullity therefore counts the independent directions of this ambiguity. [§ 4.3](/notes/linear-algebra/linear-algebra-i/kernel-image-and-rank/#sec:linear-algebra-i:rank) defines rank as the dimension of the image. For finite-dimensional $V$, the rank–nullity theorem ([Theorem 4.3.10](/notes/linear-algebra/linear-algebra-i/kernel-image-and-rank/#thm:linear-algebra-i:rank-nullity)) gives
 
 $$
 \operatorname{rank}L+\operatorname{nullity}L=\dim V.
@@ -108,9 +109,9 @@ $$
 
 The independent output directions, counted by rank, and the input directions lost in the kernel, counted by nullity, together account for the dimension of the domain.
 
-:::notes{id="footnotes-2"}
+:::notes{id="footnotes-17"}
 
-[^2]: In computer vision, a *kernel* usually means an array of weights used for convolution or correlation ([Huamán n.d.](/notes/linear-algebra/references/#ref-OpenCVLinearFilters)). The array defines a filter. For a linear filter, its linear-algebra kernel would instead be the subspace of images it maps to zero.
+[^18]: In computer vision, a *kernel* usually means an array of weights used for convolution or correlation ([Huamán n.d.](/notes/linear-algebra/references/#ref-OpenCVLinearFilters)). The array defines a filter. For a linear filter, its linear-algebra kernel would instead be the subspace of images it maps to zero.
 
 :::
 
@@ -140,7 +141,7 @@ $$
 
 :::div{id="web:sections/linear-algebra-i/04-kernel-image-and-rank/02-image:52" class="result definition"}
 
-**Definition 4.2.1.** The image of $L:V\to W$ is the set of its possible outputs, given by
+**Definition 4.2.1 (Image of a linear map).** The image of $L:V\to W$ is the set of its possible outputs, given by
 
 $$
 \operatorname{im}L=L(V)=\{L(v):v\in V\}\subseteq W.
@@ -188,7 +189,7 @@ $$
 
 :::div{id="web:sections/linear-algebra-i/04-kernel-image-and-rank/03-rank:67" class="result definition"}
 
-**Definition 4.3.1.** The rank of a linear map is the dimension of its image, so
+**Definition 4.3.1 (Rank and nullity).** The rank of a linear map is the dimension of its image, so
 
 $$
 \operatorname{rank}L=\dim\operatorname{im}L.
@@ -293,7 +294,7 @@ Every vector of $\mathbb{R}^2$ is reached, but some distinct inputs have the sam
 
 ### Examples in Euclidean spaces {id="examples-in-euclidean-spaces"}
 
-:::div{id="web:sections/linear-algebra-i/04-kernel-image-and-rank/03-rank:3968" class="result example"}
+:::div{id="web:sections/linear-algebra-i/04-kernel-image-and-rank/03-rank:3986" class="result example"}
 
 **Example 4.3.3.** The inclusion $Z:\mathbb{R}^2\to\mathbb{R}^3$, $Z(x,y)=(x,y,0)$, has matrix
 
@@ -305,7 +306,7 @@ Its kernel is $\{0\}$, and its image is the plane $\{(x,y,0):x,y\in\mathbb{R}\}$
 
 :::
 
-:::div{id="web:sections/linear-algebra-i/04-kernel-image-and-rank/03-rank:4350" class="result example"}
+:::div{id="web:sections/linear-algebra-i/04-kernel-image-and-rank/03-rank:4368" class="result example"}
 
 **Example 4.3.4.** For $W:\mathbb{R}^2\to\mathbb{R}^3$, $W(x,y)=(y,0,0)$, the matrix is
 
@@ -317,7 +318,7 @@ The kernel is $\{(x,0):x\in\mathbb{R}\}$, with basis $\{(1,0)\}$. The image is $
 
 :::
 
-:::div{id="web:sections/linear-algebra-i/04-kernel-image-and-rank/03-rank:4680" class="result example"}
+:::div{id="web:sections/linear-algebra-i/04-kernel-image-and-rank/03-rank:4698" class="result example"}
 
 **Example 4.3.5.** The zero map $U:\mathbb{R}^2\to\mathbb{R}^3$ has matrix
 
@@ -329,7 +330,7 @@ kernel $\mathbb{R}^2$, and image $\{(0,0,0)\}$. Its nullity is $2$ and its rank 
 
 :::
 
-:::div{id="web:sections/linear-algebra-i/04-kernel-image-and-rank/03-rank:4904" class="result example"}
+:::div{id="web:sections/linear-algebra-i/04-kernel-image-and-rank/03-rank:4922" class="result example"}
 
 **Example 4.3.6.** For $U:\mathbb{R}^3\to\mathbb{R}^2$, $U(x,y,z)=(y,z)$, the matrix is
 
@@ -341,7 +342,7 @@ The kernel is $\{(x,0,0):x\in\mathbb{R}\}$, with basis $\{(1,0,0)\}$, and the im
 
 :::
 
-:::div{id="web:sections/linear-algebra-i/04-kernel-image-and-rank/03-rank:5191" class="result example"}
+:::div{id="web:sections/linear-algebra-i/04-kernel-image-and-rank/03-rank:5209" class="result example"}
 
 **Example 4.3.7.** For $U:\mathbb{R}^3\to\mathbb{R}^2$, $U(x,y,z)=(z,0)$, the matrix is
 
@@ -353,7 +354,7 @@ The kernel is $\{(x,y,0):x,y\in\mathbb{R}\}$, with basis $\{(1,0,0),(0,1,0)\}$. 
 
 :::
 
-:::div{id="web:sections/linear-algebra-i/04-kernel-image-and-rank/03-rank:5524" class="result example"}
+:::div{id="web:sections/linear-algebra-i/04-kernel-image-and-rank/03-rank:5542" class="result example"}
 
 **Example 4.3.8.** The zero map $U:\mathbb{R}^3\to\mathbb{R}^2$ has matrix
 
@@ -477,11 +478,11 @@ Figure 4.4. Finite-dimensional map criteria. Light gray shows the image. Dark gr
 
 ### A matrix adapted to the kernel and image {id="a-matrix-adapted-to-the-kernel-and-image"}
 
-The aim is to choose coordinates that make the kernel and image visible in the matrix.[^3] As in [§ 3.3](/notes/linear-algebra/linear-algebra-i/linear-equations-and-maps/#sec:linear-algebra-i:change-of-basis-for-functions-and-maps), each column records the image of one domain basis vector in the chosen codomain basis.
+The aim is to choose coordinates that make the kernel and image visible in the matrix.[^19] As in [§ 3.3](/notes/linear-algebra/linear-algebra-i/linear-equations-and-maps/#sec:linear-algebra-i:change-of-basis-for-functions-and-maps), each column records the image of one domain basis vector in the chosen codomain basis.
 
-:::notes{id="footnotes-3"}
+:::notes{id="footnotes-18"}
 
-[^3]: *Adapted* means that the bases are chosen to fit the map. Changing coordinates preserves $L$, its kernel, and its image. It makes the lost input directions and the independent output directions easier to identify.
+[^19]: *Adapted* means that the bases are chosen to fit the map. Changing coordinates preserves $L$, its kernel, and its image. It makes the lost input directions and the independent output directions easier to identify.
 
 :::
 
@@ -491,11 +492,11 @@ $$
 f_j=L(e_{k+j}),\qquad 1\leq j\leq r.
 $$
 
-The remaining $n-r$ vectors complete the basis of $W$, as guaranteed by [Proposition 1.2.6](/notes/linear-algebra/linear-algebra-i/vector-spaces-and-bases/#thm:linear-algebra-i:basis-extension). [^4]
+The remaining $n-r$ vectors complete the basis of $W$, as guaranteed by [Proposition 1.2.6](/notes/linear-algebra/linear-algebra-i/vector-spaces-and-bases/#thm:linear-algebra-i:basis-extension). [^20]
 
-:::notes{id="footnotes-4"}
+:::notes{id="footnotes-19"}
 
-[^4]: Here $m$ counts input coordinates and $n$ counts output coordinates, so $D$ has $n$ rows and $m$ columns. The domain basis begins with the kernel. The codomain basis begins with the image.
+[^20]: Here $m$ counts input coordinates and $n$ counts output coordinates, so $D$ has $n$ rows and $m$ columns. The domain basis begins with the kernel. The codomain basis begins with the image.
 
 :::
 
@@ -536,15 +537,15 @@ a=\begin{bmatrix}u\\t\end{bmatrix},
   \qquad 0\in\mathbb F^{n-r}.
 $$
 
-In other words, if $v=Ea$, then $L(v)=\sum_{j=1}^r t^j f_j$. [^5] The $k$ kernel coordinates $u$ have no effect on the output. This makes nullity $k$ and rank $r$ directly visible.
+In other words, if $v=Ea$, then $L(v)=\sum_{j=1}^r t^j f_j$. [^21] The $k$ kernel coordinates $u$ have no effect on the output. This makes nullity $k$ and rank $r$ directly visible.
 
-:::notes{id="footnotes-5"}
+:::notes{id="footnotes-20"}
 
-[^5]: The identity block copies the surviving coefficients because $f_j$ was chosen to equal $L(e_{k+j})$. It does not assert that $L$ is the identity map on $V$.
+[^21]: The identity block copies the surviving coefficients because $f_j$ was chosen to equal $L(e_{k+j})$. It does not assert that $L$ is the identity map on $V$.
 
 :::
 
-:::div{id="web:sections/linear-algebra-i/04-kernel-image-and-rank/03-rank:12826" class="result example"}
+:::div{id="web:sections/linear-algebra-i/04-kernel-image-and-rank/03-rank:12844" class="result example"}
 
 **Example 4.3.13.** For the standard bases of $\mathbb{R}^m$ and $\mathbb{R}^n$, the prescription
 
@@ -624,7 +625,7 @@ E=\begin{bmatrix}-2&0&0\\1&1&0\\0&0&1\end{bmatrix},
     \qquad F=\begin{bmatrix}2&3\\0&4\end{bmatrix}.
 $$
 
-Applying $C$ to the columns of $E$ gives[^6]
+Applying $C$ to the columns of $E$ gives[^22]
 
 $$
 \begin{aligned}
@@ -642,7 +643,7 @@ M_1=\begin{bmatrix}0\\0\end{bmatrix},\qquad
     M_3=\begin{bmatrix}0\\1\end{bmatrix}.
 $$
 
-Placing these columns in order gives[^7]
+Placing these columns in order gives[^23]
 
 $$
 M=[M_1,M_2,M_3]=\begin{bmatrix}0&1&0\\0&0&1\end{bmatrix}.
@@ -666,11 +667,11 @@ $$
 L(v)=f_1a^2+f_2a^3=FMa.
 $$
 
-:::notes{id="footnotes-6"}
+:::notes{id="footnotes-21"}
 
-[^6]: Although $L(e_2)=(2,0)$ in standard coordinates, it equals $f_1$. Its column in $M$ is therefore $(1,0)^T$, recording one copy of $f_1$ and zero copies of $f_2$.
+[^22]: Although $L(e_2)=(2,0)$ in standard coordinates, it equals $f_1$. Its column in $M$ is therefore $(1,0)^T$, recording one copy of $f_1$ and zero copies of $f_2$.
 
-[^7]: Here $k=1$ and $r=2$, so the adapted matrix has one zero column followed by $I_2$. Since $n=r=2$, there are no unused output coordinates and no lower block of zero rows.
+[^23]: Here $k=1$ and $r=2$, so the adapted matrix has one zero column followed by $I_2$. Since $n=r=2$, there are no unused output coordinates and no lower block of zero rows.
 
 :::
 
@@ -708,6 +709,16 @@ Let $B=[u_1,\ldots,u_m]$ and $A=[f_1,\ldots,f_n]$, with all columns in standard 
 ::::
 
 The displayed block order differs from the kernel-first form in [Equation 4.1](/notes/linear-algebra/linear-algebra-i/kernel-image-and-rank/#eq:linear-algebra-i:kernel-first-normal-form).
+
+In part (v) of [Exercise 4.3.18](/notes/linear-algebra/linear-algebra-i/kernel-image-and-rank/#ex:hw03:kernel-image-and-adapted-bases), construct the two bases without using the rank–nullity theorem. In terms of individual vectors, the question is to find bases $(e_1,\ldots,e_m)$ of $V$ and $(f_1,\ldots,f_n)$ of $W$ such that, for $r=\dim V-\dim\ker L$,
+
+$$
+L(e_j)=
+  \begin{cases}
+    f_j&\text{if }1\le j\le r,\\
+    0&\text{if }r<j\le m.
+  \end{cases}
+$$
 
 ::statement{key="hw03:kernel-image-and-adapted-bases"}
 

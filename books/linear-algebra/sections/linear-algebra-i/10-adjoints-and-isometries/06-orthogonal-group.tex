@@ -1,0 +1,231 @@
+% !TEX root = ../../../main.tex
+% IMG_9591--9594. All transpose formulas use real orthonormal bases.
+\Needspace{13\baselineskip}
+\section{The orthogonal group}
+\label{sec:linear-algebra-i:orthogonal-group}
+
+% Lucas requested the distinction between orthogonal and orthonormal
+% columns. The diagonal matrix in the margin is the one from Section 7.5.
+A real square matrix \(M\) sends each standard basis vector \(e_j\)
+to its \(j\)th column \(c_j\). If \(M\) preserves inner products,
+what must be true of its columns?
+
+\begin{definition}[Orthogonal matrix]
+  \label{thm:linear-algebra-i:orthogonal-matrix}
+  A real \(n\)-by-\(n\) matrix is \emph{orthogonal}\index{orthogonal matrix}
+  if its columns form an \emph{orthonormal} basis of \(\R^n\).
+\end{definition}
+
+The \(j,k\) entry of \(M^TM\) is \(c_j\cdot c_k\). Thus the equation
+\(M^TM=I_n\) tests both requirements at once.%
+\marginnote{The name can be misleading. The columns
+  of \(D=\left[\begin{smallmatrix}1&0\\0&3\end{smallmatrix}\right]\)
+  form an orthogonal basis of \(\R^2\). The second column has length
+  \(3\), so \(D\) is not an orthogonal matrix.}
+The zeros off the diagonal say that the columns are pairwise perpendicular.
+Each diagonal entry is \(\lVert c_j\rVert^2\), so the ones on the
+diagonal say that every column has length \(1\).
+
+\begin{property}[Inverse of an orthogonal matrix]
+  \label{thm:linear-algebra-i:orthogonal-matrix-inverse}
+  \index{orthogonal matrix!inverse}
+  Let \(L\) be an orthogonal transformation of an \(n\)-dimensional
+  real inner-product space \(V\). In any orthonormal basis of \(V\),
+  the matrix \(M\) of \(L\) satisfies
+  \[
+    M^TM=I_n \qquad\text{or, equivalently,}\qquad M^{-1}=M^T.
+  \]
+\end{property}
+
+In this basis \(M^T\) represents the adjoint \(L^*\) by
+\autoref{sec:linear-algebra-i:adjoints}. Since \(L^*=L^{-1}\),
+the transpose of \(M\) is its inverse.
+
+\input{problems/review/16-orthogonal-matrix-columns/problem}
+
+The orthogonal transformations of \(V\) form the set
+\[
+  \mathrm O(V)=\{L:V\to V\mid L\text{ is linear and }L^*L=I_V\}.
+\]
+Here and below, juxtaposition of maps denotes composition. By
+\autoref{sec:linear-algebra-i:unitary-maps}, the inverse of \(L\)
+is \(L^*\), and \(LL^*=I_V\) as well. Thus the inverse belongs to
+\(\mathrm O(V)\). For \(L_1,L_2\in\mathrm O(V)\), reversing the
+order when taking the adjoint gives
+\[
+  (L_2L_1)^*(L_2L_1)
+    =L_1^*(L_2^*L_2)L_1=L_1^*L_1=I_V.
+\]
+So the composite is orthogonal. Composition is associative, and the
+identity belongs to the set. These properties make \(\mathrm O(V)\)
+a \emph{transformation group}, called the \emph{orthogonal group}\index{orthogonal group}
+of \(V\).
+\marginnote{The orthogonal group is an example of a Lie group.
+  See \autoref{thm:linear-algebra-i:lie-group}.}
+
+\Needspace{24\baselineskip}
+\subsection{Matrix notation}
+
+% IMG_9591 distinguishes upper-case group symbols and lower-case spaces.
+We read \(\mathfrak{gl}\) as ``general linear algebra.''\index{general linear algebra}%
+\marginnote{Why an algebra? We can add, scale and multiply
+  \(n\)-by-\(n\) matrices. The zero matrix belongs to
+  \(\mathfrak{gl}(n,\mathbb F)\) even though it has no inverse.}
+For a field \(\mathbb F\), this is the space of all \(n\)-by-\(n\) matrices,
+\[
+  \mathfrak{gl}(n,\mathbb F)=\mathbb F^{n\times n}.
+\]
+The capital letters in \autoref{tab:linear-algebra-i:linear-groups}
+denote two groups under matrix multiplication, the \emph{general
+linear group}\index{general linear group} \(\mathrm{GL}\) and its
+subgroup, the \emph{special linear group}\index{special linear group}
+\(\mathrm{SL}\).
+
+\begin{table}[htbp]
+  \centering
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    Notation & Which \(n\)-by-\(n\) matrices \(M\)? \\
+    \midrule
+    \(\mathfrak{gl}(n,\mathbb F)\) & All matrices over \(\mathbb F\) \\
+    \(\mathrm{GL}(n,\mathbb F)\) & Invertible matrices, \(\det M\ne 0\) \\
+    \(\mathrm{SL}(n,\mathbb F)\) & Matrices with \(\det M=1\) \\
+    \bottomrule
+  \end{tabular}
+  \caption[The general and special linear groups]{By
+    \autoref{sec:linear-algebra-i:basic-determinant-properties},
+    matrices in \(\mathrm{SL}(n,\R)\) preserve oriented volume.}
+  \label{tab:linear-algebra-i:linear-groups}
+\end{table}
+
+The lower-case \(\mathfrak{sl}\) denotes the vector space of trace-zero matrices,
+\[
+  \mathfrak{sl}(n,\mathbb F)
+    =\{A\in\mathfrak{gl}(n,\mathbb F)\mid\operatorname{tr}A=0\}.
+\]
+Over \(\R\), the orthogonal and special orthogonal groups are
+\[
+  \begin{aligned}
+    \mathrm O(n)&=\{M\in\mathrm{GL}(n,\R)\mid M^TM=I_n\},\\
+    \mathrm{SO}(n)&=\mathrm O(n)\cap\mathrm{SL}(n,\R).
+  \end{aligned}
+\]
+The symbol \(\mathfrak o(n)\) denotes the space of real
+skew-symmetric matrices, those satisfying \(A^T=-A\).%
+\marginnote{The quarter-turn and shear in
+  \autoref{fig:linear-algebra-i:rotation-shear-grid} both belong to
+  \(\mathrm{SL}(2,\R)\). They preserve oriented area. The shear
+  sends \((0,1)\) to \((1,1)\), increasing its length from \(1\)
+  to \(\sqrt{2}\). The quarter-turn also preserves lengths, so it
+  belongs to \(\mathrm{SO}(2)\).}
+
+Over \(\C\) the conjugate transpose takes the place of the transpose.
+The unitary and special unitary groups are
+\[
+  \begin{aligned}
+    \mathrm U(n)&=\{M\in\mathrm{GL}(n,\C)\mid M^*M=I_n\},\\
+    \mathrm{SU}(n)&=\mathrm U(n)\cap\mathrm{SL}(n,\C).
+  \end{aligned}
+\]
+Here \(\mathfrak u(n)\) consists of complex matrices satisfying
+\(A^*=-A\), and \(\mathfrak{su}(n)\) consists of those members of
+\(\mathfrak u(n)\) with trace zero.
+
+% IMG_9593 names the concept. Lucas authorised the definition and
+% the plane rotation example on December 17, 2026.
+\Needspace{10\baselineskip}
+\subsection{Lie groups}
+
+When we compose two rotations, how does the result change as we
+vary the angles? Local coordinates on the group let us study this
+question with calculus.%
+\marginnote{\pendingreviewtext{Lie groups take their name from the
+  Norwegian mathematician Sophus Lie (1842--1899), whose surname
+  is pronounced ``Lee.'' In the 1870s his work on differential equations
+  led him to study continuous groups of transformations
+  \cite{OConnorRobertson2000Lie}. He asked which quantities these
+  transformations leave unchanged \cite[107--108]{LieEngelTransformationGroups}.
+  In \autoref{ex:linear-algebra-i:plane-rotation-group}, the angle
+  varies while each point keeps its distance from the origin.}}
+
+\begin{definition}[Lie group]
+  \label{thm:linear-algebra-i:lie-group}
+  A \emph{Lie group}\index{Lie group} is a group \(G\) equipped with
+  a smooth manifold structure for which multiplication \((g,h)\mapsto gh\)
+  and inversion \(g\mapsto g^{-1}\) are smooth.
+\end{definition}
+
+On a smooth manifold, local coordinates near each point range over
+an open subset of \(\R^d\). On overlaps, the coordinate changes are
+smooth. In local coordinates, \emph{smooth} means differentiable
+to every order.
+
+\Needspace{16\baselineskip}
+The groups \(\mathrm O(n)\), \(\mathrm{SO}(n)\), \(\mathrm U(n)\)
+and \(\mathrm{SU}(n)\) are Lie groups, as are
+\(\mathrm{GL}(n,\mathbb F)\) and \(\mathrm{SL}(n,\mathbb F)\) for
+\(\mathbb F=\R\) or \(\C\). We check the case of \(\mathrm{SO}(2)\).
+
+\begin{example}[Plane rotations]
+  \label{ex:linear-algebra-i:plane-rotation-group}
+  What can the second column of a matrix in \(\mathrm{SO}(2)\) be
+  once we know the first? Write the first column as a unit vector
+  \(u=(\cos\theta,\sin\theta)\). The second must have unit length
+  and be perpendicular to \(u\). The two possibilities in
+  \autoref{fig:linear-algebra-i:rotation-columns} are
+  \(v=(-\sin\theta,\cos\theta)\) and \(-v\).
+
+  \begin{marginfigure}
+    \centering
+    \input{figures/rotation-columns}
+    \caption[The columns of a plane rotation]{A counterclockwise
+      quarter-turn takes \(u\) to \(v\). Choosing the dashed vector
+      \(-v\) as the second column would reverse orientation.}
+    \label{fig:linear-algebra-i:rotation-columns}
+  \end{marginfigure}
+
+  Since \(\det[u\ v]=\cos^2\theta+\sin^2\theta=1\), choosing
+  \(-v\) would give determinant \(-1\). Thus \(\mathrm{SO}(2)\)
+  consists precisely of the rotations from
+  \autoref{ex:hw06:rotation-eigenvalues}, given by
+  \[
+    R_\theta=[u\ v]=
+      \begin{bmatrix}\cos\theta&-\sin\theta\\
+                      \sin\theta& \cos\theta\end{bmatrix}.
+  \]
+  The first column identifies the group with the unit circle.
+  On a short arc, the angle \(\theta\) is a coordinate. Two continuous
+  choices of angle on the same arc differ by a fixed multiple of
+  \(2\pi\), so the changes of coordinates are smooth.
+
+  The angle addition formulas give
+  \[
+    R_\alpha R_\beta=R_{\alpha+\beta},\qquad R_\alpha^{-1}=R_{-\alpha}.
+  \]
+  In angle coordinates, multiplication is addition and inversion
+  is negation, up to whole turns. Both operations are smooth.
+  The \(2\) in \(\mathrm{SO}(2)\) gives the size of the matrices.
+  A single local coordinate suffices, so the Lie group has dimension \(1\).
+\end{example}
+
+\subsection{Choosing the axes}
+
+Return to a finite-dimensional real inner-product space \(V\).
+Choosing the columns of an orthogonal matrix amounts to choosing
+an orthonormal basis.%
+\marginnote{In \autoref{sec:linear-algebra-i:orthogonal-diagonalization}
+  we write \(B=MAM^{-1}\). The matrix \(A\in\mathfrak{gl}(n,\R)\)
+  may be singular. We need \(M\in\mathrm{GL}(n,\R)\) so we can
+  change coordinates back. For two orthonormal bases,
+  \(M^{-1}=M^T\).}
+Can we choose the axes so that a self-adjoint
+map acts by scaling each axis separately?
+
+Suppose we have found one unit eigenvector \(e\) of \(L=L^*\),
+with \(L(e)=\lambda e\). For every \(v\) perpendicular to \(e\),
+\[
+  (L(v),e)=(v,L(e))=\lambda(v,e)=0.
+\]
+Thus \(L\) carries \(e^\perp\) into itself. We can look for the
+remaining axes inside a space of one lower dimension. How do we
+find the first eigenvector?

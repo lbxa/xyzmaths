@@ -11,14 +11,14 @@ Explain what makes an argument work without padding it with repetition.
 
 Apply this editorial standard during relevant book-writing work, even when
 the user does not request a separate editing pass. Use it alongside the
-lecture and homework import skills when those workflows apply, preserving
+lecture and problem set import skills when those workflows apply, preserving
 their source-fidelity and shared-exercise requirements.
 
 Read the [book guides](../../../AGENTS.md#books), the selected book's
 `AGENTS.md`, and the relevant chapter README before
 editing. They hold the detailed conventions and reasons for earlier decisions.
 Work within the requested scope. An editorial pass does not authorize a new
-chapter, an assignment import, or invented solutions.
+chapter, a problem set import, or invented solutions.
 Follow that book's rules on mathematical additions, proof repairs, and
 historical context. Distinguish supplied mathematics from editorial additions.
 
@@ -35,8 +35,11 @@ and URLs.
 
 ## Write the reasoning in full
 
-For supplied homework proofs, use
-[homework-solutions-to-book](../homework-solutions-to-book/SKILL.md).
+For supplied problem set solutions, use
+[problem-set-solutions-to-book](../problem-set-solutions-to-book/SKILL.md).
+Follow the [naming convention](../../../AGENTS.md#problem-sets-and-exercises).
+Refer to individual exercises by their book numbers with `\autoref`.
+Leave course names, deadlines and source question numbers in the records.
 Preserve the author's strategy, tone, notation, and valid working. Apply the
 clarity standard through focused repairs instead of default proof replacement.
 

@@ -71,7 +71,7 @@ $$
 M=\begin{pmatrix}0&1&0\\0&0&1\end{pmatrix}.
 $$
 
-[^16]
+[^53]
 
 **(v)** Applying $L$ to each column of $E$ gives
 
@@ -97,8 +97,8 @@ Thus $L(E)=FM$. ◻
 
 :::
 
-:::notes{id="footnotes-15"}
+:::notes{id="footnotes-51"}
 
-[^16]: Each column of $M$ records $L(e_j)$ in the basis $F$. The kernel vector gives the zero first column.
+[^53]: Each column of $M$ records $L(e_j)$ in the basis $F$. The kernel vector gives the zero first column.
 
 :::

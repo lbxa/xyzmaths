@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Reading controls while scrolling</title>
+<iframe width="1200" height="750" title="Book reader"></iframe>
+<script type="module">
+  const frame = document.querySelector("iframe");
+  function check(condition, message) {
+    if (!condition) throw new Error(message);
+  }
+  async function until(condition, message) {
+    const deadline = performance.now() + 4000;
+    while (!condition()) {
+      check(performance.now() < deadline, message);
+      await new Promise(resolve => frame.contentWindow.requestAnimationFrame(resolve));
+    }
+  }
+
+  let result;
+  try {
+    const loaded = new Promise(resolve => frame.addEventListener("load", resolve, { once: true }));
+    frame.src = "/notes/linear-algebra/linear-algebra-i/kernel-image-and-rank/";
+    await loaded;
+    const doc = frame.contentDocument;
+    if (location.hash === "#touch") {
+      check(frame.contentWindow.matchMedia("(pointer: coarse)").matches, "Expected touch input");
+    }
+    const find = selector => doc.querySelector(selector);
+    const box = node => node.getBoundingClientRect();
+    const main = find("main");
+    const header = find("[data-site-header]");
+    const bar = find("[data-reading-bar]");
+    const links = find("[data-site-links]");
+    const menu = find('button[aria-label="Site menu"]');
+    const tools = find('[aria-label="Reading controls"]');
+    const settings = tools.querySelector('[aria-label="Reading settings"]');
+    const book = find('[role="combobox"][aria-label="Book"]');
+    const style = node => frame.contentWindow.getComputedStyle(node);
+    function checkHeaderControls() {
+      const controls = [...header.querySelectorAll("button, [data-site-links] a"), ...tools.querySelectorAll("button")];
+      for (const control of controls) {
+        if (control === book || !control.offsetWidth || style(control).visibility === "hidden") continue;
+        const label = control.getAttribute("aria-label") || control.textContent.trim();
+        check(style(control).padding === style(book).padding && Math.abs(box(control).height - box(book).height) < 1,
+          label + " does not match the book selector at " + frame.width);
+        check(Math.abs(box(control).top - box(tools).top) < 1, label + " is misaligned at " + frame.width);
+      }
+    }
+    const docked = () => box(tools).top >= box(header).top && box(tools).bottom <= box(header).bottom
+      && Math.abs(box(tools).right - box(bar).right) < 1;
+    await until(() => !find("astro-island[ssr]") && !find("[data-brand-intro]"), "Reader did not hydrate");
+    const original = box(tools);
+    const originalLinks = box(links);
+    const height = main.scrollHeight;
+    check(original.top > box(header).bottom && !menu.offsetWidth, "Controls should start above the manuscript");
+    main.scrollTop = main.scrollHeight / 2;
+    await until(() => docked() && box(links).right < box(tools).left, "Header did not make room for reading controls");
+    checkHeaderControls();
+    check(main.scrollHeight === height && box(links).left < originalLinks.left, "Docking changed the reading layout");
+    check(settings === find('[aria-label="Reading settings"]') && doc.querySelectorAll("reading-controls").length === 1,
+      "The original controls were replaced or duplicated");
+
+    for (const width of [390, 320, 432, 768]) {
+      frame.width = width;
+      await until(() => frame.contentWindow.innerWidth === width && docked() && menu.offsetWidth, "Missing menu at " + width);
+      checkHeaderControls();
+      const drawer = find("[data-drawer-toggle]");
+      check(box(drawer).right <= box(menu).left && box(menu).right < box(tools).left, "Header overlap at " + width);
+      if (location.hash === "#touch") {
+        const buttons = [drawer, menu, ...tools.querySelectorAll("button")].filter(button => button.offsetWidth);
+        const centres = buttons.map(button => box(button).left + box(button).width / 2);
+        check(centres.slice(1).every((x, i) => x - centres[i] >= 44), "Overlapping touch targets at " + width);
+      }
+      for (const button of tools.querySelectorAll("button")) {
+        const rect = box(button);
+        check(button.contains(doc.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2)),
+          "Unreachable reading button at " + width);
+      }
+    }
+    frame.width = 390;
+    await until(() => frame.contentWindow.innerWidth === 390 && docked(), "Controls did not follow the mobile header");
+    menu.click();
+    await until(() => find('[role="menu"] a[href="/books/"]'), "Site menu did not open");
+    check(find('[role="menu"] a[href="/pow/"]') && find('[role="menu"] a[href="/whats-new/"]'), "Missing site links");
+    for (const link of links.querySelectorAll("a")) {
+      const icon = find(`[role="menu"] a[href="${link.getAttribute("href")}"] svg`);
+      const original = link.querySelector("svg");
+      check(icon && icon.getAttribute("aria-hidden") === "true" && box(icon).width === box(original).width &&
+        icon.querySelector("path").isEqualNode(original.querySelector("path")),
+        "Missing or mismatched menu icon for " + link.textContent.trim());
+    }
+    find('[role="menu"]').dispatchEvent(new frame.contentWindow.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    await until(() => !find('[role="menu"]'), "Site menu did not close");
+    settings.click();
+    await until(() => find('[role="dialog"] [aria-label="Book text size"]'), "Docked settings did not open");
+    find('[aria-label="Close reading settings"]').click();
+    frame.width = 1200;
+    await until(() => docked() && !menu.offsetWidth && box(links).right < box(tools).left, "Desktop links did not return");
+    main.scrollTop = 0;
+    await until(() => Math.abs(box(tools).top - original.top) < 1 && Math.abs(box(links).left - originalLinks.left) < 1,
+      "Controls did not return to their original positions");
+    result = "Reading controls verified";
+  } catch (error) {
+    result = error.message;
+  }
+  await fetch("/fixture-result", { method: "POST", body: result });
+</script>
+</html>

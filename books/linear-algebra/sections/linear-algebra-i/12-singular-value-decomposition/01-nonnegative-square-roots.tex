@@ -1,0 +1,39 @@
+% !TEX root = ../../../main.tex
+% IMG_9605. Use the non-strict inequality from the definition throughout.
+\section{Square roots of nonnegative maps}
+\label{sec:linear-algebra-i:nonnegative-square-roots}
+
+We first work with a self-adjoint transformation \(A:V\to V\).
+It is \emph{nonnegative} if \((A(v),v)\ge0\) for every \(v\in V\).
+In orthonormal coordinates its matrix \(M\) is symmetric and
+\((Ma)\cdot a\ge0\) for every coordinate column \(a\).
+
+Choose an orthonormal eigenbasis by
+\autoref{thm:linear-algebra-i:real-spectral-theorem}. If
+\(A(e_k)=\lambda_k e_k\), then
+\[
+  \lambda_k=(A(e_k),e_k)\ge0.
+\]
+We can therefore take a nonnegative square root in each eigendirection.%
+\marginnote{For the symmetric example \(B\) in
+  \autoref{fig:linear-algebra-i:matrix-hierarchy}, keep its
+  orthonormal eigenbasis \(Q\) and take the square roots of
+  \(1\) and \(3\). This gives
+  \[
+    \sqrt{B}=Q\begin{bmatrix}1&0\\0&\sqrt{3}\end{bmatrix}Q^T.
+  \]}
+Define \(\sqrt A=A^{1/2}\) by linearity and the rule
+\[
+  \sqrt A(e_k)=\sqrt{\lambda_k}\,e_k.
+\]
+Applying it twice multiplies each \(e_k\) by \(\lambda_k\), so
+\(\sqrt A\circ\sqrt A=A\). The matrix of \(\sqrt A\) in this basis
+is real diagonal, hence symmetric. For \(v=\sum_k a^k e_k\) we have
+\[
+  (\sqrt A(v),v)=\sum_{k=1}^m\sqrt{\lambda_k}\,(a^k)^2\ge0.
+\]
+Thus the square root is itself self-adjoint and nonnegative.
+We use the same notation \(\sqrt M=M^{1/2}\) for its matrix in
+the original orthonormal coordinates.
+
+\input{problems/hw09/10-positive-definite-eigenvalues/problem}

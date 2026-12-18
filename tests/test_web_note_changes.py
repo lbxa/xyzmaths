@@ -9,9 +9,11 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from time import monotonic, sleep
 from types import SimpleNamespace
 import unittest
 from urllib.parse import quote, urljoin
+from urllib.request import urlopen
 
 from verify_web_notes import BASE, BOOK, Document, ROOT, compact, inspect_markdown, markdown_parts
 from build import sources
@@ -456,6 +458,39 @@ class BookChanges(unittest.TestCase):
         self.assertIn("stale", self.generate("--check", env=offline, success=False))
         self.assertIn("Missing", self.generate(env=offline, success=False))
         self.assertEqual(self.marker.read_bytes(), stamp)
+
+    def test_dev_starts_with_an_incomplete_manuscript_and_recovers_on_save(self):
+        self.env.pop("SOURCE_DATE_EPOCH", None)
+        chapter = self.book / RANK
+        hidden = chapter.rename(chapter.with_suffix(".pending"))
+        stamp = self.marker.read_bytes()
+        self.command(["bun", "run", "dev", "--background"])
+        self.addCleanup(self.command, ["bun", "run", "dev", "stop"])
+        server = json.loads((self.root / ".astro/dev.json").read_text())
+        url = urljoin(server["url"], BASE + "linear-algebra-i/kernel-image-and-rank/")
+        log = self.root / ".astro/dev.log"
+
+        def wait_for(condition):
+            deadline = monotonic() + 180
+            while not condition():
+                if monotonic() >= deadline:
+                    self.fail(log.read_text()[-2500:])
+                sleep(0.5)
+
+        def page():
+            with urlopen(url, timeout=45) as response:
+                return response.read().decode()
+
+        wait_for(lambda: "Linear Algebra could not refresh" in log.read_text())
+        self.assertEqual(log.read_text().count("Linear Algebra could not refresh"), 1)
+        self.assertEqual(self.marker.read_bytes(), stamp)
+        self.assertIn("The rank of a linear map", page())
+
+        self.replace(hidden, "The rank of a linear map", "The revised rank of a linear map")
+        hidden.rename(chapter)
+        wait_for(lambda: self.marker.read_bytes() != stamp)
+        wait_for(lambda: "The revised rank of a linear map" in page())
+        self.generate("--check")
 
     def test_invalid_edits_preserve_last_good_export(self):
         self.generate("--force")

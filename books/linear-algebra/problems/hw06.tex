@@ -1,6 +1,6 @@
 % !TEX TS-program = pdflatexmk
 % !TEX program = pdflatex
-% Derived from problems/template.tex; build with make problem HW=hw06.
+% Build with make problem SET=hw06.
 \documentclass[nohyper,nobib,nofonts]{tufte-handout}
 \newcommand{\bookroot}{..}
 \IfFileExists{preamble.tex}{\renewcommand{\bookroot}{.}}{}
@@ -10,20 +10,7 @@
 \input{preamble}
 \input{macros}
 
-\counterwithout{theorem}{section}
-\renewcommand{\thetheorem}{\arabic{theorem}}
-\theoremstyle{definition}
-\newaliascnt{homeworkproblem}{theorem}
-\newtheorem{homeworkproblem}[homeworkproblem]{Problem}
-\aliascntresetthe{homeworkproblem}
-\renewenvironment{exercise}{\begin{homeworkproblem}}{\end{homeworkproblem}}
-
-\title[MA-GY7033 Linear Algebra I, Homework 6]{MA-GY7033 Linear Algebra I\\Homework 6}
-\author[Lucas Barbosa, lc6424]{Lucas Barbosa, \texttt{lc6424}}
-\date{}
-
-\fancyhead{}
-\fancyhead[LE,RO]{\footnotesize MA-GY7033 Linear Algebra I, Homework 6\quad\thepage}
+\problemset{6}
 
 \begin{document}
 \maketitle

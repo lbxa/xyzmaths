@@ -163,7 +163,7 @@ class Document(HTMLParser):
         if tag == "div" and "margin-figure" in attrs.get("class", "").split():
             self.tags["margin-figure"] += 1
         if tag == "section":
-            self.stack.append(key)
+            self.stack.append(key or attrs.get("aria-labelledby"))
         if tag == "details" and self.in_article and self.stack:
             self.disclosure = {"open": "open" in attrs, "text": [], "links": []}
             self.disclosures[self.stack[-1]].append(self.disclosure)
@@ -300,11 +300,13 @@ class WebNotes(unittest.TestCase):
                 self.assertEqual(links.get("/pow/"), "PoW")
                 self.assertEqual(links.get("/whats-new/"), "Whats new")
                 if route in self.collections:
+                    self.assertGreaterEqual(doc.tags["footer"], 1)
                     self.assertEqual(doc.tags["book-selector"], 0)
                     self.assertEqual(doc.ids["left-aside"], 0)
                     self.assertEqual(doc.reading_controls, [])
                     self.assertIsNone(doc.copy_markdown_url)
                 else:
+                    self.assertEqual(doc.tags["footer"], 0)
                     self.assertEqual(doc.tags["book-selector"], 1)
                     self.assertEqual("".join(doc.book_selector_text).strip(), BOOK_TITLES[route.split("/")[2]])
 
@@ -328,6 +330,14 @@ class WebNotes(unittest.TestCase):
                                  r'Published by <span class="[^"]*\bfont-blackboard\b[^"]*">XYZ</span> Maths')
                 self.assertIn("Published by XYZ Maths", page.with_suffix(".md").read_text())
 
+    def test_homepage_headings_and_footer_credit(self):
+        home = self.collections["/"]
+        self.assertEqual(home.tags["h1"], 1)
+        self.assertTrue(compact(home.section_text["books"]).startswith("Books"))
+        self.assertTrue(compact(home.section_text["pow"]).startswith("ProblemoftheWeek"))
+        self.assertEqual(compact(home.main_text).count("LucasBarbosa"), 1)
+        self.assertTrue(compact(home.main_text).endswith("XYZMathsbyLucasBarbosa"))
+
     def test_directories_link_to_the_collections_and_manuscript(self):
         home, books = self.collections["/"], self.collections["/books/"]
         self.assertIn("/books/", home.main_links)
@@ -344,11 +354,12 @@ class WebNotes(unittest.TestCase):
                 self.assertIn(base, books.main_links)
                 self.assertIn(base, home.main_links)
                 self.assertIn(title, books.main_text)
-                for doc in (home, books, overview):
+                self.assertNotIn(f"/books/{slug}.png", [src for src, _ in home.images])
+                for doc in (books, overview):
                     self.assertIn(f"/books/{slug}.png", [src for src, _ in doc.images])
+                for doc in (home, books, overview):
                     self.assertIn(manuscript, doc.main_links)
                     self.assertIn(manuscript, doc.native_links)
-                for doc in (books, overview):
                     self.assertIn(f"/books/{slug}/changelog/", doc.main_links)
                 self.assertIn(base + "problems/", overview.main_links)
                 image, target = diagrams[slug]
@@ -363,9 +374,10 @@ class WebNotes(unittest.TestCase):
         home = self.collections["/"]
         def listed_problems(page):
             return [link.get("href") for nav in page.main_navs for link in nav
-                    if (link.text or "").strip() == "Problem"]
+                    if (link.text or "").strip() in {"Problem", "Read problem"}]
 
-        self.assertEqual(listed_problems(home), listed_problems(self.collections["/pow/"])[:4])
+        archive = listed_problems(self.collections["/pow/"])
+        self.assertEqual(listed_problems(home), archive[:4])
         for slug in self.weekly_slugs:
             views = weekly_views(slug)
             routes = ["/pow/", *views.values()]
@@ -378,7 +390,8 @@ class WebNotes(unittest.TestCase):
                     links = next((nav for nav in navs if set(views.values()) <= nav.keys()), None)
                     self.assertIsNotNone(links, "Missing direct navigation between the three problem views")
                     for label, href in views.items():
-                        self.assertEqual((links[href].text or "").strip(), label)
+                        expected = "Read problem" if route == "/" and href == archive[0] else label
+                        self.assertEqual((links[href].text or "").strip(), expected)
                         self.assertEqual(links[href].get("aria-current") == "page", href == route, href)
 
     def test_llms_index_and_markdown_navigation(self):
@@ -531,6 +544,12 @@ class ReadingEditionChecks:
         body = source("main", cls.book).split(r"\begin{document}")[1].split(r"\end{document}")[0]
         cls.tex = expand(body, cls.book)
 
+    def test_homepage_book_counts(self):
+        home = Document((SITE / "index.html").read_text())
+        chapters = sum("chapter" in page.metadata for page in self.pages.values())
+        summary = f"{BOOK_TITLES[self.slug]} {chapters} chapters · {len(self.exercises)} exercises"
+        self.assertIn(compact([summary]), compact(home.section_text["books"]))
+
     def test_book_order_and_repeated_placements(self):
         pages = sorted(self.pages.values(), key=lambda p: int(p.metadata["order"]))
         chapters = [p.metadata["title"] for p in pages if p.metadata["group"] not in ("Front matter", "References", "Back matter")]
@@ -544,6 +563,20 @@ class ReadingEditionChecks:
         self.assertEqual(solutions, re.findall(r"\\solutionheading\{([^{}]+)\}", self.tex))
         self.assertCountEqual(statements, self.exercises)
         self.assertCountEqual(solutions, self.exercises)
+
+    def test_definitions_have_names(self):
+        titles = []
+        for match in re.finditer(r"\\begin\{definition\}(?:\s*\[([^\]]*)\])?", self.tex):
+            title = (match[1] or "").strip()
+            self.assertTrue(title, f"Missing definition name near {self.tex[match.end():match.end() + 100].strip()}")
+            titles.append(title)
+
+        pages = sorted(self.pages, key=lambda slug: int(self.pages[slug].metadata["order"]))
+        rendered = []
+        for slug in pages:
+            article = self.docs[self.base + slug + "/"]
+            rendered.extend(re.findall(r"Definition \d+(?:\.\d+)+ \(([^)]+)\)\.", "".join(article.article_prose)))
+        self.assertEqual(rendered, titles)
 
     def test_reader_contents_match_the_exported_pages(self):
         numbered_pages = []
@@ -559,11 +592,69 @@ class ReadingEditionChecks:
                 if meta["group"] != "Front matter":
                     numbered_pages.append(int(meta["page"]))
                 if meta.get("part"):
-                    self.assertTrue(meta["part"].startswith("Part "))
+                    self.assertRegex(meta["part"], r"^Part [IVXLCDM]+$")
         self.assertEqual(numbered_pages, sorted(numbered_pages))
         levels = {"section": 2, "subsection": 3, "subsubsection": 4, "paragraph": 5, "subparagraph": 6}
         commands = re.findall(r"\\(section|subsection|subsubsection|paragraph|subparagraph)\*?\s*(?=[{\[])", self.tex)
         self.assertEqual(exported_levels, [levels[command] for command in commands])
+
+    def test_chapter_numbers_and_part_labels_match_in_both_contents_views(self):
+        directory = SITE / self.base.strip("/")
+        overview = (directory / "index.html").read_text()
+        listing = ContentsList(overview, "article").root
+        markdown = (directory / "index.md").read_text()
+        sidebars = {}
+        for path, page in self.pages.items():
+            meta = page.metadata
+            heading = re.search(r"^# Chapter (\d+)\. ", page.markdown, re.M)
+            if not heading:
+                self.assertNotIn("chapter", meta)
+                continue
+            number, title = int(heading[1]), meta["title"]
+            part, anchor = meta["part"], path.split("/")[0]
+            if part not in sidebars:
+                sidebars[part] = ContentsList((directory / path / "index.html").read_text()).root
+                link = sidebars[part].find(f".//a[@href='{self.base}#{anchor}']")
+                self.assertEqual(link.text, part)
+                self.assertEqual(meta["group"], part)
+                self.assertIn(f"## {part}\n", markdown)
+            href = self.base + path + "/"
+            with self.subTest(chapter=number):
+                self.assertEqual(meta["chapter"], number)
+                row = listing.find(f".//li/a[@href='{href}']/..")
+                self.assertEqual(row.get("value"), str(number))
+                self.assertIn(f"{number}. [{title}](", markdown)
+                entry = sidebars[part].find(f".//a[@href='{href}']")
+                self.assertEqual(entry.text, f"{number}. {title}{meta['page']}")
+                self.assertEqual(entry.get("aria-description"), f"Print page {meta['page']}")
+        self.assertTrue(sidebars)
+
+    def test_problem_set_titles_and_exercise_numbers(self):
+        index = self.docs[self.base + "problems/"]
+        markdown = (SITE / self.base.lstrip("/") / "problems.md").read_text()
+        self.assertIn("Problem sets", index.document_title)
+        self.assertIn("Problem sets", [text.strip() for text in self.docs[self.base].main_text])
+        self.assertTrue(markdown.startswith("# Problem sets\n"))
+        sets = sorted((self.book / "problems").glob("hw[0-9][0-9].tex"))
+        titles = []
+        for handout in sets:
+            number = int(handout.stem[2:])
+            self.assertIn(r"\problemset{" + str(number) + "}", source(handout, self.book))
+            title = f"Problem Set {number}"
+            titles.append(title)
+            self.assertIn(title, index.section_text[handout.stem])
+        if any(not ex.get("assignment") for ex in self.exercises.values()):
+            titles.append("Additional exercises")
+            self.assertIn("Additional exercises", index.section_text["lecture"])
+        self.assertEqual(re.findall(r"^## (.+)$", markdown, re.M), titles)
+        for key, ex in self.exercises.items():
+            with self.subTest(key=key):
+                label = "Exercise " + ex["number"]
+                local = "Problem " + str(ex["question"]) if ex.get("assignment") else label
+                self.assertTrue("".join(index.section_text[key]).strip().startswith(local))
+                for field, prefix in (("statement-page", "ex:"), ("solution-page", "sol:")):
+                    page = self.docs[self.base + ex[field] + "/"]
+                    self.assertTrue("".join(page.section_text[prefix + key]).strip().startswith(label))
 
     def test_handout_order_and_solution_text(self):
         index = self.docs[self.base + "problems/"]
@@ -838,9 +929,9 @@ class ReaderBrowser(unittest.TestCase):
     def reader_site(result=None, site_root=SITE):
         class ReaderFiles(SimpleHTTPRequestHandler):
             def translate_path(self, path):
-                if path in ("/copy-markdown.html", "/book-switcher.html", "/reading-settings.html",
+                if path in ("/copy-markdown.html", "/book-switcher.html", "/reading-settings.html", "/reading-controls.html",
                             "/contents-width.html", "/margin-notes.html", "/page-transitions.html", "/prefetch.html",
-                            "/section-preview.html", "/link-preview.html", "/splash.html"):
+                            "/section-preview.html", "/link-preview.html", "/splash.html", "/bookmarks.html"):
                     return str(ROOT / "tests/web-notes" / path.lstrip("/"))
                 return super().translate_path(path)
 
@@ -895,6 +986,14 @@ class ReaderBrowser(unittest.TestCase):
 
     def test_resizing_contents_with_reader_settings_and_mobile_drawer(self):
         self.assertEqual(self.run_animated_fixture("/contents-width.html"), "Contents resizing verified")
+
+    def test_reading_controls_follow_the_header(self):
+        self.assertEqual(self.run_animated_fixture("/reading-controls.html"), "Reading controls verified")
+        touch = "--blink-settings=primaryPointerType=2,availablePointerTypes=2"
+        self.assertEqual(self.run_animated_fixture("/reading-controls.html#touch", touch), "Reading controls verified")
+
+    def test_bookmarks_after_the_adjoint_chapter_split(self):
+        self.assertEqual(self.run_animated_fixture("/bookmarks.html"), "Chapter bookmarks verified")
 
     def test_page_transitions_and_reduced_motion(self):
         for option, expected in [("--force-prefers-no-reduced-motion", "Page fade verified"),

@@ -7,7 +7,7 @@ LaTeX book with margin notes, figures, and shared mathematical notation.
 
 - [Book outline](#book-outline)
 - [Repository structure](#repository-structure)
-- [Homework placement map](#homework-placement-map)
+- [Problem set placement map](#problem-set-placement-map)
 - [Build the notes](#build-the-notes)
 - [Published PDFs](#published-pdfs)
 - [Local customisation](#local-customisation)
@@ -18,7 +18,7 @@ LaTeX book with margin notes, figures, and shared mathematical notation.
 
 ## Book outline
 
-### Part I — Analysis I
+### Part I
 
 1. [Sets and foundations of real analysis](sections/analysis-i/01-sets-and-foundations/)
 2. [Metric spaces and topology](sections/analysis-i/02-metric-spaces-and-topology/)
@@ -35,7 +35,7 @@ overview](sections/analysis-i/01-sets-and-foundations/12-number-systems-and-card
 including a nested-box diagram and the distinction between the continuum
 and the aleph hierarchy.
 
-### Part II — Analysis II
+### Part II
 
 [Reserved for future chapters](sections/analysis-ii/). Add topics using the same
 chapter-and-topic structure, then enable its input in `main.tex` when the course
@@ -52,7 +52,7 @@ The formula sheet also has a [standalone entry](formula-sheet.tex), sharing
 the appendix source. Run `make formula-sheet` to build `build/formula-sheet.pdf`,
 or open the entry in TeXShop and typeset it separately.
 Its [coverage audit](sections/appendices/README.md#formula-sheet-coverage-audit)
-maps every question of Homework 01--04 to the reference formulas and proof
+maps each problem in Problem Sets 1--4 to the reference formulas and proof
 reminders. The shared content is split into topic files under
 `sections/appendices/formula-sheet/`.
 The standalone PDF fits one US Letter sheet printed on both sides
@@ -86,7 +86,7 @@ sections/
     ...
   analysis-ii/           Future second part
   appendices/            Notation, assumed knowledge, solutions, and formula sheet
-problems/hwNN.tex         Standalone homework handouts
+problems/hwNN.tex         Standalone problem sets
 problems/hwNN/NN-topic/
   problem.tex            Shared exercise statement
   solution.tex           Shared solution and figure inputs
@@ -105,21 +105,19 @@ Each topic has its own file so students can work on different subjects without
 editing one large document. Explicit `\input` lists in `part.tex` and
 `chapter.tex` determine the reading order.
 
-## Homework placement map
+## Problem set placement map
 
-This is the internal record of homework reuse in the book. All 62 questions
-from Homework 01--07 are included. The 24 questions from Homework 01--03
+This map records the 62 exercises from Problem Sets 1--7. The 24 from Sets 1--3
 appear in Chapter 1, **Sets and foundations of real analysis**, with completed
-solutions. Homework 04 adds eight questions to Chapters 3 and 4 and §8.6;
+solutions. Problem Set 4 adds eight questions to Chapters 3 and 4 and §8.6.
 Q1--Q8 have the author's solutions, with all audited edits approved in the
 appendix and handout. The ten solution photos in
-`images/HW05/` match Homework 04 Q4--Q8 and are recorded under those existing
-identities rather than creating a duplicate assignment.
-Homework 05 adds nine questions to Chapter 5 and its function-sequence
+`images/HW05/` match Problems 4--8 of Set 4 and share those identities.
+Problem Set 5 adds nine questions to Chapter 5 and its function-sequence
 question to §8.3. Its ten solutions are complete and approved.
-Homework 06 adds ten questions to §§8.3 and 8.6; all ten solutions await
+Problem Set 6 adds ten questions to §§8.3 and 8.6. All ten solutions await
 the author's work.
-Homework 07 adds ten questions to Chapter 6. All ten now have the author's
+Problem Set 7 adds ten questions to Chapter 6. All ten now have the author's
 solutions. All solutions, mathematical repairs, and supporting diagrams are
 approved. Q1 retains the author's expanded tail before its summation notation.
 Source qualifications and prerequisite choices are recorded below.
@@ -133,7 +131,12 @@ its `solution.tex` so it can be read on its own. The handouts input both
 files, question first, so each statement and solution still has a single
 shared source. There is no `exercises/` layer.
 
-Homework question numbers identify the original assignments. The book uses
+Problem Set 8 has separate [statements](output/markdown/MA-GY-6213-hw8.md)
+and [solutions](output/latex/hw08-solutions.tex) outside the book. Its
+questions have no chapter or appendix numbers.
+
+Original homework titles and question numbers below identify the sources.
+The `hwNN` keys preserve existing labels, paths and bookmarks. The book uses
 its normal section-based exercise numbering, so use the stable labels below
 for cross-references rather than copying printed exercise or page numbers.
 The standalone handouts retain their original question order and numbering.
@@ -148,7 +151,7 @@ It inputs the complete problem body while suppressing duplicate exercise
 numbering, labels, and solution links. The shared solution follows immediately
 after the restated problem.
 
-| Homework question / problem source                                       | Content assessed                                                                         | Book section and placement                                                                                                                                                                                                                                                                                                    | Appendix order / solution source                                     | Stable key                              | Status                                                                                                                            |
+| Problem set and question / source                                        | Content assessed                                                                         | Book section and placement                                                                                                                                                                                                                                                                                                    | Appendix order / solution source                                     | Stable key                              | Status                                                                                                                            |
 | ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | [HW01 Q1](problems/hw01/01-de-morgan/problem.tex)                        | De Morgan's laws for arbitrary families                                                  | [§1.1 Sets and countable sets](sections/analysis-i/01-sets-and-foundations/01-sets-and-countable-sets.tex), Sets, operations, and maps, immediately after family membership and complements                                                                                                                                   | [1](problems/hw01/01-de-morgan/solution.tex)                         | `hw01:de-morgan`                        | Included                                                                                                                          |
 | [HW01 Q2](problems/hw01/02-power-set/problem.tex)                        | Iterated power sets and finite cardinality                                               | [§1.3 Power sets and the size of the real line](sections/analysis-i/01-sets-and-foundations/03-power-sets-and-real-numbers.tex), after the finite power-set formula                                                                                                                                                           | [3](problems/hw01/02-power-set/solution.tex)                         | `hw01:power-set`                        | Included                                                                                                                          |
@@ -330,7 +333,7 @@ calculation in §6.5. Q4 follows Taylor and L'Hôpital so both approaches and
 its original hint are available. The source's mistaken Week 6 topic heading
 is internal metadata only.
 
-Keep a row for every homework question, including questions not yet used.
+Keep a row for each problem supplied for the book, including deferred ones.
 Use **Included**, **Not yet included**, or **Deferred**; record a reason and
 planned location when deferring a question. Update this map whenever a
 question is added, moved, removed from the book, or relabelled, and whenever
@@ -347,7 +350,9 @@ placement when needed. Keep handout-specific layout in the handout entry
 files. Inside a shared solution, wrap a handout-only layout hint in
 `\handoutonly{...}` so it does not affect the book.
 Start new handouts from `problems/template.tex`, preserving its TeXShop engine
-directives and path setup for both supported working directories.
+directives and path setup for both supported working directories. Use
+`\problemset{N}` to set the title and local problem numbering. In shared
+text use `\autoref{ex:hwNN:topic}` for individual exercise references.
 
 ## Build the notes
 
@@ -369,29 +374,29 @@ managed by the build.
 | ---------------------- | ---------------------------------------------------------------------------------------------------------- |
 | `make` or `make book`  | Build the book.                                                                                            |
 | `make formula-sheet`   | Build the standalone formula sheet into `build/formula-sheet.pdf`.                                         |
-| `make problem HW=hw02` | Build only Homework 02 into `build/problems/hw02.pdf`; omit `HW` for Homework 01.                          |
+| `make problem SET=hw02` | Build Problem Set 2 at `build/problems/hw02.pdf`. The default is Set 1. |
 | `make problems`        | Build each `problems/hw*.tex` into `build/problems/`.                                                      |
-| `make check`           | Build the book, standalone formula sheet, and every homework from both the book directory and `problems/`. |
-| `make check-texshop`   | Build every homework from `problems/`, matching TeXShop's working directory.                               |
+| `make check` | Build the book, standalone formula sheet and every problem set from both the book directory and `problems/`. |
+| `make check-texshop` | Build every problem set from `problems/`, matching TeXShop's working directory. |
 | `make watch`           | Rebuild the book when sources change; stop with Ctrl-C.                                                    |
-| `make watch-problems`  | Watch Homework 01; use `HW=hw02` for another handout.                                                      |
+| `make watch-problems` | Watch Problem Set 1. Use `SET=hw02` for Set 2. |
 | `make clean`           | Remove generated PDFs and auxiliary build files.                                                           |
 
-To build a single homework, run `make problem HW=hw02` and open
+To build a single problem set, run `make problem SET=hw02` and open
 `build/problems/hw02.pdf` in your PDF viewer. For continuous rebuilding, run
-`make watch-problems HW=hw02`; the watcher rebuilds when the handout or its
+`make watch-problems SET=hw02`. The watcher rebuilds when the handout or its
 included sources change. Both commands use the filename without `.tex` for
-`HW`; omit it to select `hw01`. New `problems/hwNN.tex` files work with these
+`SET`. The older `HW` selector still works. New `problems/hwNN.tex` files work with these
 commands automatically and are included by `make problems`. Stop either
 watcher with Ctrl-C. The watch commands do not launch a PDF viewer automatically.
 
 In TeXShop, open `problems/hwNN.tex` and press **Cmd-T** to compile that
-homework. You can also typeset a nested `problem.tex` or `solution.tex`;
-its root directive selects the corresponding homework. TeXShop writes the
-PDF beside the homework source. See the
-[TeXShop setup guide](CUSTOMISATION.md#texshop-homework-previews).
+problem set. You can also typeset a nested `problem.tex` or `solution.tex`.
+Its root directive selects the corresponding handout. TeXShop writes the
+PDF beside the source. See the
+[TeXShop setup guide](CUSTOMISATION.md#texshop-problem-set-previews).
 
-`make check` runs both homework build modes automatically. The book-directory
+`make check` runs both problem set build modes automatically. The book-directory
 builds write to `build/problems/`; the TeXShop checks run inside `problems/`
 and write PDFs and auxiliary files there. Their caches are separate, so a
 successful root build cannot mask a broken subdirectory build. A failure in
@@ -399,7 +404,7 @@ either mode fails the check. `make clean` removes output from both locations.
 
 For Overleaf, upload the contents of `books/maths-analysis/` as the project,
 select `main.tex`, and use pdfLaTeX. Run Make commands from the book directory;
-standalone homework files also support compilation from `problems/`.
+standalone problem sets also support compilation from `problems/`.
 
 ## Published PDFs
 
@@ -461,6 +466,19 @@ with Biber-generated author/year labels and an author/year/title-ordered
 bibliography. Publication details and links use structured BibLaTeX metadata.
 
 ## Changelog
+
+### 2026-12-17
+
+- Use the part number alone on dividers and in the contents. Keep
+  the stable part labels for links and show the manuscript's chapter
+  numbers in the web and print contents.
+
+### 2026-12-16
+
+- Use [problem sets and exercises](../../AGENTS.md#problem-sets-and-exercises)
+  so readers can work independently of the course calendar. Keep the original
+  order in each set, use exercise numbers in the chapters and appendix, and
+  retain the original headers and due dates in the source records.
 
 ### 2026-12-12
 
@@ -527,7 +545,7 @@ bibliography. Publication details and links use structured BibLaTeX metadata.
   limit, and add three TikZ margin diagrams. Preserve Q1's awaiting status,
   all ten HW06 notices, exercise identities, and appendix order.
 - Add the project-specific
-  [homework-solutions-to-book skill](../../.agents/skills/homework-solutions-to-book/SKILL.md).
+  [problem set solutions skill](../../.agents/skills/problem-set-solutions-to-book/SKILL.md).
   Supplied proofs remain the author's work. Preserve their strategy and voice,
   repair mathematical gaps locally, and mark amendments at the changed spans.
   A materially different proof needs separate review rather than silent
@@ -710,7 +728,7 @@ bibliography. Publication details and links use structured BibLaTeX metadata.
   `problems/`, so TeXShop can find the shared preamble, nested inputs, figures,
   and bibliography. Select its `pdflatexmk` engine for complete builds and
   retain nested root directives pointing to the corresponding homework.
-  Document the setup in [CUSTOMISATION.md](CUSTOMISATION.md#texshop-homework-previews).
+  Document the setup in [CUSTOMISATION.md](CUSTOMISATION.md#texshop-problem-set-previews).
 
 ### 2026-10-15
 

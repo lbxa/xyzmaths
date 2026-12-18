@@ -1,24 +1,30 @@
 ---
 import { cn } from "cn";
 import { buttonVariants } from "@/components/ui/button";
+import { readerLinkStyle } from "@/lib/reader-links";
 import { problemHref, problemViews, type ProblemView } from "@/lib/weekly-problems";
 
 interface Props {
   id: string;
   title: string;
   current?: ProblemView["segment"];
+  inline?: boolean;
+  problemLabel?: string;
 }
-const { id, title, current } = Astro.props;
-const viewLink = cn(
+const { id, title, current, inline, problemLabel } = Astro.props;
+const viewLink = inline ? readerLinkStyle + " inline-flex items-center first:font-bold pointer-coarse:min-h-touch-target" : cn(
   buttonVariants({ variant: "outline", size: "sm" }),
   "reader-link no-underline aria-[current=page]:border-ink aria-[current=page]:bg-ink aria-[current=page]:font-bold aria-[current=page]:text-canvas",
 );
 ---
 
-<nav aria-label={`Read ${title}`} class="mt-phi-2 flex flex-wrap gap-phi-1 print:hidden">
+<nav aria-label={`Read ${title}`} class:list={[
+  "flex flex-wrap print:hidden",
+  inline ? "mt-auto gap-x-phi-2 gap-y-phi-0 pt-phi-2" : "mt-phi-2 gap-phi-1",
+]}>
   {problemViews.map(({ segment, label }) => <a
     href={problemHref(id, segment)}
     aria-current={current === segment ? "page" : undefined}
     class={viewLink}
-  >{label}</a>)}
+  >{segment === "" && problemLabel ? problemLabel : label}</a>)}
 </nav>

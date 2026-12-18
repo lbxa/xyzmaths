@@ -5,6 +5,7 @@ export interface ContentsEntry {
   kind: "group" | "page" | "section";
   title: string;
   href?: string;
+  chapter?: number;
   page?: string;
   children?: ContentsEntry[];
 }
@@ -38,7 +39,7 @@ export async function getBookPagePaths() {
 export async function getBookOverview(book: Book) {
   const groups = Array.from(Map.groupBy(await getBookPages(book), ({ data }) => data.group), ([title, entries]) => ({
     id: entries[0].data.path.split("/")[0], title, entries,
-    numbered: Boolean(entries[0].data.part && title !== "References"),
+    numbered: entries[0].data.chapter !== undefined,
   }));
   // Both editions open with the chapters. The reader sidebar follows print order.
   return {
@@ -47,13 +48,18 @@ export async function getBookOverview(book: Book) {
   };
 }
 
-export async function getBookAssignments(book: Book) {
+export const problemSetsTitle = "Problem sets";
+
+export async function getBookProblemSets(book: Book) {
   const exercises = await getCollection("bookExercises", ({ data }) => data.book === book.slug);
-  const assignments = Map.groupBy(exercises, ({ data }) => data.assignment ?? "lecture");
-  return [...assignments].sort(([a], [b]) => a.localeCompare(b)).map(([id, entries]) => ({
+  // Keep published #hwNN and #lecture links independent of the display names.
+  const sets = Map.groupBy(exercises, ({ data }) => data.assignment ?? "lecture");
+  return [...sets].sort(([a], [b]) => a.localeCompare(b)).map(([id, entries]) => ({
     id,
-    title: id === "lecture" ? "Lecture exercises" : `Homework ${Number(id.slice(2))}`,
-    problems: entries.sort((a, b) => (a.data.question ?? 0) - (b.data.question ?? 0)).map(entry => {
+    title: id === "lecture" ? "Additional exercises" : `Problem Set ${Number(id.slice(2))}`,
+    problems: entries.sort((a, b) => id === "lecture"
+      ? a.data.number.localeCompare(b.data.number, "en", { numeric: true })
+      : (a.data.question ?? 0) - (b.data.question ?? 0)).map(entry => {
       const { question, number, title } = entry.data;
       const label = question === null ? `Exercise ${number}` : `Problem ${question}`;
       return { entry, title: title === "Exercise" ? label : `${label} · ${title}` };
@@ -82,7 +88,7 @@ function nestHeadings(headings: Heading[], pageHref: string) {
 }
 
 export async function getBookContents(book: Book) {
-  const [pages, assignments] = await Promise.all([getBookPages(book), getBookAssignments(book)]);
+  const [pages, problemSets] = await Promise.all([getBookPages(book), getBookProblemSets(book)]);
   const groups = new Map<string, ContentsEntry & { children: ContentsEntry[] }>();
   const readingOrder: HeadingLink[] = [];
   for (const { data } of pages) {
@@ -95,7 +101,8 @@ export async function getBookContents(book: Book) {
     }
     const href = book.href + data.path + "/";
     const page: HeadingLink = {
-      kind: "page", title: data.title, href, page: data.printPage, children: nestHeadings(data.outline, href),
+      kind: "page", title: data.title, href, chapter: data.chapter, page: data.printPage,
+      children: nestHeadings(data.outline, href),
     };
     group.children.push(page);
     readingOrder.push(page);
@@ -103,8 +110,8 @@ export async function getBookContents(book: Book) {
 
   const problemsHref = book.href + "problems/";
   const problems: HeadingLink = {
-    kind: "page", title: "All problems", href: problemsHref,
-    children: assignments.map(({ id, title, problems }) => ({
+    kind: "page", title: problemSetsTitle, href: problemsHref,
+    children: problemSets.map(({ id, title, problems }) => ({
       kind: "section", title, href: problemsHref + "#" + id,
       children: problems.map(({ entry, title }) => ({ kind: "section", title, href: problemsHref + "#" + entry.data.key })),
     })),

@@ -1,7 +1,9 @@
 LATEXMK ?= latexmk
 LATEXMK_FLAGS ?= -pdf -interaction=nonstopmode -halt-on-error -file-line-error -synctex=1
-HOMEWORK := $(wildcard problems/hw*.tex)
-HW ?= hw01
+PROBLEM_SETS := $(wildcard problems/hw*.tex)
+# Keep the previous HW selector working for existing editor tasks.
+SET ?= $(or $(HW),hw01)
+LOCKED_MAKE = python3 -B ../../scripts/with-book-lock.py $(MAKE)
 READER_ASSETS := python3 -B ../../scripts/web-notes/cover.py build/main.pdf \
   ../../src/generated/notes/$(notdir $(CURDIR))/cover.png build/reader.pdf
 
@@ -9,9 +11,48 @@ READER_ASSETS := python3 -B ../../scripts/web-notes/cover.py build/main.pdf \
 
 all: book
 
+# One lock per book across terminals and Stop hooks. Never hold it while
+# latexmk watches for changes or while building a release in its own tree.
+ifndef BOOK_BUILD_LOCKED
+book formula-sheet problem problems check check-texshop clean:
+	+@$(LOCKED_MAKE) BOOK_BUILD_LOCKED=1 $@
+else
 book:
 	$(LATEXMK) $(LATEXMK_FLAGS) -outdir=build main.tex
 	$(READER_ASSETS)
+
+formula-sheet:
+	$(LATEXMK) $(LATEXMK_FLAGS) -outdir=build formula-sheet.tex
+
+problem: problems/$(SET).tex
+	$(LATEXMK) $(LATEXMK_FLAGS) -outdir=build/problems "$<"
+
+problems:
+	@set -e; for source in $(PROBLEM_SETS); do \
+		$(LATEXMK) $(LATEXMK_FLAGS) -outdir=build/problems "$$source"; \
+	done
+
+# Match TeXShop's working directory and keep its build cache separate.
+check-texshop:
+	@set -e; cd problems; for source in $(notdir $(PROBLEM_SETS)); do \
+		$(LATEXMK) $(LATEXMK_FLAGS) "$$source"; \
+	done
+
+check: book formula-sheet problems check-texshop
+
+clean:
+	$(RM) build/reader.pdf build/reader.json
+	$(RM) -r build/edition build/watch
+	$(LATEXMK) -C -outdir=build main.tex
+	$(LATEXMK) -C -outdir=build formula-sheet.tex
+	$(LATEXMK) -C formula-sheet.tex
+	@set -e; for source in $(PROBLEM_SETS); do \
+		$(LATEXMK) -C -outdir=build/problems "$$source"; \
+	done
+	@set -e; cd problems; for source in $(notdir $(PROBLEM_SETS)); do \
+		$(LATEXMK) -C "$$source"; \
+	done
+endif
 
 # Record the complete dependency list, including Biber, and omit volatile PDF metadata.
 release-pdf:
@@ -20,41 +61,21 @@ release-pdf:
 	  -deps-escape=none -deps-out=build/edition/main.deps \
 	  -usepretex='\pdfinfoomitdate=1 \pdfsuppressptexinfo=-1 \pdftrailerid{}' main.tex
 
-formula-sheet:
-	$(LATEXMK) $(LATEXMK_FLAGS) -outdir=build formula-sheet.tex
-
-problem: problems/$(HW).tex
-	$(LATEXMK) $(LATEXMK_FLAGS) -outdir=build/problems "$<"
-
-problems:
-	@set -e; for source in $(HOMEWORK); do \
-		$(LATEXMK) $(LATEXMK_FLAGS) -outdir=build/problems "$$source"; \
-	done
-
-# Match TeXShop's working directory and keep its build cache separate.
-check-texshop:
-	@set -e; cd problems; for source in $(notdir $(HOMEWORK)); do \
-		$(LATEXMK) $(LATEXMK_FLAGS) "$$source"; \
-	done
-
-check: book formula-sheet problems check-texshop
-
+# Continuous previews have private auxiliary files. Lock only the short copy
+# of a finished preview to the paths used by the editor and web reader.
 watch:
-	$(LATEXMK) $(LATEXMK_FLAGS) -pvc -view=none -outdir=build \
-	  -e '$$success_cmd = q{$(READER_ASSETS)}' main.tex
+	$(LATEXMK) $(LATEXMK_FLAGS) -pvc -view=none -outdir=build/watch \
+	  -e '$$success_cmd = q{$(LOCKED_MAKE) preview-book}' main.tex
 
-watch-problems: problems/$(HW).tex
-	$(LATEXMK) $(LATEXMK_FLAGS) -pvc -view=none -outdir=build/problems "$<"
+watch-problems: problems/$(SET).tex
+	$(LATEXMK) $(LATEXMK_FLAGS) -pvc -view=none -outdir=build/watch/problems \
+	  -e '$$success_cmd = q{$(LOCKED_MAKE) preview-problem SET=$(SET)}' "$<"
 
-clean:
-	$(RM) build/reader.pdf build/reader.json
-	$(RM) -r build/edition
-	$(LATEXMK) -C -outdir=build main.tex
-	$(LATEXMK) -C -outdir=build formula-sheet.tex
-	$(LATEXMK) -C formula-sheet.tex
-	@set -e; for source in $(HOMEWORK); do \
-		$(LATEXMK) -C -outdir=build/problems "$$source"; \
-	done
-	@set -e; cd problems; for source in $(notdir $(HOMEWORK)); do \
-		$(LATEXMK) -C "$$source"; \
-	done
+.PHONY: preview-book preview-problem
+preview-book:
+	cp build/watch/main.pdf build/watch/main.synctex.gz build/
+	$(READER_ASSETS)
+
+preview-problem:
+	mkdir -p build/problems
+	cp build/watch/problems/$(SET).pdf build/watch/problems/$(SET).synctex.gz build/problems/

@@ -165,13 +165,13 @@ class Manuscript:
         self.stack = []
         self.main = uncomment((book / "main.tex").read_text())
         self.assignments = {}
-        for hw in sorted((book / "problems").glob("hw[0-9][0-9].tex")):
-            inputs = map(Path, INPUT.findall(uncomment(hw.read_text())))
+        for handout in sorted((book / "problems").glob("hw[0-9][0-9].tex")):
+            inputs = map(Path, INPUT.findall(uncomment(handout.read_text())))
             problem_paths = (p.with_suffix("").as_posix() for p in inputs if p.stem == "problem")
             for number, path in enumerate(problem_paths, 1):
                 if path in self.assignments:
                     raise ValueError(f"Repeated handout problem {path}")
-                self.assignments[path] = (hw.stem, number)
+                self.assignments[path] = (handout.stem, number)
 
     def marker(self, kind, value, inline=False):
         index = len(self.markers)
@@ -309,7 +309,7 @@ class Manuscript:
         if missing:
             raise ValueError(f"Handout problems missing from the book: {', '.join(sorted(missing))}")
         # Pandoc reads standard LaTeX. Adapt only the book's structure and print conventions.
-        text = re.sub(r"\\part(\*?)\{([^{}]+)\}\s*(?:\\label\{([^{}]+)\})?",
+        text = re.sub(r"\\part(\*?)\{([^{}]*)\}\s*(?:\\label\{([^{}]+)\})?",
                       lambda m: self.marker("part", (m[2], m[3])), text)
         text = re.sub(r"\\printbibliography(?:\[[^\]]*\])?", lambda _: r"\chapter*{References}" +
                       self.marker("references", ""), text)
@@ -342,6 +342,8 @@ class Manuscript:
         text = history(text)
         text = command(text, "marginnote", 1, lambda body: rf"\footnote{{{body}}}", optional=True)
         text = command(text, "sidenote", 1, lambda body: rf"\footnote{{{body}}}", optional=True)
+        # Web notes already start in the reader's default text colour.
+        text = re.sub(r"(\\footnote\{)\s*\\normalcolor\b\s*", r"\1", text)
         text = command(text, "autoref", 1, self.reference)
         text = command(text, "autopageref", 1, lambda key: rf"\hyperlink{{{key}}}{{the linked page}}")
         text = command(text, "pendingreviewtext", 1, lambda body: r"\textcolor{pendingreviewcolor}{" + body + "}")
@@ -425,7 +427,7 @@ class Manuscript:
 
     def enumerations(self, text):
         # The Tufte class uses two optional arguments, e.g. [({A}1)][4].
-        # Preserve the displayed item identities, including homework subparts.
+        # Preserve the displayed item identities, including exercise subparts.
         lists = "enumerate|itemize|description"
         pat = re.compile(r"\\begin\{(" + lists + r")\}(?:\[([^\]]*)\]\[\d+\])?|\\end\{(" + lists + r")\}|\\item\b")
         stack = []

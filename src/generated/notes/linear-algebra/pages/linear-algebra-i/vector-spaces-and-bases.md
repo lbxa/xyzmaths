@@ -1,9 +1,10 @@
 ---
 title: "Vector spaces and bases"
-group: "Linear Algebra I"
+group: "Part I"
 order: 7
-part: "Part I · Linear Algebra I"
-page: "17"
+part: "Part I"
+chapter: 1
+page: "23"
 outline: [{"id": "sec:linear-algebra-i:vector-spaces", "title": "1.1 Vector spaces", "level": 2}, {"id": "sec:linear-algebra-i:linear-combinations-and-bases", "title": "1.2 Linear combinations and bases", "level": 2}, {"id": "linear-combinations-and-span", "title": "Linear combinations and span", "level": 3}, {"id": "linear-independence", "title": "Linear independence", "level": 3}, {"id": "bases-and-dimension", "title": "Bases and dimension", "level": 3}, {"id": "subspaces", "title": "Subspaces", "level": 3}, {"id": "sec:linear-algebra-i:zorns-lemma", "title": "Zorn’s lemma and infinite-dimensional bases", "level": 3}, {"id": "sec:linear-algebra-i:bases-to-transformations", "title": "From bases to linear transformations", "level": 3}, {"id": "exercises-on-span-bases-and-subspaces", "title": "Exercises on span, bases, and subspaces", "level": 3}]
 ---
 
@@ -19,7 +20,7 @@ Let $\mathbb F$ be a field, such as $\mathbb{R}$ or $\mathbb{C}$.
 
 ::::div{id="web:sections/linear-algebra-i/01-vector-spaces-and-bases/01-vector-spaces:125" class="result definition"}
 
-**Definition 1.1.1.** A vector space over $\mathbb F$ is a nonempty set $V$ with addition and scalar multiplication
+**Definition 1.1.1 (Vector space).** A vector space over $\mathbb F$ is a nonempty set $V$ with addition and scalar multiplication
 
 $$
 \begin{aligned}
@@ -94,7 +95,7 @@ A linear combination is one result of choosing vectors and coefficients. The spa
 
 :::div{id="web:sections/linear-algebra-i/01-vector-spaces-and-bases/02-linear-combinations-and-bases:340" class="result definition"}
 
-**Definition 1.2.1.** A linear combination of $v_1,\ldots,v_n\in V$ is a vector of the form
+**Definition 1.2.1 (Linear combinations and span).** A linear combination of $v_1,\ldots,v_n\in V$ is a vector of the form
 
 $$
 a_1v_1+\cdots+a_nv_n,\qquad a_1,\ldots,a_n\in\mathbb F.
@@ -122,9 +123,9 @@ The empty linear combination is the zero vector, so $\operatorname{span}(\varnot
 
 ### Linear independence {id="linear-independence"}
 
-:::div{id="web:sections/linear-algebra-i/01-vector-spaces-and-bases/02-linear-combinations-and-bases:1525" class="result definition"}
+:::div{id="web:sections/linear-algebra-i/01-vector-spaces-and-bases/02-linear-combinations-and-bases:1555" class="result definition"}
 
-**Definition 1.2.2.** A subset $S\subseteq V$ is linearly independent if, for every finite selection of distinct vectors $v_1,\ldots,v_n\in S$,
+**Definition 1.2.2 (Linear independence).** A subset $S\subseteq V$ is linearly independent if, for every finite selection of distinct vectors $v_1,\ldots,v_n\in S$,
 
 $$
 a_1v_1+\cdots+a_nv_n=0
@@ -144,9 +145,9 @@ $$
 
 then $a_j=b_j$ for each $j$. Thus independence answers a different question from spanning. Spanning asks whether a vector can be constructed from the chosen vectors. Independence asks whether two different coefficient choices can construct the same vector.
 
-:::div{id="web:sections/linear-algebra-i/01-vector-spaces-and-bases/02-linear-combinations-and-bases:2245" class="result definition"}
+:::div{id="web:sections/linear-algebra-i/01-vector-spaces-and-bases/02-linear-combinations-and-bases:2296" class="result definition"}
 
-**Definition 1.2.3.** A subset is linearly dependent if some finite selection of distinct vectors from it satisfies
+**Definition 1.2.3 (Linear dependence).** A subset is linearly dependent if some finite selection of distinct vectors from it satisfies
 
 $$
 a_1v_1+\cdots+a_nv_n=0
@@ -172,9 +173,9 @@ Figure 1.2. Real-plane schematics. On the left, independent vectors span the pla
 
 ### Bases and dimension {id="bases-and-dimension"}
 
-:::div{id="web:sections/linear-algebra-i/01-vector-spaces-and-bases/02-linear-combinations-and-bases:3028" class="result definition"}
+:::div{id="web:sections/linear-algebra-i/01-vector-spaces-and-bases/02-linear-combinations-and-bases:3098" class="result definition"}
 
-**Definition 1.2.4.** A basis of $V$ is a linearly independent subset that spans $V$. The dimension of a finite-dimensional vector space is the number of vectors in a basis.
+**Definition 1.2.4 (Basis and dimension).** A basis of $V$ is a linearly independent subset that spans $V$. The dimension of a finite-dimensional vector space is the number of vectors in a basis.
 
 :::
 
@@ -284,7 +285,7 @@ The resulting set is finite, independent, and contains $S$. Every element of $T$
 
 :::div{id="thm:linear-algebra-i:subspace" class="result definition"}
 
-**Definition 1.2.8.** A nonempty subset $T\subseteq V$ is a subspace if it is closed under linear combinations. That is, for $v,w\in T$ and $a,b\in\mathbb F$,
+**Definition 1.2.8 (Subspace).** A nonempty subset $T\subseteq V$ is a subspace if it is closed under linear combinations. That is, for $v,w\in T$ and $a,b\in\mathbb F$,
 
 $$
 av+bw\in T.
@@ -361,7 +362,7 @@ with the $e_i$ distinct, a nonzero $a$ would express $v$ as a finite linear comb
 
 ::::
 
-::::div{id="web:sections/linear-algebra-i/01-vector-spaces-and-bases/02-linear-combinations-and-bases:13618" class="result example"}
+::::div{id="web:sections/linear-algebra-i/01-vector-spaces-and-bases/02-linear-combinations-and-bases:13719" class="result example"}
 
 **Example 1.2.11.** The vector space $\mathcal P$ of polynomials in $x$ with real coefficients has the basis
 

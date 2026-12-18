@@ -10,16 +10,18 @@ for book in books/linear-algebra books/maths-analysis; do
     "$root/$book/"*) ;;
     *)
       changes=$(git -C "$root" status --porcelain --untracked-files=normal -- \
-        "$book" Makefile mk/book.mk)
+        "$book" Makefile mk/book.mk scripts/with-book-lock.py)
       [ -n "$changes" ] || continue
       ;;
   esac
 
   log="$book/build/codex-stop-check.log"
   mkdir -p "$root/$book/build"
-  if ! make -C "$root/$book" check >"$root/$log" 2>&1; then
+  output=$(mktemp "$root/$book/build/.codex-stop-check.XXXXXX")
+  if ! make -C "$root/$book" check >"$output" 2>&1; then
     failed_logs="$failed_logs $log"
   fi
+  mv -f "$output" "$root/$log"
 done
 
 if [ -n "$failed_logs" ]; then

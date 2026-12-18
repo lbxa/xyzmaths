@@ -1,15 +1,18 @@
 ---
 title: "Determinants of linear maps"
-group: "Linear Algebra I"
+group: "Part I"
 order: 12
-part: "Part I · Linear Algebra I"
-page: "81"
+part: "Part I"
+chapter: 6
+page: "89"
 outline: [{"id": "sec:linear-algebra-i:pullbacks-and-volume-functions", "title": "6.1 Pullbacks and volume functions", "level": 2}, {"id": "pullback-by-composition", "title": "Pullback by composition", "level": 3}, {"id": "the-space-of-top-degree-forms", "title": "The space of top-degree forms", "level": 3}, {"id": "sec:linear-algebra-i:determinants-of-endomorphisms", "title": "6.2 Determinants of endomorphisms", "level": 2}, {"id": "agreement-with-the-representing-matrix", "title": "Agreement with the representing matrix", "level": 3}, {"id": "computations-using-multilinearity", "title": "Computations using multilinearity", "level": 3}, {"id": "sec:linear-algebra-i:multiplicativity-and-singularity", "title": "6.3 Multiplicativity and singularity", "level": 2}, {"id": "composition-of-endomorphisms", "title": "Composition of endomorphisms", "level": 3}, {"id": "products-of-matrices", "title": "Products of matrices", "level": 3}, {"id": "invertibility-and-zero-determinant", "title": "Invertibility and zero determinant", "level": 3}, {"id": "sec:linear-algebra-i:transposes-and-linear-systems", "title": "6.4 Transposes and linear systems", "level": 2}, {"id": "transpose", "title": "Transpose", "level": 3}, {"id": "square-systems-of-equations", "title": "Square systems of equations", "level": 3}, {"id": "sec:linear-algebra-i:determinants-between-spaces", "title": "6.5 Maps between different spaces", "level": 2}]
 ---
 
 # Chapter 6. Determinants of linear maps {id="ch:linear-algebra-i:determinants-of-linear-maps"}
 
-The determinant of a matrix describes how its linear map acts on volume functions. Pullbacks make this description independent of a choice of basis and explain why determinants multiply under composition. The key fact is that top-degree volume functions form a one-dimensional vector space. An endomorphism therefore acts on that space by a single scalar.
+In [§ 5.5](/notes/linear-algebra/linear-algebra-i/determinants/#sec:linear-algebra-i:basic-determinant-properties) we measured the change in oriented volume from the columns of a matrix. If we choose another basis, the columns can all change. Why does the volume factor stay the same?
+
+We will define the determinant directly for a linear map from a space to itself. The key is to see what the map does to a volume function. The space of these functions is one-dimensional, so the map acts on them by a single scalar.
 
 Unless stated otherwise, the vector spaces in this chapter are finite dimensional over $\mathbb F=\mathbb{R}$ or $\mathbb{C}$. The coordinate expansions of [§ 5.3](/notes/linear-algebra/linear-algebra-i/determinants/#sec:linear-algebra-i:antisymmetric-multilinear-functions) apply over both fields.
 
@@ -52,7 +55,7 @@ For a vector space $V$, its linear dual $V^*$ consists of the linear functions $
 
 :::div{id="web:sections/linear-algebra-i/06-determinants-of-linear-maps/01-pullbacks-and-volume-functions:1456" class="result definition"}
 
-**Definition 6.1.1.** Let $L:V\to W$ be linear and let $A\in\Lambda^k W^*$. The pullback of $A$ by $L$ is the function
+**Definition 6.1.1 (Pullback of a form).** Let $L:V\to W$ be linear and let $A\in\Lambda^k W^*$. The pullback of $A$ by $L$ is the function
 
 $$
 (L^*A)(v_1,\ldots,v_k)
@@ -99,7 +102,7 @@ $$
 
 ::::div{id="web:sections/linear-algebra-i/06-determinants-of-linear-maps/02-determinants-of-endomorphisms:365" class="result definition"}
 
-**Definition 6.2.1.** The determinant of $L:V\to V$ is the unique scalar $\det L$ for which
+**Definition 6.2.1 (Determinant of an endomorphism).** The determinant of $L:V\to V$ is the unique scalar $\det L$ for which
 
 :::div{id="eq:linear-algebra-i:determinant-pullback" class="equation"}
 
@@ -384,13 +387,15 @@ $$
 
 where $J_r$ is $n$-by-$n$, with its first $r$ diagonal entries equal to $1$ and all other entries zero. Its determinant is zero for $r<n$ and is one for $r=n$. Since $\det F$ and $\det E^{-1}$ are nonzero, the product formula gives the same criterion.
 
+::statement{key="hw09:invertible-composition"}
+
 ## 6.4 Transposes and linear systems {id="sec:linear-algebra-i:transposes-and-linear-systems"}
 
 ### Transpose {id="transpose"}
 
 :::div{id="web:sections/linear-algebra-i/06-determinants-of-linear-maps/04-transposes-and-linear-systems:124" class="result definition"}
 
-**Definition 6.4.1.** If $M$ is an $m$-by-$n$ matrix, its transpose $M^T$ is the $n$-by-$m$ matrix obtained by interchanging rows and columns, so
+**Definition 6.4.1 (Transpose of a matrix).** If $M$ is an $m$-by-$n$ matrix, its transpose $M^T$ is the $n$-by-$m$ matrix obtained by interchanging rows and columns, so
 
 $$
 (M^T)^j_i=M^i_j.
@@ -432,7 +437,7 @@ In the second line, the factors are reordered by their row indices. In the third
 
 :::
 
-:::div{id="web:sections/linear-algebra-i/06-determinants-of-linear-maps/04-transposes-and-linear-systems:1251" class="result remark"}
+:::div{id="web:sections/linear-algebra-i/06-determinants-of-linear-maps/04-transposes-and-linear-systems:1274" class="result remark"}
 
 **Remark 6.4.3.** For a factorization $M=PLU$, where $P$ is a permutation matrix, $L$ is lower triangular, and $U$ is upper triangular, the same determinant identity has the calculation
 
@@ -448,6 +453,8 @@ $$
 Transposition preserves the diagonal product of a triangular matrix and the determinant of a permutation matrix.
 
 :::
+
+::statement{key="hw09:symmetric-products"}
 
 ### Square systems of equations {id="square-systems-of-equations"}
 
@@ -495,7 +502,7 @@ has one-dimensional domain and codomain. For an endomorphism, these two spaces c
 
 :::div{id="web:sections/linear-algebra-i/06-determinants-of-linear-maps/05-maps-between-different-spaces:680" class="result definition"}
 
-**Definition 6.5.1.** For $L:V\to W$ with $\dim V=\dim W=n$, its determinant is the map
+**Definition 6.5.1 (Determinant as a linear map).** For $L:V\to W$ with $\dim V=\dim W=n$, its determinant is the map
 
 $$
 \det(L)=L^*:\Lambda^n W^*\longrightarrow\Lambda^n V^*.

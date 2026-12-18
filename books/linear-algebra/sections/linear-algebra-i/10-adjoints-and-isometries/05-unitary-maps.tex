@@ -1,0 +1,63 @@
+% !TEX root = ../../../main.tex
+\Needspace{12\baselineskip}
+\section{Orthonormal bases and linear isometries}
+\label{sec:linear-algebra-i:unitary-maps}
+
+% Sources: IMG_9523, IMG_9525--9526. "Unitary" is used for maps into
+% a possibly larger space. The two-sided identity is stated only for W=V.
+What happens to an orthonormal basis when a linear map \(R:V\to W\)
+preserves inner products? If \(e_1,\ldots,e_m\) form such a basis
+of \(V\), then
+\[
+  (R(e_j),R(e_k))_W=(e_j,e_k)_V=\delta_{jk}.
+\]
+The images span \(\operatorname{im}R\) by linearity, so they form an
+\emph{orthonormal basis} of the image.\index{orthonormal basis!under a linear isometry}
+They need not span \(W\).
+
+We call such a map \(R\) a \emph{linear isometry}.\index{linear isometry}\index{isometry!linear}
+Over \(\R\) we also call it an \emph{orthogonal map}.\index{orthogonal map}%
+\index{unitary map}%
+\marginnote{\normalcolor Some authors call an orthonormal basis a \emph{unitary
+  basis}. On complex spaces, a \emph{unitary map} usually means a
+  linear isometry that is onto.}
+
+For a self-adjoint transformation, the same map can act on
+either argument of an inner product. A linear isometry satisfies
+a different condition. Applying it to \emph{both} arguments
+must leave the inner product unchanged. What happens when we
+move one of those two copies across the pairing?
+
+\begin{proposition}[Adjoint criterion for preserving inner products]
+  \label{thm:linear-algebra-i:unitary-adjoint-criterion}
+  A linear map \(R:V\to W\) between finite-dimensional inner-product
+  spaces preserves inner products exactly when \(R^*\circ R=I_V\).
+\end{proposition}
+\begin{proof}
+  For all \(w,v\in V\), the defining identity of the adjoint gives
+  \[
+    (R(w),R(v))_W=(w,R^*(R(v)))_V.
+  \]
+  The left side equals \((w,v)_V\) for every \(w,v\) exactly when
+  \(R^*(R(v))=v\) for every \(v\), by nondegeneracy.
+\end{proof}
+
+Recall the question about composing self-adjoint maps in
+\autoref{ex:hw09:self-adjoint-composition}. What changes when
+each map preserves inner products?
+
+\input{problems/hw09/03-orthogonal-composition/problem}
+
+If \(R\) is a linear isometry and \(v\in\ker R\), then
+\(v=R^*(R(v))=R^*(0)=0\). Hence \(R\) is injective and
+\(\dim V\le\dim W\). If \(L_1:V\to W\) and \(L_2:W\to X\) each
+preserve inner products, so does their composite \(L_2\circ L_1\).
+
+Now let \(L:V\to V\) be a linear isometry of a finite-dimensional
+space. Injectivity gives surjectivity, so \(L\) takes each orthonormal
+basis of \(V\) to another orthonormal basis of \(V\). The identity
+\(L^*\circ L=I_V\) identifies \(L^*\) as the inverse of \(L\). Thus
+\[
+  L^*\circ L=L\circ L^*=I_V.
+\]
+By the same adjoint criterion, \(L^*\) is also a linear isometry.

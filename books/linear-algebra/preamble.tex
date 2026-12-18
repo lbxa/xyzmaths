@@ -1,14 +1,14 @@
-% Shared packages and typography for the book and homework handouts.
+% Shared packages and typography for the book and its problem sets.
 % Handouts set this directory when compiled from problems/.
 \providecommand{\bookroot}{.}
 \usepackage[T1]{fontenc}
-% Give titletoc a separate part number before nameref wraps \@part.
+% Use the same standalone part name on the divider, in the contents and in PDF bookmarks.
 \usepackage{etoolbox}
 \makeatletter
 \@ifclassloaded{tufte-book}{%
   \patchcmd{\@part}
     {\thepart\hspace{1em}}
-    {\protect\numberline{\thepart}}
+    {\partname~\thepart}
     {}
     {\PackageError{linear-algebra-notes}{Could not format part contents labels}
       {Check the book class definition of \string\@part.}}
@@ -28,7 +28,7 @@
 \usepackage{makeidx}
 \usepackage{url}
 % The same alphabetic AMS style as Maths Analysis, bundled for Overleaf.
-% Uncited homework exports need neither the book database nor a Biber pass.
+% Uncited problem sets need neither the book database nor a Biber pass.
 \makeatletter
 \@ifclassloaded{tufte-book}{%
   \ifdefined\standaloneformulasheet\else
@@ -89,24 +89,24 @@
   \titlecontents{part}
     [0pt]
     {\addvspace{0.75\baselineskip}\normalfont\normalsize}
-    {\allcaps{Part~\thecontentslabel}\quad\allcaps}
+    {\allcaps}
     {\allcaps}
     {}
     [\vspace{0.5\baselineskip}]
-  % Hide chapter numbers in the contents as well.
+  % Place chapter numbers in the indent, keeping wrapped lines under the title.
   \titlecontents{chapter}
     [4em]
     {\normalfont\normalsize}
-    {\textit}
+    {\contentslabel{2em}\textit}
     {\textit}
     {\qquad\thecontentspage}
-    [\vspace{0.5\baselineskip}]
+    [\vspace{0.38\baselineskip}]
 }{}
 \makeatother
 
 % Enable links after the Tufte contents customizations in both the book and
 % handouts. Their nohyper option defers loading; keep sidenotes unlinked.
-\usepackage[hidelinks,hyperfootnotes=false,bookmarksdepth=0]{hyperref}
+\usepackage[hidelinks,hyperfootnotes=false,bookmarksdepth=0,bookmarksnumbered]{hyperref}
 \makeatletter
 \pdfstringdefDisableCommands{\let\thanklessauthor\@author}
 \makeatother

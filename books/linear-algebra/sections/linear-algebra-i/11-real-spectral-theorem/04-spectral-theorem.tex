@@ -1,0 +1,186 @@
+% !TEX root = ../../../main.tex
+% IMG_9600--9604. The argument on the sphere is independent of Schur.
+\section{An orthonormal eigenbasis}
+\label{sec:linear-algebra-i:real-spectral-theorem}
+
+How long is \(A^{100}x\)? In an eigenbasis we multiply each coordinate
+of \(x\) by the hundredth power of the corresponding eigenvalue.
+If the basis is orthonormal, the change of coordinates preserves
+inner products and lengths. We can measure the result without
+changing back. Can we tell whether such a basis exists before
+finding a single eigenvalue?
+
+\begin{theorem}[Real spectral theorem]
+  \label{thm:linear-algebra-i:real-spectral-theorem}
+  A real square matrix \(A\) is symmetric if and only if it is
+  orthogonally diagonalizable.\index{spectral theorem} That is,
+  \[
+    A^T=A \quad\Longleftrightarrow\quad A=QDQ^T
+  \]
+  for some orthogonal \(Q\) and real diagonal \(D\). The columns of
+  \(Q\) form an orthonormal eigenbasis of \(A\).%
+  \index{orthonormal eigenbasis}\index{orthonormal basis!of eigenvectors}
+
+  Equivalently, a linear map \(L:V\to V\) on a finite-dimensional
+  real inner-product space is self-adjoint if and only if \(V\) has
+  an orthonormal basis \(e_1,\ldots,e_n\) with
+  \(L(e_k)=\lambda_k e_k\) for real \(\lambda_1,\ldots,\lambda_n\).
+\end{theorem}
+\begin{proof}
+  In orthonormal coordinates \(A^T\) represents \(L^*\), and
+  \(AQ=QD\) gives the eigenvector equations column by column.
+  Thus the two statements agree by
+  \autoref{sec:linear-algebra-i:orthogonal-diagonalization}.
+  An orthonormal eigenbasis implies \(L^*=L\) by
+  \autoref{thm:linear-algebra-i:orthonormal-eigenbasis-implies-self-adjoint}.
+  Conversely, suppose \(L^*=L\) and put \(n=\dim V\).
+
+  For \(n=0\) the empty basis suffices. Suppose \(n>0\).
+  The unit sphere \(S=\{v\in V\mid\lVert v\rVert=1\}\) is nonempty
+  and compact because \(V\) is finite-dimensional. The Rayleigh
+  quotient is continuous on \(S\), so by the extreme value theorem
+  it attains a maximum at some \(e_n\in S\).
+
+  Put~\(\lambda_n=q(e_n)\). Every nonzero vector can be scaled to unit
+  length without changing \(q\). Thus \(e_n\) is also a maximizer
+  on \(V\setminus\{0\}\).
+
+  Fix any direction \(w\in V\). For \(t\) sufficiently close to zero,
+  \(e_n+tw\ne0\), so the function \(t\mapsto q(e_n+tw)\) has a
+  maximum at zero. Consequently
+  \[
+    0=\left.\frac{d}{dt}\right|_{t=0}
+    \frac{(L(e_n+tw),e_n+tw)}{(e_n+tw,e_n+tw)}.
+  \]
+  % IMG_9603 skips the denominator term. Completion authorized December 16.
+  \begin{pendingreview}
+  Write the numerator as \(A(t)\) and the denominator as \(B(t)\).
+  By linearity and bilinearity their derivatives at zero are
+  \[
+    \begin{aligned}
+      A'(0)&=(L(w),e_n)+(L(e_n),w)=2(L(e_n),w),\\
+      B'(0)&=(w,e_n)+(e_n,w)=2(e_n,w).
+    \end{aligned}
+  \]
+  The first line uses self-adjointness to move \(L\) from \(w\)
+  to \(e_n\). Since \(A(0)=\lambda_n\) and \(B(0)=1\), the quotient
+  rule gives
+  \[
+    0=A'(0)-\lambda_n B'(0)
+     =2(L(e_n)-\lambda_n e_n,w).
+  \]
+  This holds for every \(w\). By
+  \autoref{thm:linear-algebra-i:inner-product-nondegeneracy},
+  \(L(e_n)=\lambda_n e_n\).
+  \end{pendingreview}
+
+  Complete \(e_n\) to an orthonormal basis with \(e_n\) last.
+  The last column of the matrix of \(L\) vanishes above \(\lambda_n\).
+  Self-adjointness makes the matrix symmetric, so the last row also
+  vanishes to the left of \(\lambda_n\). The matrix is therefore
+  \[
+    \begin{bmatrix}\widehat M&0\\0&\lambda_n\end{bmatrix}.
+  \]
+  Thus \(L\) carries \(e_n^\perp\) into itself, as we saw from the
+  inner product in \autoref{sec:linear-algebra-i:orthogonal-group}.
+  Its restriction is
+  self-adjoint, since the block \(\widehat M\) is symmetric in an
+  orthonormal basis of this complement. Repeating the argument there
+  reduces the dimension by one each time. The resulting unit
+  eigenvectors are mutually orthogonal and form a basis of \(V\).
+\end{proof}
+
+For a symmetric \(A\), read \(A=QDQ^T\) from right to left.
+The matrix \(Q^T\) gives the eigenbasis coordinates, \(D\) scales
+them, and \(Q\) takes us back. Only \(D\) can change lengths.
+\begin{pendingreview}
+In a hundred copies of this product, adjacent factors \(Q^TQ\)
+cancel. Since the final \(Q\) preserves length, we have
+\[
+  \lVert A^{100}x\rVert
+  =\lVert QD^{100}Q^Tx\rVert
+  =\lVert D^{100}Q^Tx\rVert.
+\]
+\end{pendingreview}
+
+% Reuse Lucas's IMG_9612 pyramid after both implications are available.
+\Needspace{40\baselineskip}
+\subsection{What symmetry adds to diagonalization}
+
+Let \(A\) and \(B\) be the matrices labelled \emph{Diagonalizable}
+and \emph{Symmetric} in \autoref{fig:linear-algebra-i:matrix-hierarchy}.
+Each has eigenvalues \(1\) and \(3\), so each is similar to the
+diagonal matrix \(D\) just above them. Can we reach \(D\) in both
+cases by a change of coordinates that preserves lengths and angles?
+
+\begin{figure*}[htbp]
+  \centering
+  \input{figures/matrix-hierarchy}
+  \caption[Symmetry and orthogonal diagonalization]{The hierarchy
+    from \autoref{fig:introduction:matrix-hierarchy}. Over \(\R\),
+    the symmetric matrices are exactly those that admit an
+    orthogonal diagonalization.}
+  \label{fig:linear-algebra-i:matrix-hierarchy}
+\end{figure*}
+
+\Needspace{14\baselineskip}
+For \(A\) we can use the columns of the shear from
+\autoref{sec:linear-algebra-i:diagonalization}. For \(B\) we normalize
+the eigenvectors \((1,-1)\) and \((1,1)\). Ordering the columns by
+increasing eigenvalue gives
+\[
+  S=\begin{bmatrix}1&1\\0&1\end{bmatrix},
+  \qquad
+  Q=\frac{1}{\sqrt{2}}\begin{bmatrix}1&1\\-1&1\end{bmatrix}.
+\]
+Since \(AS=SD\), \(BQ=QD\) and \(Q^TQ=I\), we obtain
+\[
+  S^{-1}\underbrace{\begin{bmatrix}1&2\\0&3\end{bmatrix}}_{A}S
+  =\underbrace{\begin{bmatrix}1&0\\0&3\end{bmatrix}}_{D}
+  =Q^T\underbrace{\begin{bmatrix}2&1\\1&2\end{bmatrix}}_{B}Q.
+\]
+In either eigenbasis a hundred applications take the coordinates
+\((a,b)\) to \((a,3^{100}b)\). \pendingreviewtext{For \(B\) the
+columns of \(Q\) are orthonormal, so the squared length goes from
+\(a^2+b^2\) to \(a^2+(3^{100}b)^2\).} For \(A\) the columns of
+\(S\) have dot product \(1\), so the Pythagorean theorem does
+not apply.
+
+Could we choose perpendicular eigenvectors for \(A\) instead?
+Normalizing them would give an orthogonal diagonalization. By
+\autoref{thm:linear-algebra-i:real-spectral-theorem} this would
+force \(A^T=A\), yet the off-diagonal entries of \(A\) are \(2\)
+and \(0\).
+
+\input{problems/hw09/09-self-adjoint-converse/problem}
+
+\Needspace{24\baselineskip}
+\subsection{A related quotient for the Laplacian}
+
+% IMG_9603--9604. The unit-energy set is a constraint, not an operator
+% domain. No self-adjoint realization or infinite-dimensional proof is given.
+For a real function of \(n\) variables the Laplacian is the sum
+of the second partial derivatives,
+\[
+  \Delta f=\sum_{k=1}^n\frac{\partial^2 f}{\partial x_k^2}.
+\]
+Consider a bounded domain \(D\subset\R^n\) with smooth boundary.
+Take smooth real functions on the closure of \(D\) that vanish on
+\(\partial D\). For a nonzero such function, integration by parts
+has no boundary term, and the corresponding quotient for
+\(-\Delta\) is
+\[
+  q(f)=\frac{\int_D \nabla f\cdot\nabla f\,dx}{\int_D f^2\,dx}
+      =\frac{\int_D f(-\Delta f)\,dx}{\int_D f^2\,dx}.
+\]
+With the normalization \(\int_D\lvert\nabla f\rvert^2\,dx=1\)
+the numerator is one, so \(q(f)>0\). The associated eigenvalue problem has
+\emph{Dirichlet boundary conditions},
+\[
+  -\Delta f=\lambda f\quad\text{in }D,\qquad
+  f=0\quad\text{on }\partial D.
+\]
+The analogy concerns the quotient. A self-adjoint operator here
+requires a suitable choice of function space and domain. The
+finite-dimensional compactness argument above does not by itself
+give an eigenbasis for this problem.

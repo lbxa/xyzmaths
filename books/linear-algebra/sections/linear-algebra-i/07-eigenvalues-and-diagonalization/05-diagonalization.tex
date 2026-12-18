@@ -7,9 +7,16 @@
 An eigenvector provides one direction on which a map acts by scaling.
 If enough such vectors form a basis, every input can be assembled from
 these directions, and the action becomes a separate scalar multiplication
-on each coordinate. Diagonalization expresses this choice of coordinates.
+on each coordinate. Diagonalization expresses this choice of coordinates.%
+\marginnote{\normalcolor The shear
+  \(S=\left[\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right]\)
+  in \autoref{fig:introduction:matrix-hierarchy} has no eigenbasis
+  of its own. Its columns form an eigenbasis for
+  \(A=\left[\begin{smallmatrix}1&2\\0&3\end{smallmatrix}\right]\)
+  one layer higher. Indeed,
+  \(S^{-1}AS=\left[\begin{smallmatrix}1&0\\0&3\end{smallmatrix}\right]\).}
 
-\begin{definition}
+\begin{definition}[Diagonalizable matrix]
   A square matrix \(M\) is diagonalizable over \(\mathbb F\) if it is
   similar to a diagonal matrix. Equivalently, there exist an invertible
   matrix \(S\) and a diagonal matrix \(D\) such that
@@ -55,7 +62,7 @@ The identity \(MS=SD\) is visualized in
 If \(c\) is an eigenbasis coordinate column, \(S\) reconstructs the vector
 \(Sc\), while \(D\) multiplies each coordinate by its eigenvalue.
 
-\begin{definition}
+\begin{definition}[Diagonalizable endomorphism]
   An endomorphism \(L:V\to V\) is diagonalizable if \(V\) has a basis
   \((e_1,\ldots,e_n)\) of eigenvectors of \(L\).
 \end{definition}
@@ -72,6 +79,8 @@ For such a basis,
 \]
 Equivalently, the matrix representing \(L\) in any basis is similar
 to a diagonal matrix.
+
+\input{problems/hw09/08-inverse-eigenvalues/problem}
 
 \subsection{Failure of diagonalization}
 

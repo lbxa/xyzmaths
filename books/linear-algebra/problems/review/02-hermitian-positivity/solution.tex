@@ -1,0 +1,34 @@
+% !TEX root = ../../../main.tex
+% Lucas's review, Problem 2, December 17, 2026.
+\begin{proof}[Solution]
+  Take \(z=(i,0)\) from \autoref{ex:review:complex-bilinear-pairing}.
+  Conjugating the second factor reverses the quarter-turn in
+  \autoref{fig:review:conjugate-product-turns}.
+  \begin{marginfigure}
+    \centering
+    \input{figures/conjugate-product-turns}
+    \caption[Two products starting at \(i\)]{Starting at \(i\),
+      a quarter-turn to the left gives \(Q(z,z)=i^2=-1\).
+      A quarter-turn to the right gives \(H(z,z)=i\overline{i}=1\).}
+    \label{fig:review:conjugate-product-turns}
+  \end{marginfigure}
+
+  Now let \(z\in\C^2\) be arbitrary. We wish to show that
+  \(H(z,z)\ge0\), with equality if and only if \(z=0\).
+  Write \(z^1=a+bi\) and
+  \(z^2=c+di\), where \(a,b,c,d\in\R\). Multiplying each
+  coordinate by its conjugate gives
+  \[
+    \begin{aligned}
+      z^1\overline{z^1}&=(a+bi)(a-bi)=a^2+b^2,\\
+      z^2\overline{z^2}&=(c+di)(c-di)=c^2+d^2.
+    \end{aligned}
+  \]
+  Combining both terms, we obtain
+  \[
+    H(z,z)=a^2+b^2+c^2+d^2.
+  \]
+  This sum is nonnegative and vanishes exactly when
+  \(a=b=c=d=0\), or equivalently when \(z=0\).
+  Therefore \(H\) is positive definite.
+\end{proof}

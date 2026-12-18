@@ -1,9 +1,10 @@
 ---
 title: "Sequences of real numbers"
-group: "Analysis I"
+group: "Part I"
 order: 8
-part: "Part I · Analysis I"
-page: "65"
+part: "Part I"
+chapter: 3
+page: "63"
 outline: [{"id": "sec:analysis-i:convergent-sequences", "title": "3.1 Convergent sequences", "level": 2}, {"id": "rules-for-limits", "title": "Rules for limits", "level": 3}, {"id": "divergence-to-infinity", "title": "Divergence to infinity", "level": 3}, {"id": "geometric-sequences", "title": "Geometric sequences", "level": 3}, {"id": "taking-increasingly-high-roots", "title": "Taking increasingly high roots", "level": 3}, {"id": "exercises-on-root-limits", "title": "Exercises on root limits", "level": 3}, {"id": "sec:analysis-i:monotone-bounded-sequence-theorem", "title": "3.2 Monotone bounded sequence theorem", "level": 2}, {"id": "the-sequence-11nn", "title": "The sequence (1+1/n)^n", "level": 3}, {"id": "sec:analysis-i:bolzano-weierstrass-theorem", "title": "3.3 Bolzano–Weierstrass theorem", "level": 2}, {"id": "sec:analysis-i:upper-and-lower-limits", "title": "3.4 Upper and lower limits (lim sup and lim inf)", "level": 2}, {"id": "allowing-infinite-tail-bounds", "title": "Allowing infinite tail bounds", "level": 3}, {"id": "cauchy-sequences", "title": "Cauchy sequences", "level": 2}]
 ---
 
@@ -17,7 +18,7 @@ A sequence is a list of real numbers indexed by the natural numbers. Convergence
 
 :::div{id="web:sections/analysis-i/03-sequences-of-real-numbers/01-convergent-sequences:292" class="result definition"}
 
-**Definition 3.1.1.** A sequence $(a_n)$ *converges* to $L\in\mathbb{R}$ if
+**Definition 3.1.1 (Convergence of a sequence).** A sequence $(a_n)$ *converges* to $L\in\mathbb{R}$ if
 
 $$
 \forall\varepsilon>0\ \exists N\in\mathbb{N}\quad
@@ -115,9 +116,9 @@ Figure 3.2. The terms $b_n=1+(-1)^n/(2n)$ are trapped between $a_n=1-1/n$ and $c
 
 ### Divergence to infinity {id="divergence-to-infinity"}
 
-:::div{id="web:sections/analysis-i/03-sequences-of-real-numbers/01-convergent-sequences:3785" class="result definition"}
+:::div{id="web:sections/analysis-i/03-sequences-of-real-numbers/01-convergent-sequences:3812" class="result definition"}
 
-**Definition 3.1.4.** We write $a_n\to+\infty$ if
+**Definition 3.1.4 (Infinite limits of a sequence).** We write $a_n\to+\infty$ if
 
 $$
 \forall M\in\mathbb{R}\ \exists N\in\mathbb{N}\quad n\ge N\ \Longrightarrow\ a_n>M.
@@ -567,7 +568,7 @@ Figure 3.8. Augustin-Louis Cauchy. ([MacTutor History of Mathematics n.d.a](/no
 
 :::div{id="web:sections/analysis-i/03-sequences-of-real-numbers/05-cauchy-sequences:554" class="result definition"}
 
-**Definition 3.5.1.** A real sequence $(a_n)$ is *Cauchy* if
+**Definition 3.5.1 (Cauchy sequence).** A real sequence $(a_n)$ is *Cauchy* if
 
 $$
 \forall\varepsilon>0\ \exists N\in\mathbb{N}\quad

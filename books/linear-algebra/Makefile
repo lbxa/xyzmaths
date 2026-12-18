@@ -4,6 +4,6 @@ LATEXPAND ?= latexpand
 
 .PHONY: export-problem
 
-export-problem: problems/$(HW).tex
+export-problem: problems/$(SET).tex
 	mkdir -p build/export
-	$(LATEXPAND) "$<" > "build/export/$(HW).tex"
+	$(LATEXPAND) "$<" > "build/export/$(SET).tex"

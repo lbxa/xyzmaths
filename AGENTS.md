@@ -16,8 +16,8 @@ notation, bibliography, and source records with the book.
 ### Authoring workflows
 
 - [Lecture notes to book chapter](.agents/skills/lecture-notes-to-book-chapter/SKILL.md) covers source inspection, transcription, coverage, and chapter placement.
-- [Homework to book exercises](.agents/skills/homework-to-book-exercises/SKILL.md) covers assignment identity, shared statements, the solutions appendix, and standalone handouts.
-- [Homework solutions to book](.agents/skills/homework-solutions-to-book/SKILL.md) preserves the author's proof strategy and marks substantive repairs under the selected book's review rules.
+- [Problem set to book exercises](.agents/skills/problem-set-to-book-exercises/SKILL.md) covers set identity, shared statements, the solutions appendix and standalone handouts.
+- [Problem set solutions to book](.agents/skills/problem-set-solutions-to-book/SKILL.md) preserves the author's proof strategy and marks substantive repairs under the selected book's review rules.
 - [Editor](.agents/skills/editor/SKILL.md) guides motivated exposition, proofs, diagrams, margin notes, and topic order.
 - [Tacit knowledge](.agents/skills/tacit-knowledge/SKILL.md) records durable decisions and their reasons in the relevant chapter, appendix, or book README.
 
@@ -54,20 +54,37 @@ Set tables in both books with `booktabs`. Use `\toprule` and `\bottomrule`
 to frame the rows, `\midrule` below column headings, and `\cmidrule(lr)`
 for grouped headings. Leave columns open and use spacing to group rows.
 
+### Problem sets and exercises
+
+Use **Problem sets** for the collection in both books, their reading menus,
+previews and Markdown editions. A numbered **Problem Set 3** contains
+**Problem 1**, **Problem 2** and so on in source order. In handouts,
+`\problemset{3}` sets the title, running heads and local numbering.
+Exercises outside a numbered set appear under **Additional exercises**.
+
+In the main text, references and solutions appendix, use **Exercise** with
+the book number. Use `\autoref{ex:hwNN:topic}` in shared text so the same
+reference also resolves in a standalone set. Readers should be able to use
+the book without a course calendar. Keep original assignment titles, course
+codes, dates and source labels in comments and source records. Preserve
+`hwNN` and `lecNN` identifiers, filenames, editor roots and published anchors.
+
 Label exercise subquestions with parenthesized lowercase Roman numerals
 starting at (i) in each exercise. Use the same labels in hints, solutions,
 cross-references, and standalone handouts. Keep original assignment labels
 in the source records so readers of those records can identify each part.
 
-Each book's README owns its homework placement map. Keep one row per supplied
+Each book's README owns its problem set placement map. Keep one row per supplied
 question, including deferred questions, with course and question identity,
 both source paths, topic, placement, appendix order, stable key, and status.
-Update the map when any of these change. Assignment basenames and keys must
+Update the map when any of these change. Problem set basenames and keys must
 be unique across the parts of **that book**. Both books can have an `hw01`.
-The handout reuses the statement and solution in assignment order. The main
+The handout reuses the statement and solution in set order. The main
 text inputs the statement once. The appendix restates the complete statement
 before the solution in book order. Preserve both links and check for duplicate
 numbers, labels, and destinations. Keep a pending notice for missing solutions.
+
+### Review and delivery
 
 Use imperative commit subjects and keep contributions focused. Record book
 contributions in the relevant `sections/front-matter/acknowledgements.tex`.
@@ -145,6 +162,10 @@ astro dev --background
 ```
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+
+### Scratch Space
+
+Agents should use `scratch/` (git-ignored, at repo root) for temporary scripts, scratch files, and throwaway experiments. Do not commit files from this directory. Code should be rigorosly evaluated before getting merged into main.
 
 ## Documentation
 

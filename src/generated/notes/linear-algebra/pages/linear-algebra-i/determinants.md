@@ -1,15 +1,16 @@
 ---
 title: "Multilinear algebra and determinants"
-group: "Linear Algebra I"
+group: "Part I"
 order: 11
-part: "Part I · Linear Algebra I"
-page: "67"
-outline: [{"id": "sec:linear-algebra-i:oriented-area-and-volume", "title": "5.1 Oriented area and volume", "level": 2}, {"id": "parallelograms-and-their-area", "title": "Parallelograms and their area", "level": 3}, {"id": "oriented-area-and-bilinearity", "title": "Oriented area and bilinearity", "level": 3}, {"id": "the-determinant-of-a-two-by-two-matrix", "title": "The determinant of a two-by-two matrix", "level": 3}, {"id": "oriented-volume", "title": "Oriented volume", "level": 3}, {"id": "sec:linear-algebra-i:permutations", "title": "5.2 Permutations", "level": 2}, {"id": "permutations-and-composition", "title": "Permutations and composition", "level": 3}, {"id": "parity-and-the-sign-function", "title": "Parity and the sign function", "level": 3}, {"id": "extending-the-sign-to-all-maps", "title": "Extending the sign to all maps", "level": 3}, {"id": "sec:linear-algebra-i:antisymmetric-multilinear-functions", "title": "5.3 Antisymmetric multilinear functions", "level": 2}, {"id": "multilinearity-and-antisymmetry", "title": "Multilinearity and antisymmetry", "level": 3}, {"id": "expansion-in-a-basis", "title": "Expansion in a basis", "level": 3}, {"id": "normalization-and-uniqueness", "title": "Normalization and uniqueness", "level": 3}, {"id": "sec:linear-algebra-i:determinant", "title": "5.4 Determinant", "level": 2}, {"id": "sec:linear-algebra-i:determinant-computation", "title": "Computation of determinant", "level": 3}, {"id": "sec:linear-algebra-i:determinant-properties", "title": "Determinant properties", "level": 3}, {"id": "sec:linear-algebra-i:permutation-matrices", "title": "Permutation matrices", "level": 3}]
+part: "Part I"
+chapter: 5
+page: "73"
+outline: [{"id": "sec:linear-algebra-i:oriented-area-and-volume", "title": "5.1 Oriented area and volume", "level": 2}, {"id": "parallelograms-and-their-area", "title": "Parallelograms and their area", "level": 3}, {"id": "oriented-area-and-bilinearity", "title": "Oriented area and bilinearity", "level": 3}, {"id": "the-determinant-of-a-two-by-two-matrix", "title": "The determinant of a two-by-two matrix", "level": 3}, {"id": "oriented-volume", "title": "Oriented volume", "level": 3}, {"id": "sec:linear-algebra-i:permutations", "title": "5.2 Permutations", "level": 2}, {"id": "permutations-and-composition", "title": "Permutations and composition", "level": 3}, {"id": "parity-and-the-sign-function", "title": "Parity and the sign function", "level": 3}, {"id": "extending-the-sign-to-all-maps", "title": "Extending the sign to all maps", "level": 3}, {"id": "sec:linear-algebra-i:antisymmetric-multilinear-functions", "title": "5.3 Antisymmetric multilinear functions", "level": 2}, {"id": "multilinearity-and-antisymmetry", "title": "Multilinearity and antisymmetry", "level": 3}, {"id": "expansion-in-a-basis", "title": "Expansion in a basis", "level": 3}, {"id": "normalization-and-uniqueness", "title": "Normalization and uniqueness", "level": 3}, {"id": "sec:linear-algebra-i:determinant", "title": "5.4 Determinant", "level": 2}, {"id": "sec:linear-algebra-i:determinant-computation", "title": "Computing a determinant", "level": 3}, {"id": "sec:linear-algebra-i:determinant-properties", "title": "Changing the columns", "level": 3}, {"id": "sec:linear-algebra-i:permutation-matrices", "title": "Permutation matrices", "level": 3}, {"id": "sec:linear-algebra-i:basic-determinant-properties", "title": "5.5 Basic properties of the determinant", "level": 2}, {"id": "following-the-unit-square", "title": "Following the unit square", "level": 3}, {"id": "why-determinants-multiply", "title": "Why determinants multiply", "level": 3}, {"id": "changing-one-column-at-a-time", "title": "Changing one column at a time", "level": 3}, {"id": "when-does-the-volume-vanish", "title": "When does the volume vanish?", "level": 3}]
 ---
 
 # Chapter 5. Multilinear algebra and determinants {id="ch:linear-algebra-i:determinants"}
 
-Oriented area and volume lead to the determinant. Their algebraic properties are described by antisymmetric multilinear functions, whose coordinate expansions use the signs of permutations.
+Where does a linear map of the plane send the unit square? The determinant gives the oriented area of its image. We will see why these area factors multiply when we apply two maps in succession.
 
 ## 5.1 Oriented area and volume {id="sec:linear-algebra-i:oriented-area-and-volume"}
 
@@ -215,9 +216,9 @@ $$
 
 The terms $abA(e_1,e_1)$ and $cdA(e_2,e_2)$ vanish because their inputs repeat. Antisymmetry gives $A(e_2,e_1)=-A(e_1,e_2)$, and the normalization is $A(e_1,e_2)=1$.
 
-:::div{id="web:sections/linear-algebra-i/05-multilinear-algebra-and-determinants/01-oriented-area-and-volume:6837" class="result definition"}
+:::div{id="thm:linear-algebra-i:two-by-two-determinant" class="result definition"}
 
-**Definition 5.1.4.** The determinant of a two-by-two matrix is
+**Definition 5.1.4 (Two-by-two determinant).** The determinant:span[]{id="index:determinant-two-by-two-matrix:1"} of a two-by-two matrix is
 
 $$
 \det\begin{bmatrix}a&b\\c&d\end{bmatrix}=ad-bc.
@@ -300,7 +301,7 @@ Antisymmetry concerns the order of the inputs to an area or volume function. Per
 
 ::::div{id="web:sections/linear-algebra-i/05-multilinear-algebra-and-determinants/02-permutations:342" class="result definition"}
 
-**Definition 5.2.1.** A permutation of $\{1,\ldots,n\}$ is a bijective map [^8]
+**Definition 5.2.1 (Permutation).** A permutation of $\{1,\ldots,n\}$ is a bijective map [^24]
 
 $$
 \sigma:\{1,\ldots,n\}\longrightarrow\{1,\ldots,n\}.
@@ -308,9 +309,9 @@ $$
 
 Write $S_n$ for the set of all such permutations.
 
-:::notes{id="footnotes-7"}
+:::notes{id="footnotes-22"}
 
-[^8]: **Permutations in combinatorics.** A permutation is an ordered arrangement of distinct objects, without repetition. The list $(\sigma(1),\ldots,\sigma(n))$ identifies a full arrangement with a bijection in $S_n$. There are $n$ choices for the first entry, $n-1$ for the next, and so on, giving $n!$ arrangements.
+[^24]: **Permutations in combinatorics.** A permutation is an ordered arrangement of distinct objects, without repetition. The list $(\sigma(1),\ldots,\sigma(n))$ identifies a full arrangement with a bijection in $S_n$. There are $n$ choices for the first entry, $n-1$ for the next, and so on, giving $n!$ arrangements.
     
     For $0\le k\le n$, the binomial coefficient
     
@@ -338,9 +339,9 @@ $$
 
 Composition is associative.
 
-:::div{id="web:sections/linear-algebra-i/05-multilinear-algebra-and-determinants/02-permutations:1753" class="result definition"}
+:::div{id="web:sections/linear-algebra-i/05-multilinear-algebra-and-determinants/02-permutations:1766" class="result definition"}
 
-**Definition 5.2.2.** A transposition switches two elements and leaves all the others unchanged. For $i\ne j$, the transposition $\tau_{ij}\in S_n$ is
+**Definition 5.2.2 (Transposition).** A transposition switches two elements and leaves all the others unchanged. For $i\ne j$, the transposition $\tau_{ij}\in S_n$ is
 
 $$
 \tau_{ij}(k)=
@@ -353,7 +354,7 @@ $$
 
 :::
 
-:::div{id="web:sections/linear-algebra-i/05-multilinear-algebra-and-determinants/02-permutations:2079" class="result example"}
+:::div{id="web:sections/linear-algebra-i/05-multilinear-algebra-and-determinants/02-permutations:2107" class="result example"}
 
 **Example 5.2.3.** The transposition $\tau_{24}\in S_4$ satisfies
 
@@ -394,7 +395,7 @@ Repeating this operation increases the number of fixed indices at each step, so 
 
 ::::
 
-::::::div{id="web:sections/linear-algebra-i/05-multilinear-algebra-and-determinants/02-permutations:3541" class="result example"}
+::::::div{id="web:sections/linear-algebra-i/05-multilinear-algebra-and-determinants/02-permutations:3569" class="result example"}
 
 **Example 5.2.5.** The permutation $\sigma\in S_3$ given by
 
@@ -478,9 +479,9 @@ The number $\Delta(1,\ldots,n)$ is nonzero, since every factor $j-i$ is positive
 
 Consequently, the following definition does not depend on the chosen transposition decomposition. Different decompositions may have different lengths, but those lengths have the same parity.
 
-:::div{id="web:sections/linear-algebra-i/05-multilinear-algebra-and-determinants/02-permutations:6430" class="result definition"}
+:::div{id="web:sections/linear-algebra-i/05-multilinear-algebra-and-determinants/02-permutations:6458" class="result definition"}
 
-**Definition 5.2.7.** The sign, or parity, of a permutation is the function $\varepsilon:S_n\to\{-1,1\}$. For a decomposition $\sigma=\tau_k\circ\cdots\circ\tau_1$ into transpositions,
+**Definition 5.2.7 (Sign of a permutation).** The sign, or parity, of a permutation is the function $\varepsilon:S_n\to\{-1,1\}$. For a decomposition $\sigma=\tau_k\circ\cdots\circ\tau_1$ into transpositions,
 
 $$
 \varepsilon(\sigma)=
@@ -554,7 +555,7 @@ Let $V$ be an $n$-dimensional real vector space. The oriented area and volume fu
 
 :::div{id="web:sections/linear-algebra-i/05-multilinear-algebra-and-determinants/03-antisymmetric-multilinear-functions:542" class="result definition"}
 
-**Definition 5.3.1.** A function $A:V^n\to\mathbb{R}$ is multilinear if it is linear in each input while all other inputs are fixed. Thus, for each position $i$, vectors $t_1,\ldots,t_{i-1},t_{i+1},\ldots,t_n,v,w\in V$, and scalars $a,b\in\mathbb{R}$,
+**Definition 5.3.1 (Multilinear function).** A function $A:V^n\to\mathbb{R}$ is multilinear if it is linear in each input while all other inputs are fixed. Thus, for each position $i$, vectors $t_1,\ldots,t_{i-1},t_{i+1},\ldots,t_n,v,w\in V$, and scalars $a,b\in\mathbb{R}$,
 
 $$
 \begin{aligned}
@@ -566,9 +567,9 @@ $$
 
 :::
 
-:::div{id="web:sections/linear-algebra-i/05-multilinear-algebra-and-determinants/03-antisymmetric-multilinear-functions:1031" class="result definition"}
+:::div{id="web:sections/linear-algebra-i/05-multilinear-algebra-and-determinants/03-antisymmetric-multilinear-functions:1053" class="result definition"}
 
-**Definition 5.3.2.** A function $A:V^n\to\mathbb{R}$ is antisymmetric if interchanging any two inputs changes its sign. For the transposition $\tau_{ij}$,
+**Definition 5.3.2 (Antisymmetric function).** A function $A:V^n\to\mathbb{R}$ is antisymmetric if interchanging any two inputs changes its sign. For the transposition $\tau_{ij}$,
 
 $$
 A(v_{\tau_{ij}(1)},\ldots,v_{\tau_{ij}(n)})
@@ -761,7 +762,7 @@ $$
 
 ## 5.4 Determinant {id="sec:linear-algebra-i:determinant"}
 
-Let $(e_1,\ldots,e_n)$ be the standard basis of $\mathbb{R}^n$. By [Theorem 5.3.4](/notes/linear-algebra/linear-algebra-i/determinants/#thm:linear-algebra-i:normalized-volume-function), there is a unique antisymmetric multilinear function
+In the plane we measured the oriented area spanned by two columns. In $\mathbb{R}^n$ we measure the oriented volume spanned by $n$ columns. For the standard basis $(e_1,\ldots,e_n)$, [Theorem 5.3.4](/notes/linear-algebra/linear-algebra-i/determinants/#thm:linear-algebra-i:normalized-volume-function) gives a unique antisymmetric multilinear function
 
 $$
 D:(\mathbb{R}^n)^n\longrightarrow\mathbb{R},\qquad D(e_1,\ldots,e_n)=1.
@@ -779,9 +780,9 @@ $$
   \end{aligned}
 $$
 
-:::div{id="web:sections/linear-algebra-i/05-multilinear-algebra-and-determinants/04-determinant:608" class="result definition"}
+:::div{id="thm:linear-algebra-i:matrix-determinant" class="result definition"}
 
-**Definition 5.4.1.** Let $M$ be a real $n$-by-$n$ matrix with columns $C_1,\ldots,C_n$. Its determinant is
+**Definition 5.4.1 (Determinant of a square matrix).** Let $M$ be a real $n$-by-$n$ matrix with columns $C_1,\ldots,C_n$. Its *determinant*:span[]{id="index:determinant:1"} is
 
 $$
 \det M=D(C_1,\ldots,C_n).
@@ -809,7 +810,7 @@ $$
 
 Replacing each permutation by its inverse matches the products in these two sums, and the sign is unchanged by taking inverses. For $n=2$, this agrees with the oriented-area formula $ad-bc$. For $n=3$, it agrees with the normalized oriented volume.
 
-### Computation of determinant {id="sec:linear-algebra-i:determinant-computation"}
+### Computing a determinant {id="sec:linear-algebra-i:determinant-computation"}
 
 Expanding column $k$ of $M$ in the standard basis gives
 
@@ -837,9 +838,9 @@ The following exercises apply this column expansion.
 
 ::statement{key="hw05:four-by-four-determinant"}
 
-### Determinant properties {id="sec:linear-algebra-i:determinant-properties"}
+### Changing the columns {id="sec:linear-algebra-i:determinant-properties"}
 
-The following exercises examine how the determinant changes when its columns are modified.
+Which inputs of $D$ change in each exercise? We collect the rules in [§ 5.5](/notes/linear-algebra/linear-algebra-i/determinants/#sec:linear-algebra-i:basic-determinant-properties).
 
 ::statement{key="hw05:negating-a-matrix"}
 
@@ -848,3 +849,147 @@ The following exercises examine how the determinant changes when its columns are
 ### Permutation matrices {id="sec:linear-algebra-i:permutation-matrices"}
 
 ::statement{key="hw05:permutation-matrices"}
+
+## 5.5 Basic properties of the determinant {id="sec:linear-algebra-i:basic-determinant-properties"}
+
+The columns of a real $n$-by-$n$ matrix $M$ are the images of the $n$ edges of the unit cube that start at the origin.[^25] By [Definition 5.4.1](/notes/linear-algebra/linear-algebra-i/determinants/#thm:linear-algebra-i:matrix-determinant),
+
+$$
+\det M=D(Me_1,\ldots,Me_n),\qquad \det I_n=1.
+$$
+
+What happens to oriented volume if we start with other edges?
+
+:::notes{id="footnotes-23"}
+
+[^25]: In the plane, [Definition 5.1.4](/notes/linear-algebra/linear-algebra-i/determinants/#thm:linear-algebra-i:two-by-two-determinant) gives
+    
+    $$
+    \det\begin{bmatrix}a&b\\c&d\end{bmatrix}=ad-bc.
+    $$
+    
+    Its absolute value gives the area. A negative sign means that the map reverses orientation.
+
+:::
+
+### Following the unit square {id="following-the-unit-square"}
+
+Before applying $A$ from [Figure 2](/notes/linear-algebra/front-matter/introduction-to-linear-algebra/#fig:introduction:matrix-hierarchy), stretch the square horizontally and reflect it using $F$, where
+
+$$
+A=\begin{bmatrix}1&2\\0&3\end{bmatrix},
+  \qquad F=\begin{bmatrix}-2&0\\0&1\end{bmatrix}.
+$$
+
+In [Figure 5.8](/notes/linear-algebra/linear-algebra-i/determinants/#fig:linear-algebra-i:determinant-product), $F$ doubles the length of the first edge and turns it to the left. The second edge still points up. The rectangle has area $2$ and oriented area $-2$.
+
+::::figure{id="fig:linear-algebra-i:determinant-product"}
+
+[![The arrows mark the two ordered edges. Only F reverses their orientation. Each small region has ordinary area one.](/notes/linear-algebra/figures/determinant-product.svg){.tikz-diagram}](/notes/linear-algebra/figures/determinant-product.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+
+:::figcaption
+
+Figure 5.8. The arrows mark the two ordered edges. Only $F$ reverses their orientation. Each small region has ordinary area one.
+
+:::
+
+::::
+
+Now $A$ fixes the base and sends the upright edge to $(2,3)$. The height triples. Reading off the new edges gives
+
+$$
+AF=\begin{bmatrix}-2&2\\0&3\end{bmatrix},
+  \quad \det(AF)=(-2)\cdot 3=-6.
+$$
+
+:::div{class="pending-review"}
+
+Does $A$ triple every oriented area? For $v=(a,c)$ and $w=(b,d)$,
+
+$$
+\begin{aligned}
+    \det[Av\ Aw]
+      &=3d(a+2c)-3c(b+2d)\\
+      &=3(ad-bc)=3\det[v\ w].
+  \end{aligned}
+$$
+
+The terms in $cd$ cancel, leaving the same factor $3=\det A$ for every pair of edges.
+
+:::
+
+### Why determinants multiply {id="why-determinants-multiply"}
+
+:::div{id="thm:linear-algebra-i:determinant-multiplicativity" class="result property"}
+
+**Property 5.5.1 (Multiplicativity of the determinant).** :span[]{id="index:determinant-multiplicativity:1"} If $A$ and $B$ are real $n$-by-$n$ matrices, then
+
+$$
+\det(AB)=(\det A)(\det B).
+$$
+
+:::
+
+The columns of $B$ span oriented volume $\det B$. Each column of $AB$ is the image under $A$ of the corresponding edge.[^26] Why does $A$ multiply every oriented volume by the same factor?
+
+:::notes{id="footnotes-24"}
+
+[^26]: In [Figure 5.8](/notes/linear-algebra/linear-algebra-i/determinants/#fig:linear-algebra-i:determinant-product) we apply $F$ first and $A$ second. The factors multiply to give
+    
+    $$
+    \det(AF)=3\cdot(-2)=-6.
+    $$
+
+:::
+
+Since $A$ is linear, $D(Av_1,\ldots,Av_n)$ is antisymmetric and multilinear in $v_1,\ldots,v_n$. By [Theorem 5.3.4](/notes/linear-algebra/linear-algebra-i/determinants/#thm:linear-algebra-i:normalized-volume-function), its value on the standard basis determines it everywhere. That value is $\det A$, so
+
+$$
+D(Av_1,\ldots,Av_n)=(\det A)D(v_1,\ldots,v_n).
+$$
+
+Taking the $v_j$ to be the columns of $B$ gives the product rule. [Theorem 6.3.2](/notes/linear-algebra/linear-algebra-i/determinants-of-linear-maps/#thm:linear-algebra-i:determinant-product) develops the same argument for real and complex matrices.
+
+### Changing one column at a time {id="changing-one-column-at-a-time"}
+
+[Table 5.1](/notes/linear-algebra/linear-algebra-i/determinants/#tab:linear-algebra-i:determinant-column-operations) collects the rules for columns $C_i,C_j$ of $M$ with $i\ne j$ and a scalar $c$.:span[]{id="index:determinant-column-operations:1"} The first two follow from antisymmetry and linearity in one input. In the third, the extra term contains $C_i$ twice, so it vanishes.
+
+:::::div{id="tab:linear-algebra-i:determinant-column-operations"}
+
+::::tabular{widths="0,0"}
+
+:::caption
+
+Table 5.1. Scaling $M$ by $c$ scales all $n$ columns, so $\det(cM)=c^n\det M$.
+
+:::
+
+| Change to $M$               | New determinant |
+|:----------------------------|:----------------|
+| Interchange $C_i$ and $C_j$ | $-\det M$       |
+| Replace $C_j$ by $cC_j$     | $c\det M$       |
+| Replace $C_j$ by $C_j+cC_i$ | $\det M$        |
+
+::::
+
+:::::
+
+The same rules apply to rows. Transposition turns rows into columns, and [Theorem 6.4.2](/notes/linear-algebra/linear-algebra-i/determinants-of-linear-maps/#thm:linear-algebra-i:determinant-transpose) gives $\det(M^T)=\det M$.
+
+### When does the volume vanish? {id="when-does-the-volume-vanish"}
+
+If the columns are dependent, one is a linear combination of the others.[^27] Subtracting that combination leaves a zero column without changing the determinant. Linearity in the zero column gives $\det M=0$.
+
+:::notes{id="footnotes-25"}
+
+[^27]: For an upper triangular matrix, multiply the diagonal entries to find the determinant. A single zero on the diagonal makes the determinant vanish. See [Exercise 5.4.4](/notes/linear-algebra/linear-algebra-i/determinants/#ex:hw05:upper-triangular-determinant).
+
+:::
+
+If the columns are independent, $M$ is invertible. Applying the product rule to $M^{-1}M=I_n$ gives
+
+$$
+(\det M^{-1})(\det M)=1.
+$$
+
+Thus $M$ is invertible:span[]{id="index:determinant-invertibility:1"} exactly when $\det M\ne0$, and in that case $\det(M^{-1})=1/\det M$. [Theorem 6.3.3](/notes/linear-algebra/linear-algebra-i/determinants-of-linear-maps/#thm:linear-algebra-i:determinant-invertibility) gives the same test for a linear map from a space to itself.

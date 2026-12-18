@@ -1,0 +1,150 @@
+% !TEX root = ../../../main.tex
+% IMG_9592, IMG_9595 and the matrix hierarchy in IMG_9612.
+% Lucas approved the camera example and the matrix criterion on December 17.
+\Needspace{15\baselineskip}
+\section{Self-adjoint maps and symmetry}
+\label{sec:linear-algebra-i:self-adjoint-maps-and-symmetry}
+
+The rule for a composition and
+\autoref{thm:linear-algebra-i:double-adjoint} give
+\[
+  (MM^*)^*=(M^*)^*M^*=MM^*.
+\]
+The composite is its own adjoint. The camera \(M\) adds the third
+weight in \(M^*(a,b)=(a,b,a+b)\) to each of the first two, giving
+\[
+  MM^*(a,b)=M(a,b,a+b)=(2a+b,a+2b).
+\]
+In the standard basis the matrix of this map is
+\[
+  B=\begin{bmatrix}2&1\\1&2\end{bmatrix},
+\]
+the symmetric matrix in \autoref{fig:introduction:matrix-hierarchy}.%
+\marginnote{The first reading picks up one copy of \(b\) through
+  the shared pixel \(z\). The second picks up one copy of \(a\)
+  through the same pixel. These contributions give the two
+  off-diagonal entries of \(B\).}
+Could we recognize this symmetry before choosing coordinates?
+
+\begin{definition}[Self-adjoint map]
+  \label{thm:linear-algebra-i:self-adjoint-map}
+  A linear transformation \(L:V\to V\) of a finite-dimensional
+  inner-product space is \emph{self-adjoint}\index{self-adjoint map}
+  if \(L^*=L\).
+  Equivalently, for every \(v,w\in V\),
+  \[
+    (L(v),w)=(v,L(w)).
+  \]
+\end{definition}
+
+We can move the same map from one argument to the other.
+Over \(\R\), symmetry of the inner product lets us write
+\((v,L(w))=(L(w),v)\). Thus self-adjointness says exactly that
+the bilinear form \(b(v,w)=(L(v),w)\) is symmetric,
+\[
+  b(v,w)=b(w,v).
+\]
+An orthonormal basis lets us read this equality one entry at a time.
+
+\Needspace{10\baselineskip}
+\begin{proposition}[Self-adjointness and symmetric matrices]
+  \label{thm:linear-algebra-i:self-adjoint-symmetric-matrix}
+  Let \(L\) be a linear transformation of a finite-dimensional real
+  inner-product space. Then \(L\) is self-adjoint if and only if its
+  matrix in some orthonormal basis is symmetric. In that case its
+  matrix is symmetric in every orthonormal basis.\index{symmetric matrix!and self-adjointness}
+\end{proposition}
+\begin{pendingreview}
+\begin{proof}
+  Choose any orthonormal basis \(E=[e_1,\ldots,e_n]\) and let
+  \(C\) be the matrix of \(L\) in this basis. If \(L=L^*\), then
+  \[
+    C^i_j=(L(e_j),e_i)=(e_j,L(e_i))=(L(e_i),e_j)=C^j_i.
+  \]
+  The middle equality uses self-adjointness. The next uses symmetry
+  of the real inner product. Hence \(C^T=C\).
+
+  Conversely, suppose \(C^T=C\) in one orthonormal basis. By
+  \autoref{sec:linear-algebra-i:adjoints}, \(C^T\) represents \(L^*\)
+  in that basis. The maps \(L\) and \(L^*\) have the same matrix in
+  the same basis, so \(L=L^*\).
+\end{proof}
+\end{pendingreview}
+
+\subsection{Reading the two off-diagonal entries}
+
+Compare the matrices \(A\) and \(B\) from the introduction in
+\autoref{fig:linear-algebra-i:symmetry-in-orthonormal-coordinates}.
+How much of the image of \(e_1\) lies along \(e_2\)? How much of
+the image of \(e_2\) lies along \(e_1\)? For a self-adjoint map
+the two signed components must agree.
+
+\begin{figure*}[htbp]
+  \centering
+  \input{figures/symmetry-in-orthonormal-coordinates}
+  \caption[Symmetry in orthonormal coordinates]{Compare the vertical
+    component of the first arrow with the horizontal component of
+    the second. The gray marks give \(0\) and \(2\) for \(A\), and
+    \(1\) and \(1\) for \(B\).}
+  \label{fig:linear-algebra-i:symmetry-in-orthonormal-coordinates}
+\end{figure*}
+
+The matrix \(A\) fails this test for the usual dot product.
+Yet in the basis \((1,0),(1,1)\) its matrix is diagonal and hence
+symmetric. The two basis vectors have dot product \(1\). This is
+why the orthonormality hypothesis in
+\autoref{thm:linear-algebra-i:self-adjoint-symmetric-matrix} matters.
+
+\subsection{A change of sign, a projection and a product}
+
+What happens if moving \(L\) across the pairing changes its sign?
+Test the resulting identity with the same vector in both arguments.
+
+\input{problems/hw08/01-skew-adjoint-quadratic-form/problem}
+
+\Needspace{11\baselineskip}
+In \autoref{ex:review:unit-vector-decomposition} the shadow of a
+vector and the remainder were perpendicular. Projecting the shadow
+again leaves it fixed. Can we use \(L^2=L\) and \(L^*=L\) to
+recover the right angle in \autoref{fig:linear-algebra-i:projection-remainder}?
+
+\begin{marginfigure}
+  \centering
+  \input{figures/projection-remainder}
+  \caption[The image and the remainder]{The two shorter arrows
+    add up to \(v\). The exercise asks why they meet at a right angle.}
+  \label{fig:linear-algebra-i:projection-remainder}
+\end{marginfigure}
+
+\input{problems/hw08/02-self-adjoint-idempotent/problem}
+
+In \autoref{ex:hw09:symmetric-products} we asked when the product
+of two symmetric matrices is symmetric. In an orthonormal basis
+that question becomes the following one about maps.%
+\marginnote{Compare the order of the factors in \((AB)^T\)
+  with the order of the maps in \((L_2\circ L_1)^*\).}
+
+\input{problems/hw09/02-self-adjoint-composition/problem}
+
+\subsection{The complex case}
+
+In a complex orthonormal basis the matrix of \(L^*\) is the
+conjugate transpose \(C^*=\overline C^{\,T}\). Thus \(L\) is
+self-adjoint exactly when \(C=C^*\). Such a matrix is called
+\emph{Hermitian}\index{Hermitian matrix}. Its entries satisfy
+\(C^i_j=\overline{C^j_i}\).
+
+\input{problems/review/17-complex-adjoint-classification/problem}
+
+In \autoref{ex:review:hermitian-positivity} conjugating the second
+vector gave a sum of squares. In the next pairing, the trace
+collects the contributions from the columns. Use the axioms in
+\autoref{thm:linear-algebra-i:hermitian-inner-product}.
+
+\input{problems/hw08/05-hermitian-trace-product/problem}
+
+For \autoref{ex:hw08:self-adjoint-complex-matrices}, recall the subspace
+criterion in \autoref{thm:linear-algebra-i:subspace} and the rule for the
+adjoint of a scalar multiple in \autoref{eq:linear-algebra-i:adjoint-sum-and-scalar}.
+\input{problems/hw08/06-self-adjoint-complex-matrices/problem}
+\input{problems/hw08/07-real-spaces-of-complex-matrices/problem}

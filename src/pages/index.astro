@@ -1,57 +1,58 @@
 ---
-import BrandText from "@/components/BrandText";
-import BookActions from "@/components/BookActions.astro";
-import BookCover from "@/components/BookCover.astro";
+import HomeBook from "@/components/HomeBook.astro";
 import WeeklyProblemPreview from "@/components/WeeklyProblemPreview.astro";
-import { ArrowRightIcon, BookContentsIcon } from "@/components/ui/icons";
+import { ArrowRightIcon } from "@/components/ui/icons";
+import { touchTarget } from "@/components/ui/touch-target";
 import CollectionLayout from "@/layouts/CollectionLayout.astro";
 import { books } from "@/lib/books";
+import { readerLinkStyle } from "@/lib/reader-links";
 import { sitePages } from "@/lib/site-pages";
-import { bookActionStyle, readerLinkStyle } from "@/lib/reader-links";
 import { getWeeklyProblems } from "@/lib/weekly-problems";
 
 export const prerender = true;
-const [latest, ...previous] = await getWeeklyProblems();
-const previousLimit = 3;
 const { title, description } = sitePages["/"];
-const sectionLink = readerLinkStyle + " inline-flex items-center gap-phi-1 [&_svg]:size-phi-2";
+const [firstBook, ...otherBooks] = books;
+const [latest, ...older] = await getWeeklyProblems();
+const previous = older.slice(0, 3);
+
+// The two columns share tracks for headings, featured entries and the remaining lists.
+const column = "min-w-0 min-[56rem]:row-span-3 min-[56rem]:grid min-[56rem]:grid-rows-subgrid";
+const sectionHeading = "border-b border-ink pb-phi-1 text-heading font-bold";
+const sectionLink = `${readerLinkStyle} ${touchTarget} flex w-fit items-center gap-phi-1 [&_svg]:size-phi-2`;
 ---
 
 <CollectionLayout wide title={title} description={description}>
-  <header class="mb-phi-4">
-    <h1 class="text-title font-bold"><BrandText text="XYZ Maths" /></h1>
-    <p class="mt-phi-1 text-lede italic">{description}</p>
-  </header>
-  <div class="grid items-start gap-phi-4 md:grid-cols-[3fr_2fr] md:gap-phi-5">
-    <section aria-labelledby="books" class="min-w-0 border-t border-ink pt-phi-2">
-      <h2 id="books" class="text-heading font-bold"><a href="/books/" class={sectionLink}><BrandText text="XYZ Books" /> <ArrowRightIcon /></a></h2>
-      {books.map(book => <section class="mt-phi-3 not-first-of-type:border-t not-first-of-type:border-rule/50 not-first-of-type:pt-phi-3">
-        <div class="grid grid-cols-[1fr_2fr] items-center gap-phi-2 sm:gap-phi-3">
-          <BookCover book={book} class="w-full max-w-phi-7" />
-          <div>
-            <h3 class="text-lede font-bold"><a href={book.href} class={readerLinkStyle}>{book.title}</a></h3>
-            <p class="mt-phi-1 leading-copy">{book.description}</p>
+  <div class="lg:px-phi-2">
+    <h1 class="sr-only">{title}</h1>
+    <p class="text-balance text-lede italic">{description}</p>
+    <div class="mt-phi-3 grid gap-x-phi-4 gap-y-phi-4 min-[56rem]:grid-cols-[3fr_2fr] min-[56rem]:gap-y-0 [&_nav_a]:underline [&_nav_a]:decoration-rule/60 [&_nav_a]:underline-offset-(--spacing-phi-tight)">
+      <section aria-labelledby="books" class={column}>
+        <h2 id="books" class={sectionHeading}><a href="/books/" class={sectionLink}>Books <ArrowRightIcon /></a></h2>
+        <HomeBook book={firstBook} />
+        {/* Align the last pair of links without stretching a book across several problems. */}
+        {otherBooks.length > 0 && <div class:list={["divide-y divide-rule/50 border-t border-rule/50", previous.length === 1 && "grid"]}>
+          {otherBooks.map(book => <HomeBook book={book} />)}
+        </div>}
+      </section>
+      <section aria-labelledby="pow" class={column}>
+        <h2 id="pow" class={sectionHeading}><a href="/pow/" class={sectionLink}>Problem of the Week <ArrowRightIcon /></a></h2>
+        {latest && <article class="flex flex-col py-phi-3">
+          <WeeklyProblemPreview problem={latest} placement="featured" />
+        </article>}
+        {previous.length > 0 && <section aria-labelledby="previous-problems" class="flex flex-col border-t border-rule/50 pt-phi-3">
+          <div class="flex flex-wrap items-baseline justify-between gap-phi-1">
+            <h3 id="previous-problems" class="text-lede leading-tight font-bold">Previous problems</h3>
+            <a href="/pow/" class:list={[readerLinkStyle, touchTarget, "inline-flex items-center gap-phi-0 font-mono text-meta [&_svg]:size-phi-2"]}>
+              Archive <ArrowRightIcon />
+            </a>
           </div>
-        </div>
-        <nav aria-label={book.title + " editions"} class="mt-phi-2 flex flex-wrap items-center gap-x-phi-1 gap-y-phi-1 sm:gap-x-phi-2">
-          <a href={book.href} class:list={[bookActionStyle, "font-bold"]}><BookContentsIcon /> Read online</a>
-          <BookActions book={book} compact />
-        </nav>
-      </section>)}
-    </section>
-    <section aria-labelledby="pow" class="min-w-0 border-t border-ink pt-phi-2">
-      <h2 id="pow" class="text-heading font-bold"><a href="/pow/" class={sectionLink}><BrandText text="XYZ PoW" /> <ArrowRightIcon /></a></h2>
-      <p class="mt-phi-3 text-lede italic">Problem of the Week</p>
-      {latest && <div class="mt-phi-2"><WeeklyProblemPreview problem={latest} featured /></div>}
-      {previous.length > 0 && <section aria-labelledby="previous-problems" class="mt-phi-3 border-t border-rule/50 pt-phi-2">
-        <h3 id="previous-problems" class="text-lede font-bold">Previous problems</h3>
-        <ol class="mt-phi-2 divide-y divide-rule/50">
-          {previous.slice(0, previousLimit).map(problem => <li class="py-phi-2 first:pt-0 last:pb-0">
-            <WeeklyProblemPreview problem={problem} heading="h4" />
-          </li>)}
-        </ol>
-        {previous.length > previousLimit && <a href="/pow/" class:list={[sectionLink, "mt-phi-2 font-mono text-meta"]}>All problems <ArrowRightIcon /></a>}
-      </section>}
-    </section>
+          <ol class="mt-phi-2 flex grow flex-col divide-y divide-rule/50">
+            {previous.map(problem => <li class="flex flex-col not-first:pt-phi-2 not-last:pb-phi-2 only:grow">
+              <WeeklyProblemPreview problem={problem} placement="previous" />
+            </li>)}
+          </ol>
+        </section>}
+      </section>
+    </div>
   </div>
 </CollectionLayout>

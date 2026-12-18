@@ -3,9 +3,9 @@
 \label{sec:linear-algebra-i:examples-of-inner-products}
 
 % Source: October 22 handwritten PDF, bottom of p. 4 and p. 5.
-The dot product pairs coordinate columns by multiplying corresponding
-entries and adding the results. The following pairings use the same
-bilinear structure for functions and matrices.
+The real dot product adds products of corresponding entries. For
+functions we can integrate the product instead. In both settings
+we conjugate the second factor when we pass to complex scalars.
 
 \subsection{Polynomials}
 
@@ -50,7 +50,7 @@ function spaces.
 
 \subsection{Matrices}
 
-\begin{definition}
+\begin{definition}[Trace of a matrix]
   Summing the diagonal entries of a matrix \(A\in\mathrm M_{n\times n}(\R)\)
   gives its trace
   \[
@@ -67,3 +67,34 @@ function spaces.
   Thus matrices are paired by summing the products of their corresponding
   entries.
 \end{example}
+
+% IMG_9576--9577. The entry indices run from 1 through m and n.
+For complex \(m\)-by-\(n\) matrices the same construction pairs each
+entry with the conjugate of its counterpart. Put \(B^*=\overline B^{\,T}\),
+the \emph{conjugate transpose} of \(B\). The product \(B^*A\) is square
+even when \(A\) and \(B\) are rectangular, and the pairing is
+\[
+  (A,B)=\sum_{j=1}^m\sum_{k=1}^n A^j_k\overline{B^j_k}
+       =\operatorname{tr}(B^*A).
+\]
+
+\subsection{Complex functions}
+
+For polynomials \(f,g\) of degree at most \(n\) with complex
+coefficients, the corresponding integral on \([0,1]\) is
+\[
+  (f,g)=\int_0^1 f(x)\overline{g(x)}\,dx.
+\]
+The integrand for \((f,f)\) is \(\lvert f(x)\rvert^2\).
+
+On an interval of length \(2\pi\), consider the finite Fourier sums
+\[
+  f(x)=\sum_{k=0}^N a_k e^{ikx},\qquad
+  g(x)=\sum_{k=0}^N b_k e^{ikx}
+\]
+with complex coefficients. Use the inner product
+\[
+  (f,g)=\int_0^{2\pi} f(x)\overline{g(x)}\,dx.
+\]
+In \autoref{sec:linear-algebra-i:finite-fourier-sums} we will include
+negative frequencies and recover the coefficients from this integral.

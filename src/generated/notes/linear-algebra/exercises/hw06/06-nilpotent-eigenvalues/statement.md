@@ -2,7 +2,7 @@
 key: "hw06:nilpotent-eigenvalues"
 source: "problems/hw06/06-nilpotent-eigenvalues/problem"
 title: "Exercise"
-number: "7.5.5"
+number: "7.5.6"
 assignment: "hw06"
 question: 6
 statement-page: "linear-algebra-i/eigenvalues-and-diagonalization"

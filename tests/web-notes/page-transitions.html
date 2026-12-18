@@ -75,9 +75,14 @@
     } while (Math.abs(lightY() - shell.getBoundingClientRect().bottom) > 1);
     const next = doc.querySelector('a[rel="next"]');
     await navigate(() => next.click(), next.pathname);
+    check(!doc.querySelector("[data-reading-bar][data-docked]"), "New chapter inherited the previous toolbar position");
     await navigate(() => win.history.back(), chapter);
     check(doc.querySelector("main").scrollTop === savedTop, "Back lost the reading position");
+    await paint();
+    await paint();
+    check(doc.querySelector("[data-reading-bar][data-docked]"), "Back lost the docked reading controls");
     await navigate(() => doc.querySelector('nav[aria-label="Primary"] a[href="/books/"]').click(), "/books/");
+    check(!doc.querySelector("[data-reading-bar], reading-controls"), "Reader controls leaked into the catalog");
     result = reduced ? "Reduced motion verified" : "Page fade verified";
   } catch (error) {
     result = error.message;

@@ -1,0 +1,146 @@
+% !TEX root = ../../../main.tex
+% Requested by Lucas on December 17, 2026. The matrix A comes from the
+% Introduction. The signed stretch combines the operations in section 5.1.
+\Needspace{18\baselineskip}
+\section{Basic properties of the determinant}
+\label{sec:linear-algebra-i:basic-determinant-properties}
+
+The columns of a real \(n\)-by-\(n\) matrix \(M\) are the images
+of the \(n\) edges of the unit cube that start at the origin.%
+\marginnote{In the plane, \autoref{thm:linear-algebra-i:two-by-two-determinant}
+  gives
+  \[
+    \det\begin{bmatrix}a&b\\c&d\end{bmatrix}=ad-bc.
+  \]
+  Its absolute value gives the area. A negative sign means that
+  the map reverses orientation.}
+By \autoref{thm:linear-algebra-i:matrix-determinant},
+\[
+  \det M=D(Me_1,\ldots,Me_n),\qquad \det I_n=1.
+\]
+What happens to oriented volume if we start with other edges?
+
+\subsection{Following the unit square}
+
+Before applying \(A\) from \autoref{fig:introduction:matrix-hierarchy},
+stretch the square horizontally and reflect it using \(F\), where
+\[
+  A=\begin{bmatrix}1&2\\0&3\end{bmatrix},
+  \qquad F=\begin{bmatrix}-2&0\\0&1\end{bmatrix}.
+\]
+In \autoref{fig:linear-algebra-i:determinant-product}, \(F\) doubles the
+length of the first edge and turns it to the left. The second edge still
+points up. The rectangle has area \(2\) and oriented area \(-2\).
+
+\begin{figure*}[htbp]
+  \centering
+  \input{figures/determinant-product}
+  \caption[Oriented area under two successive maps]{The arrows mark
+    the two ordered edges. Only \(F\) reverses their orientation.
+    Each small region has ordinary area one.}
+  \label{fig:linear-algebra-i:determinant-product}
+\end{figure*}
+
+Now \(A\) fixes the base and sends the upright edge to \((2,3)\).
+The height triples. Reading off the new edges gives
+\[
+  AF=\begin{bmatrix}-2&2\\0&3\end{bmatrix},
+  \quad \det(AF)=(-2)\cdot 3=-6.
+\]
+
+\begin{pendingreview}
+Does \(A\) triple every oriented area? For \(v=(a,c)\) and \(w=(b,d)\),
+\[
+  \begin{aligned}
+    \det[Av\ Aw]
+      &=3d(a+2c)-3c(b+2d)\\
+      &=3(ad-bc)=3\det[v\ w].
+  \end{aligned}
+\]
+The terms in \(cd\) cancel, leaving the same factor \(3=\det A\)
+for every pair of edges.
+\end{pendingreview}
+
+\Needspace{14\baselineskip}
+\subsection{Why determinants multiply}
+
+\begin{property}[Multiplicativity of the determinant]
+  \label{thm:linear-algebra-i:determinant-multiplicativity}
+  \index{determinant!multiplicativity}
+  If \(A\) and \(B\) are real \(n\)-by-\(n\) matrices, then
+  \[
+    \det(AB)=(\det A)(\det B).
+  \]
+\end{property}
+
+The columns of \(B\) span oriented volume \(\det B\). Each column
+of \(AB\) is the image under \(A\) of the corresponding edge.%
+\marginnote{In \autoref{fig:linear-algebra-i:determinant-product}
+  we apply \(F\) first and \(A\) second. The factors multiply to give
+  \[
+    \det(AF)=3\cdot(-2)=-6.
+  \]}
+Why does \(A\) multiply every oriented volume by the same factor?
+
+Since \(A\) is linear, \(D(Av_1,\ldots,Av_n)\) is antisymmetric
+and multilinear in \(v_1,\ldots,v_n\).
+By \autoref{thm:linear-algebra-i:normalized-volume-function}, its
+value on the standard basis determines it everywhere. That value
+is \(\det A\), so
+\[
+  D(Av_1,\ldots,Av_n)=(\det A)D(v_1,\ldots,v_n).
+\]
+Taking the \(v_j\) to be the columns of \(B\) gives the product
+rule. \autoref{thm:linear-algebra-i:determinant-product} develops
+the same argument for real and complex matrices.
+
+\subsection{Changing one column at a time}
+
+\autoref{tab:linear-algebra-i:determinant-column-operations}
+collects the rules for columns \(C_i,C_j\) of \(M\) with \(i\ne j\)
+and a scalar \(c\).\index{determinant!column operations}
+The first two follow from antisymmetry and linearity in one input.
+In the third, the extra term contains \(C_i\) twice, so it vanishes.
+
+\begin{table}[htbp]
+  \centering
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    Change to \(M\) & New determinant \\
+    \midrule
+    Interchange \(C_i\) and \(C_j\) & \(-\det M\) \\
+    Replace \(C_j\) by \(cC_j\) & \(c\det M\) \\
+    Replace \(C_j\) by \(C_j+cC_i\) & \(\det M\) \\
+    \bottomrule
+  \end{tabular}
+  \caption[Column operations and the determinant]{Scaling \(M\) by
+    \(c\) scales all \(n\) columns, so \(\det(cM)=c^n\det M\).}
+  \label{tab:linear-algebra-i:determinant-column-operations}
+\end{table}
+
+The same rules apply to rows. Transposition turns rows into
+columns, and \autoref{thm:linear-algebra-i:determinant-transpose}
+gives \(\det(M^T)=\det M\).
+
+\subsection{When does the volume vanish?}
+
+If the columns are dependent, one is a linear combination of
+the others.%
+\marginnote{For an upper triangular matrix, multiply the diagonal
+  entries to find the determinant. A single zero on the diagonal
+  makes the determinant vanish. See
+  \autoref{ex:hw05:upper-triangular-determinant}.}
+Subtracting that combination leaves a zero column
+without changing the determinant. Linearity in the zero column
+gives \(\det M=0\).
+
+If the columns are independent, \(M\) is invertible. Applying
+the product rule to \(M^{-1}M=I_n\) gives
+\[
+  (\det M^{-1})(\det M)=1.
+\]
+Thus \(M\) is invertible\index{determinant!invertibility}
+exactly when \(\det M\ne0\), and in that case
+\(\det(M^{-1})=1/\det M\).
+\autoref{thm:linear-algebra-i:determinant-invertibility} gives the
+same test for a linear map from a space to itself.

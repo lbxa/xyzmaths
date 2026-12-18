@@ -1,0 +1,16 @@
+% Lucas's review, Problem 3. The tick at v marks a single unit on the line.
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,line cap=round,line join=round,
+  vector/.style={line width=.65pt,-{Latex[length=2.1mm,width=1.4mm]}}]
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (29,0);
+  \coordinate (W) at (29,21);
+  \fill[black!5] (O) -- (P) -- (W) -- cycle;
+  \draw[black!55] (-3,0) -- (40,0);
+  \draw[black!65] (26,0) -- (26,3) -- (29,3);
+  \draw[vector] (O) -- (P) node[below=2pt] {\(cv\)};
+  \draw[vector] (O) -- (W) node[above=1pt] {\(w\)};
+  \draw[vector,black!72,dashed,shorten >=1.6mm] (P) -- (W)
+    node[midway,right=2pt,black] {\(w_2\)};
+  \fill (O) circle[radius=1.2pt] node[below=2pt] {\(0\)};
+  \draw (13,1) -- (13,-1) node[below] {\(v\)};
+\end{tikzpicture}

@@ -1,9 +1,10 @@
 ---
 title: "Eigenvalues and diagonalization"
-group: "Linear Algebra I"
+group: "Part I"
 order: 13
-part: "Part I · Linear Algebra I"
-page: "89"
+part: "Part I"
+chapter: 7
+page: "97"
 outline: [{"id": "sec:linear-algebra-i:eigenvalues-and-eigenspaces", "title": "7.1 Eigenvalues and eigenspaces", "level": 2}, {"id": "matrices-and-coordinates", "title": "Matrices and coordinates", "level": 3}, {"id": "a-motivating-quotient", "title": "A motivating quotient", "level": 3}, {"id": "sec:linear-algebra-i:characteristic-polynomials-and-similarity", "title": "7.2 Characteristic polynomials and similarity", "level": 2}, {"id": "characteristic-polynomials", "title": "Characteristic polynomials", "level": 3}, {"id": "changing-the-basis", "title": "Changing the basis", "level": 3}, {"id": "sec:linear-algebra-i:computing-eigenspaces", "title": "7.3 Computing eigenvalues and eigenspaces", "level": 2}, {"id": "diagonal-and-triangular-matrices", "title": "Diagonal and triangular matrices", "level": 3}, {"id": "a-matrix-that-interchanges-coordinates", "title": "A matrix that interchanges coordinates", "level": 3}, {"id": "a-matrix-with-no-real-eigenvalue", "title": "A matrix with no real eigenvalue", "level": 3}, {"id": "sec:linear-algebra-i:complex-eigenvalues", "title": "7.4 Complex eigenvalues", "level": 2}, {"id": "complex-arithmetic", "title": "Complex arithmetic", "level": 3}, {"id": "returning-to-the-rotation-example", "title": "Returning to the rotation example", "level": 3}, {"id": "roots-and-multiplicities", "title": "Roots and multiplicities", "level": 3}, {"id": "sec:linear-algebra-i:diagonalization", "title": "7.5 Diagonalization", "level": 2}, {"id": "failure-of-diagonalization", "title": "Failure of diagonalization", "level": 3}, {"id": "sec:linear-algebra-i:direct-sums", "title": "7.6 Direct sums and diagonalization criteria", "level": 2}, {"id": "transversal-subspaces", "title": "Transversal subspaces", "level": 3}, {"id": "combining-bases", "title": "Combining bases", "level": 3}, {"id": "transversality-of-distinct-eigenspaces", "title": "Transversality of distinct eigenspaces", "level": 3}, {"id": "criteria-for-an-eigenbasis", "title": "Criteria for an eigenbasis", "level": 3}, {"id": "approximation-by-diagonalizable-matrices", "title": "Approximation by diagonalizable matrices", "level": 3}]
 ---
 
@@ -19,7 +20,7 @@ The determinant detects when an endomorphism loses an input direction. To find d
 
 :::div{id="web:sections/linear-algebra-i/07-eigenvalues-and-diagonalization/01-eigenvalues-and-eigenspaces:345" class="result definition"}
 
-**Definition 7.1.1.** Let $L:V\to V$ be linear. A scalar $\lambda\in\mathbb F$ is an eigenvalue of $L$ if there exists $v\in V\setminus\{0\}$ such that
+**Definition 7.1.1 (Eigenvalues and eigenvectors).** Let $L:V\to V$ be linear. A scalar $\lambda\in\mathbb F$ is an eigenvalue of $L$ if there exists $v\in V\setminus\{0\}$ such that
 
 $$
 L(v)=\lambda v.
@@ -76,9 +77,9 @@ $$
 
 :::
 
-:::div{id="web:sections/linear-algebra-i/07-eigenvalues-and-diagonalization/01-eigenvalues-and-eigenspaces:2194" class="result definition"}
+:::div{id="web:sections/linear-algebra-i/07-eigenvalues-and-diagonalization/01-eigenvalues-and-eigenspaces:2224" class="result definition"}
 
-**Definition 7.1.2.** The eigenspace associated with $\lambda$ is
+**Definition 7.1.2 (Eigenspace).** The eigenspace associated with $\lambda$ is
 
 $$
 E_\lambda(L)=\ker(L-\lambda I)
@@ -177,7 +178,7 @@ $$
 
 :::div{id="web:sections/linear-algebra-i/07-eigenvalues-and-diagonalization/02-characteristic-polynomials-and-similarity:165" class="result definition"}
 
-**Definition 7.2.1.** The characteristic polynomial of $M\in\mathbb F^{n\times n}$ is
+**Definition 7.2.1 (Characteristic polynomial).** The characteristic polynomial of $M\in\mathbb F^{n\times n}$ is
 
 $$
 p_M(x)=\det(M-xI).
@@ -254,9 +255,9 @@ $$
 
 and hence $N=H^{-1}MH$. For $v=Ea=Fb$, the coordinate columns satisfy $a=Hb$ and $b=H^{-1}a$.
 
-:::div{id="web:sections/linear-algebra-i/07-eigenvalues-and-diagonalization/02-characteristic-polynomials-and-similarity:2516" class="result definition"}
+:::div{id="web:sections/linear-algebra-i/07-eigenvalues-and-diagonalization/02-characteristic-polynomials-and-similarity:2543" class="result definition"}
 
-**Definition 7.2.2.** Two square matrices $M,N$ are similar if there exists an invertible matrix $H$ such that
+**Definition 7.2.2 (Similar matrices).** Two square matrices $M,N$ are similar if there exists an invertible matrix $H$ such that
 
 $$
 N=H^{-1}MH.
@@ -523,6 +524,10 @@ More generally, division by $w\ne0$ can be written as $z/w=z\overline w/|w|^2$.
 
 [Figure 7.4](/notes/linear-algebra/linear-algebra-i/eigenvalues-and-diagonalization/#fig:linear-algebra-i:complex-conjugation) identifies $z$ with the point $(x,y)$ and its conjugate with $(x,-y)$.
 
+::statement{key="hw09:complex-matrix-isomorphism"}
+
+::statement{key="hw09:powers-of-i"}
+
 ### Returning to the rotation example {id="returning-to-the-rotation-example"}
 
 Regard the real matrix $B$ from [Example 7.3.5](/notes/linear-algebra/linear-algebra-i/eigenvalues-and-diagonalization/#ex:linear-algebra-i:rotation-no-real-eigenvalue) as a matrix acting on $\mathbb{C}^2$. For $\lambda=i$, its kernel equations give
@@ -548,7 +553,7 @@ In each case, the eigenvectors are obtained by taking $t\ne0$.
 
 :::div{id="thm:linear-algebra-i:fundamental-theorem-of-algebra" class="result theorem"}
 
-**Theorem 7.4.2 (Fundamental theorem of algebra).** Every complex polynomial of degree $n\ge1$,
+**Theorem 7.4.4 (Fundamental theorem of algebra).** Every complex polynomial of degree $n\ge1$,
 
 $$
 p(z)=a_nz^n+\cdots+a_0,\qquad a_n\ne0,
@@ -642,9 +647,9 @@ The same root may occur at more than one step, so repetitions are allowed. ◻
 
 The characteristic polynomial of an $n$-by-$n$ complex matrix therefore has $n$ roots counted with multiplicity. The multiplicity of $\lambda$ is the number of factors equal to $(z-\lambda)$. The $n$ eigenvalues need not be distinct. Since the convention here is $p_M(z)=\det(M-zI)$, its factorization has leading coefficient $(-1)^n$.
 
-:::div{id="web:sections/linear-algebra-i/07-eigenvalues-and-diagonalization/04-complex-eigenvalues:5891" class="result example"}
+:::div{id="web:sections/linear-algebra-i/07-eigenvalues-and-diagonalization/04-complex-eigenvalues:5997" class="result example"}
 
-**Example 7.4.3.** For the identity matrix on $\mathbb F^2$,
+**Example 7.4.5.** For the identity matrix on $\mathbb F^2$,
 
 $$
 p_I(x)=(1-x)^2,\qquad E_1(I)=\mathbb F^2.
@@ -691,7 +696,7 @@ Figure 7.5. The identity fixes every vector. The shear $J$ fixes only the horizo
 
 :::div{id="thm:linear-algebra-i:eigenspace-multiplicity" class="result proposition"}
 
-**Proposition 7.4.4 (Eigenspace dimension and root multiplicity).** If $\lambda$ is an eigenvalue of a complex matrix and has multiplicity $m_\lambda$ in its characteristic polynomial, then
+**Proposition 7.4.6 (Eigenspace dimension and root multiplicity).** If $\lambda$ is an eigenvalue of a complex matrix and has multiplicity $m_\lambda$ in its characteristic polynomial, then
 
 $$
 1\le\dim E_\lambda\le m_\lambda.
@@ -730,11 +735,17 @@ The factor $(\lambda-x)^r=(-1)^r(x-\lambda)^r$ shows that $\lambda$ has root mul
 
 ## 7.5 Diagonalization {id="sec:linear-algebra-i:diagonalization"}
 
-An eigenvector provides one direction on which a map acts by scaling. If enough such vectors form a basis, every input can be assembled from these directions, and the action becomes a separate scalar multiplication on each coordinate. Diagonalization expresses this choice of coordinates.
+An eigenvector provides one direction on which a map acts by scaling. If enough such vectors form a basis, every input can be assembled from these directions, and the action becomes a separate scalar multiplication on each coordinate. Diagonalization expresses this choice of coordinates.[^28]
 
-:::div{id="web:sections/linear-algebra-i/07-eigenvalues-and-diagonalization/05-diagonalization:362" class="result definition"}
+:::notes{id="footnotes-26"}
 
-**Definition 7.5.1.** A square matrix $M$ is diagonalizable over $\mathbb F$ if it is similar to a diagonal matrix. Equivalently, there exist an invertible matrix $S$ and a diagonal matrix $D$ such that
+[^28]: The shear $S=\left[\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right]$ in [Figure 2](/notes/linear-algebra/front-matter/introduction-to-linear-algebra/#fig:introduction:matrix-hierarchy) has no eigenbasis of its own. Its columns form an eigenbasis for $A=\left[\begin{smallmatrix}1&2\\0&3\end{smallmatrix}\right]$ one layer higher. Indeed, $S^{-1}AS=\left[\begin{smallmatrix}1&0\\0&3\end{smallmatrix}\right]$.
+
+:::
+
+:::div{id="web:sections/linear-algebra-i/07-eigenvalues-and-diagonalization/05-diagonalization:747" class="result definition"}
+
+**Definition 7.5.1 (Diagonalizable matrix).** A square matrix $M$ is diagonalizable over $\mathbb F$ if it is similar to a diagonal matrix. Equivalently, there exist an invertible matrix $S$ and a diagonal matrix $D$ such that
 
 $$
 M=SDS^{-1}.
@@ -784,9 +795,9 @@ Conversely, suppose $(b_1,\ldots,b_n)$ is a basis of eigenvectors, with $Mb_k=\l
 
 The identity $MS=SD$ is visualized in [Figure 7.6](/notes/linear-algebra/linear-algebra-i/eigenvalues-and-diagonalization/#fig:linear-algebra-i:diagonalization-coordinates). If $c$ is an eigenbasis coordinate column, $S$ reconstructs the vector $Sc$, while $D$ multiplies each coordinate by its eigenvalue.
 
-:::div{id="web:sections/linear-algebra-i/07-eigenvalues-and-diagonalization/05-diagonalization:2115" class="result definition"}
+:::div{id="web:sections/linear-algebra-i/07-eigenvalues-and-diagonalization/05-diagonalization:2523" class="result definition"}
 
-**Definition 7.5.3.** An endomorphism $L:V\to V$ is diagonalizable if $V$ has a basis $(e_1,\ldots,e_n)$ of eigenvectors of $L$.
+**Definition 7.5.3 (Diagonalizable endomorphism).** An endomorphism $L:V\to V$ is diagonalizable if $V$ has a basis $(e_1,\ldots,e_n)$ of eigenvectors of $L$.
 
 :::
 
@@ -804,11 +815,13 @@ $$
 
 Equivalently, the matrix representing $L$ in any basis is similar to a diagonal matrix.
 
+::statement{key="hw09:inverse-eigenvalues"}
+
 ### Failure of diagonalization {id="failure-of-diagonalization"}
 
-:::div{id="web:sections/linear-algebra-i/07-eigenvalues-and-diagonalization/05-diagonalization:2610" class="result example"}
+:::div{id="web:sections/linear-algebra-i/07-eigenvalues-and-diagonalization/05-diagonalization:3101" class="result example"}
 
-**Example 7.5.4.** Let $(e_1,e_2)$ be a basis of $V$, and define
+**Example 7.5.5.** Let $(e_1,e_2)$ be a basis of $V$, and define
 
 $$
 L(e_1)=e_2,\qquad L(e_2)=0.
@@ -849,7 +862,7 @@ This is the span of the subspaces together.
 
 :::div{id="web:sections/linear-algebra-i/07-eigenvalues-and-diagonalization/06-direct-sums:756" class="result definition"}
 
-**Definition 7.6.2.** A family of subspaces $S_1,\ldots,S_k$ is transversal if
+**Definition 7.6.2 (Transversal family of subspaces).** A family of subspaces $S_1,\ldots,S_k$ is transversal if
 
 $$
 S_j\cap\sum_{i\ne j}S_i=\{0\}\qquad\text{for every }j.
@@ -896,9 +909,9 @@ For two equal sums, subtract them. Each $s_j-t_j$ belongs to $S_j$, and their su
 
 :::
 
-:::div{id="web:sections/linear-algebra-i/07-eigenvalues-and-diagonalization/06-direct-sums:2259" class="result definition"}
+:::div{id="web:sections/linear-algebra-i/07-eigenvalues-and-diagonalization/06-direct-sums:2292" class="result definition"}
 
-**Definition 7.6.4.** If $S_1,\ldots,S_k$ are transversal and $S_1+\cdots+S_k=V$, then $V$ is their direct sum, written
+**Definition 7.6.4 (Direct sum).** If $S_1,\ldots,S_k$ are transversal and $S_1+\cdots+S_k=V$, then $V$ is their direct sum, written
 
 $$
 V=S_1\oplus\cdots\oplus S_k=\bigoplus_{j=1}^k S_j.
@@ -1054,7 +1067,7 @@ Here density means that every complex matrix can be approximated arbitrarily clo
 
 :::div{class="proof"}
 
-*Proof.* The case $n=0$ has only the empty matrix, which is already diagonal. Suppose $n\ge1$. We first show by induction that every complex $n$-by-$n$ matrix is similar to an upper triangular matrix. The claim holds for $n=1$. For $n>1$, the characteristic polynomial has a root by [Theorem 7.4.2](/notes/linear-algebra/linear-algebra-i/eigenvalues-and-diagonalization/#thm:linear-algebra-i:fundamental-theorem-of-algebra), so $M$ has an eigenvalue $\lambda$ and a nonzero eigenvector $v_1$. Extend $v_1$ to a basis by [Proposition 1.2.6](/notes/linear-algebra/linear-algebra-i/vector-spaces-and-bases/#thm:linear-algebra-i:basis-extension), and let $P$ be its basis matrix. The first column of $P^{-1}MP$ is $(\lambda,0,\ldots,0)^T$, giving
+*Proof.* The case $n=0$ has only the empty matrix, which is already diagonal. Suppose $n\ge1$. We first show by induction that every complex $n$-by-$n$ matrix is similar to an upper triangular matrix. The claim holds for $n=1$. For $n>1$, the characteristic polynomial has a root by [Theorem 7.4.4](/notes/linear-algebra/linear-algebra-i/eigenvalues-and-diagonalization/#thm:linear-algebra-i:fundamental-theorem-of-algebra), so $M$ has an eigenvalue $\lambda$ and a nonzero eigenvector $v_1$. Extend $v_1$ to a basis by [Proposition 1.2.6](/notes/linear-algebra/linear-algebra-i/vector-spaces-and-bases/#thm:linear-algebra-i:basis-extension), and let $P$ be its basis matrix. The first column of $P^{-1}MP$ is $(\lambda,0,\ldots,0)^T$, giving
 
 $$
 P^{-1}MP=\begin{bmatrix}\lambda&b\\0&C\end{bmatrix}.

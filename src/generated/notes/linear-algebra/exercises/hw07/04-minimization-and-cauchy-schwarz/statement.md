@@ -21,7 +21,7 @@ $$
 
 2.  **(ii)** (10 points) Find the minimum value of $f$ and the value of $t$ for which $f(t)$ equals the minimum value.
 
-3.  **(iii)** (10 points) Use your solution to the previous parts of this problem to prove that for any $v,w\in V$,
+3.  **(iii)** (10 points) Use your solutions to parts (i) and (ii) to prove that for any $v,w\in V$,
 
     $$
     (v,w)^2\le(v,v)(w,w)

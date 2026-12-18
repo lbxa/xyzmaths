@@ -68,8 +68,9 @@
     linear-gradient(100deg, var(--frame), var(--frame-teal) 24%, var(--frame-cobalt) 42%, var(--frame-violet) 57%, var(--frame-coral) 76%, var(--frame));
   --color-rule: var(--rule);
   --color-pending-review: var(--pending);
-  --color-settings-panel: light-dark(color-mix(in srgb, var(--paper) 96%, var(--ink)), color-mix(in srgb, var(--paper) 72%, black));
   --color-settings-control: color-mix(in srgb, var(--paper) 88%, var(--ink));
+  --font-theme: var(--theme-face);
+  --spacing-phi-flow: var(--reader-flow, var(--type-unit, var(--spacing-phi-2)));
   --color-diagram-paper: light-dark(transparent, #f5f3ed);
   --color-manuscript-red: light-dark(#922323, #ffb2ac);
 
@@ -111,6 +112,8 @@
 }
 
 /* The site and its theme swatches use the same light/dark pairs. */
+:root, [data-reader-theme] { --theme-face: var(--font-serif); }
+
 :root, [data-reader-theme="original"] {
   --paper: light-dark(#ffffff, #191919);
   --ink: light-dark(#000000, #eeeeee);
@@ -147,6 +150,8 @@
 [data-reader-theme="bold"] {
   --paper: light-dark(#ffffff, #000000);
   --ink: light-dark(#000000, #ffffff);
+  --theme-face: var(--font-interface);
+  --theme-scale: 1.5;
   --link: light-dark(#002a8e, #b2dbff);
   --visited: light-dark(#591075, #f1c2ff);
   --frame: #000000;
@@ -169,6 +174,7 @@
 [data-reader-theme="focus"] {
   --paper: light-dark(#eef0df, #26291e);
   --ink: light-dark(#2d371c, #e8edda);
+  --theme-face: var(--font-interface);
   --link: light-dark(#345722, #badb91);
   --visited: light-dark(#634572, #d8b9e3);
   --frame: light-dark(#2b3022, #161910);
@@ -179,15 +185,30 @@
 
 /* Change the manuscript's type unit independently of the page root and controls. */
 @utility reader-prose {
-  --type-unit: var(--reader-unit, 1rem);
+  --type-unit: calc(var(--reader-unit, 1rem) * var(--theme-scale, 1));
   font-size: var(--type-unit);
+  font-family: var(--reader-face, var(--theme-face));
+  line-height: var(--reader-leading, var(--leading-copy));
   font-weight: var(--book-weight);
+}
+
+@media screen {
+  :root[data-reader-face="sans"] { --reader-face: var(--font-interface); }
+  :root[data-reader-face="serif"] { --reader-face: var(--font-serif); }
+  :root[data-reader-face="mono"] { --reader-face: var(--font-mono); }
+  :root[data-reader-leading="tight"] { --reader-leading: 1.4; }
+  :root[data-reader-leading="loose"] { --reader-leading: 1.9; }
+  :root[data-reader-flow="tight"] { --reader-flow: 0.75em; }
+  :root[data-reader-flow="loose"] { --reader-flow: 1.4em; }
 }
 
 :root[data-reader-size="80"] { --reader-unit: 0.8rem; }
 :root[data-reader-size="90"] { --reader-unit: 0.9rem; }
 :root[data-reader-size="110"] { --reader-unit: 1.1rem; }
+:root[data-reader-size="120"] { --reader-unit: 1.2rem; }
 :root[data-reader-size="125"] { --reader-unit: 1.25rem; }
+:root[data-reader-size="130"] { --reader-unit: 1.3rem; }
+:root[data-reader-size="140"] { --reader-unit: 1.4rem; }
 :root[data-reader-size="150"] { --reader-unit: 1.5rem; }
 :root[data-reader-size="175"] { --reader-unit: 1.75rem; }
 :root[data-reader-size="200"] { --reader-unit: 2rem; }
@@ -196,5 +217,9 @@
   :root, :root[data-color-mode] {
     color-scheme: only light;
     --reader-unit: 1rem;
+    --theme-scale: 1;
+    --reader-face: var(--font-serif);
+    --reader-leading: var(--leading-copy);
+    --reader-flow: var(--spacing-phi-2);
   }
 }

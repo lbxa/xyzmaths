@@ -1,0 +1,4 @@
+interface:
+  display_name: "Problem Set to Book Exercises"
+  short_description: "Import a problem set as shared book exercises"
+  default_prompt: "Use $problem-set-to-book-exercises to add this problem set to the chapters, solutions appendix, reader and standalone handout."
