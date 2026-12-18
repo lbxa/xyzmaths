@@ -1,0 +1,45 @@
+% Lucas's Review, IMG_9585. Follow the diagonal in both grid sketches.
+% The middle grid uses the shear in IMG_9586. The last is schematic.
+\begin{tikzpicture}[
+  x=8.5mm,y=8.5mm,font=\small,
+  grid line/.style={black!40,line width=0.45pt},
+  diagonal/.style={black,line width=0.8pt},
+  every node/.style={text=black}
+]
+  \foreach \k in {-2,-1,0,1,2} {
+    \draw[grid line] (-2.25,\k) -- (2.25,\k);
+    \draw[grid line] (\k,-2.25) -- (\k,2.25);
+  }
+  \draw[diagonal] (-2,-2) -- (2,2);
+  \foreach \k in {-2,-1,0,1,2} {
+    \fill[black] (\k,\k) circle[radius=2pt];
+  }
+  \node[below] at (0,-2.45) {Original grid};
+
+  \begin{scope}[xshift=65mm]
+    \foreach \k in {-2,-1,0,1,2} {
+      \draw[grid line] ({\k-2.25},\k) -- ({\k+2.25},\k);
+      \draw[grid line] ({\k-2.25},-2.25) -- ({\k+2.25},2.25);
+    }
+    \draw[diagonal] (-4,-2) -- (4,2);
+    \foreach \k in {-2,-1,0,1,2} {
+      \fill[black] ({2*\k},\k) circle[radius=2pt];
+    }
+    \node[below] at (0,-2.45) {Shear};
+  \end{scope}
+
+  \begin{scope}[xshift=130mm]
+    \foreach \x/\y in {-2/-2,-0.45/-1,0/0,0.45/1,2/2} {
+      \draw[grid line] (-2.25,\y) -- (2.25,\y);
+      \draw[grid line] (\x,-2.25) -- (\x,2.25);
+    }
+    \draw[diagonal] (-2,-2)
+      .. controls (-1.35,-1.75) and (-0.8,-1.5) .. (-0.45,-1)
+      .. controls (-0.1,-0.5) and (0.1,0.5) .. (0.45,1)
+      .. controls (0.8,1.5) and (1.35,1.75) .. (2,2);
+    \foreach \x/\y in {-2/-2,-0.45/-1,0/0,0.45/1,2/2} {
+      \fill[black] (\x,\y) circle[radius=2pt];
+    }
+    \node[below] at (0,-2.45) {Unequal steps};
+  \end{scope}
+\end{tikzpicture}
