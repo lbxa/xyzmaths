@@ -3,8 +3,11 @@
 \label{sec:analysis-i:fundamental-theorem-of-calculus}
 
 
-The fundamental theorem will connect integration, which accumulates
-quantities, with differentiation, which measures local change.
+% LEC09 IMG_9625 and LEC10 IMG_9626--IMG_9627, IMG_9634--IMG_9637.
+The fundamental theorem connects integration, which accumulates
+quantities, with differentiation, which measures local change. One
+direction evaluates an integral using an antiderivative. The other
+constructs an antiderivative from the integral itself.
 \historynote*{Newton's \emph{De analysi} (1669) computes areas using
 series and rules relating powers to quadratures~\cite{Newton1669}.
 Together with the differential calculus published by Leibniz
@@ -13,4 +16,200 @@ differentiation and integration a unified method. The modern theorem
 adds explicit continuity and differentiability hypotheses. Its
 applications include mechanics and differential equations.}
 
-% The precise versions and proofs await the supplied lecture material.
+\begin{theorem}[Fundamental theorem of calculus]
+  \label{thm:analysis-i:fundamental-theorem-of-calculus}
+  Let $f$ be Riemann integrable on $[a,b]$. Suppose $F$ is continuous
+  on $[a,b]$, differentiable on $(a,b)$, and satisfies $F'(x)=f(x)$ for
+  every $x\in(a,b)$. Then
+  \[
+    \int_a^b f(x)\,dx=F(b)-F(a).
+  \]
+\end{theorem}
+The continuity assumption concerns the antiderivative $F$. The integrand
+$f$ need only be Riemann integrable.
+\begin{proof}
+  Take a partition $\Gamma=\{a=x_0<x_1<\cdots<x_n=b\}$. The difference
+  of endpoint values can be written as a telescoping sum,
+  \[
+    F(b)-F(a)=\sum_{i=1}^n\bigl(F(x_i)-F(x_{i-1})\bigr).
+  \]
+  On each $[x_{i-1},x_i]$, the function $F$ is continuous and is
+  differentiable on the interior. By \autoref{thm:analysis-i:mean-value},
+  there is a sample point $t_i\in(x_{i-1},x_i)$ such that
+  \[
+    \frac{F(x_i)-F(x_{i-1})}{x_i-x_{i-1}}=F'(t_i)=f(t_i).
+  \]
+  Therefore the telescoping sum is a Riemann sum,
+  \[
+    F(b)-F(a)=\sum_{i=1}^n f(t_i)\Delta x_i.
+  \]
+  Since $f$ is integrable, the right-hand side tends to
+  $\int_a^b f(x)\,dx$ as $|\Gamma|\to0$. The left-hand side is
+  independent of the partition, giving the desired equality.
+\end{proof}
+
+\subsection{Differentiating an integral}
+
+For an integrable function $f$ on $[a,b]$, the accumulated integral
+\[
+  F(x)=\int_a^x f(t)\,dt,\quad x\in[a,b],
+\]
+defines a new function. By the convention for integrals with equal
+endpoints, $F(a)=0$, whereas $F(b)=\int_a^b f(t)\,dt$.
+
+\begin{theorem}[The integral as an antiderivative]
+  \label{thm:analysis-i:integral-as-antiderivative}
+  Let $f$ be Riemann integrable on $[a,b]$ and define
+  $F(x)=\int_a^x f(t)\,dt$. Then $F$ is continuous on $[a,b]$ and is
+  differentiable at every interior point $x_0$ where $f$ is
+  continuous, with $F'(x_0)=f(x_0)$.
+\end{theorem}
+\begin{proof}
+  % IMG_9634 and IMG_9635 request the endpoint continuity calculation.
+  \begin{pendingreview}
+    The integrability of $f$ gives a constant $B>0$ such that
+    $|f(x)|\le B$ on $[a,b]$. For $u<v$ in $[a,b]$, interval
+    additivity and the integral triangle inequality yield
+    \[
+      |F(v)-F(u)|=\left|\int_u^v f(t)\,dt\right|\le B(v-u).
+    \]
+    Thus $F$ is continuous on the entire interval, including its
+    endpoints. In particular, $F(x)\to0$ as $x\to a^+$ and
+    $F(x)\to\int_a^b f(t)\,dt$ as $x\to b^-$.
+  \end{pendingreview}
+
+  Now suppose $x_0\in(a,b)$ is a point of continuity of $f$.
+  For $h\ne0$ small enough that $x_0+h\in[a,b]$, additivity and
+  the reversed-endpoint convention give
+  \[
+    \frac{F(x_0+h)-F(x_0)}h=\frac1h\int_{x_0}^{x_0+h} f(t)\,dt.
+  \]
+  \pendingreviewtext{For $h>0$ the quotient is the average height
+  over a strip of width $h$ (\autoref{fig:integration:accumulated-increment}).
+  Continuity at $x_0$ keeps every height in a sufficiently narrow strip
+  close to $f(x_0)$.}
+  \begin{marginfigure}
+    \centering
+    \input{figures/integration/accumulated-increment}
+    \caption[An increment of the accumulated integral.]{%
+      \pendingreviewtext{The pale area is $F(x_0)$. In this increasing
+      example the added area consists of a rectangle of height $f(x_0)$
+      and a dark cap. Dividing the cap's area by $h$ gives the error in
+      the difference quotient.}}
+    \label{fig:integration:accumulated-increment}
+  \end{marginfigure}
+  If $f$ is continuous on the whole subinterval with endpoints
+  $x_0$ and $x_0+h$, the unweighted integral mean value theorem
+  gives $f(\xi_h)$ for this quotient, where $\xi_h$ lies between the
+  endpoints. Since $\xi_h\to x_0$, the quotient tends to $f(x_0)$.
+
+  % IMG_9635 uses the integral mean value theorem assuming continuity
+  % only at x_0. The following bound repairs that hypothesis mismatch.
+  \begin{pendingreview}
+    To obtain the result from continuity at $x_0$ alone, let
+    $\varepsilon>0$ and choose a neighbourhood on which
+    $|f(t)-f(x_0)|<\varepsilon/2$. For every nonzero $h$ whose subinterval
+    with endpoints $x_0$ and $x_0+h$ lies in that neighbourhood,
+    \begin{align*}
+      \left|\frac{F(x_0+h)-F(x_0)}h-f(x_0)\right|
+        &=\frac1{|h|}\left|\int_{x_0}^{x_0+h}
+                              (f(t)-f(x_0))\,dt\right|\\
+        &\le\frac1{|h|}\frac{\varepsilon}{2}|h|<\varepsilon.
+    \end{align*}
+    This proves that the difference quotient converges to $f(x_0)$
+    for increments of either sign and establishes the assertion.
+  \end{pendingreview}
+\end{proof}
+
+Combining this theorem with the chain rule, if $\phi$ is differentiable
+and $f$ is continuous at the interior point $\phi(t)$, then
+\begin{align*}
+  \frac{d}{dt}\int_a^{\phi(t)}f(x)\,dx
+    &=\frac{d}{dt}F(\phi(t))\\
+    &=F'(\phi(t))\phi'(t)\\
+    &=f(\phi(t))\phi'(t).
+\end{align*}
+
+
+\subsection{Integration by parts}
+
+\begin{property}[Integration by parts]
+  \label{thm:analysis-i:integration-by-parts}
+  Let $f,g$ be integrable on $[a,b]$ with antiderivatives $F,G$
+  that are continuous on $[a,b]$ and differentiable on $(a,b)$.
+  Then
+  \begin{align*}
+    \int_a^b F(x)g(x)\,dx
+      &=F(b)G(b)-F(a)G(a)\\
+      &\quad-\int_a^b f(x)G(x)\,dx.
+  \end{align*}
+\end{property}
+This identity transfers the differentiation from one factor to the
+other. It is a consequence of the product rule.
+\marginnote{\pendingreviewtext{Imagine a rectangle whose sides
+  $F$ and $G$ both grow with time. One edge sweeps out area at
+  rate $F G'$, the other at rate $G F'$. Together they account for
+  the change in area. Integration by parts finds one contribution
+  by subtracting the other from the total.}}
+\begin{proof}
+  Since $F'=f$ and $G'=g$ on $(a,b)$, we have
+  \[
+    (FG)'=F'G+FG'=fG+Fg.
+  \]
+  Both products on the right are integrable because each factor is
+  integrable. The product $FG$ is continuous on $[a,b]$ and differentiable
+  in the interior, so \autoref{thm:analysis-i:fundamental-theorem-of-calculus}
+  and linearity give
+  \begin{align*}
+    F(b)G(b)-F(a)G(a)
+      &=\int_a^b(fG+Fg)(x)\,dx\\
+      &=\int_a^b f(x)G(x)\,dx+\int_a^b F(x)g(x)\,dx.
+  \end{align*}
+  Rearranging gives the identity.
+\end{proof}
+
+
+\subsection{Change of variables}
+
+\begin{property}[Substitution]
+  \label{thm:analysis-i:integral-substitution}
+  Suppose $f$ is continuous on $[a,b]$ and $\phi:[\alpha,\beta]\to[a,b]$
+  is continuously differentiable with $\phi(\alpha)=a$ and
+  $\phi(\beta)=b$. Under the substitution $x=\phi(t)$,
+  \[
+    \int_a^b f(x)\,dx=\int_\alpha^\beta f(\phi(t))\phi'(t)\,dt.
+  \]
+\end{property}
+% IMG_9636 supplies the formula; added regularity hypotheses ensure
+% the chain rule and integrability used in IMG_9637.
+\marginnote{\pendingreviewtext{Let $x=t^2$ for $0\le t\le1$.
+  The first half of the $t$-interval covers only the first quarter
+  of the $x$-interval. The second half covers the other three
+  quarters. The factor $2t$ assigns exactly these weights to the
+  two halves.}}
+\begin{proof}
+  Set $F(x)=\int_a^x f(u)\,du$ and $G(t)=F(\phi(t))$. The two endpoint
+  values give
+  \begin{align*}
+    G(\alpha)&=F(\phi(\alpha))=F(a)=0,\\
+    G(\beta)&=F(\phi(\beta))=F(b)=\int_a^b f(x)\,dx.
+  \end{align*}
+  The chain rule gives $G'(t)=f(\phi(t))\phi'(t)$ whenever
+  $\phi(t)\in(a,b)$.
+  \pendingreviewtext{If $t$ lies in the interior of $[\alpha,\beta]$
+  and $\phi(t)$ equals $a$ or $b$, then $\phi'(t)=0$ by the extremum
+  condition. The bound $|F(v)-F(u)|\le B|v-u|$ from the preceding
+  continuity argument also gives $G'(t)=0$ there.}
+  Thus $G'$ agrees with the continuous function $f(\phi(t))\phi'(t)$
+  throughout the interior. Since $G$ is continuous on the closed
+  interval, the fundamental theorem applied to $G$ gives
+  \begin{align*}
+    G(\beta)-G(\alpha)
+      &=\int_\alpha^\beta f(\phi(t))\phi'(t)\,dt.
+  \end{align*}
+  Comparing with the endpoint values proves the substitution formula.
+\end{proof}
+
+
+\input{sections/analysis-i/07-riemann-integration/05-improper-integrals}
+\input{sections/analysis-i/07-riemann-integration/05-euler-constant}

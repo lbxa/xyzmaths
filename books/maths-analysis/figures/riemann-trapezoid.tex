@@ -1,0 +1,18 @@
+% LEC09/IMG_9620, with the exact excess of four right-endpoint rectangles.
+\begin{tikzpicture}[analysis diagram,x=11mm,y=11mm]
+  \fill[black!7] (.6,0) -- (.6,.6) -- (2.6,2.6) -- (2.6,0) -- cycle;
+  \foreach \a in {.6,1.1,1.6,2.1} {
+    \fill[black!25] (\a,\a) -- (\a,\a+.5) -- (\a+.5,\a+.5) -- cycle;
+    \draw[black!55] (\a,0) rectangle (\a+.5,\a+.5);
+    \fill (\a+.5,\a+.5) circle[radius=1.4pt];
+  }
+  \draw[->] (-.12,0) -- (3.07,0) node[right=3pt] {$x$};
+  \draw[->] (0,-.12) -- (0,3.07) node[above=3pt] {$y$};
+  \draw[->] (0,0) -- (2.97,2.97);
+  \foreach \x/\name in {.6/a,2.6/b} {
+    \draw[gray,densely dotted] (0,\x) -- (\x,\x);
+    \node[below=3pt] at (\x,0) {$\name$};
+    \node[left=3pt] at (0,\x) {$\name$};
+  }
+  \node at (.82,2.13) {$y=x$};
+\end{tikzpicture}

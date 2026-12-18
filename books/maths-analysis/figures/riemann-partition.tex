@@ -1,0 +1,20 @@
+% Extend the partition in LEC09/IMG_9618 with the samples in IMG_9619.
+\begin{tikzpicture}[analysis diagram,x=11mm,y=12mm,
+    declare function={heightat(\t)=1.5+.12*\t+.63*sin(53*\t);}]
+  \foreach \a/\b/\t/\shade in {0/1.4/.7/6,1.4/4.4/2.4/18,4.4/6.1/5.4/6,6.1/8/7.3/6} {
+    \draw[black!50,fill=black!\shade] (\a,0) rectangle (\b,{heightat(\t)});
+  }
+  \draw[->] (-.25,0) -- (8.5,0) node[right=3pt] {$x$};
+  \draw[->] (0,-.08) -- (0,3.4) node[above=2pt] {$y$};
+  \draw[domain=0:8,samples=100] plot (\x,{heightat(\x)});
+  \foreach \t in {.7,2.4,5.4,7.3} {
+    \draw[black!55,densely dashed] (\t,0) -- (\t,{heightat(\t)});
+    \fill (\t,{heightat(\t)}) circle[radius=1.6pt];
+  }
+  \foreach \pos/\name in {0/{a=x_0},1.4/x_1,2.4/t_2,4.4/x_2,6.1/x_3,8/{x_4=b}} {
+    \draw (\pos,0) -- +(0,-2pt);
+    \node[below=4pt] at (\pos,0) {$\name$};
+  }
+  \draw[<->] (1.4,-.77) -- (4.4,-.77) node[midway,below=2pt] {$\Delta x_2$};
+  \node[above=4pt] at (3.67,{heightat(2.4)}) {$f(t_2)$};
+\end{tikzpicture}

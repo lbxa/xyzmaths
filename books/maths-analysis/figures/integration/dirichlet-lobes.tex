@@ -1,0 +1,24 @@
+% The horizontal coordinate is x/pi. The two rows use exactly the same scales.
+\begin{tikzpicture}[analysis diagram,x=14mm,y=53mm,
+    declare function={wave(\t)=sin(180*\t)/(pi*\t);}]
+  \foreach \shift/\absolute in {0/0,-.60/1} {
+    \begin{scope}[shift={(0,\shift)}]
+      \foreach \k in {1,...,6} {
+        \pgfmathtruncatemacro{\sign}{1-2*\absolute*mod(\k,2)}
+        \pgfmathtruncatemacro{\shade}{10+16*mod(\k,2)}
+        \fill[black!\shade] (\k,0)
+          plot[domain=\k:\k+1,samples=35] (\x,{\sign*wave(\x)}) -- cycle;
+        \draw[domain=\k:\k+1,samples=35] plot (\x,{\sign*wave(\x)});
+      }
+      \draw[black!65,->] (.64,0) -- (7.52,0) node[right=2pt,black] {$x$};
+      \draw[->,domain=7:7.35,samples=13] plot (\x,{(1-2*\absolute)*wave(\x)});
+      \foreach \k in {1,...,7}
+        \fill (\k,0) circle[radius=1.1pt];
+    \end{scope}
+  }
+  \node[below=4pt] at (1,-.60) {$\pi$};
+  \foreach \k in {2,...,7}
+    \node[below=4pt] at (\k,-.60) {$\k\pi$};
+  \node at (5.66,.20) {$\sin x\,/\,x$};
+  \node at (5.66,-.40) {$|\sin x|\,/\,x$};
+\end{tikzpicture}

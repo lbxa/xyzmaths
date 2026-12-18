@@ -1,0 +1,19 @@
+% Same plotting scale. Only the left cutoff changes, from -A to -2A.
+\begin{tikzpicture}[analysis diagram,x=10mm,y=10mm]
+  \foreach \offset/\cutoff/\leftlabel/\answer in {
+    0/1/{-A}/{0},5.4/2/{-2A}/{-3A^2/2}} {
+    \begin{scope}[shift={(\offset,0)}]
+      \fill[black!12] (-\cutoff,0) -- (-\cutoff,-\cutoff) -- (0,0) -- cycle;
+      \fill[black!28] (1,0) -- (1,1) -- (0,0) -- cycle;
+      \draw[black!50] (-\cutoff,0) -- (-\cutoff,-\cutoff) (1,0) -- (1,1);
+      \draw[->] (-2.32,0) -- (1.62,0) node[right=2pt] {$x$};
+      \draw[->] (0,-2.2) -- (0,1.52) node[above=2pt] {$y$};
+      \draw[<->] (-2.21,-2.21) -- (1.36,1.36);
+      \node[above=3pt] at (-\cutoff,0) {$\leftlabel$};
+      \node[below=3pt] at (1,0) {$A$};
+      \node at (.70,.30) {$+$};
+      \node at ({-.70*\cutoff},{-.30*\cutoff}) {$-$};
+      \node at (-.30,-2.98) {$\displaystyle\int_{\leftlabel}^{A}x\,dx=\answer$};
+    \end{scope}
+  }
+\end{tikzpicture}

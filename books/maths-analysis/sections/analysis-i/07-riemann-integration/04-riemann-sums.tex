@@ -2,6 +2,343 @@
 \section{Riemann sums}
 \label{sec:analysis-i:riemann-sums}
 
-% Editorial pass removed an unrelated heading-level table and sample prose.
-The definition of Riemann sums and their relation
-to the integral remain to be developed.
+% LEC09 IMG_9620 and IMG_9623. LEC10 IMG_9627--IMG_9634.
+Once we know that a function is Riemann integrable, we may use any
+convenient sequence of partitions and sample points to calculate its
+integral, provided that the meshes tend to zero.
+
+\begin{example}[The integral of a linear function]
+  \label{thm:analysis-i:linear-function-integral}
+  Let $f(x)=x$ on $[a,b]$. It is continuous and therefore Riemann
+  integrable by \autoref{thm:analysis-i:continuous-integrability}.
+  Use a uniform partition
+  \[
+    x_i=a+\frac{b-a}{n}i,\quad i=0,1,\ldots,n,
+  \]
+  and take every sample point at its right endpoint, $t_i=x_i$.
+  The resulting Riemann sums are
+  \begin{align*}
+    \sum_{i=1}^n x_i\Delta x_i
+      &=\sum_{i=1}^n\left(a+\frac{b-a}{n}i\right)\frac{b-a}{n}\\
+      &=\frac{b-a}{n}\left(\sum_{i=1}^n a
+          +\frac{b-a}{n}\sum_{i=1}^n i\right)\\
+      &=\frac{b-a}{n}\left(an+\frac{b-a}{n}\frac{n(n+1)}2\right)\\
+      &=a(b-a)+\frac{(b-a)^2}{2}\frac{n+1}{n}.
+  \end{align*}
+  Letting $n\to\infty$ gives
+  \[
+    \int_a^b x\,dx=a(b-a)+\frac{(b-a)^2}{2}
+      =\frac{b^2-a^2}{2}.
+  \]
+
+  If $0\le a<b$, the region under the graph is a trapezoid with
+  parallel sides of lengths $a$ and $b$ and horizontal width $b-a$,
+  as shown in \autoref{fig:analysis-i:riemann-trapezoid}. Its average
+  height is $(a+b)/2$, giving the same area.
+\end{example}
+% IMG_9620 reverses the sign of the final trapezoid area, despite its
+% correct limit calculation above the sketch.
+
+\begin{marginfigure}
+  \centering
+  \input{figures/riemann-trapezoid}
+  \caption[Area under a linear function.]{\pendingreviewtext{%
+    The right-endpoint sum exceeds the trapezoid's area by four
+    equal triangles. For $n$ equal steps the excess is
+    $n(\Delta x)^2/2=(b-a)^2/(2n)$.}}
+  \label{fig:analysis-i:riemann-trapezoid}
+\end{marginfigure}
+
+
+\subsection{Linearity, order, and interval addition}
+
+\begin{property}[Linearity of integration]
+  \label{thm:analysis-i:riemann-integral-linearity}
+  If $f$ and $g$ are Riemann integrable on $[a,b]$ and
+  $\alpha,\beta\in\R$, then $\alpha f+\beta g$ is Riemann integrable
+  and
+  \[
+    \int_a^b(\alpha f+\beta g)(x)\,dx
+      =\alpha\int_a^b f(x)\,dx+\beta\int_a^b g(x)\,dx.
+  \]
+\end{property}
+For each fixed partition and set of sample points, the analogous
+identity holds for the finite sums. Passing to their limits gives the
+integrability claim and the formula.
+
+\begin{property}[Order preservation]
+  \label{thm:analysis-i:riemann-integral-order}
+  If $f,g$ are Riemann integrable on $[a,b]$ with $f(x)\le g(x)$ for
+  every $x\in[a,b]$, then
+  \[
+    \int_a^b f(x)\,dx\le\int_a^b g(x)\,dx.
+  \]
+\end{property}
+Indeed, the sample-point inequalities imply an inequality of the two
+Riemann sums. It is preserved by passage to the limit.
+
+% Interval additivity and restriction are implicit in IMG_9633--IMG_9635.
+\begin{pendingreview}
+\begin{property}[Additivity over adjacent intervals]
+  \label{thm:analysis-i:riemann-integral-additivity}
+  If $f$ is Riemann integrable on $[a,b]$ and $a<c<b$, then it is
+  Riemann integrable on $[a,c]$ and on $[c,b]$, and
+  \[
+    \int_a^b f(x)\,dx=\int_a^c f(x)\,dx+\int_c^b f(x)\,dx.
+  \]
+\end{property}
+\begin{proof}
+  For any $\varepsilon>0$, take a partition of $[a,b]$ whose upper
+  and lower sums differ by less than $\varepsilon$. Insert $c$ into
+  the partition. Refinement can only decrease the difference, which
+  is a sum of nonnegative contributions from the subintervals.
+  The sum of contributions on either side of $c$ is then also less
+  than $\varepsilon$. By \autoref{thm:analysis-i:riemann-criterion},
+  the restrictions of $f$ to both intervals are integrable.
+
+  Take partitions of $[a,c]$ and $[c,b]$ and join them to form a
+  partition of $[a,b]$. Its mesh is the larger of the two meshes.
+  The Riemann sum on $[a,b]$ is the sum of the two individual sums.
+  Let both meshes tend to zero to obtain the formula.
+\end{proof}
+\end{pendingreview}
+
+When $a<b$, define integration with reversed endpoints by
+\[
+  \int_b^a f(x)\,dx=-\int_a^b f(x)\,dx,
+  \qquad \int_a^a f(x)\,dx=0.
+\]
+Reversing the orientation of a partition reverses the sign of each
+increment, which explains the sign in the first definition. The sum
+of an interval integral and its reversal is zero, consistently with
+the integral on an interval of length zero.
+
+
+\subsection{Continuous functions of an integrable function}
+
+If $f$ is integrable, the functions $|f(x)|$, $f(x)^2$, and
+$\cos(f(x))$ are also integrable. These are special cases of a
+property of continuous composition.
+
+\begin{theorem}[Integrability under continuous composition]
+  \label{thm:analysis-i:riemann-continuous-composition}
+  Let $f$ be Riemann integrable on $[a,b]$ and let
+  \[
+    m=\inf_{x\in[a,b]} f(x),\qquad
+    M=\sup_{x\in[a,b]} f(x).
+  \]
+  If $g:[m,M]\to\R$ is continuous, the function $h=g\circ f$
+  is Riemann integrable on $[a,b]$.
+\end{theorem}
+The composition $h$ is continuous at every point where $f$ is
+continuous. Even when $f$ has discontinuities, the following
+argument controls the upper and lower sums of $h$ directly.
+\begin{proof}
+  Uniform continuity of $g$ on $[m,M]$ follows from
+  \autoref{thm:analysis-i:heine-cantor}. For any $\eta>0$, choose
+  $\delta>0$ with
+  \[
+    |u-v|<\delta\quad\Longrightarrow\quad |g(u)-g(v)|<\eta
+  \]
+  whenever $u,v\in[m,M]$. By boundedness of $g$ on this interval,
+  there is a constant $K>0$ such that $|h(x)|\le K$ for every
+  $x\in[a,b]$.
+
+  Since $f$ is integrable, choose a partition $\Gamma$ such that
+  $U(f,\Gamma)-L(f,\Gamma)<\delta^2$. In each subinterval
+  $I_i$, write $m_i,M_i$ for the infimum and supremum of $f$, and
+  $\widetilde m_i,\widetilde M_i$ for those of $h$. There are two
+  cases. Let $G$ be the set of indices with $M_i-m_i<\delta$,
+  and $B$ the set for which $M_i-m_i\ge\delta$.
+  \begin{enumerate}
+    \item For $i\in G$ and $x,y\in I_i$,
+      $|f(x)-f(y)|\le M_i-m_i<\delta$. Hence
+      \[
+        |h(x)-h(y)|=|g(f(x))-g(f(y))|<\eta,
+      \]
+      and $0\le\widetilde M_i-\widetilde m_i\le\eta$.
+    \item For $i\in B$, we may use the bound
+      $\widetilde M_i-\widetilde m_i\le2K$. The total length of
+      these subintervals is small because
+      \begin{align*}
+        \delta\sum_{i\in B}\Delta x_i
+          &\le\sum_{i\in B}(M_i-m_i)\Delta x_i\\
+          &\le U(f,\Gamma)-L(f,\Gamma)<\delta^2.
+      \end{align*}
+      Consequently, $\sum_{i\in B}\Delta x_i<\delta$.
+  \end{enumerate}
+  Combining the estimates for the two cases gives
+  \begin{align*}
+    0&\le U(h,\Gamma)-L(h,\Gamma)\\
+      &=\sum_{i\in G}(\widetilde M_i-\widetilde m_i)\Delta x_i
+        +\sum_{i\in B}(\widetilde M_i-\widetilde m_i)\Delta x_i\\
+      &\le\eta(b-a)+2K\sum_{i\in B}\Delta x_i\\
+      &<\eta(b-a)+2K\delta.
+  \end{align*}
+  Given $\varepsilon>0$, first choose $\eta=\varepsilon/(2(b-a))$
+  and then choose $\delta$ small enough for uniform continuity
+  and $\delta<\varepsilon/(4K)$. The bound is then smaller than
+  $\varepsilon$. By the Riemann criterion, $h$ is integrable.
+\end{proof}
+% IMG_9629--IMG_9631 contain the two-case proof; the final choice of
+% independent tolerances and the absolute difference of f were clarified.
+
+Taking $g(u)=|u|$, we see that $|f|$ is integrable for every integrable
+$f$. The pointwise inequalities $-|f(x)|\le f(x)\le|f(x)|$ and the
+order and linearity properties give the integral triangle inequality
+\begin{equation}
+  \label{eq:analysis-i:integral-triangle}
+  \left|\int_a^b f(x)\,dx\right|\le\int_a^b |f(x)|\,dx.
+\end{equation}
+\marginnote{\pendingreviewtext{Walk down a straight road and
+  back to your front door. Take $f$ to be your signed velocity.
+  On the left the outward and return journeys cancel. On the
+  right their distances add. If you stop before turning round,
+  the two sides agree.}}
+
+\begin{example}[An integrable absolute value]
+  The converse need not hold. Let
+  \[
+    f(x)=\begin{cases}
+      1,&x\in\Q,\\
+      -1,&x\notin\Q.
+    \end{cases}
+  \]
+  On any interval of positive length the lower and upper sums are
+  $-(b-a)$ and $b-a$, respectively. Thus $f$ is not Riemann integrable,
+  even though $|f|=1$ is a continuous, integrable function.
+\end{example}
+
+\begin{theorem}[Integrability of products]
+  \label{thm:analysis-i:riemann-integral-product}
+  If $f$ and $g$ are Riemann integrable on $[a,b]$, then their
+  product $fg$ is Riemann integrable.
+\end{theorem}
+\begin{proof}
+  The identity
+  \[
+    fg=\frac14\bigl((f+g)^2-(f-g)^2\bigr)
+  \]
+  expresses the product in terms of sums and squares. Both $f+g$ and
+  $f-g$ are integrable by linearity, and their squares are integrable
+  by continuous composition with $u\mapsto u^2$. Applying linearity
+  again proves that $fg$ is integrable.
+\end{proof}
+
+\begin{theorem}[Integral Cauchy--Schwarz inequality]
+  \label{thm:analysis-i:integral-cauchy-schwarz}
+  If $f$ and $g$ are Riemann integrable on $[a,b]$, then
+  \[
+    \left(\int_a^b f(x)g(x)\,dx\right)^2
+      \le\int_a^b f(x)^2\,dx\int_a^b g(x)^2\,dx.
+  \]
+\end{theorem}
+% IMG_9631 states this inequality without proof.
+We state this inequality without proof. It relates the integral of a
+product to the separate quadratic integrals of its factors.
+\marginnote{\pendingreviewtext{Think of $f$ as a recorded sound
+  and $g$ as a tone you are listening for. Scale each signal so
+  that the integral of its square is one. Cauchy--Schwarz puts
+  the integral of $fg$ between $-1$ and $1$. Identical signals
+  score $1$. Reversing the sign of one gives $-1$.}}
+
+\subsection{Mean values and positive integrals}
+
+\begin{theorem}[Weighted mean value theorem for integrals]
+  \label{thm:analysis-i:weighted-integral-mean-value}
+  Let $f$ be continuous on $[a,b]$ and let $g$ be nonnegative and
+  Riemann integrable there. There is a point $\xi\in(a,b)$ such that
+  \[
+    \int_a^b f(x)g(x)\,dx=f(\xi)\int_a^b g(x)\,dx.
+  \]
+\end{theorem}
+\begin{proof}
+  By continuity, $f$ is Riemann integrable, so $fg$ is integrable.
+  By the extreme value theorem there are a minimum $\underline f$
+  and a maximum $\overline f$ of $f$ on $[a,b]$, with
+  $\underline f\le f(x)\le\overline f$. Since $g(x)\ge0$, multiplying
+  this inequality by $g(x)$ and then integrating gives
+  \begin{align*}
+    \underline f\int_a^b g(x)\,dx
+      &\le\int_a^b f(x)g(x)\,dx\\
+      &\le\overline f\int_a^b g(x)\,dx.
+  \end{align*}
+  If $\int_a^b g(x)\,dx=0$, the inequality forces
+  $\int_a^b f(x)g(x)\,dx=0$, and any interior point will do.
+  Otherwise, the integral of $g$ is positive. Divide by it to obtain
+  \[
+    \underline f\le A=\frac{\int_a^b f(x)g(x)\,dx}
+                                  {\int_a^b g(x)\,dx}\le\overline f.
+  \]
+  By \autoref{thm:analysis-i:intermediate-value}, some point of
+  $[a,b]$ satisfies $f(\xi)=A$.
+
+  % IMG_9632 divides by the nonnegative integral of g without the zero
+  % case and invokes the intermediate value theorem for an interior point.
+  % The latter requires this additional argument when A is an extremum.
+  \begin{pendingreview}
+    Suppose no interior point has this value. Continuity then forces
+    $f(x)-A$ to have one strict sign for all $x\in(a,b)$.
+    Consider first the positive case. Continuity at the endpoints
+    implies $f-A\ge0$ on $[a,b]$. Because $g$ is bounded and has
+    positive integral, one can choose a sufficiently small $d>0$
+    with $2d<b-a$ such that
+    \[
+      \int_{a+d}^{b-d} g(x)\,dx>0.
+    \]
+    Indeed, if $g\le K$ on $[a,b]$, the integrals on the two omitted
+    intervals sum to at most $2Kd$, which tends to zero. On the
+    closed interval $[a+d,b-d]$, the continuous function $f-A$
+    attains a positive minimum $c$. By order and interval additivity,
+    \[
+      \int_a^b(f(x)-A)g(x)\,dx\ge c\int_{a+d}^{b-d}g(x)\,dx>0.
+    \]
+    The left side is zero by the definition of $A$, a contradiction.
+    Applying the same argument to $A-f$ treats the negative case.
+    Thus the value $A$ is attained at an interior point $\xi$.
+  \end{pendingreview}
+  Multiplying $f(\xi)=A$ by the integral of $g$ yields the desired identity.
+\end{proof}
+
+The choice $g(x)=1$ gives the unweighted mean value formula
+$\int_a^b f(x)\,dx=(b-a)f(\xi)$ for continuous $f$.
+\pendingreviewtext{Take $f(x)=x$ on $[0,1]$. Both $g(x)=1$ and
+$g(x)=2x$ have integral one. Giving larger inputs more weight moves
+the mean from $1/2$ to $\int_0^1 2x^2\,dx=2/3$
+(\autoref{fig:integration:weighted-mean}).}
+
+\begin{marginfigure}
+  \centering
+  \input{figures/integration/weighted-mean}
+  \caption[Moving the weighted mean.]{\pendingreviewtext{Each graph
+    shows $g(x)(x-\xi)$. The mean $\xi$ puts equal areas above and
+    below the axis. With weight $2x$ the positive region is narrower
+    and taller.}}
+  \label{fig:integration:weighted-mean}
+\end{marginfigure}
+
+% IMG_9633 asks why a nonnegative function with zero integral must
+% vanish wherever it is continuous and requests an explicit conclusion.
+\begin{example}[When a zero integral forces zero values]
+  \label{thm:analysis-i:nonnegative-zero-integral}
+  Suppose $g\ge0$ is Riemann integrable on $[a,b]$ and
+  $\int_a^b g(x)\,dx=0$. Let $x_0\in[a,b]$ be a point of
+  continuity. If $g(x_0)>0$, choose a positive $\delta$ such that
+  $|g(x)-g(x_0)|<g(x_0)/2$ whenever $x\in[a,b]$ and
+  $|x-x_0|<\delta$. This gives
+  \[
+    g(x)>\frac{g(x_0)}2>0.
+  \]
+  Take a closed subinterval $[c,d]$ of positive length contained in
+  this neighbourhood and in $[a,b]$. This is possible also when
+  $x_0$ is an endpoint, by taking a one-sided neighbourhood.
+  Since $g$ is nonnegative everywhere, interval additivity and
+  order preservation yield
+  \[
+    0=\int_a^b g(x)\,dx\ge\int_c^d g(x)\,dx
+       \ge\frac{g(x_0)}2(d-c)>0,
+  \]
+  a contradiction. Thus $g(x_0)=0$. If $g$ is continuous
+  throughout $[a,b]$, this argument applies to every point, proving
+  that $g$ is identically zero.
+\end{example}

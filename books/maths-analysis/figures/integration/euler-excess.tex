@@ -1,0 +1,16 @@
+% H_5 - log 5: four excesses and a separate unit-width rectangle of height 1/5.
+\begin{tikzpicture}[analysis diagram,x=7mm,y=31mm]
+  \foreach \k in {1,...,4} {
+    \fill[black!22] (\k,{1/\k}) -- (\k+1,{1/\k})
+      -- plot[domain=\k+1:\k,samples=32] (\x,{1/\x}) -- cycle;
+    \draw[black!55] (\k,0) rectangle (\k+1,{1/\k});
+  }
+  \draw[black!55,fill=black!22] (5,0) rectangle (6,.2);
+  \draw[->] (.55,0) -- (6.45,0) node[right=2pt] {$x$};
+  \foreach \k in {1,...,6}
+    \node[below=3pt] at (\k,0) {$\k$};
+  \draw[domain=1:5,samples=80] plot (\x,{1/\x});
+  \node at (3.8,.74) {$y=1/x$};
+  \draw[gray] (3.43,.64) -- (2.92,.38);
+  \node[above=3pt] at (5.5,.2) {$\frac15$};
+\end{tikzpicture}
