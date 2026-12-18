@@ -4,8 +4,8 @@ group: "Part I"
 order: 9
 part: "Part I"
 chapter: 4
-page: "73"
-outline: [{"id": "sec:analysis-i:number-series", "title": "4.1 Number series", "level": 2}, {"id": "the-harmonic-series", "title": "The harmonic series", "level": 3}, {"id": "the-geometric-series", "title": "The geometric series", "level": 3}, {"id": "sec:analysis-i:comparison-tests", "title": "4.2 Comparison tests", "level": 2}, {"id": "the-p-series", "title": "The p-series", "level": 3}, {"id": "exercises-on-comparison", "title": "Exercises on comparison", "level": 3}, {"id": "the-ratio-test", "title": "The ratio test", "level": 3}, {"id": "the-root-test", "title": "The root test", "level": 3}, {"id": "sec:analysis-i:dirichlet-test", "title": "4.3 Dirichlet test", "level": 2}, {"id": "conditional-convergence", "title": "Conditional convergence", "level": 2}, {"id": "the-cauchy-product", "title": "The Cauchy product", "level": 3}]
+page: "81"
+outline: [{"id": "sec:analysis-i:number-series", "title": "4.1 Number series", "level": 2}, {"id": "the-harmonic-series", "title": "The harmonic series", "level": 3}, {"id": "the-geometric-series", "title": "The geometric series", "level": 3}, {"id": "sec:analysis-i:comparison-tests", "title": "4.2 Comparison tests", "level": 2}, {"id": "the-p-series", "title": "The p-series", "level": 3}, {"id": "sec:analysis-i:riemann-zeta", "title": "The Riemann zeta function", "level": 3}, {"id": "exercises-on-comparison", "title": "Exercises on comparison", "level": 3}, {"id": "the-ratio-test", "title": "The ratio test", "level": 3}, {"id": "the-root-test", "title": "The root test", "level": 3}, {"id": "sec:analysis-i:dirichlet-test", "title": "4.3 Dirichlet test", "level": 2}, {"id": "conditional-convergence", "title": "Conditional convergence", "level": 2}, {"id": "the-cauchy-product", "title": "The Cauchy product", "level": 3}]
 ---
 
 # Chapter 4. Infinite series of numbers {id="ch:analysis-i:infinite-series-of-numbers"}
@@ -77,7 +77,7 @@ This condition is necessary but is not sufficient. The harmonic series provides 
 
 ### The harmonic series {id="the-harmonic-series"}
 
-Let $H_n=\sum_{k=1}^n1/k$. Although $1/n\to0$, for every $N\ge1$ we have
+[^40] Let $H_n=\sum_{k=1}^n1/k$. Although $1/n\to0$, for every $N\ge1$ we have
 
 $$
 H_{2N}-H_N=\sum_{k=N+1}^{2N}\frac1k
@@ -85,6 +85,12 @@ H_{2N}-H_N=\sum_{k=N+1}^{2N}\frac1k
 $$
 
 There are $N$ terms in this block, each at least $1/(2N)$. Hence $(H_n)$ fails the Cauchy condition with $\varepsilon=1/2$, so the harmonic series diverges. Its partial sums are increasing. If they were bounded above, the monotone bounded sequence theorem would force convergence. They are therefore unbounded and tend to $+\infty$. [Figure 4.1](/notes/maths-analysis/analysis-i/infinite-series-of-numbers/#fig:harmonic-blocks) shows why each doubling contributes at least another $1/2$.
+
+:::notes{id="footnotes-38"}
+
+[^40]: :span[A packet holds one of six stickers, chosen independently with equal chances. If you still need $k$ designs, the chance of getting a new one is $k/6$, so the mean wait is $6/k$ packets. A full set takes $6H_6=14.7$ packets on average. The last sticker alone accounts for six.]{class="pending-review"}
+
+:::
 
 ::::figure{id="fig:harmonic-blocks"}
 
@@ -113,7 +119,13 @@ $$
 \sum_{k=0}^{\infty}x^k=\frac{1}{1-x}\qquad(|x|<1).
 $$
 
-If $|x|\ge1$, the terms $x^k$ do not tend to zero, so the series diverges by [Proposition 4.1.3](/notes/maths-analysis/analysis-i/infinite-series-of-numbers/#thm:analysis-i:series-term-test).
+If $|x|\ge1$, the terms $x^k$ do not tend to zero, so the series diverges by [Proposition 4.1.3](/notes/maths-analysis/analysis-i/infinite-series-of-numbers/#thm:analysis-i:series-term-test). [^41]
+
+:::notes{id="footnotes-39"}
+
+[^41]: :span[In Aristotle’s account of Zeno’s race, Achilles must keep reaching the spot his rival just left ([Aristotle n.d.](/notes/maths-analysis/references/#ref-AristotlePhysicsVI)). Give Achilles twice his rival’s speed and let the first stage take one second. The stages then take $1,1/2,1/4,\ldots$ seconds. Their total is two seconds.]{class="pending-review"}
+
+:::
 
 The Cauchy criterion can also establish convergence when the terms alternate in sign.
 
@@ -153,7 +165,7 @@ In particular, absolute convergence implies convergence by taking $M_n=|a_n|$. A
 
 For a real exponent $s>1$, consider $\sum_{n=1}^{\infty}1/n^s$. We use real powers with their usual exponent and order laws. Their construction extends the rational powers developed earlier.
 
-The construction in [§ 1.11](/notes/maths-analysis/analysis-i/sets-and-foundations/#sec:analysis-i:roots-and-powers) defines rational powers. For irrational $s$, the arguments here assume that $n^s$ exists and obeys those order and exponent laws. They do not construct it. The definition and its exponent laws are established in [Definition 8.6.6](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:logarithm-real-powers).
+The construction in [§ 1.11](/notes/maths-analysis/analysis-i/sets-and-foundations/#sec:analysis-i:roots-and-powers) defines rational powers. For irrational $s$, the arguments here assume that $n^s$ exists and obeys those order and exponent laws. They do not construct it. The definition and its exponent laws are established in [Definition 8.6.8](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:logarithm-real-powers).
 
 Group its terms into blocks between consecutive powers of $2$. The block $2^j<n\le2^{j+1}$ has $2^j$ terms, and
 
@@ -170,13 +182,54 @@ $$
 
 The positive partial sums increase, so the monotone bounded sequence theorem proves convergence. When $s\le1$, we have $n^{-s}\ge1/n$ for $n\ge1$. Comparison with the harmonic partial sums proves divergence. Thus the $p$-series converges exactly when $s>1$.
 
-Euler’s evaluation $\sum_{n=1}^{\infty}1/n^2=\pi^2/6$ is stated here without proof. The argument above proves convergence, not that evaluation. [^28]
+The proof of convergence applies in particular to $\sum_{n=1}^{\infty}1/n^2$. Euler’s evaluation of this sum as $\pi^2/6$ is established in [Example 9.2.7](/notes/maths-analysis/analysis-i/fourier-analysis/#thm:analysis-i:basel-sum) using Fourier series. [^42]
 
-:::notes{id="footnotes-27"}
+:::notes{id="footnotes-40"}
 
-[^28]: How does this relate to Gabriel’s horn? Keep this question in mind for integration, where volume and surface area can be compared.
+[^42]: How does this relate to Gabriel’s horn? Keep this question in mind for integration, where volume and surface area can be compared.
 
 :::
+
+### The Riemann zeta function {id="sec:analysis-i:riemann-zeta"}
+
+The $p$-series also leads to a function of a complex variable $s$. :span[For $\operatorname{Re}(s)>1$,]{class="pending-review"} define
+
+$$
+\zeta(s)=\sum_{n=1}^{\infty}\frac1{n^s},
+  \qquad n^{-s}=e^{-s\ln n}.
+$$
+
+Since $|n^{-s}|=n^{-\operatorname{Re}(s)}$, the series converges absolutely in this half-plane by the $p$-series criterion. [^43]
+
+:::notes{id="footnotes-41"}
+
+[^43]: :span[Where are the primes in this sum? Multiply the geometric series for $1/(1-2^{-s})$ and $1/(1-3^{-s})$. You get one term $n^{-s}$ for each $n=2^a3^b$ with $a,b\ge0$ integers. Adding the factor for $5$ brings in $5,10,15,20,25,\ldots$. Unique factorisation keeps any integer from appearing twice.]{class="pending-review"}
+
+:::
+
+:::div{class="pending-review"}
+
+There is a meromorphic continuation of $\zeta$ to the complex plane, with a pole at $s=1$. This continuation, which we do not construct here, has zeros at the negative even integers,
+
+$$
+\zeta(-2k)=0,\qquad k=1,2,\ldots.
+$$
+
+These are its trivial zeros. The Riemann hypothesis asks whether all the nontrivial zeros have real part $1/2$. It is a conjecture about the continued function. The original series definition by itself does not describe the zeros outside its half-plane of absolute convergence. In [Figure 4.2](/notes/maths-analysis/analysis-i/infinite-series-of-numbers/#fig:series:zeta-half-plane), the entire line in the conjecture lies to the left of the shaded half-plane.
+
+:::
+
+::::figure{id="fig:series:zeta-half-plane"}
+
+[![ The series converges absolutely for \\operatorname\{Re\}s\>1. The open circle marks the pole at 1. The two real zeros shown and the dashed line in the Riemann hypothesis concern the continuation.](/notes/maths-analysis/figures/zeta-half-plane.svg){.tikz-diagram}](/notes/maths-analysis/figures/zeta-half-plane.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+
+:::figcaption
+
+Figure 4.2. :span[The series converges absolutely for $\operatorname{Re}s>1$. The open circle marks the pole at $1$. The two real zeros shown and the dashed line in the Riemann hypothesis concern the continuation.]{class="pending-review"}
+
+:::
+
+::::
 
 ### Exercises on comparison {id="exercises-on-comparison"}
 
@@ -188,11 +241,11 @@ These exercises use estimates of positive terms and partial sums. For the second
 
 ### The ratio test {id="the-ratio-test"}
 
-[^29]
+[^44]
 
-:::notes{id="footnotes-28"}
+:::notes{id="footnotes-42"}
 
-[^29]: Cauchy’s 1821 treatment places root and ratio estimates among systematic convergence tests ([Cauchy 1821](/notes/maths-analysis/references/#ref-Cauchy1821), ch. VI). Their practical purpose is to compare a series tail with a geometric series. These nineteenth-century formulations belong to the effort to justify infinite operations. The limsup versions stated here are modern refinements of those estimates.
+[^44]: Cauchy’s 1821 treatment places root and ratio estimates among systematic convergence tests ([Cauchy 1821](/notes/maths-analysis/references/#ref-Cauchy1821), ch. VI). Their practical purpose is to compare a series tail with a geometric series. These nineteenth-century formulations belong to the effort to justify infinite operations. The limsup versions stated here are modern refinements of those estimates.
 
 :::
 
@@ -217,7 +270,7 @@ Now suppose $\liminf R_n>1$. Choose $\rho>1$ below that lower limit. For some $N
 
 :::
 
-[Figure 4.2](/notes/maths-analysis/analysis-i/infinite-series-of-numbers/#fig:geometric-bound-choice) highlights the choice in the first part of the proof. The upper bound must exceed the limsup, while still being small enough to produce a convergent geometric series.
+[Figure 4.3](/notes/maths-analysis/analysis-i/infinite-series-of-numbers/#fig:geometric-bound-choice) highlights the choice in the first part of the proof. The upper bound must exceed the limsup, while still being small enough to produce a convergent geometric series.
 
 :::::div{class="margin-figure"}
 
@@ -227,7 +280,7 @@ Now suppose $\liminf R_n>1$. Choose $\rho>1$ below that lower limit. For some $N
 
 :::figcaption
 
-Figure 4.2. Choose $\rho$ in the open interval between $R_0=\limsup R_n$ and $1$. The tail ratios are eventually below $\rho$, and $\sum\rho^k$ converges.
+Figure 4.3. Choose $\rho$ in the open interval between $R_0=\limsup R_n$ and $1$. The tail ratios are eventually below $\rho$, and $\sum\rho^k$ converges.
 
 :::
 
@@ -259,21 +312,63 @@ The next exercise focuses on the divergence implications, using a lower limit to
 
 ## 4.3 Dirichlet test {id="sec:analysis-i:dirichlet-test"}
 
-[^30]
+[^45]
 
-:::notes{id="footnotes-29"}
+:::notes{id="footnotes-43"}
 
-[^30]: Dirichlet’s 1829 paper sought conditions under which a trigonometric series really represents a function ([Dirichlet 1829](/notes/maths-analysis/references/#ref-Dirichlet1829)). Controlling cancellation, rather than absolute values alone, is the idea behind the test bearing his name. Its impact is especially clear in Fourier analysis. The general series-test statement is reserved for the later mathematical treatment.
+[^45]: Dirichlet’s 1829 paper sought conditions under which a trigonometric series really represents a function ([Dirichlet 1829](/notes/maths-analysis/references/#ref-Dirichlet1829)). Controlling cancellation, rather than absolute values alone, is the idea behind the test bearing his name. Its impact is especially clear in Fourier analysis.
 
 :::
 
+::::div{class="pending-review"}
+
+:::div{id="thm:analysis-i:dirichlet-series-test" class="result theorem"}
+
+**Theorem 4.3.1 (Dirichlet test for series).** Suppose the partial sums $A_n=\sum_{k=1}^n a_k$ are bounded and the nonnegative sequence $(b_n)$ is nonincreasing with $b_n\to0$. Then $\sum_{n=1}^{\infty}a_nb_n$ converges.
+
+:::
+
+:::div{class="proof"}
+
+*Proof.* Choose $M>0$ with $|A_n|\le M$ for every $n\ge1$, and set $A_0=0$. For $m>n\ge1$, the identity $a_k=A_k-A_{k-1}$ yields, by shifting indices in the two finite sums,
+
+$$
+\begin{aligned}
+    \sum_{k=n+1}^m a_k b_k
+      &=\sum_{k=n+1}^m A_k b_k-\sum_{k=n}^{m-1} A_k b_{k+1}\\
+      &=A_m b_m-A_n b_{n+1}
+        +\sum_{k=n+1}^{m-1} A_k(b_k-b_{k+1}).
+  
+\end{aligned}
+$$
+
+This identity is finite summation by parts. Because $b_k-b_{k+1}\ge0$,
+
+$$
+\begin{aligned}
+    \left|\sum_{k=n+1}^m a_kb_k\right|
+      &\le M\left(b_m+b_{n+1}
+        +\sum_{k=n+1}^{m-1}(b_k-b_{k+1})\right)\\
+      &=2M b_{n+1}.
+  
+\end{aligned}
+$$
+
+As $n\to\infty$, this bound tends to zero independently of $m$. The Cauchy criterion for series proves convergence. ◻
+
+:::
+
+For example, the partial sums of $(-1)^n$ are bounded. Taking $b_n=1/n^s$ for $s>0$ proves convergence of the alternating power series, which will be studied in [§ 4.4](/notes/maths-analysis/analysis-i/infinite-series-of-numbers/#sec:analysis-i:conditional-convergence). The seed of the argument is cancellation in the $a_n$ sum, with the successive decreases in the $b_n$ controlling the tail. Its continuous counterpart uses integration by parts in [Subsection\* 7.5](/notes/maths-analysis/analysis-i/riemann-integration/#sec:analysis-i:improper-integrals).
+
+::::
+
 ## Conditional convergence {id="conditional-convergence"}
 
-[^31] :anchor[]{id="sec:analysis-i:conditional-convergence"}
+[^46] :anchor[]{id="sec:analysis-i:conditional-convergence"}
 
-:::notes{id="footnotes-30"}
+:::notes{id="footnotes-44"}
 
-[^31]: In his 1854 work on trigonometric series, Riemann examined how a conditionally convergent series changes when its terms are reordered ([Riemann 1867, sec. 3](/notes/maths-analysis/references/#ref-Riemann1867)). The work was published after his death. This made the order of summation a mathematical hypothesis, with consequences for Fourier series and the distinction between absolute and conditional convergence.
+[^46]: In his 1854 work on trigonometric series, Riemann examined how a conditionally convergent series changes when its terms are reordered ([Riemann 1867, sec. 3](/notes/maths-analysis/references/#ref-Riemann1867)). The work was published after his death. This made the order of summation a mathematical hypothesis, with consequences for Fourier series and the distinction between absolute and conditional convergence.
 
 :::
 
@@ -326,15 +421,31 @@ $$
   =-1+\frac12-\frac13+\frac14-\cdots.
 $$
 
-It converges by [Example 4.4.2](/notes/maths-analysis/analysis-i/infinite-series-of-numbers/#ex:analysis-i:alternating-power-series), but its absolute values form the divergent harmonic series. It is therefore conditionally convergent.
+It converges by [Example 4.4.2](/notes/maths-analysis/analysis-i/infinite-series-of-numbers/#ex:analysis-i:alternating-power-series), but its absolute values form the divergent harmonic series. It is therefore conditionally convergent. :span[The two ends of each interval in [Figure 4.4](/notes/maths-analysis/analysis-i/infinite-series-of-numbers/#fig:series:alternating-brackets) move inward. Their distance is exactly the last summand’s magnitude, $1/(2k)$.]{class="pending-review"}
+
+:::::div{class="margin-figure"}
+
+::::figure{id="fig:series:alternating-brackets"}
+
+[![ Odd partial sums approach the limit from the left and even partial sums from the right. Each row contains the dashed line marking their common limit.](/notes/maths-analysis/figures/alternating-brackets.svg){.tikz-diagram}](/notes/maths-analysis/figures/alternating-brackets.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+
+:::figcaption
+
+Figure 4.4. :span[Odd partial sums approach the limit from the left and even partial sums from the right. Each row contains the dashed line marking their common limit.]{class="pending-review"}
+
+:::
+
+::::
+
+:::::
 
 ### The Cauchy product {id="the-cauchy-product"}
 
-[^32]
+[^47]
 
-:::notes{id="footnotes-31"}
+:::notes{id="footnotes-45"}
 
-[^32]: Cauchy’s 1821 *Cours d’analyse* treats multiplication of series under convergence of their absolute values ([Cauchy 1821](/notes/maths-analysis/references/#ref-Cauchy1821), ch. VI). The problem is to justify collecting infinitely many pairwise products into a new single series. This supplies the coefficient rule used in power-series multiplication, including the exponential addition law.
+[^47]: Cauchy’s 1821 *Cours d’analyse* treats multiplication of series under convergence of their absolute values ([Cauchy 1821](/notes/maths-analysis/references/#ref-Cauchy1821), ch. VI). The problem is to justify collecting infinitely many pairwise products into a new single series. This supplies the coefficient rule used in power-series multiplication, including the exponential addition law.
 
 :::
 
@@ -357,6 +468,14 @@ c_0=a_0b_0,\qquad c_1=a_0b_1+a_1b_0,\qquad
   c_2=a_0b_2+a_1b_1+a_2b_0.
 $$
 
+[^48]
+
+:::notes{id="footnotes-46"}
+
+[^48]: :span[Roll two independent fair dice. Let $a_k$ and $b_k$ be the probabilities of rolling $k$ on the respective dice, zero outside $1,\ldots,6$. Then $c_n$ is the probability of a total of $n$. Only seven has six ways to occur, from $(1,6)$ through $(6,1)$, so $c_7=6/36$ is the largest coefficient.]{class="pending-review"}
+
+:::
+
 :::div{id="thm:analysis-i:absolute-cauchy-product" class="result theorem"}
 
 **Theorem 4.4.4 (Product of absolutely convergent series).** If $\sum a_n=A$ and $\sum b_n=B$ converge absolutely, their Cauchy product converges absolutely and
@@ -378,7 +497,7 @@ $$
 
 These absolute partial sums increase and are bounded, so they converge by [Theorem 3.2.1](/notes/maths-analysis/analysis-i/sequences-of-real-numbers/#thm:analysis-i:monotone-convergence).
 
-Set $A_N=\sum_{i=0}^{N}a_i$, $B_N=\sum_{j=0}^{N}b_j$, and $C_N=\sum_{n=0}^{N}c_n$. The finite product $A_NB_N$ includes the square of index pairs $0\le i,j\le N$, whereas $C_N$ includes the triangle $i+j\le N$. Every pair in their difference has $i>N/2$ or $j>N/2$. Consequently,
+Set $A_N=\sum_{i=0}^{N}a_i$, $B_N=\sum_{j=0}^{N}b_j$, and $C_N=\sum_{n=0}^{N}c_n$. The finite product $A_NB_N$ includes the square of index pairs $0\le i,j\le N$, whereas $C_N$ includes the triangle $i+j\le N$. :span[In [Figure 4.5](/notes/maths-analysis/analysis-i/infinite-series-of-numbers/#fig:series:cauchy-triangle) the diagonal collects the terms of $c_6$ alone. Summing over the whole shaded triangle gives $C_6$.]{class="pending-review"} Every pair in their difference has $i>N/2$ or $j>N/2$. Consequently,
 
 $$
 |A_NB_N-C_N|
@@ -390,6 +509,22 @@ $$
 Since $A_NB_N\to AB$ by the product law for limits, $C_N\to AB$. ◻
 
 :::
+
+:::::div{class="margin-figure"}
+
+::::figure{id="fig:series:cauchy-triangle"}
+
+[![ Every dot represents a\_i b\_j in A\_6B\_6. Filled dots contribute to C\_6. Each open dot lies above the horizontal cut or to the right of the vertical cut, so at least one factor comes from a tail.](/notes/maths-analysis/figures/cauchy-triangle.svg){.tikz-diagram}](/notes/maths-analysis/figures/cauchy-triangle.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+
+:::figcaption
+
+Figure 4.5. :span[Every dot represents $a_i b_j$ in $A_6B_6$. Filled dots contribute to $C_6$. Each open dot lies above the horizontal cut or to the right of the vertical cut, so at least one factor comes from a tail.]{class="pending-review"}
+
+:::
+
+::::
+
+:::::
 
 Convergence of both factors alone is insufficient. To see the danger, take $a_n=b_n=(-1)^n/\sqrt{n+1}$. Each series converges by [Example 4.4.2](/notes/maths-analysis/analysis-i/infinite-series-of-numbers/#ex:analysis-i:alternating-power-series), after changing the starting index and sign, but
 

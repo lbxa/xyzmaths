@@ -6,6 +6,25 @@ sections remain in their original order.
 
 ## Changelog
 
+### 2026-12-18
+
+- Plot the first eight alternating harmonic sums in pairs. Use a square
+  and its index triangle to locate both tails in the Cauchy product proof.
+  In the zeta figure the shading belongs to the series and the marked
+  zeros belong to the continuation.
+- Import the zeta-function discussion in `images/LEC9-13/LEC11/IMG_9654`
+  (upper half) after the p-series in §4.2. The Dirichlet series converges
+  absolutely for Re(s)>1. The trivial zeros and the Riemann hypothesis
+  concern the meromorphic continuation. The source gives the series
+  outside its domain of convergence and omits the qualification
+  “nontrivial” on the conjectured zeros. Both corrected statements
+  remain pending review. No continuation or zero-location proof is supplied.
+- Complete the syllabus's Dirichlet-test section with a marked editorial
+  discrete theorem and finite summation-by-parts proof, using the same
+  bounded-primitive and decay mechanism as the improper-integral test
+  supplied in LEC11 IMG_9651--IMG_9652. No numerical-series proof has
+  been located in the earlier lecture photographs.
+
 ### 2026-10-30
 
 - Add the Cauchy product after conditional convergence, where the role of

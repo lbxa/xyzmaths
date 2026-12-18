@@ -1,0 +1,23 @@
+% N=6. The two dotted cuts split off the tails i>3 and j>3.
+\begin{tikzpicture}[analysis diagram,x=5.3mm,y=5.3mm]
+  \fill[black!9] (0,0) -- (6,0) -- (0,6) -- cycle;
+  \draw[black!50] (0,0) rectangle (6,6);
+  \draw[black!55,densely dashed] (3.5,-.18) -- (3.5,6.35);
+  \draw[black!55,densely dashed] (-.18,3.5) -- (6.35,3.5);
+  \draw (0,6) -- (6,0);
+  \foreach \i in {0,...,6} {
+    \foreach \j in {0,...,6} {
+      \ifnum\numexpr\i+\j\relax>6
+        \node[interval open] at (\i,\j) {};
+      \else
+        \node[interval closed] at (\i,\j) {};
+      \fi
+    }
+  }
+  \foreach \k in {0,3,6} {
+    \node[below=4pt] at (\k,0) {$\k$};
+    \node[left=4pt] at (0,\k) {$\k$};
+  }
+  \node[below=4pt] at (7,0) {$i$};
+  \node[left=4pt] at (0,7) {$j$};
+\end{tikzpicture}

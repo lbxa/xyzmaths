@@ -1,0 +1,18 @@
+% Positions are the partial sums of sum (-1)^j/j, j starting at one.
+\begin{tikzpicture}[interval diagram,x=74mm,y=11mm]
+  \draw[analysis guide] ({-ln(2)},.48) -- ({-ln(2)},-3.48);
+  \foreach \row/\odd/\even/\leftsum/\rightsum in {
+    0/1/2/-1/-.5,1/3/4/-.833333/-.583333,
+    2/5/6/-.783333/-.616667,3/7/8/-.759524/-.634524} {
+    \draw (\leftsum,-\row) node[interval closed] {}
+      -- (\rightsum,-\row) node[interval closed] {};
+    \node[left=3pt] at (\leftsum,-\row) {$S_{\odd}$};
+    \node[right=3pt] at (\rightsum,-\row) {$S_{\even}$};
+    \ifnum\row<3
+      \draw[black!50,densely dotted]
+        (\leftsum,-\row) -- ++({1/\even-1/(\even+1)},-1);
+      \draw[black!50,densely dotted]
+        (\rightsum,-\row) -- ++({-1/(\even+1)+1/(\even+2)},-1);
+    \fi
+  }
+\end{tikzpicture}
