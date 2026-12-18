@@ -2,10 +2,10 @@
 key: "hw08:kernel-of-adjoint-composition"
 source: "problems/hw08/04-kernel-of-adjoint-composition/problem"
 title: "Exercise"
-number: "9.4.2"
+number: "10.3.3"
 assignment: "hw08"
 question: 4
-statement-page: "linear-algebra-i/orthogonal-projections-adjoints-and-isometries"
+statement-page: "linear-algebra-i/adjoints-and-isometries"
 solution-page: "appendices/exercise-solutions"
 ---
 

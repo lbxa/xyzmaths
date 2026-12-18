@@ -1,0 +1,40 @@
+% Equal scale in both panels. Compare the vertical component of column one
+% with the horizontal component of column two, using the standard basis.
+\begin{tikzpicture}[
+  x=15.5mm,y=15.5mm,font=\normalsize,
+  v/.style={line width=1.05pt,-{Latex[length=2.8mm,width=2mm]}},
+  guide/.style={black!65,dashed,line width=.6pt},
+  component/.style={line width=2.3pt,black!52,line cap=round},
+  tick/.style={font=\small,inner sep=2pt}
+]
+  \foreach \offset in {0,5.15} {
+    \begin{scope}[shift={(\offset,0)}]
+      \foreach \k in {1,2,3} {
+        \draw[black!17,line width=.4pt] (0,\k) -- (3.3,\k);
+        \draw[black!17,line width=.4pt] (\k,0) -- (\k,3.3);
+      }
+      \draw[-{Latex[length=2mm]},black!70] (-.2,0) -- (3.48,0) node[right] {\(e_1\)};
+      \draw[-{Latex[length=2mm]},black!70] (0,-.2) -- (0,3.48) node[above] {\(e_2\)};
+      \fill (0,0) circle[radius=1.4pt];
+    \end{scope}
+  }
+  \draw[component] (0,-.16) -- (2,-.16);
+  \draw[guide] (2,0) -- (2,3);
+  \fill[black!60] (-.16,0) circle[radius=2pt];
+  \node[tick,left] at (-.25,0) {\(0\)};
+  \node[tick,below] at (2,-.22) {\(2\)};
+  \draw[v] (0,0) -- (1,0) node[above right=2pt] {\(Ae_1\)};
+  \draw[v] (0,0) -- (2,3) node[right=3pt] {\(Ae_2\)};
+  \node at (1.65,-.9) {\(\displaystyle A=\begin{bmatrix}1&2\\0&3\end{bmatrix}\)};
+  \begin{scope}[shift={(5.15,0)}]
+    \draw[component] (-.16,0) -- (-.16,1);
+    \draw[component] (0,-.16) -- (1,-.16);
+    \draw[guide] (0,1) -- (2,1);
+    \draw[guide] (1,0) -- (1,2);
+    \node[tick,left] at (-.22,1) {\(1\)};
+    \node[tick,below] at (1,-.22) {\(1\)};
+    \draw[v] (0,0) -- (2,1) node[right=2pt] {\(Be_1\)};
+    \draw[v] (0,0) -- (1,2) node[above right=2pt] {\(Be_2\)};
+    \node at (1.65,-.9) {\(\displaystyle B=\begin{bmatrix}2&1\\1&2\end{bmatrix}\)};
+  \end{scope}
+\end{tikzpicture}

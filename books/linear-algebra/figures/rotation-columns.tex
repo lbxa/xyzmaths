@@ -1,0 +1,20 @@
+% Columns of a rotation through 35 degrees. The dashed radius gives the
+% other choice of unit normal to u, which would reverse orientation.
+\begin{tikzpicture}[
+  x=1mm,y=1mm,font=\footnotesize,line width=0.45pt,
+  vector/.style={-{Latex[length=1.6mm,width=1.1mm]},line width=0.65pt}
+]
+  \coordinate (O) at (0,0);
+  \coordinate (U) at (35:16);
+  \coordinate (V) at (125:16);
+  \coordinate (W) at (-55:16);
+  \draw[black!55] (O) circle[radius=16mm];
+  \draw[black!55] (O) -- (16,0) node[right] {\(e_1\)};
+  \draw (7,0) arc[start angle=0,end angle=35,radius=7mm];
+  \node at (17.5:10.5) {\(\theta\)};
+  \draw[vector,black!65,dashed] (O) -- (W) node[below right] {\(-v\)};
+  \draw[vector] (O) -- (U) node[above right] {\(u\)};
+  \draw[vector] (O) -- (V) node[above left] {\(v\)};
+  \draw (35:2.5) -- ++(125:2.5) -- (125:2.5);
+  \fill (O) circle[radius=1.1pt];
+\end{tikzpicture}

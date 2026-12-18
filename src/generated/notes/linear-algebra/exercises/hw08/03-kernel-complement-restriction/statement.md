@@ -2,10 +2,10 @@
 key: "hw08:kernel-complement-restriction"
 source: "problems/hw08/03-kernel-complement-restriction/problem"
 title: "Exercise"
-number: "9.4.1"
+number: "10.3.2"
 assignment: "hw08"
 question: 3
-statement-page: "linear-algebra-i/orthogonal-projections-adjoints-and-isometries"
+statement-page: "linear-algebra-i/adjoints-and-isometries"
 solution-page: "appendices/exercise-solutions"
 ---
 

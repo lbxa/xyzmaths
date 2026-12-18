@@ -2,10 +2,10 @@
 key: "hw08:real-spaces-of-complex-matrices"
 source: "problems/hw08/07-real-spaces-of-complex-matrices/problem"
 title: "Exercise"
-number: "9.3.7"
+number: "10.2.9"
 assignment: "hw08"
 question: 7
-statement-page: "linear-algebra-i/orthogonal-projections-adjoints-and-isometries"
+statement-page: "linear-algebra-i/adjoints-and-isometries"
 solution-page: "appendices/exercise-solutions"
 ---
 

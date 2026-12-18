@@ -1,0 +1,37 @@
+% The two connections at z are the same on both sides. Only the direction changes.
+\begin{tikzpicture}[
+  x=1mm,y=1mm,font=\large,
+  wire/.style={-{Latex[length=2.9mm,width=2mm]},line width=.85pt,
+    shorten <=1.5mm,shorten >=1.5mm},
+  terminal/.style={circle,fill=black,inner sep=0pt,minimum size=4pt},
+  shared/.style={black!64}
+]
+  \foreach \offset in {0,83} {
+    \begin{scope}[xshift=\offset mm]
+      \foreach \h in {-21,0,21} {\node[terminal] at (0,\h) {};}
+      \foreach \h in {-10.5,10.5} {\node[terminal] at (43,\h) {};}
+    \end{scope}
+  }
+  \node[font=\normalsize\itshape] at (25,33) {Combine the pixels with \(M\)};
+  \node[left=4pt] at (0,21) {\(x\)};
+  \node[left=4pt] at (0,0) {\(z\)};
+  \node[left=4pt] at (0,-21) {\(y\)};
+  \node[right=4pt] at (43,10.5) {\(x+z\)};
+  \node[right=4pt] at (43,-10.5) {\(y+z\)};
+  \draw[wire] (0,21) -- (43,10.5);
+  \draw[wire,shared] (0,0) -- (43,10.5);
+  \draw[wire,shared] (0,0) -- (43,-10.5);
+  \draw[wire] (0,-21) -- (43,-10.5);
+  \begin{scope}[xshift=83mm]
+    \node[font=\normalsize\itshape] at (18,33) {Trace the weights back with \(M^*\)};
+    \node[left=4pt] at (0,21) {\(a\)};
+    \node[left=4pt] at (0,0) {\(a+b\)};
+    \node[left=4pt] at (0,-21) {\(b\)};
+    \node[right=4pt] at (43,10.5) {\(a\)};
+    \node[right=4pt] at (43,-10.5) {\(b\)};
+    \draw[wire] (43,10.5) -- (0,21);
+    \draw[wire,shared] (43,10.5) -- (0,0);
+    \draw[wire,shared] (43,-10.5) -- (0,0);
+    \draw[wire] (43,-10.5) -- (0,-21);
+  \end{scope}
+\end{tikzpicture}

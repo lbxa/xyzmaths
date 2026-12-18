@@ -2,10 +2,10 @@
 key: "hw08:hermitian-trace-product"
 source: "problems/hw08/05-hermitian-trace-product/problem"
 title: "Exercise"
-number: "9.3.5"
+number: "10.2.7"
 assignment: "hw08"
 question: 5
-statement-page: "linear-algebra-i/orthogonal-projections-adjoints-and-isometries"
+statement-page: "linear-algebra-i/adjoints-and-isometries"
 solution-page: "appendices/exercise-solutions"
 ---
 

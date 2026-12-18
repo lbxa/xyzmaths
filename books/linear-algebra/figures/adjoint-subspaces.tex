@@ -1,20 +1,22 @@
 % Redrawn from Lucas Barbosa's LEC10 notebook, IMG_9521.
 % Labels follow the four identities written beneath the sketch.
-\begin{tikzpicture}[x=1mm,y=1mm,font=\small,line width=0.6pt,
-  map/.style={-{Latex[length=2.2mm,width=1.5mm]}}]
-  \foreach \origin/\ambient in {0/V,61/W} {
+\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize,line width=0.65pt,
+  map/.style={-{Latex[length=2.8mm,width=1.9mm]}}]
+  \foreach \origin/\ambient in {0/V,88/W} {
     \begin{scope}[xshift=\origin mm]
-      \node at (0,20) {\(\ambient\)};
-      \draw[black!68] (0,-5) -- (0,13);
-      \draw[black!68] (-14,0) -- (14,0);
-      \draw (0,2) -- (2,2) -- (2,0);
-      \fill (0,0) circle[radius=1.2pt];
+      \node[font=\large] at (0,28) {\(\ambient\)};
+      \draw[black!68] (0,-8) -- (0,20);
+      \draw[black!68] (-24,0) -- (24,0);
+      \draw (0,3) -- (3,3) -- (3,0);
+      \fill (0,0) circle[radius=1.5pt];
     \end{scope}
   }
-  \node[right=3pt] at (0,10) {\(\ker L\)};
-  \node[right=3pt] at (61,10) {\(\ker L^*\)};
-  \node[below=4pt] at (-8,0) {\(\operatorname{im}L^*\)};
-  \node[below=4pt] at (69,0) {\(\operatorname{im}L\)};
-  \draw[map] (16,2) -- (45,2) node[midway,above=2pt] {\(L\)};
-  \draw[map] (45,-2) -- (16,-2) node[midway,below=2pt] {\(L^*\)};
+  \node[right=4pt] at (0,16) {\(\ker L\)};
+  \node[right=4pt] at (88,16) {\(\ker L^*\)};
+  \node[below=4pt] at (-15,0) {\(\operatorname{im}L^*\)};
+  \node[below=4pt] at (103,0) {\(\operatorname{im}L\)};
+  \draw[map] (27,3) -- (61,3) node[midway,above=3pt] {\(L\)};
+  \draw[map] (61,-3) -- (27,-3) node[midway,below=3pt] {\(L^*\)};
+  \node at (0,-16) {\(V=\operatorname{im}L^*\oplus\ker L\)};
+  \node at (88,-16) {\(W=\operatorname{im}L\oplus\ker L^*\)};
 \end{tikzpicture}

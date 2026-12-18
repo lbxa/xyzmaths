@@ -1,0 +1,144 @@
+% !TEX root = ../../../main.tex
+\section{The adjoint of a linear map}
+\label{sec:linear-algebra-i:adjoints}
+
+In \autoref{sec:linear-algebra-i:finite-fourier-sums} we picked
+out one coefficient by pairing a sum with a single function. Here
+we can pick out the first reading by pairing \(Mp\) with \((1,0)\),
+or the difference of the readings by pairing it with \((1,-1)\).
+
+Allow \(p\) to range over \(\R^3\) and give the two readings
+arbitrary weights \(w=(a,b)\in\R^2\). With the usual dot products,
+\[
+  \begin{aligned}
+    (Mp,w)_{\R^2}
+      &=a(x+z)+b(y+z)\\
+      &=ax+by+(a+b)z\\
+      &=(p,(a,b,a+b))_{\R^3}.
+  \end{aligned}
+\]
+The two weights on the readings have become three weights on the
+pixels. As \autoref{fig:linear-algebra-i:camera-and-adjoint} shows,
+the third pixel receives both weights.
+
+\begin{figure*}[htbp]
+  \centering
+  \input{figures/camera-and-adjoint}
+  \caption[The camera and its adjoint]{The shared pixel \(z\) sits
+    between \(x\) and \(y\) because it contributes to both readings.
+    Follow the arrows back in the second panel. The weight on \(z\)
+    is the sum of the weights on the two readings.}
+  \label{fig:linear-algebra-i:camera-and-adjoint}
+\end{figure*}
+
+Write \(M^*(a,b)=(a,b,a+b)\) for this rule. To count the white
+pixels we would need the weights \((1,1,1)\). The first two entries
+force \(a=b=1\), but then the third entry is \(2\).%
+\marginnote{The adjoint takes weights back to the input space.
+  It cannot reconstruct a photograph. The two photographs
+  \((0,0,1)\) and \((1,1,0)\) still give the same readings.}
+
+\subsection{Moving a map across an inner product}
+
+% Sources: IMG_9582--9583, IMG_9519--9521 and IMG_9592.
+Let \(V,W\) be finite-dimensional inner-product spaces over the same
+field, \(\R\) or \(\C\). Given a linear map \(L:V\to W\), fix
+\(w\in W\). Can we find a single vector in \(V\) whose pairing with
+each input \(v\) gives the measurement \((L(v),w)_W\)?
+
+\begin{definition}[Adjoint]
+  \label{thm:linear-algebra-i:adjoint}
+  The \emph{adjoint}\index{adjoint} of a linear map \(L:V\to W\) is the linear map
+  \(L^*:W\to V\) characterized by
+  \[
+    (L(v),w)_W=(v,L^*(w))_V
+    \qquad(v\in V,\ w\in W).
+  \]
+\end{definition}
+
+For each \(w\), at most one vector can do this. If two vectors
+give the same pairing with every \(v\), their difference is
+orthogonal to every vector in \(V\), including itself. Hence the
+difference is zero. To find the vector, we can test the identity
+on the members of an orthonormal basis.
+
+\subsection{The matrix in orthonormal bases}
+
+Choose orthonormal bases \(E=[e_1,\ldots,e_m]\) of \(V\) and
+\(F=[f_1,\ldots,f_n]\) of \(W\). The matrix \(M\) of \(L\) has as
+its \(k\)th column the coordinates of \(L(e_k)\), so orthonormality gives
+\[
+  L(e_k)=\sum_{j=1}^n M^j_k f_j,\qquad M^j_k=(L(e_k),f_j)_W.
+\]
+By linearity, the \(j\)th coordinate of the image of \(v=Ea\) is
+\[
+  (L(v),f_j)_W=\sum_{k=1}^m a^k(L(e_k),f_j)_W
+               =\sum_{k=1}^m M^j_k a^k.
+\]
+Collecting these coordinates gives \(L(Ea)=FMa\).
+Thus \(M\) determines \(L\), and any \(n\)-by-\(m\) matrix defines a
+map in these bases.
+
+If the adjoint exists, let \(N\) represent it in the reverse direction. Pairing
+\(L^*(f_j)\) with \(e_k\) reads off its \(k\)th coordinate. By the
+defining identity and conjugate symmetry,
+\[
+  N^k_j=(L^*(f_j),e_k)_V
+       =\overline{(e_k,L^*(f_j))_V}
+       =\overline{(L(e_k),f_j)_W}
+       =\overline{M^j_k}.
+\]
+These entries determine the adjoint. Its matrix is the \emph{conjugate
+transpose}\index{conjugate transpose} \(M^*=\overline M^{\,T}\).\marginnote{In quantum mechanics,
+  \(M^\dagger\), read ``\(M\) dagger,'' denotes the Hermitian conjugate
+  \(M^*\). In an orthonormal basis, taking the conjugate transpose of
+  the ket \(\lvert\psi\rangle=(a,b)^T\) gives the bra
+  \(\langle\psi\rvert=(\overline a,\overline b)\).}
+In basis-row notation,
+\[
+  L(E)=FM,\qquad L^*(F)=EM^*.
+\]
+For a real matrix, \(M^*=M^T\).
+
+This calculation leaves only one candidate for the adjoint. The next
+exercise verifies that it works for all vectors, which gives existence.
+
+\input{problems/lec09/01-adjoint-verification/problem}
+
+\subsection{Operations on adjoints}
+
+For maps \(L_1,L_2:V\to W\) and a scalar \(s\), taking adjoints gives
+\begin{equation}
+  \label{eq:linear-algebra-i:adjoint-sum-and-scalar}
+  (L_1+L_2)^*=L_1^*+L_2^*,\qquad (sL_1)^*=\overline s\,L_1^*.
+\end{equation}
+If \(L_1:V\to W\) and \(L_2:W\to X\), we start with a measurement
+in \(X\). We must first carry it back to \(W\) and then to \(V\).
+This reverses the order of the maps, giving
+\[
+  (L_2\circ L_1)^*=L_1^*\circ L_2^*.
+\]
+% IMG_9520, property 5, puts an extra bar on the reversed pairing.
+% The defining relation and the proof in IMG_9521 agree on the version below.
+
+\begin{proposition}[The double adjoint]
+  \label{thm:linear-algebra-i:double-adjoint}
+  For \(L:V\to W\), one has \((L^*)^*=L\).
+\end{proposition}
+\begin{proof}
+  The second adjoint maps \(V\) to \(W\). For \(v\in V\) and \(w\in W\),
+  applying the defining identity to \(L^*\) gives
+  \[
+    \begin{aligned}
+      (w,(L^*)^*(v))_W &=(L^*(w),v)_V=\overline{(v,L^*(w))_V}\\
+                        &=\overline{(L(v),w)_W}=(w,L(v))_W.
+    \end{aligned}
+  \]
+  Since the pairings agree for every \(w\), nondegeneracy gives
+  \((L^*)^*(v)=L(v)\) for every \(v\).
+\end{proof}
+
+The camera and its adjoint have different domains. But we can
+apply \(M^*\) to a pair of weights and then apply \(M\) to the
+result. The composite \(MM^*\) maps \(\R^2\) to itself.
+What is its adjoint?

@@ -1,0 +1,30 @@
+% B has orthogonal principal directions (1,1) and (-1,1). The quarter-turn
+% R takes u to (-1,1)/sqrt(2). Both panels use the same metric scale.
+\begin{tikzpicture}[
+  x=12mm,y=12mm,line width=.65pt,
+  vec/.style={-{Latex[length=2.6mm,width=1.9mm]},line width=1pt},
+  original/.style={black!55,dashed,line width=.8pt}
+]
+  \foreach \offset in {0,6.6} {
+    \begin{scope}[shift={(\offset,0)}]
+      \draw[black!28] (-2.55,0) -- (2.55,0);
+      \draw[black!28] (0,-2.55) -- (0,2.55);
+      \fill (0,0) circle[radius=1.4pt];
+    \end{scope}
+  }
+  \begin{scope}[rotate=45]
+    \draw[line width=.9pt] (0,0) ellipse[x radius=3,y radius=1];
+    \draw[original] (0,0) circle[radius=1];
+    \draw[vec] (0,0) -- (3,0) node[above right] {\(Bu\)};
+    \fill (1,0) circle[radius=1.8pt] node[anchor=west,xshift=8pt] {\(u\)};
+  \end{scope}
+  \node[font=\itshape] at (0,-3.05) {The symmetric map \(B\)};
+  \begin{scope}[shift={(6.6,0)}]
+    \draw[line width=.9pt] (0,0) circle[radius=1];
+    \draw[vec,black!55] (0,0) -- (45:1) node[above right=1pt] {\(u\)};
+    \draw[vec] (0,0) -- (135:1) node[above left=1pt] {\(Ru\)};
+    \draw[-{Latex[length=2mm]},black!65] (45:1.72) arc[start angle=45,end angle=135,radius=1.72];
+    \node[fill=white,inner sep=2pt] at (0,2.1) {\(90^\circ\)};
+    \node[font=\itshape] at (0,-3.05) {The quarter-turn \(R\)};
+  \end{scope}
+\end{tikzpicture}

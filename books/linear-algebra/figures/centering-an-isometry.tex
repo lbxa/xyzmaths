@@ -1,0 +1,20 @@
+% The same displacement (-15,-23) carries each image to its centered position.
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,line join=round,
+  move/.style={black!55,dashed,-{Latex[length=1.8mm,width=1.2mm]},
+    shorten <=1mm,shorten >=1mm}]
+  \foreach \x/\y in {0/0,19/1,5/14} {
+    \draw[move] ({\x+15},{\y+23}) -- (\x,\y);
+  }
+  \draw[black!65,line width=.7pt] (15,23) -- (34,24) -- (20,37) -- cycle;
+  \draw[line width=.8pt] (0,0) -- (19,1) -- (5,14) -- cycle;
+  \foreach \x/\y in {0/0,19/1,5/14} {
+    \fill[black!65] ({\x+15},{\y+23}) circle[radius=1.3pt];
+    \fill (\x,\y) circle[radius=1.3pt];
+  }
+  \node[above left=1pt] at (15,23) {\(F(0)\)};
+  \node[right=1pt] at (34,24) {\(F(x)\)};
+  \node[above=1pt] at (20,37) {\(F(y)\)};
+  \node[below=1pt] at (0,0) {\(0\)};
+  \node[below=1pt] at (19,1) {\(R(x)\)};
+  \node[left=1pt] at (5,14) {\(R(y)\)};
+\end{tikzpicture}

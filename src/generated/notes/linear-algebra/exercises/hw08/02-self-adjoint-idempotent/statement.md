@@ -2,10 +2,10 @@
 key: "hw08:self-adjoint-idempotent"
 source: "problems/hw08/02-self-adjoint-idempotent/problem"
 title: "Exercise"
-number: "9.3.4"
+number: "10.2.4"
 assignment: "hw08"
 question: 2
-statement-page: "linear-algebra-i/orthogonal-projections-adjoints-and-isometries"
+statement-page: "linear-algebra-i/adjoints-and-isometries"
 solution-page: "appendices/exercise-solutions"
 ---
 

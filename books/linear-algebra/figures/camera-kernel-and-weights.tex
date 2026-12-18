@@ -1,0 +1,38 @@
+% Schematic projection of the camera. The segment from p to q is parallel
+% to the kernel and passes through the plane two thirds of the way up.
+\begin{tikzpicture}[
+  x=1mm,y=1mm,font=\normalsize,line join=round,
+  maps/.style={-{Latex[length=2.8mm,width=1.8mm]},line width=.75pt,black!70},
+  axis/.style={-{Latex[length=2.2mm]},line width=.5pt,black!60}
+]
+  \coordinate (P) at (21,-22);
+  \coordinate (Q) at (21,20);
+  \coordinate (U) at (99,0);
+  \node[font=\large] at (-22,29) {\(\mathbb R^3\)};
+  \node[font=\large] at (96,29) {\(\mathbb R^2\)};
+  \draw[fill=black!5,draw=black!60] (-37,-10) -- (7,-16) -- (41,10) -- (-3,16) -- cycle;
+  \draw[black!32] (-30,-60/7) -- (35,10);
+  \draw[black!32] (-14,7) -- (14,-7);
+  \node[fill=black!5,inner sep=2pt] at (-17,-6) {\(\operatorname{im}M^*\)};
+  \draw[line width=.85pt] (0,-26) -- (0,-15.05);
+  \draw[black!60,dashed] (0,-15.05) -- (0,0);
+  \draw[line width=.85pt] (0,0) -- (0,27) node[above] {\(\ker M\)};
+  \fill (0,0) circle[radius=1.5pt] node[below left=2pt] {\(0\)};
+  \draw[line width=.9pt] (P) -- (21,-5.3);
+  \draw[black!60,dashed] (21,-5.3) -- (21,6);
+  \draw[line width=.9pt] (21,6) -- (Q);
+  \fill (Q) circle[radius=1.9pt] node[above=3pt] {\(q=(1,1,0)\)};
+  \fill (P) circle[radius=1.9pt] node[below=3pt] {\(p=(0,0,1)\)};
+  \fill (21,6) circle[radius=1.5pt];
+  \draw[axis] (74,-19) -- (119,-19);
+  \draw[axis] (80,-25) -- (80,20);
+  \fill (80,-19) circle[radius=1.5pt] node[below left=2pt] {\(0\)};
+  \draw[dashed,black!50] (80,0) -- (U) -- (99,-19);
+  \node[below] at (99,-19) {\(1\)};
+  \node[left] at (80,0) {\(1\)};
+  \draw[maps] (23,20) .. controls (48,20) and (63,15) .. (97.5,.95)
+    node[pos=.41,above=2pt] {\(M\)};
+  \draw[maps] (23,-22) .. controls (48,-22) and (62,-15) .. (97.5,-.95)
+    node[pos=.41,below=2pt] {\(M\)};
+  \fill (U) circle[radius=2pt] node[above right=2pt] {\((1,1)\)};
+\end{tikzpicture}

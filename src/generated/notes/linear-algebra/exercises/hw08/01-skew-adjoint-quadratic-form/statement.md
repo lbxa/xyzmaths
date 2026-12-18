@@ -2,10 +2,10 @@
 key: "hw08:skew-adjoint-quadratic-form"
 source: "problems/hw08/01-skew-adjoint-quadratic-form/problem"
 title: "Exercise"
-number: "9.3.3"
+number: "10.2.3"
 assignment: "hw08"
 question: 1
-statement-page: "linear-algebra-i/orthogonal-projections-adjoints-and-isometries"
+statement-page: "linear-algebra-i/adjoints-and-isometries"
 solution-page: "appendices/exercise-solutions"
 ---
 
