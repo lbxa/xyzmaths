@@ -1,0 +1,86 @@
+% !TEX root = ../../../main.tex
+% LEC12, IMG_9670 (bottom)--IMG_9671 (top), term-by-term operations.
+\subsection{Differentiating and integrating a power series}
+\label{sec:analysis-i:termwise-power-series}
+
+The root formula for the radius of convergence also determines where
+we can differentiate or integrate a power series term by term. Multiplying
+or dividing a coefficient by its index does not change the root limit
+because $n^{1/n}\to1$ as $n\to\infty$.
+\marginnote{\pendingreviewtext{Uniform convergence alone gives
+  little control over slopes. The ripples $f_n(x)=\sin(nx)/n$
+  fit between the lines $y=\pm1/n$, yet every graph passes
+  through the origin with slope $1$. The limiting graph is
+  horizontal.}}
+
+\begin{theorem}[Term-by-term operations on a power series]
+  \label{thm:analysis-i:termwise-power-series}
+  Let $f(x)=\sum_{n=0}^{\infty}a_nx^n$ have radius of convergence $R>0$.
+  For every $|x|<R$,
+  \begin{align*}
+    f'(x)&=\sum_{n=1}^{\infty}na_nx^{n-1},\\
+    \int_0^x f(t)\,dt&=\sum_{n=0}^{\infty}\frac{a_n}{n+1}x^{n+1}.
+  \end{align*}
+  Both resulting series have radius $R$.
+\end{theorem}
+
+% IMG_9670 says "same interval of convergence". This only guarantees
+% the same open interval; the endpoints still require separate tests.
+\pendingreviewtext{The finite endpoints still need to be tested separately
+for each series. Equal radii guarantee agreement only on the open interval
+of convergence.}
+
+\begin{proof}
+  Set $L=\limsup_{n\to\infty}|a_n|^{1/n}$. For the new coefficients,
+  \[
+    \limsup_{n\to\infty}|na_n|^{1/n}
+      =\limsup_{n\to\infty}|a_n|^{1/n}=L.
+  \]
+  Similarly $(n+1)^{-1/n}\to1$, so dividing $a_n$ by $n+1$ leaves the
+  upper limit unchanged. The root formula gives radius $R$ for the
+  power series with these coefficients. Shifting their powers by one
+  also leaves the radius unchanged, since at any fixed $x\ne0$ this
+  multiplies the series by $x$ or $1/x$.
+
+  % The lecture supplies the equality of radii and the termwise rules.
+  % The next two paragraphs justify the exchange of limit and calculus.
+  \begin{pendingreview}
+  Fix $r$ with $0<r<R$. On $[-r,r]$, the series for $f$ and the proposed
+  derivative converge uniformly by
+  \autoref{thm:analysis-i:power-series-local-uniform}. Write
+  $P_N(x)=\sum_{n=0}^N a_nx^n$ and let $g$ be the uniform limit of
+  $P_N'$ on this interval. This limit is continuous by
+  \autoref{thm:analysis-i:uniform-limit-continuity}. Since
+  \[
+    P_N(x)=a_0+\int_0^x P_N'(t)\,dt,
+  \]
+  applying \autoref{thm:analysis-i:uniform-limit-integral} on the interval
+  between $0$ and $x$ gives $f(x)=a_0+\int_0^x g(t)\,dt$. For every
+  interior $x$, the fundamental theorem of calculus yields $f'(x)=g(x)$.
+
+  Applying the same uniform-limit integral theorem directly to $P_N$
+  gives the asserted integral series.
+  \end{pendingreview}
+  Since $r$ may be chosen arbitrarily close to $R$, both identities
+  hold throughout $(-R,R)$.
+\end{proof}
+
+\begin{example}[The differentiated and integrated geometric series]
+  For $-1<x<1$, the geometric identity is
+  \[
+    1+x+x^2+\cdots+x^n+\cdots=\frac1{1-x}.
+  \]
+  Differentiating it term by term yields
+  \[
+    1+2x+3x^2+\cdots+nx^{n-1}+\cdots=\frac1{(1-x)^2}.
+  \]
+  Thus the differentiated series also equals the square of the
+  original geometric sum. Integrating that original sum from $0$ to
+  $x$ gives
+  \[
+    x+\frac{x^2}{2}+\frac{x^3}{3}+\cdots
+      =-\ln(1-x).
+  \]
+  Both operations preserve radius one, although the integrated series
+  also converges at $x=-1$ by the alternating-series test.
+\end{example}

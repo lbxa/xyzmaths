@@ -1,0 +1,284 @@
+% !TEX root = ../../../main.tex
+% Sources: images/LEC9-13/LEC13/IMG_9683--IMG_9688 (top).
+% The source gives two p-norm families, the integral p-to-infinity
+% limit, and Minkowski's integral inequality by convexity.
+
+\subsection{Norms on finite-dimensional spaces}
+
+We can measure the size of a vector by combining its coordinates
+in several ways. Fix a real exponent $1\le p<\infty$.
+The real-power notation and its properties are given in
+\autoref{thm:analysis-i:logarithm-real-powers}.
+
+\begin{definition}[Vector p-norms]
+  \label{thm:analysis-i:finite-dimensional-p-norm}
+  For $x=(x_1,\ldots,x_n)\in\R^n$, let
+  \[
+    \|x\|_p=\left(\sum_{i=1}^n|x_i|^p\right)^{1/p},
+    \qquad
+    \|x\|_\infty=\max_{1\le i\le n}|x_i|.
+  \]
+\end{definition}
+
+The quantity $\|x\|_p$ increases when the magnitude of a
+coordinate increases. The triangle inequality for this norm is
+itself a substantive result.
+
+\begin{theorem}[Minkowski's inequality for finite sums]
+  \label{thm:analysis-i:minkowski-sums}
+  For $x,y\in\R^n$ and $p\ge1$,
+  \begin{align*}
+    \left(\sum_{i=1}^n|x_i+y_i|^p\right)^{1/p}
+    &\le\left(\sum_{i=1}^n|x_i|^p\right)^{1/p}\\
+    &\quad+\left(\sum_{i=1}^n|y_i|^p\right)^{1/p}.
+  \end{align*}
+\end{theorem}
+
+The general inequality is stated here without proof. It supplies
+the triangle inequality for $\|\cdot\|_p$. Definiteness and
+homogeneity follow directly from the defining formula.
+
+\begin{pendingreview}
+  Fix $x=(3/5,3/5)$ in the plane. Its three norms are $6/5$,
+  $3\sqrt{2}/5$ and $3/5$ for $p=1,2,\infty$, respectively.
+  In \autoref{fig:functions:norm-balls} the same point lies outside
+  the diamond and inside both the disk and the square.
+\end{pendingreview}
+\begin{figure}[htbp]
+  \centering
+  \input{figures/function-sequences/norm-balls}
+  \caption[Three closed unit balls in the plane.]{%
+    \pendingreviewtext{The shaded sets satisfy $\|x\|_p\le1$.
+    All three reach the same distance along the axes. Along the
+    diagonal, the square reaches furthest.}}
+  \label{fig:functions:norm-balls}
+\end{figure}
+
+\begin{proposition}[The maximum norm as a limit]
+  \label{thm:analysis-i:limiting-vector-norm}
+  For each fixed $x\in\R^n$,
+  \[
+    \lim_{p\to\infty}\|x\|_p
+      =\max_{1\le i\le n}|x_i|=\|x\|_\infty.
+  \]
+\end{proposition}
+
+% IMG_9683 states the finite-dimensional limit without a proof.
+\begin{pendingreview}
+  \begin{proof}
+    Put $M=\max_{1\le i\le n}|x_i|$. There is a coordinate whose
+    magnitude equals $M$, and all $n$ terms are at most $M^p$.
+    Thus
+    \[
+      M\le\|x\|_p\le n^{1/p}M.
+    \]
+    Since $n^{1/p}\to1$ as $p\to\infty$, the squeeze theorem
+    gives the required limit.
+  \end{proof}
+\end{pendingreview}
+
+This limit is a pointwise statement about how the $p$-norms
+evaluate a fixed vector.
+
+\subsection{Integral norms of continuous functions}
+
+We can replace the coordinate sum of $p$th powers by an integral
+over a whole interval.
+
+\begin{definition}[Integral p-norm]
+  \label{thm:analysis-i:integral-p-norm}
+  Let $a<b$ and $f\in C[a,b]$. For $1\le p<\infty$, define
+  \[
+    \|f\|_p=\left(\int_a^b |f(x)|^p\,dx\right)^{1/p}.
+  \]
+\end{definition}
+
+The integrand is continuous on $[a,b]$, so its integral exists.
+The positivity and homogeneity conditions for a norm follow
+from nonnegativity of $|f|^p$ and homogeneity of absolute value.
+\pendingreviewtext{For definiteness, if $|f(x_0)|>0$ at some
+point $x_0$, continuity gives a subinterval of positive length
+on which $|f|$ is bounded below by a positive constant.
+The integral of $|f|^p$ must then be positive. Hence
+$\|f\|_p=0$ implies $f=0$ on $[a,b]$.}
+
+\begin{theorem}[Minkowski's integral inequality]
+  \label{thm:analysis-i:minkowski-integral}
+  Let $f,g\in C[a,b]$ and $p\ge1$. Then
+  \begin{align*}
+    \left(\int_a^b|f(x)+g(x)|^p\,dx\right)^{1/p}
+      &\le\left(\int_a^b|f(x)|^p\,dx\right)^{1/p}\\
+      &\quad+\left(\int_a^b|g(x)|^p\,dx\right)^{1/p}.
+  \end{align*}
+\end{theorem}
+
+\begin{proof}
+  If $\|f\|_p=0$ or $\|g\|_p=0$, the corresponding function is
+  identically zero, so equality holds.
+  Let $A=\|f\|_p>0$ and $B=\|g\|_p>0$. The function
+  $h(t)=t^p$ is convex for $t\ge0$ when $p\ge1$.
+  Applying \autoref{thm:analysis-i:convex-function} to $h$
+  gives
+  \[
+    [su+(1-s)v]^p\le su^p+(1-s)v^p
+  \]
+  for $0\le s\le1$ and $u,v\ge0$.
+  Choose
+  \[
+    s=\frac{A}{A+B},\quad
+    u=\frac{|f(x)|}{A},\quad v=\frac{|g(x)|}{B}.
+  \]
+  These choices normalize both functions to have integral
+  $p$-norm one. The left side involves
+  \[
+    su+(1-s)v=\frac{|f(x)|+|g(x)|}{A+B}.
+  \]
+  On the right side the two terms are
+  \[
+    su^p=\frac{A}{A+B}\frac{|f(x)|^p}{A^p},\qquad
+    (1-s)v^p=\frac{B}{A+B}\frac{|g(x)|^p}{B^p}.
+  \]
+  % IMG_9687 accidentally uses the denominator ||f||_p^p in the
+  % final g term. The preceding normalization fixes it as B^p.
+  Integrating the convexity inequality now gives
+  \begin{align*}
+    \int_a^b\frac{(|f(x)|+|g(x)|)^p}{(A+B)^p}\,dx
+      &\le \frac{A}{A+B}
+        \frac{\int_a^b|f(x)|^p\,dx}{A^p}\\
+      &\quad+\frac{B}{A+B}
+        \frac{\int_a^b|g(x)|^p\,dx}{B^p}\\
+      &=\frac{A}{A+B}+\frac{B}{A+B}=1.
+  \end{align*}
+  Therefore
+  \[
+    \int_a^b(|f(x)|+|g(x)|)^p\,dx\le(A+B)^p.
+  \]
+  The pointwise inequality $|f(x)+g(x)|\le|f(x)|+|g(x)|$
+  and the monotonicity of integration then imply
+  $\|f+g\|_p\le A+B=\|f\|_p+\|g\|_p$.
+\end{proof}
+
+Minkowski's inequality supplies the triangle inequality, completing
+the verification that $\|\cdot\|_p$ is a norm on $C[a,b]$.
+
+\begin{theorem}[Integral norms and the supremum norm]
+  \label{thm:analysis-i:limiting-integral-norm}
+  For $a<b$ and $f\in C[a,b]$,
+  \[
+    \lim_{p\to\infty}\|f\|_p=\|f\|_\infty.
+  \]
+\end{theorem}
+
+\begin{proof}
+  By \autoref{thm:analysis-i:extreme-value}, the continuous
+  function $|f|$ attains its maximum at some $x_0\in[a,b]$.
+  Let $\eta=|f(x_0)|=\|f\|_\infty$. Since $|f(x)|\le\eta$
+  for all $x\in[a,b]$, we have
+  \begin{align*}
+    \|f\|_p
+      &\le\left(\int_a^b\eta^p\,dx\right)^{1/p}\\
+      &=\eta(b-a)^{1/p},
+  \end{align*}
+  and hence
+  \[
+    \limsup_{p\to\infty}\|f\|_p\le\eta.
+  \]
+  \pendingreviewtext{If $\eta=0$, the result follows immediately.
+  Assume $\eta>0$ and fix $0<\varepsilon<\eta$.}
+  Continuity of $|f|$ at $x_0$ gives $\delta>0$ such that
+  \[
+    \bigl||f(x)|-|f(x_0)|\bigr|<\varepsilon
+  \]
+  whenever $x\in[a,b]$ and $|x-x_0|<\delta$. In particular
+  $|f(x)|>\eta-\varepsilon>0$ throughout this neighbourhood.
+
+  % IMG_9684 integrates over [x_0-delta,x_0+delta] without
+  % addressing the possibility x_0 is an endpoint of [a,b].
+  \begin{pendingreview}
+    Set
+    \[
+      J=[x_0-\delta/2,x_0+\delta/2]\cap[a,b],
+    \]
+    which is an interval of positive length $\ell$ even if
+    $x_0=a$ or $x_0=b$. Every point of $J$ satisfies the
+    preceding strict neighbourhood estimate.
+    \autoref{fig:functions:maximum-interval} shows the one-sided
+    interval that remains when the maximum occurs at $b$.
+  \end{pendingreview}
+  \begin{marginfigure}
+    \centering
+    \input{figures/function-sequences/maximum-interval}
+    \caption[A positive interval near an endpoint maximum.]{%
+      \pendingreviewtext{The shaded rectangle has height
+      $\eta-\varepsilon$ and width $\ell$. Taking $p$th powers
+      gives a lower bound of $\ell(\eta-\varepsilon)^p$ for the
+      integral of $|f|^p$.}}
+    \label{fig:functions:maximum-interval}
+  \end{marginfigure}
+  Using nonnegativity of the integrand outside $J$, we get
+  \begin{align*}
+    \|f\|_p&\ge\left(\int_J|f(x)|^p\,dx\right)^{1/p}\\
+      &\ge(\eta-\varepsilon)\ell^{1/p}.
+  \end{align*}
+  It follows that
+  $\liminf_{p\to\infty}\|f\|_p\ge\eta-\varepsilon$.
+  Since $\varepsilon$ can be arbitrarily small, the lower limit
+  is at least $\eta$. Together with the upper bound, this gives
+  $\lim_{p\to\infty}\|f\|_p=\eta=\|f\|_\infty$.
+\end{proof}
+
+\subsection{Comparison of norms}
+
+Two norms $\|\cdot\|_1$ and $\|\cdot\|_2$ on the same vector
+space are \emph{equivalent} if there exist constants $c,C>0$
+such that
+\[
+  c\|x\|_1\le\|x\|_2\le C\|x\|_1
+  \qquad\text{for every }x.
+\]
+The constants must be independent of the vector. This condition
+guarantees that convergence in either norm implies convergence
+in the other.
+\marginnote{\pendingreviewtext{Two instruments have errors
+  $(3,0)$ and $(2,2)$ on a pair of tests. Which would you buy?
+  The first has the smaller total error, $3$ against $4$. The
+  second has the smaller worst error, $2$ against $3$. Equivalent
+  norms can rank the instruments in opposite orders.}}
+
+\begin{theorem}[Equivalence of norms in finite dimension]
+  \label{thm:analysis-i:finite-dimensional-norm-equivalence}
+  All norms on a fixed finite-dimensional vector space are equivalent.
+\end{theorem}
+
+The theorem is stated here without proof. In infinite-dimensional
+spaces equivalence depends on the particular norms.
+\autoref{thm:analysis-i:limiting-integral-norm} already gives
+the one-sided bound
+\[
+  \|f\|_p\le (b-a)^{1/p}\|f\|_\infty.
+\]
+Thus on $C[a,b]$, convergence in the supremum norm implies
+convergence in the integral norm for each fixed $p\ge1$.
+
+% IMG_9688 describes determining a stronger norm in infinite
+% dimension. There need not be a comparison in either direction
+% for arbitrary norms. This example uses an earlier power sequence.
+\begin{pendingreview}
+  On $[0,1]$ consider the continuous functions $f_n(x)=x^n$
+  from the earlier truncated-power example. They satisfy
+  \[
+    \|f_n\|_\infty=1,\qquad
+    \|f_n\|_p=(np+1)^{-1/p}\longrightarrow0
+  \]
+  for each fixed $p\ge1$. At $p=1$ the norm is exactly the shaded
+  area in \autoref{fig:functions:moving-half-height}.
+  This shows that a positive constant in
+  the reverse norm bound need not exist. Thus the supremum norm
+  gives strictly stronger convergence than the integral norm on
+  this function space.
+\end{pendingreview}
+\marginnote{\pendingreviewtext{Try the two limits in opposite
+  orders. For fixed $n$, letting $p\to\infty$ gives the maximum
+  $1$, however narrow the peak. For fixed $p$, letting $n\to\infty$
+  gives $0$, however large $p$ is. Taking the second limit leaves
+  each answer unchanged.}}

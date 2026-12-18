@@ -6,10 +6,35 @@ pointwise and uniform convergence and continuity of a uniform limit.
 The author's HW06 coverage request authorises pending treatments of
 function series, the normed space C[a,b], equicontinuity, the uniform
 Cauchy criterion, the M-test, and exponential/logarithmic functions.
-Uniform convergence and integration remains reserved.
+Uniform convergence and integration now supplies the supporting limit
+argument for termwise power-series integration from LEC12.
 The newly supplied LEC07 pages additionally provide analytic functions,
 root multiplicity, trigonometric series, and a Bernstein-polynomial proof
 of uniform polynomial approximation, now placed at the end of §8.6.
+
+## Lectures 9, 11 and 12 source coverage
+
+The original photographs and converted JPEGs are under `images/LEC9-13/`.
+The algebra of continuous functions and the two derivations of the Bernstein
+moments extend the earlier Weierstrass approximation proof.
+
+| Source | Placement and coverage |
+| --- | --- |
+| LEC09 IMG_9614 | §8.6 reuses the Weierstrass statement and first/central second binomial moment identities. The probability/physics first-moment interpretation is added. |
+| LEC09 IMG_9615 | §8.6 Bernoulli trials, expectation, variance, independent repeated trials and binomial moments. |
+| LEC09 IMG_9616 | §8.6 alternative finite-binomial differentiation proof. Multiplication by x or x² before substitution restores the missing factors. |
+| LEC09 IMG_9617 | §8.6 polynomial density in the supremum norm and Stone–Weierstrass theorem for an algebra of real continuous functions. |
+| LEC09 IMG_9618 (top) | §8.6 point separation. The periodic trigonometric-algebra preview is in §9.1. The lower portion begins integration in §7.1. |
+| LEC11 IMG_9657 (bottom) | §8.6 definition of a function algebra. The preceding integral-orthogonality argument belongs in §9.1. |
+| LEC11 IMG_9658 | §8.6 polynomial generation by 1 and the identity function, repeated Stone–Weierstrass statement and separation of distinct points. The source's equality in the definition of separation is corrected to inequality. |
+| LEC12 IMG_9670 (bottom) | §8.6 root/ratio radius recall and derivative radius identity. Equal radii preserve the open interval, with endpoints tested independently. |
+| LEC12 IMG_9671 (top) | §8.6 differentiation and integration of the geometric power series, including the squared reciprocal and logarithm series. §8.5 establishes the supporting uniform-limit integral theorem. The exchange-of-limit proofs are editorial additions awaiting review. |
+| LEC13 IMG_9683 | §8.3 finite-dimensional p-norms and the stated Minkowski inequality, the p-to-infinity norm limit, integral p-norm and maximum. The finite-dimensional squeeze proof is pending. |
+| LEC13 IMG_9684 | §8.3 lower and upper bounds for the integral p-norm as p tends to infinity, with endpoint and zero-function cases clarified. |
+| LEC13 IMG_9685 | §8.3 concludes the norm limit, then states integral Minkowski. The compactness recall in the middle belongs in Chapter 2. |
+| LEC13 IMG_9686 | §8.3 proof of Minkowski's integral inequality by convexity and normalising the two functions. |
+| LEC13 IMG_9687 | §8.3 concludes the convexity proof, with the source's denominator typographical error corrected. Finite-dimensional norm equivalence is stated without proof. |
+| LEC13 IMG_9688 (top) | §8.3 distinctions among norms in infinite dimensions, with an example using the previously supplied sequence of powers. The exam review below is recorded in Chapter 2. |
 
 ## Homework 06 topic coverage
 
@@ -33,6 +58,22 @@ solutions. Section titles and exercise order remain unchanged.
 | Differentiability and continuity | [§6.1 Differentiation](../06-differentiation-and-applications/01-differentiation.tex) | Proof that differentiability implies continuity, with absolute value at zero showing the converse fails. |
 
 ## Changelog
+
+### 2026-12-18
+
+- Mark the moving half-height of the powers and reuse that figure
+  when comparing integral and supremum norms. Draw the same vector
+  in three unit balls. Show the neighbourhood of an endpoint maximum,
+  shrinking input intervals and the integral error bound. Pair the
+  Bernstein weights with the approximation and error at a corner.
+- Extend the approximation and power-series subsections with the supplied
+  LEC09, LEC11 and LEC12 notes. State Stone–Weierstrass without a proof,
+  preserve the previous Bernstein proof, and include the probability and
+  calculus derivations of its moments. Add a pending proof of the
+  term-by-term rules on smaller closed intervals and a supporting
+  uniform-limit integral theorem in §8.5.
+- Use the general norm axioms in Chapter 2 at the point where the supremum
+  norm and its properties are developed in §8.3.
 
 ### 2026-11-04
 

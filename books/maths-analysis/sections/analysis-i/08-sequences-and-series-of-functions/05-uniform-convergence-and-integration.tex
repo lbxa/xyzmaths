@@ -2,4 +2,61 @@
 \section{Uniform convergence and integration}
 \label{sec:analysis-i:uniform-convergence-and-integration}
 
-% Reserved for supplied material on uniform convergence and integration.
+The integral over a bounded interval is controlled by the largest
+value of the integrand on that interval. Uniform convergence supplies
+just such a bound for the difference between a function and its
+approximations.
+
+% Supporting result for the termwise integration formula in LEC12,
+% IMG_9671. This argument is editorial, not a separate supplied proof.
+\begin{pendingreview}
+\begin{theorem}[Integrating a uniform limit of continuous functions]
+  \label{thm:analysis-i:uniform-limit-integral}
+  Suppose $f_n\in C[a,b]$ and $f_n\to f$ uniformly on $[a,b]$. Then
+  $f$ is continuous and Riemann integrable, and
+  \[
+    \lim_{n\to\infty}\int_a^b f_n(x)\,dx=\int_a^b f(x)\,dx.
+  \]
+\end{theorem}
+\begin{proof}
+  By \autoref{thm:analysis-i:uniform-limit-continuity}, $f$ is
+  continuous. The functions $f$ and $f_n$ are therefore Riemann
+  integrable by \autoref{thm:analysis-i:continuous-integrability}.
+  If $\varepsilon>0$, choose $N$ so that for $n\ge N$,
+  \[
+    \sup_{x\in[a,b]}|f_n(x)-f(x)|<\frac{\varepsilon}{b-a}.
+  \]
+  The linearity and order properties of the integral give
+  \begin{align*}
+    \left|\int_a^b f_n(x)\,dx-\int_a^b f(x)\,dx\right|
+    &\le\int_a^b|f_n(x)-f(x)|\,dx\\
+    &<\varepsilon.
+  \end{align*}
+  Thus the integrals converge to the integral of $f$.
+\end{proof}
+
+The factor $1/(b-a)$ in the error bound compensates for the width of
+the interval. In \autoref{fig:functions:uniform-integral-bound} the
+enclosing rectangle has area $\varepsilon$.
+
+\begin{marginfigure}
+  \centering
+  \input{figures/function-sequences/uniform-integral-bound}
+  \caption[Bounding the integral of the absolute error.]{%
+    \pendingreviewtext{The dark area bounds the difference between
+    the integrals in absolute value. Uniform convergence puts the
+    entire error curve below the top edge of the rectangle for all
+    sufficiently large $n$. The curve is schematic.}}
+  \label{fig:functions:uniform-integral-bound}
+\end{marginfigure}
+
+In particular, if the series $\sum_{k=0}^{\infty}g_k$ consists of
+continuous functions and converges uniformly on $[a,b]$, applying the
+theorem to its partial sums gives
+\[
+  \int_a^b\sum_{k=0}^{\infty}g_k(x)\,dx
+    =\sum_{k=0}^{\infty}\int_a^b g_k(x)\,dx.
+\]
+We will use this term-by-term rule for power series on closed intervals
+strictly inside their radius of convergence.
+\end{pendingreview}

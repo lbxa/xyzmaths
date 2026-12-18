@@ -1,0 +1,13 @@
+% A schematic continuous absolute error, with horizontal coordinate (x-a)/(b-a).
+\begin{tikzpicture}[analysis diagram,x=28mm,y=24mm]
+  \fill[black!8] (0,0) rectangle (1,1);
+  \draw[black!55] (0,0) -- (0,1) -- (1,1) -- (1,0);
+  \draw[fill=black!25] (0,0) --
+    plot[domain=0:1,samples=129] (\x,{(.82-.4*\x)*abs(sin(360*\x))})
+    -- (1,0);
+  \draw[->] (-.05,0) -- (1.15,0) node[right=1pt] {$x$};
+  \draw[<->] (-.11,0) -- (-.11,1) node[midway,left=1pt] {$\frac{\varepsilon}{b-a}$};
+  \node[above=3pt] at (.5,1) {$|f_n(x)-f(x)|$};
+  \node[below=3pt] at (0,0) {$a$};
+  \node[below=3pt] at (1,0) {$b$};
+\end{tikzpicture}
