@@ -70,41 +70,41 @@ manage transcription, organization, LaTeX, diagrams, exercise reuse, and builds.
 - `sections/front-matter/` holds copyright, introduction, and acknowledgements;
   `sections/appendices/` contains notation, assumed knowledge, exercise solutions,
   and a formula sheet summarizing material already supplied for this book.
-- `problems/hwNN.tex` are standalone problem sets. Problem Sets 1--3 are
-  imported as `hw01.tex`, `hw02.tex`, and `hw03.tex`, with 10, 12, and 6
+- `problems/psNN.tex` are standalone problem sets. Problem Sets 1--3 are
+  imported as `ps01.tex`, `ps02.tex`, and `ps03.tex`, with 10, 12, and 6
   questions respectively, shared book statements, complete appendix
   restatements, and pending solutions. Their original source discrepancies
   and Lucas's approved corrections are recorded in the README.
   Problem Set 4 is imported
-  as `problems/hw04.tex`, with supplied solutions.
-  `problems/hw04-questions.tex` is its questions-only variant, using the
+  as `problems/ps04.tex`, with supplied solutions.
+  `problems/ps04-questions.tex` is its questions-only variant, using the
   same shared statements and set identity.
-  Problem Set 5 is imported as `problems/hw05.tex`, with eight shared questions
+  Problem Set 5 is imported as `problems/ps05.tex`, with eight shared questions
   in §§5.1 and 5.4 and complete appendix restatements; Problems 1--6 have Lucas's
   supplied solutions, Problem 7 has a solution written at his explicit request,
   and Problem 8 has Lucas's complete supplied solution (a)--(e), reviewed
   in red at his request.
-  Problem Set 6 is imported as `problems/hw06.tex`, with six shared questions
+  Problem Set 6 is imported as `problems/ps06.tex`, with six shared questions
   in §§7.1, 7.3--7.5, complete appendix restatements, and pending solutions.
   Keep its four-part true-or-false question intact in §7.4. Its implicit
   linearity and nonzero-space hypotheses remain flagged in the README.
-  Problem Set 7 is imported as `problems/hw07.tex`, with four shared questions
+  Problem Set 7 is imported as `problems/ps07.tex`, with four shared questions
   in §7.6 and §§8.1, 8.4, complete appendix restatements, and Lucas's supplied
   solutions. The converse for w=sv in 4.3 includes his authorized completion.
   Its supplied Linear Algebra II header is a typo confirmed by Lucas; use
   Linear Algebra I in the standalone handout. Its topic placements are in
   Part I, with Part II still disabled.
-  Problem Set 8 is imported as `problems/hw08.tex`. The seven questions
+  Problem Set 8 is imported as `problems/ps08.tex`. The seven questions
   are in §§10.2–10.3 with pending solutions. Keep the four parts of
   Problem 7 together and retain the explicit-summation instruction in
   Problem 5.
-  Problem Set 9 uses `problems/hw09.tex` and eleven shared questions.
+  Problem Set 9 uses `problems/ps09.tex` and eleven shared questions.
   All eleven solutions draw on Lucas's review. Keep the approved additions
   in review blue. Lucas confirmed the Linear Algebra I heading and
   approved the changes in Problems 4, 5.1, 9 and 10 in review blue.
   The README records the original header and the notation in Problem 6.
   `problems/template.tex` remains an empty template.
-- `problems/hwNN/NN-topic/problem.tex` holds a shared exercise statement; the
+- `problems/psNN/NN-topic/problem.tex` holds a shared exercise statement; the
   adjacent `solution.tex` holds its supplied solution. Do not add an
   `exercises/` subdirectory.
 - Supplied lecture exercises use `problems/lecNN/NN-topic/` with the same
@@ -126,7 +126,7 @@ manage transcription, organization, LaTeX, diagrams, exercise reuse, and builds.
 
 Run the [shared book commands](../../docs/book-tooling.md#build-commands) in
 this directory. For the questions-only Problem Set 4 handout, use
-`make problem SET=hw04-questions`. Both it and the full handout support
+`make problem SET=ps04-questions`. Both it and the full handout support
 `make export-problem` with the same `SET` value. Compile a portable export in isolation.
 Uncited sets and the standalone formula sheet omit the bibliography.
 The standalone sheet also omits links to book sections.
@@ -141,7 +141,7 @@ to their handout. Additional exercises belong to the book. See the
 Maintain the [problem set placement map](README.md#problem-set-placement-map).
 Follow the [shared terminology](../../AGENTS.md#problem-sets-and-exercises).
 Use `\problemset{N}` for the local title and numbering. In the book, use
-`\autoref{ex:hwNN:topic}` to cite the corresponding exercise.
+`\autoref{ex:psNN:topic}` to cite the corresponding exercise.
 Keep the source record for all 24 solution photos and the calculations
 resolved using the author's final formulas and choices.
 

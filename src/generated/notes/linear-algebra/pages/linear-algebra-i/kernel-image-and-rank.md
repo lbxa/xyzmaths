@@ -434,7 +434,7 @@ $$
 
 The following exercises apply these ideas.
 
-::statement{key="hw04:kernel-image-and-rank"}
+::statement{key="ps04:kernel-image-and-rank"}
 
 ### Isomorphisms {id="isomorphisms"}
 
@@ -460,7 +460,7 @@ L\text{ is bijective}
   \dim V=\dim W\text{ and }\dim\ker L=0.
 $$
 
-::statement{key="hw04:rank-nullity"}
+::statement{key="ps04:rank-nullity"}
 
 [Figure 4.4](/notes/linear-algebra/linear-algebra-i/kernel-image-and-rank/#fig:linear-algebra-i:rank-map-criteria) summarizes the rank and nullity tests for a linear map between finite-dimensional spaces. The dimension inequalities are necessary consequences of these tests. The sizes of the domain and codomain alone do not decide injectivity or surjectivity. A bijective map satisfies both sets of criteria.
 
@@ -557,7 +557,7 @@ gives the matrix $D$ in [Equation 4.1](/notes/linear-algebra/linear-algebra-i/ke
 
 :::
 
-::statement{key="hw04:prescribed-kernel-and-image"}
+::statement{key="ps04:prescribed-kernel-and-image"}
 
 ### Using the identity $L(E)=FM$ {id="using-the-identity-lefm"}
 
@@ -677,7 +677,7 @@ $$
 
 ::::
 
-::statement{key="hw04:adapted-bases"}
+::statement{key="ps04:adapted-bases"}
 
 An alternative normal form places the identity block first.
 
@@ -710,7 +710,7 @@ Let $B=[u_1,\ldots,u_m]$ and $A=[f_1,\ldots,f_n]$, with all columns in standard 
 
 The displayed block order differs from the kernel-first form in [Equation 4.1](/notes/linear-algebra/linear-algebra-i/kernel-image-and-rank/#eq:linear-algebra-i:kernel-first-normal-form).
 
-In part (v) of [Exercise 4.3.18](/notes/linear-algebra/linear-algebra-i/kernel-image-and-rank/#ex:hw03:kernel-image-and-adapted-bases), construct the two bases without using the rank–nullity theorem. In terms of individual vectors, the question is to find bases $(e_1,\ldots,e_m)$ of $V$ and $(f_1,\ldots,f_n)$ of $W$ such that, for $r=\dim V-\dim\ker L$,
+In part (v) of [Exercise 4.3.18](/notes/linear-algebra/linear-algebra-i/kernel-image-and-rank/#ex:ps03:kernel-image-and-adapted-bases), construct the two bases without using the rank–nullity theorem. In terms of individual vectors, the question is to find bases $(e_1,\ldots,e_m)$ of $V$ and $(f_1,\ldots,f_n)$ of $W$ such that, for $r=\dim V-\dim\ker L$,
 
 $$
 L(e_j)=
@@ -720,7 +720,7 @@ L(e_j)=
   \end{cases}
 $$
 
-::statement{key="hw03:kernel-image-and-adapted-bases"}
+::statement{key="ps03:kernel-image-and-adapted-bases"}
 
 ## 4.4 Differentiation as a linear map {id="sec:linear-algebra-i:differentiation"}
 
@@ -747,9 +747,9 @@ Thus differentiation preserves addition and scalar multiplication. Its inputs an
 
 The following exercises express differentiation in polynomial bases and examine its kernel, image, rank, and nullity.
 
-::statement{key="hw03:polynomial-differentiation-powers"}
+::statement{key="ps03:polynomial-differentiation-powers"}
 
-::statement{key="hw04:polynomial-differentiation"}
+::statement{key="ps04:polynomial-differentiation"}
 
 [Figure 4.6](/notes/linear-algebra/linear-algebra-i/kernel-image-and-rank/#fig:linear-algebra-i:polynomial-differentiation) shows how differentiation acts on the monomials in the given basis.
 

@@ -130,7 +130,7 @@ $$
 
 :::
 
-::statement{key="hw06:sums-of-eigenvectors"}
+::statement{key="ps06:sums-of-eigenvectors"}
 
 ### Matrices and coordinates {id="matrices-and-coordinates"}
 
@@ -381,9 +381,9 @@ $$
   p_T(x)=\prod_{j=1}^n(T^j_j-x).
 $$
 
-::statement{key="hw06:triangular-matrix-eigenvectors"}
+::statement{key="ps06:triangular-matrix-eigenvectors"}
 
-::statement{key="hw06:eigenvectors-in-a-basis"}
+::statement{key="ps06:eigenvectors-in-a-basis"}
 
 ### A matrix that interchanges coordinates {id="a-matrix-that-interchanges-coordinates"}
 
@@ -524,9 +524,9 @@ More generally, division by $w\ne0$ can be written as $z/w=z\overline w/|w|^2$.
 
 [Figure 7.4](/notes/linear-algebra/linear-algebra-i/eigenvalues-and-diagonalization/#fig:linear-algebra-i:complex-conjugation) identifies $z$ with the point $(x,y)$ and its conjugate with $(x,-y)$.
 
-::statement{key="hw09:complex-matrix-isomorphism"}
+::statement{key="ps09:complex-matrix-isomorphism"}
 
-::statement{key="hw09:powers-of-i"}
+::statement{key="ps09:powers-of-i"}
 
 ### Returning to the rotation example {id="returning-to-the-rotation-example"}
 
@@ -547,7 +547,7 @@ $$
 
 In each case, the eigenvectors are obtained by taking $t\ne0$.
 
-::statement{key="hw06:rotation-eigenvalues"}
+::statement{key="ps06:rotation-eigenvalues"}
 
 ### Roots and multiplicities {id="roots-and-multiplicities"}
 
@@ -731,7 +731,7 @@ The factor $(\lambda-x)^r=(-1)^r(x-\lambda)^r$ shows that $\lambda$ has root mul
 
 ::::
 
-::statement{key="hw06:eigenvalue-true-or-false"}
+::statement{key="ps06:eigenvalue-true-or-false"}
 
 ## 7.5 Diagonalization {id="sec:linear-algebra-i:diagonalization"}
 
@@ -815,7 +815,7 @@ $$
 
 Equivalently, the matrix representing $L$ in any basis is similar to a diagonal matrix.
 
-::statement{key="hw09:inverse-eigenvalues"}
+::statement{key="ps09:inverse-eigenvalues"}
 
 ### Failure of diagonalization {id="failure-of-diagonalization"}
 
@@ -839,7 +839,7 @@ If $\lambda\ne0$, comparison of coefficients gives $a=0$ and then $b=0$, so ther
 
 The nonzero matrix $N$ in [Example 7.2.4](/notes/linear-algebra/linear-algebra-i/eigenvalues-and-diagonalization/#ex:linear-algebra-i:same-polynomial-not-similar) similarly has only the eigenvalue zero and a one-dimensional eigenspace, so it is not diagonalizable. The rotation matrix in [Example 7.3.5](/notes/linear-algebra/linear-algebra-i/eigenvalues-and-diagonalization/#ex:linear-algebra-i:rotation-no-real-eigenvalue) is not diagonalizable over $\mathbb{R}$, since it has no real eigenvectors.
 
-::statement{key="hw06:nilpotent-eigenvalues"}
+::statement{key="ps06:nilpotent-eigenvalues"}
 
 ## 7.6 Direct sums and diagonalization criteria {id="sec:linear-algebra-i:direct-sums"}
 
@@ -849,7 +849,7 @@ To assemble an eigenbasis, we must combine vectors from several eigenspaces with
 
 Suppose $S,T$ are subspaces of $V$ and $S\cap T=\{0\}$. If $s\in S$, $t\in T$, and $s-t=0$, then $s=t\in S\cap T$, so both vectors are zero.
 
-::statement{key="hw07:disjoint-subspaces-independence"}
+::statement{key="ps07:disjoint-subspaces-independence"}
 
 For a family $S_1,\ldots,S_k$, write
 

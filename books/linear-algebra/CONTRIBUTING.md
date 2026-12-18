@@ -43,17 +43,17 @@ require new mathematics.
 
 ## Import each problem set once
 
-Copy `problems/template.tex` to an unused `problems/hwNN.tex` only when an
+Copy `problems/template.tex` to an unused `problems/psNN.tex` only when an
 assignment is supplied. Use globally unique basenames across both parts and
 record the original course/assignment identity in the
 [problem set placement map](README.md#problem-set-placement-map).
 Use `\problemset{N}` in the handout. In chapters and the appendix use
 [exercise numbers](../../AGENTS.md#problem-sets-and-exercises) and
-`\autoref{ex:hwNN:topic}` to refer to individual exercises.
+`\autoref{ex:psNN:topic}` to refer to individual exercises.
 
-Create `problems/hwNN/NN-topic/problem.tex` and adjacent `solution.tex` for each
+Create `problems/psNN/NN-topic/problem.tex` and adjacent `solution.tex` for each
 question. The shared statement contains its `exercise` environment,
-`\label{ex:hwNN:topic}`, and `\solutionlink{hwNN:topic}`. Preserve the statement
+`\label{ex:psNN:topic}`, and `\solutionlink{psNN:topic}`. Preserve the statement
 wording; put the italic solution link after the complete statement and hints,
 before the exercise end tag. Preserve original question order and numbering
 in the handout, which inputs each statement
@@ -61,7 +61,7 @@ followed by its solution. Do not invent solutions; mark missing ones as pending.
 
 Input each book statement exactly once at an appropriate point in the supplied
 notes. In `sections/appendices/exercise-solutions.tex`, repeat the complete
-statement inside `restatedproblem` after `\solutionheading{hwNN:topic}`, then
+statement inside `restatedproblem` after `\solutionheading{psNN:topic}`, then
 input its solution. Keep appendix entries in book exercise order. The macros
 provide the original bold inline exercise number, return link, solution anchor,
 and suppression of duplicate labels/counters and solution links. Later mentions
@@ -78,9 +78,9 @@ the appendix. Do not copy statements, solutions, or figures, and do not add an
 `exercises/` layer. Leave the empty template unchanged unless requested.
 
 For a portable one-file problem set, run
-`make export-problem SET=hw04` with the desired file stem.
+`make export-problem SET=ps04` with the desired file stem.
 This assembles existing sources with latexpand into ignored
-`build/export/hw04.tex`. Validate that export separately outside the source
+`build/export/ps04.tex`. Validate that export separately outside the source
 tree. Keep shared problem and solution files authoritative and regenerate the
 export after any change.
 
@@ -143,8 +143,8 @@ TeXShop engine directive. Nested exercise fragments point to their own handout.
 Test the template in both directories when changing it. See
 [CUSTOMISATION.md](CUSTOMISATION.md#texshop-problem-set-previews).
 Preview the book with `make watch` or an existing handout with
-`make watch-problems SET=hw01`. Stop with Ctrl-C. The PDFs are
-`build/main.pdf` and `build/problems/hwNN.pdf`.
+`make watch-problems SET=ps01`. Stop with Ctrl-C. The PDFs are
+`build/main.pdf` and `build/problems/psNN.pdf`.
 
 Inspect affected PDFs and logs for margin collisions, equation overflow,
 unresolved references/citations, figure references, and duplicate labels or

@@ -1,0 +1,33 @@
+% !TEX root = ../../ps09.tex
+% Lucas's review, Problem 6. Keep the counterexample from Problems 4 and 5.
+\begin{proof}[Solution]
+  False. Take \(V=\R^2\) with its usual inner product and use the
+  matrices from \autoref{ex:ps09:symmetric-products}.
+  \begin{pendingreview}
+    To obtain \(AB\) in the order \(L_2\circ L_1\), let
+    \(L_1(v)=Bv\) and \(L_2(v)=Av\), where
+    \[
+      A=\begin{bmatrix}1&0\\0&2\end{bmatrix},\qquad
+      B=\begin{bmatrix}4&1\\1&3\end{bmatrix}.
+    \]
+    Both maps are self-adjoint since \(A\) and \(B\) are symmetric
+    in the standard orthonormal basis. The matrices of the composite
+    and its adjoint are respectively
+    \[
+      AB=\begin{bmatrix}4&1\\2&6\end{bmatrix},\qquad
+      (AB)^T=BA=\begin{bmatrix}4&2\\1&6\end{bmatrix}.
+    \]
+    The off-diagonal entries differ.
+  \end{pendingreview}
+  The first columns tell us where the two products send
+  \(e_1=(1,0)^T\), as shown in \autoref{fig:ps09:first-column-products}.
+  \begin{marginfigure}[-6\baselineskip]
+    \centering
+    \input{figures/first-column-products}
+    \caption[The two orders of multiplication]{Since \(Ae_1=e_1\),
+      \(BAe_1=Be_1=(4,1)^T\). Applying \(A\) last doubles the
+      second coordinate, so \(ABe_1=(4,2)^T\).}
+    \label{fig:ps09:first-column-products}
+  \end{marginfigure}
+  Thus \(L_2\circ L_1\ne (L_2\circ L_1)^*\).
+\end{proof}

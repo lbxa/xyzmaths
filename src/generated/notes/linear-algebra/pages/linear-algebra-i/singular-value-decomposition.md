@@ -48,7 +48,7 @@ Thus the square root is itself self-adjoint and nonnegative. We use the same not
 
 :::
 
-::statement{key="hw09:positive-definite-eigenvalues"}
+::statement{key="ps09:positive-definite-eigenvalues"}
 
 ## 12.2 Singular values {id="sec:linear-algebra-i:singular-values"}
 
@@ -74,7 +74,7 @@ $$
 
 Let $s_1,\ldots,s_m$ be the eigenvalues of $\lvert L\rvert$, counted with multiplicity. They are nonnegative, and the eigenvalues of $L^*L$ in the same basis are $s_1^2,\ldots,s_m^2$. How many of the $s_k$ are positive?
 
-The kernel identity in [Exercise 10.3.3](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#ex:hw08:kernel-of-adjoint-composition) gives $\ker(L^*L)=\ker L$. Squaring the eigenvalues leaves precisely the same zeros. Thus the number of zero entries in the list is
+The kernel identity in [Exercise 10.3.3](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#ex:ps08:kernel-of-adjoint-composition) gives $\ker(L^*L)=\ker L$. Squaring the eigenvalues leaves precisely the same zeros. Thus the number of zero entries in the list is
 
 $$
 \dim\ker\lvert L\rvert=\dim\ker(L^*L)=\dim\ker L.
@@ -99,7 +99,7 @@ This convention lists only the positive values. The remaining $m-r$ directions b
 
 Choose an orthonormal eigenbasis $e_1,\ldots,e_m$ of $\lvert L\rvert$ in the order just described. These are the *right singular vectors*. The last $m-r$ form a basis of $\ker L$, and the first $r$ form a basis of $(\ker L)^\perp$.
 
-For $1\le j\le r$, put $\widetilde f_j=L(e_j)$. These vectors form a basis of the image because $L$ restricts to an isomorphism from $(\ker L)^\perp$ onto $\operatorname{im}L$, as in [Exercise 10.3.2](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#ex:hw08:kernel-complement-restriction). The reason for using the eigenvectors of $\lvert L\rvert$ becomes apparent when we pair two of their images. Since $\lvert L\rvert$ is self-adjoint, we get
+For $1\le j\le r$, put $\widetilde f_j=L(e_j)$. These vectors form a basis of the image because $L$ restricts to an isomorphism from $(\ker L)^\perp$ onto $\operatorname{im}L$, as in [Exercise 10.3.2](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#ex:ps08:kernel-complement-restriction). The reason for using the eigenvectors of $\lvert L\rvert$ becomes apparent when we pair two of their images. Since $\lvert L\rvert$ is self-adjoint, we get
 
 $$
 \begin{aligned}
@@ -200,7 +200,7 @@ Only the second term varies. It vanishes at $s=p$, so the minimizers are precise
 
 ### Choosing the shortest input {id="choosing-the-shortest-input"}
 
-By [Exercise 10.3.2](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#ex:hw08:kernel-complement-restriction), restricting $L$ to $(\ker L)^\perp$ gives a bijection onto $S$. Thus exactly one $v_0\in(\ker L)^\perp$ satisfies $L(v_0)=p$. All solutions have the form $v_0+w$ with $w\in\ker L$, so
+By [Exercise 10.3.2](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#ex:ps08:kernel-complement-restriction), restricting $L$ to $(\ker L)^\perp$ gives a bijection onto $S$. Thus exactly one $v_0\in(\ker L)^\perp$ satisfies $L(v_0)=p$. All solutions have the form $v_0+w$ with $w\in\ker L$, so
 
 $$
 \lVert v_0+w\rVert^2=\lVert v_0\rVert^2+\lVert w\rVert^2.

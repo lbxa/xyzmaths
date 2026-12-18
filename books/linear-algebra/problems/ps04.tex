@@ -1,0 +1,34 @@
+% !TEX TS-program = pdflatexmk
+% !TEX program = pdflatex
+% Derived from problems/template.tex; supports root and problems/ builds.
+% Build with make problem SET=ps04.
+\documentclass[nohyper,nobib,nofonts]{tufte-handout}
+\newcommand{\bookroot}{..}
+\IfFileExists{preamble.tex}{\renewcommand{\bookroot}{.}}{}
+\makeatletter
+\edef\input@path{{\bookroot/}}
+\makeatother
+\input{preamble}
+\input{macros}
+
+\problemset{4}
+
+\begin{document}
+\maketitle
+
+\input{problems/ps04/01-kernel-image-and-rank/problem}
+\input{problems/ps04/01-kernel-image-and-rank/solution}
+
+\input{problems/ps04/02-rank-nullity/problem}
+\input{problems/ps04/02-rank-nullity/solution}
+
+\input{problems/ps04/03-prescribed-kernel-and-image/problem}
+\input{problems/ps04/03-prescribed-kernel-and-image/solution}
+
+\input{problems/ps04/04-adapted-bases/problem}
+\input{problems/ps04/04-adapted-bases/solution}
+
+\input{problems/ps04/05-polynomial-differentiation/problem}
+\input{problems/ps04/05-polynomial-differentiation/solution}
+
+\end{document}

@@ -313,7 +313,7 @@ In either eigenbasis a hundred applications take the coordinates $(a,b)$ to $(a,
 
 Could we choose perpendicular eigenvectors for $A$ instead? Normalizing them would give an orthogonal diagonalization. By [Theorem 11.4.1](/notes/linear-algebra/linear-algebra-i/real-spectral-theorem/#thm:linear-algebra-i:real-spectral-theorem) this would force $A^T=A$, yet the off-diagonal entries of $A$ are $2$ and $0$.
 
-::statement{key="hw09:self-adjoint-converse"}
+::statement{key="ps09:self-adjoint-converse"}
 
 ### A related quotient for the Laplacian {id="a-related-quotient-for-the-laplacian"}
 

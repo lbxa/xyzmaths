@@ -85,7 +85,7 @@ Figure 1.1. A real-plane schematic of $v+w$. The dashed sides are translated cop
 
 The parallelogram makes addition visible in the plane. In a function space or a matrix space, the same operation is performed on functions or matrices. The expression $av+bw$ therefore has a meaning beyond arrows in a drawing. It is a construction using the two vector-space operations, which we study next through linear combinations and span.
 
-::statement{key="hw01:axiom-consequences"}
+::statement{key="ps01:axiom-consequences"}
 
 ## 1.2 Linear combinations and bases {id="sec:linear-algebra-i:linear-combinations-and-bases"}
 
@@ -416,24 +416,24 @@ To calculate such an action, we choose output coordinates and record the coordin
 
 The following exercises apply the definitions to coordinate vectors, polynomials, functions, and sequences. The basis-extension question uses [Theorem 1.2.5](/notes/linear-algebra/linear-algebra-i/vector-spaces-and-bases/#thm:linear-algebra-i:comparison-independent-spanning).
 
-::statement{key="hw01:positive-real-vector-space"}
+::statement{key="ps01:positive-real-vector-space"}
 
-::statement{key="hw01:span-and-containing-subspaces"}
+::statement{key="ps01:span-and-containing-subspaces"}
 
-::statement{key="hw01:parameter-dependent-span"}
+::statement{key="ps01:parameter-dependent-span"}
 
-::statement{key="hw01:affine-solution-set"}
+::statement{key="ps01:affine-solution-set"}
 
-::statement{key="hw01:polynomial-interpolation"}
+::statement{key="ps01:polynomial-interpolation"}
 
-::statement{key="hw01:recursive-sequences"}
+::statement{key="ps01:recursive-sequences"}
 
-::statement{key="hw01:intersections-and-sums"}
+::statement{key="ps01:intersections-and-sums"}
 
-::statement{key="hw01:basis-extension"}
+::statement{key="ps01:basis-extension"}
 
-::statement{key="hw01:span-and-independence-assertions"}
+::statement{key="ps01:span-and-independence-assertions"}
 
-::statement{key="hw03:modified-bases-and-dependence"}
+::statement{key="ps03:modified-bases-and-dependence"}
 
-::statement{key="hw03:continuous-functions-infinite-dimension"}
+::statement{key="ps03:continuous-functions-infinite-dimension"}

@@ -136,9 +136,9 @@ Thus $(iv,iv)=i\overline{i}\,(v,v)=(v,v)$, so multiplication by $i$ preserves le
 
 ### Testing real inner products {id="testing-real-inner-products"}
 
-::statement{key="hw07:coordinate-inner-products"}
+::statement{key="ps07:coordinate-inner-products"}
 
-::statement{key="hw07:tensor-inner-products"}
+::statement{key="ps07:tensor-inner-products"}
 
 ## 8.2 Examples of inner products {id="sec:linear-algebra-i:examples-of-inner-products"}
 
@@ -350,7 +350,7 @@ Equality holds if and only if the pair $v,w$ is linearly dependent, including th
 
 :::div{class="proof"}
 
-*Proof.* The minimization argument in [Exercise 8.4.3](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#ex:hw07:minimization-and-cauchy-schwarz), proved in its solution on [the linked page](/notes/linear-algebra/appendices/exercise-solutions/#sol:hw07:minimization-and-cauchy-schwarz), uses only the inner-product axioms and establishes
+*Proof.* The minimization argument in [Exercise 8.4.3](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#ex:ps07:minimization-and-cauchy-schwarz), proved in its solution on [the linked page](/notes/linear-algebra/appendices/exercise-solutions/#sol:ps07:minimization-and-cauchy-schwarz), uses only the inner-product axioms and establishes
 
 $$
 (v,w)^2\leq(v,v)(w,w)
@@ -382,9 +382,9 @@ $$
 
 ### A minimization problem {id="a-minimization-problem"}
 
-Minimizing a squared norm leads to the Cauchy–Schwarz inequality in [Exercise 8.4.3](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#ex:hw07:minimization-and-cauchy-schwarz). In this exercise, single bars denote the induced norm.
+Minimizing a squared norm leads to the Cauchy–Schwarz inequality in [Exercise 8.4.3](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#ex:ps07:minimization-and-cauchy-schwarz). In this exercise, single bars denote the induced norm.
 
-::statement{key="hw07:minimization-and-cauchy-schwarz"}
+::statement{key="ps07:minimization-and-cauchy-schwarz"}
 
 ### Angles {id="angles"}
 

@@ -10,7 +10,7 @@ standalone formula sheet compile without Biber or a bibliography database.
 Follow the [handout setup](../../docs/book-tooling.md#texshop-problem-set-previews).
 This book's template sets `\bookroot` for shared inputs and graphics.
 Problem Set 4 statement fragments select the complete handout. Open
-`problems/hw04-questions.tex` directly to preview the questions-only variant.
+`problems/ps04-questions.tex` directly to preview the questions-only variant.
 Compile a portable problem set export in a directory separate from the book.
 
 ## Codex Stop hook

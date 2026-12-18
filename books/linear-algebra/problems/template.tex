@@ -1,7 +1,7 @@
 % !TEX TS-program = pdflatexmk
 % !TEX program = pdflatex
-% Copy to problems/hwNN.tex when a problem set is supplied.
-% Compile from the book directory with make problem SET=hwNN, or in TeXShop.
+% Copy to problems/psNN.tex when a problem set is supplied.
+% Compile from the book directory with make problem SET=psNN, or in TeXShop.
 \documentclass[nohyper,nobib,nofonts]{tufte-handout}
 \newcommand{\bookroot}{..}
 \IfFileExists{preamble.tex}{\renewcommand{\bookroot}{.}}{}
@@ -18,7 +18,7 @@
 \maketitle
 
 % Preserve the original problem order and numbering.
-% Each shared fragment's first-line root points to ../../hwNN.tex.
+% Each shared fragment's first-line root points to ../../psNN.tex.
 % Each problem.tex ends with its solutionlink before the exercise end tag.
 % Input each problem.tex, then its adjacent solution.tex.
 
