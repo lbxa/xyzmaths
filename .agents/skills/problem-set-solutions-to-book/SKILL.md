@@ -1,9 +1,9 @@
 ---
-name: homework-solutions-to-book
-description: Incorporate or review the author's supplied homework proofs in an XYZ Maths book, preserving the proof strategy and voice. Use for solution drafts in text, TeX, PDFs, or handwriting.
+name: problem-set-solutions-to-book
+description: Incorporate or review the author's supplied problem set solutions in an XYZ Maths book, preserving the proof strategy and voice. Use for solution drafts in text, TeX, PDFs, or handwriting.
 ---
 
-# Homework solutions to book
+# Problem set solutions to book
 
 Act as the author's mathematical assistant. Their proof is the primary draft,
 not raw material for a replacement in the assistant's preferred style.
@@ -13,21 +13,24 @@ flag missing justifications rather than ignoring them or rewriting by default.
 
 Start with the [book guides](../../../AGENTS.md#books) and the selected book's
 `AGENTS.md`. Work from that book directory. Read the relevant chapter README,
-the homework placement map in the book's `README.md`, the shared statement
+the problem set placement map in the book's `README.md`, the shared statement
 and solution, and the review components in its `macros.tex`.
 
-Use [homework-to-book-exercises](../homework-to-book-exercises/SKILL.md) for
-new assignment identities, statement imports, placements, and handout setup.
+Use [problem-set-to-book-exercises](../problem-set-to-book-exercises/SKILL.md)
+for new set identities, statement imports, placements, and handout setup.
 Use [lecture-notes-to-book-chapter](../lecture-notes-to-book-chapter/SKILL.md)
 for lecture exposition. The [editor](../editor/SKILL.md) can support clarity
 and layout, with this skill's author-preservation approach governing supplied
-homework proofs. Adding supplied solutions does not authorize solving other
+proofs. Adding supplied solutions does not authorize solving other
 questions.
 
 ## Establish what the author wrote
 
-- Match every solution and subpart to its existing homework identity. Check
-  the assignment hypotheses before interpreting the argument.
+- Match every solution and subpart to its existing set, problem number and
+  stable exercise key. Check the hypotheses before interpreting the argument.
+  Follow the [naming convention](../../../AGENTS.md#problem-sets-and-exercises).
+  Use `\autoref{ex:hwNN:topic}` for individual references so a solution
+  can refer to the right exercise in the book and problem in the handout.
 - Inspect every supplied page, including continuations and corrections.
   Preserve originals. Keep source-image copies in ignored images/ and
   inspection output in build/. Use the project's conversion script when
@@ -96,10 +99,10 @@ first-line root directive pointing to ../../hwNN.tex, shared notation,
 labels, and portable figure paths. Do not copy the proof into the chapter,
 appendix, or handout, or change the statement to match a mistaken solution.
 
-The main text retains its single shared problem input. The appendix repeats
-the complete problem before the shared solution. The handout uses the same
-pair in original assignment order. Preserve both navigation directions.
-Use the assignment-import skill if missing shared structure needs creation.
+The main text retains its single shared exercise input. The appendix repeats
+the complete exercise before the shared solution. The handout uses the same
+pair in the set's original order. Preserve both navigation directions.
+Use the problem set import skill if missing shared structure needs creation.
 
 Update the existing placement-map row's solution status and source record.
 Distinguish supplied partial work, completed arguments awaiting review, and

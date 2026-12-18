@@ -1,18 +1,24 @@
 ---
-name: homework-to-book-exercises
-description: Import a supplied assignment into an XYZ Maths book as shared exercise statements, appendix entries, and a standalone homework handout. Use for assignment transcription, placement, or updates.
+name: problem-set-to-book-exercises
+description: Import or update a problem set from an assignment PDF or other supplied material in an XYZ Maths book. Share each exercise across its chapter, the solutions appendix, the web reader and a standalone problem set.
 ---
 
-# Homework to book exercises
+# Problem set to book exercises
 
 Start with the [book guides](../../../AGENTS.md#books) and work inside the
-selected book. Read its `AGENTS.md`, the homework placement map in its
+selected book. Read its `AGENTS.md`, the problem set placement map in its
 `README.md`, `macros.tex`, the target topic files, and
 `sections/appendices/exercise-solutions.tex`. Use an existing handout from
 the same book as a model. For the author's supplied proofs, use
-[homework-solutions-to-book](../homework-solutions-to-book/SKILL.md).
+[problem-set-solutions-to-book](../problem-set-solutions-to-book/SKILL.md).
 
-## Capture the supplied assignment
+## Capture the supplied problem set
+
+Follow the [naming convention](../../../AGENTS.md#problem-sets-and-exercises).
+Keep the original title, course, dates and question labels in comments and
+source records. Preserve source files, `hwNN` keys and published anchors.
+Refer to an individual exercise in the book using `\autoref{ex:hwNN:topic}`
+so the chapter, appendix and handout each resolve the right number.
 
 - Preserve the original source in the project's ignored source location.
   Inventory every page, original question number, and subpart before editing.
@@ -29,7 +35,7 @@ the same book as a model. For the author's supplied proofs, use
 
 ## Author once and reuse
 
-For a new assignment, choose an unused `hwNN` basename and stable topic keys
+For a new problem set, choose an unused `hwNN` basename and stable topic keys
 after checking existing files and map rows across both parts of the selected
 book. Record the original assignment number even if the book's basename differs.
 For updates, reuse the mapped identity and existing shared files.
@@ -74,10 +80,11 @@ Keep pending notices outside proof environments.
   anchor without duplicate numbering or margin links.
 - **Handout:** copy the book's `problems/template.tex` to the new
   entry file, leaving the template unchanged. Input each statement and solution
-  pair in original assignment order and preserve original question numbering.
-  Keep assignment titles, running heads, question-label overrides, and handout
-  layout local to that entry file. Let questions flow naturally in the handout
-  and in the appendix.
+  pair in source order. Set `\problemset{N}` to the book's set number, for
+  example `\problemset{9}` in `hw09.tex`. The book's macro supplies the
+  subject, “Problem Set 9” title, running heads and local “Problem 1” labels.
+  Keep set-specific layout local to the entry. Let questions flow naturally
+  in the handout and in the appendix.
 
 Reuse figure sources too. Later mentions reference the existing exercise;
 they do not input it again.
@@ -93,7 +100,7 @@ paths for its dependencies.
 
 ## Synchronize records and validate
 
-Update one homework-map row per supplied question, including deferred questions,
+Update one problem set map row per supplied question, including deferred questions,
 in the same change. Reconcile actual input locations, shared paths, stable keys,
 status, and appendix order across all embedded exercises, including lecture
 exercises. Update source coverage, bibliography, and acknowledgements as required
@@ -108,7 +115,12 @@ references, and duplicate labels or destinations. Verify that each margin link
 reaches its solution page and each appendix exercise number returns to the
 original exercise.
 
+Refresh the web edition with `bun run notes:generate` at the project root.
+Run `bun run notes:check` and check that the contents, set page and Markdown
+use the set number, while chapter links and solution headings use the
+book's exercise number.
+
 For a requested single-file export, check the selected book's Makefile.
-Where it provides `make export-problem HW=hwNN`, compile the resulting
+Where it provides `make export-problem SET=hwNN`, compile the resulting
 `build/export/hwNN.tex` in isolation. Keep any portable copy derived from
 the shared sources.

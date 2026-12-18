@@ -1,0 +1,4 @@
+interface:
+  display_name: "Problem Set Solutions to Book"
+  short_description: "Add your problem set solutions to the book"
+  default_prompt: "Use $problem-set-solutions-to-book to incorporate my supplied problem set solutions into this book, preserving my proof strategy and voice."

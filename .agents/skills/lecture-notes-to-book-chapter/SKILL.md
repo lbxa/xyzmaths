@@ -6,8 +6,8 @@ description: Transcribe supplied lecture notes, photos, scans, or PDFs into an X
 # Lecture notes to book chapter
 
 Use the supplied lecture pages as the source for the selected book. For the
-author's homework proof drafts, use
-[homework-solutions-to-book](../homework-solutions-to-book/SKILL.md).
+author's problem set solution drafts, use
+[problem-set-solutions-to-book](../problem-set-solutions-to-book/SKILL.md).
 
 ## 1. Inspect the project and source
 
@@ -19,7 +19,7 @@ author's homework proof drafts, use
 
 ## 2. Transcribe faithfully and edit carefully
 
-- Include only material supplied by the author or explicitly authorized. Do not fetch lecture slides, homework, or other linked material unless asked. Do not extrapolate future topics from a syllabus.
+- Include only material supplied by the author or explicitly authorized. Do not fetch lecture slides, problem sets, or other linked material unless asked. Do not extrapolate future topics from a syllabus.
 - Convert shorthand into clear prose while preserving the lecturer's progression, notation, hypotheses, examples, and conclusions. Follow the book's guidance on supporting explanations, missing steps, and whether a lecture question becomes a worked example or a shared exercise.
 - Check formulas, indices, dimensions, signs, and quantifiers against the source image. If handwriting is uncertain, inspect a crop or higher-resolution view. When uncertainty remains, leave a precise source comment and ask the author; never silently guess.
 - Flag mathematical contradictions, apparent errors, incomplete arguments, and TODOs. Do not put a known false or ambiguous statement in the reader-facing book as if established. Keep the author's intended material visible in an editor comment until clarified, or omit the unresolved claim and report it clearly.
@@ -29,7 +29,7 @@ author's homework proof drafts, use
 ## 3. Maintain book tooling
 
 - Redraw supplied diagrams in TikZ using the book's figure styles. Give each a caption, stable label, and nearby `\autoref` reference. Check endpoints and label clearance at printed size. Follow the book's policy on adding illustrations.
-- Reuse shared exercises and solutions according to the book's homework map and macros. Keep statements, solutions, labels, and appendix placement synchronized.
+- Follow the [problem set and exercise conventions](../../../AGENTS.md#problem-sets-and-exercises) and the book's placement maps. Keep statements, solutions, labels and appendix placement synchronized. Use “Exercise” in chapters regardless of source. Keep exercises without a set under “Additional exercises” in the reader, with lecture details in the source record.
 - Update the README, acknowledgements, bibliography, or other project records only when the change requires it under repository instructions.
 - Keep TeX source readable and local to the relevant topic files. Use the project's existing environments, notation, input order, and build commands.
 

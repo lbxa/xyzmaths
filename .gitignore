@@ -84,3 +84,6 @@ pnpm-debug.log*
 /books/*/**/*.synctex.gz
 /books/*/**/*.synctex(busy)
 /books/*/**/*.synctex.gz(busy)
+
+# Agent scratch space
+scratch
