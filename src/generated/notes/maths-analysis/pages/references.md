@@ -3,7 +3,7 @@ title: "References"
 group: "References"
 order: 15
 part: "Part I"
-page: "139"
+page: "193"
 ---
 
 # References {id="references" class="unnumbered"}
@@ -13,6 +13,12 @@ page: "139"
 :::div{id="ref-ArchimedesHeath1897" class="csl-entry"}
 
 Archimedes. 1897. *The Works of Archimedes*. Cambridge: Cambridge University Press. <https://www.aproged.pt/biblioteca/worksofarchimede.pdf>.
+
+:::
+
+:::div{id="ref-AristotlePhysicsVI" class="csl-entry"}
+
+Aristotle. n.d. “Physics, Book VI.” Translated by R. P. Hardie and R. K. Gaye. The Internet Classics Archive, MIT. Accessed December 18, 2026. <https://classics.mit.edu/Aristotle/physics.6.vi.html>.
 
 :::
 
@@ -118,9 +124,15 @@ Euclid. n.d. “Elements, Book VII, Proposition 30.” Clay Mathematics Institut
 
 :::
 
+:::div{id="ref-Euler1740Harmonic" class="csl-entry"}
+
+Euler, Leonhard. 1740a. “De Progressionibus Harmonicis Observationes.” *Comment. Acad. Sci. Petropolitanae* 7: 150–61. <https://scholarlycommons.pacific.edu/euler-works/43/>.
+
+:::
+
 :::div{id="ref-Euler1740Basel" class="csl-entry"}
 
-Euler, Leonhard. 1740. “De Summis Serierum Reciprocarum.” *Comment. Acad. Sci. Petropolitanae* 7: 123–34. <https://scholarlycommons.pacific.edu/euler-works/41/>.
+———. 1740b. “De Summis Serierum Reciprocarum.” *Comment. Acad. Sci. Petropolitanae* 7: 123–34. <https://scholarlycommons.pacific.edu/euler-works/41/>.
 
 :::
 
@@ -136,9 +148,21 @@ Fréchet, Maurice. 1906. “Sur Quelques Points Du Calcul Fonctionnel.” *Rend.
 
 :::
 
+:::div{id="ref-Galilei1914" class="csl-entry"}
+
+Galilei, Galileo. (1638) 1914. *Dialogues Concerning Two New Sciences*. Translated by Henry Crew and Alfonso de Salvio. New York: Macmillan. <https://oll-resources.s3.us-east-2.amazonaws.com/oll3/store/titles/753/Galileo_0416_EBk_v6.0.pdf>.
+
+:::
+
 :::div{id="ref-deGoursac2016" class="csl-entry"}
 
 Goursac, Axel de, Andrea Sportiello, and Adrian Tanasa. 2016. “The Jacobian Conjecture, a Reduction of the Degree to the Quadratic Case.” *Annales Henri Poincaré* 17 (11): 3237–54. <https://doi.org/10.1007/s00023-016-0490-9>.
+
+:::
+
+:::div{id="ref-Hamming1950" class="csl-entry"}
+
+Hamming, Richard W. 1950. “Error Detecting and Error Correcting Codes.” *Bell System Technical Journal* 29 (2): 147–60. <https://doi.org/10.1002/j.1538-7305.1950.tb00463.x>.
 
 :::
 
@@ -175,6 +199,12 @@ L’Hôpital, Guillaume François Antoine de. 1694. “Letter to Johann I Bernou
 :::div{id="ref-Lagrange1797" class="csl-entry"}
 
 Lagrange, Joseph-Louis. 1797. *Théorie Des Fonctions Analytiques*. Paris: Imprimerie de la République. <https://www.e-rara.ch/zut/content/titleinfo/434053>.
+
+:::
+
+:::div{id="ref-Legendre1805" class="csl-entry"}
+
+Legendre, Adrien-Marie. 1805. “Sur La Méthode Des Moindres Quarrés.” In *Nouvelles Méthodes Pour La Détermination Des Orbites Des Comètes*, 72–75. Paris: F. Didot. <https://www.york.ac.uk/depts/maths/histstat/legendre.pdf>.
 
 :::
 
@@ -433,6 +463,12 @@ Taylor, Brook. 1715. *Methodus Incrementorum Directa & Inversa*. London: William
 :::div{id="ref-Thomae1875" class="csl-entry"}
 
 Thomae, Johannes. 1875. *Einleitung in Die Theorie Der Bestimmten Integrale*. Halle: Louis Nebert. <https://books.google.com/books?id=TR5oAAAAcAAJ>.
+
+:::
+
+:::div{id="ref-ThomsonTait1883" class="csl-entry"}
+
+Thomson, William, and Peter Guthrie Tait. 1883. “Continuous Calculating Machines.” In *Treatise on Natural Philosophy*, 479–508. Cambridge: Cambridge University Press. <https://doi.org/10.1017/CBO9780511703928.006>.
 
 :::
 

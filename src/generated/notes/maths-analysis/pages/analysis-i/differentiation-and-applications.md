@@ -4,7 +4,7 @@ group: "Part I"
 order: 11
 part: "Part I"
 chapter: 6
-page: "95"
+page: "107"
 outline: [{"id": "sec:analysis-i:differentiation", "title": "6.1 Differentiation", "level": 2}, {"id": "difference-quotients-and-local-approximation", "title": "Difference quotients and local approximation", "level": 3}, {"id": "left-and-right-derivatives", "title": "Left and right derivatives", "level": 3}, {"id": "basic-differentiation-rules", "title": "Basic differentiation rules", "level": 3}, {"id": "exponential-logarithmic-and-real-power-derivatives", "title": "Exponential, logarithmic, and real-power derivatives", "level": 3}, {"id": "trigonometric-derivatives", "title": "Trigonometric derivatives", "level": 3}, {"id": "stationary-points-and-local-extrema", "title": "Stationary points and local extrema", "level": 3}, {"id": "sec:analysis-i:mean-value-theorems", "title": "6.2 Mean value theorems", "level": 2}, {"id": "an-average-slope-interpretation", "title": "An average-slope interpretation", "level": 3}, {"id": "derivative-signs-and-monotonicity", "title": "Derivative signs and monotonicity", "level": 3}, {"id": "why-logarithms-preserve-monotonicity", "title": "Why logarithms preserve monotonicity", "level": 3}, {"id": "the-extended-mean-value-theorem", "title": "The extended mean value theorem", "level": 3}, {"id": "sec:analysis-i:taylor-theorem", "title": "6.3 Taylor’s theorem", "level": 2}, {"id": "higher-derivatives", "title": "Higher derivatives", "level": 3}, {"id": "taylor-expansion-and-remainder", "title": "Taylor expansion and remainder", "level": 3}, {"id": "a-polynomial-approximation-with-an-error-bound", "title": "A polynomial approximation with an error bound", "level": 3}, {"id": "the-factorial-series-and-the-exponential-function", "title": "The factorial series and the exponential function", "level": 3}, {"id": "sec:analysis-i:convex-functions", "title": "6.4 Convex functions", "level": 2}, {"id": "curvature-chords-and-tangent-lines", "title": "Curvature, chords, and tangent lines", "level": 3}, {"id": "a-second-derivative-test-for-extrema", "title": "A second-derivative test for extrema", "level": 3}, {"id": "arithmeticgeometric-means-and-youngs-inequality", "title": "Arithmetic–geometric means and Young’s inequality", "level": 3}, {"id": "convexity-and-integral-averages", "title": "Convexity and integral averages", "level": 3}, {"id": "sec:analysis-i:lhopital-rules", "title": "6.5 L’Hôpital’s rules", "level": 2}, {"id": "logarithms-and-limits-of-variable-powers", "title": "Logarithms and limits of variable powers", "level": 3}, {"id": "exercises-on-difference-quotients-and-indeterminate-forms", "title": "Exercises on difference quotients and indeterminate forms", "level": 3}, {"id": "sec:analysis-i:inverse-function-theorem", "title": "6.6 Inverse function theorem", "level": 2}]
 ---
 
@@ -12,11 +12,11 @@ outline: [{"id": "sec:analysis-i:differentiation", "title": "6.1 Differentiation
 
 ## 6.1 Differentiation {id="sec:analysis-i:differentiation"}
 
-Differentiation studies local change through the limiting slope of a secant line. [^39]
+Differentiation studies local change through the limiting slope of a secant line. [^59]
 
-:::notes{id="footnotes-38"}
+:::notes{id="footnotes-57"}
 
-[^39]: Newton’s 1669 manuscript links infinite series with quadrature. Leibniz’s 1684 paper publishes rules for differentials and tangents ([Newton 1669](/notes/maths-analysis/references/#ref-Newton1669); [Leibniz 1684](/notes/maths-analysis/references/#ref-Leibniz1684)). Their approaches developed in the seventeenth-century study of motion, areas, and tangents. These primary texts document distinct contributions. The modern limit definition came later. Calculus transformed mechanics and differential equations. See [Figure 6.1](/notes/maths-analysis/analysis-i/differentiation-and-applications/#fig:portrait:leibniz).
+[^59]: Newton’s 1669 manuscript links infinite series with quadrature. Leibniz’s 1684 paper publishes rules for differentials and tangents ([Newton 1669](/notes/maths-analysis/references/#ref-Newton1669); [Leibniz 1684](/notes/maths-analysis/references/#ref-Leibniz1684)). Their approaches developed in the seventeenth-century study of motion, areas, and tangents. These primary texts document distinct contributions. The modern limit definition came later. Calculus transformed mechanics and differential equations. See [Figure 6.1](/notes/maths-analysis/analysis-i/differentiation-and-applications/#fig:portrait:leibniz).
 
 :::
 
@@ -74,11 +74,11 @@ We cancel while $h$ is nonzero and then take the limit. The figure shows positiv
 
 :::
 
-[^40]
+[^60]
 
-:::notes{id="footnotes-39"}
+:::notes{id="footnotes-58"}
 
-[^40]: In an entry dated 20 May 1665 in his *Waste Book*, Newton replaces $x$ by $x+o$, expands, and cancels a factor of $o$ before saying that $o$ “vanisheth into nothing” ([Newton 1665, fol. 47r](/notes/maths-analysis/references/#ref-NewtonWasteBook1665)). This is notebook evidence of working with vanishing increments while developing calculus. The limit definition used here is a later formulation.
+[^60]: In an entry dated 20 May 1665 in his *Waste Book*, Newton replaces $x$ by $x+o$, expands, and cancels a factor of $o$ before saying that $o$ “vanisheth into nothing” ([Newton 1665, fol. 47r](/notes/maths-analysis/references/#ref-NewtonWasteBook1665)). This is notebook evidence of working with vanishing increments while developing calculus. The limit definition used here is a later formulation.
 
 :::
 
@@ -169,7 +169,13 @@ These unequal one-sided limits show that $f'(0)$ does not exist, although $f$ is
 
 :::
 
-The next exercise combines the one-sided quotient definitions with the endpoint behaviour of the exponential. We use its positivity and limits from [Theorem 8.6.5](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:exponential-properties).
+[^61] The next exercise combines the one-sided quotient definitions with the endpoint behaviour of the exponential. We use its positivity and limits from [Theorem 8.6.7](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:exponential-properties).
+
+:::notes{id="footnotes-59"}
+
+[^61]: :span[Measuring the slope with a point on each side can hide a corner. For $f(x)=|x|$, the two readings $f(-h)$ and $f(h)$ agree for every $h>0$. The line joining them stays horizontal even as the points close in on zero.]{class="pending-review"}
+
+:::
 
 ::statement{key="hw07:one-sided-derivatives"}
 
@@ -192,7 +198,7 @@ $$
 
 These rules are stated here without proof.
 
-:::div{id="web:sections/analysis-i/06-differentiation-and-applications/01-differentiation:5857" class="result example"}
+:::div{id="web:sections/analysis-i/06-differentiation-and-applications/01-differentiation:6112" class="result example"}
 
 **Example 6.1.7 (Integer powers).** For $n=1,2,\ldots$, the derivative of $x^n$ is $nx^{n-1}$. Indeed, the difference-of-powers identity gives, for $h\ne0$,
 
@@ -205,7 +211,7 @@ There are $n$ terms, each tending to $x^{n-1}$ as $h\to0$.
 
 :::
 
-:::div{id="web:sections/analysis-i/06-differentiation-and-applications/01-differentiation:6167" class="result example"}
+:::div{id="web:sections/analysis-i/06-differentiation-and-applications/01-differentiation:6422" class="result example"}
 
 **Example 6.1.8 (Roots and rational powers).** For $x>0$, the inverse derivative rule in [§ 6.6](/notes/maths-analysis/analysis-i/differentiation-and-applications/#sec:analysis-i:inverse-function-theorem) gives
 
@@ -228,9 +234,9 @@ Negative integer powers use the reciprocal rule. The case $m=0$ is the constant 
 
 ### Exponential, logarithmic, and real-power derivatives {id="exponential-logarithmic-and-real-power-derivatives"}
 
-These calculations use the exponential series from [§ 8.6](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#sec:analysis-i:power-series), the addition law in [Theorem 8.6.5](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:exponential-properties), and its continuous inverse $\ln$ on $(0,\infty)$. The required series-and-inverse construction is developed in [§ 8.6](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#sec:analysis-i:power-series). We use those properties here.
+These calculations use the exponential series from [§ 8.6](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#sec:analysis-i:power-series), the addition law in [Theorem 8.6.7](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:exponential-properties), and its continuous inverse $\ln$ on $(0,\infty)$. The required series-and-inverse construction is developed in [§ 8.6](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#sec:analysis-i:power-series). We use those properties here.
 
-:::div{id="web:sections/analysis-i/06-differentiation-and-applications/01-differentiation:7302" class="result example"}
+:::div{id="web:sections/analysis-i/06-differentiation-and-applications/01-differentiation:7557" class="result example"}
 
 **Example 6.1.9 (The derivative of the exponential).** Writing $E(x)=e^x$, the addition law gives
 
@@ -342,11 +348,11 @@ Figure 6.3. Schematic differentiable local minimum and maximum. Each horizontal 
 
 :::
 
-[^41]
+[^62]
 
-:::notes{id="footnotes-40"}
+:::notes{id="footnotes-60"}
 
-[^41]: Rolle’s 1691 *Démonstration* concerns solving polynomial equations ([Rolle 1691](/notes/maths-analysis/references/#ref-Rolle1691)). The formulation here is a modern statement for differentiable functions, not a verbatim seventeenth-century theorem. Equal endpoint heights force a stationary point, making this a useful bridge from extrema to mean-value arguments.
+[^62]: Rolle’s 1691 *Démonstration* concerns solving polynomial equations ([Rolle 1691](/notes/maths-analysis/references/#ref-Rolle1691)). The formulation here is a modern statement for differentiable functions, not a verbatim seventeenth-century theorem. Equal endpoint heights force a stationary point, making this a useful bridge from extrema to mean-value arguments.
 
 :::
 
@@ -364,11 +370,11 @@ $$
 
 :::
 
-[^42]
+[^63]
 
-:::notes{id="footnotes-41"}
+:::notes{id="footnotes-61"}
 
-[^42]: Cauchy’s 1823 *Résumé des leçons* develops differential calculus through derivatives and finite increments ([Cauchy 1823](/notes/maths-analysis/references/#ref-Cauchy1823)). The mean-value method relates a finite change to a local slope, turning derivative information into bounds and monotonicity. This citation documents a historical treatment, without claiming sole discovery of the modern formulation.
+[^63]: Cauchy’s 1823 *Résumé des leçons* develops differential calculus through derivatives and finite increments ([Cauchy 1823](/notes/maths-analysis/references/#ref-Cauchy1823)). The mean-value method relates a finite change to a local slope, turning derivative information into bounds and monotonicity. This citation documents a historical treatment, without claiming sole discovery of the modern formulation.
 
 :::
 
@@ -414,21 +420,17 @@ $$
 
 Thus the mean value theorem says that this average slope is attained at an interior point. The continuity of $f'$ is an additional hypothesis for this integral interpretation. The mean value theorem itself only requires differentiability on the open interval. A schematic illustration of average height appears in [Figure 6.5](/notes/maths-analysis/analysis-i/differentiation-and-applications/#fig:analysis-i:average-height).
 
-:::::div{class="margin-figure"}
-
 ::::figure{id="fig:analysis-i:average-height"}
 
-[![A schematic continuous function \\phi and its average height \\overline\\phi=(b-a)^\{-1\}\\int\_a^b\\phi(x)\\,dx (dashed).](/notes/maths-analysis/figures/average-height.svg){.tikz-diagram}](/notes/maths-analysis/figures/average-height.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![At left the light areas above the mean height \\overline\\phi balance the dark areas below it. At c the derivative equals this mean. At right the tangent to f at the same c is parallel to the dashed secant.](/notes/maths-analysis/figures/average-height.svg){.tikz-diagram}](/notes/maths-analysis/figures/average-height.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure 6.5. A schematic continuous function $\phi$ and its average height $\overline\phi=(b-a)^{-1}\int_a^b\phi(x)\,dx$ (dashed).
+Figure 6.5. :span[At left the light areas above the mean height $\overline\phi$ balance the dark areas below it. At $c$ the derivative equals this mean. At right the tangent to $f$ at the same $c$ is parallel to the dashed secant.]{class="pending-review"}
 
 :::
 
 ::::
-
-:::::
 
 ### Derivative signs and monotonicity {id="derivative-signs-and-monotonicity"}
 
@@ -454,7 +456,13 @@ Derivative signs can also identify a sharp global bound on a half-line. The next
 
 ### Why logarithms preserve monotonicity {id="why-logarithms-preserve-monotonicity"}
 
-For a positive function, taking a logarithm changes the heights of its graph while preserving the order of those heights. This is why its logarithm can serve as a proxy for studying increase and decrease. The essential property is that $\ln$ is strictly increasing on $(0,\infty)$. The exponential and logarithm used here are constructed in [Theorem 8.6.5](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:exponential-properties) and [Definition 8.6.6](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:logarithm-real-powers).
+For a positive function, taking a logarithm changes the heights of its graph while preserving the order of those heights. This is why its logarithm can serve as a proxy for studying increase and decrease. The essential property is that $\ln$ is strictly increasing on $(0,\infty)$. The exponential and logarithm used here are constructed in [Theorem 8.6.7](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:exponential-properties) and [Definition 8.6.8](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:logarithm-real-powers). [^64]
+
+:::notes{id="footnotes-62"}
+
+[^64]: :span[Suppose a model assigns probabilities $p_1,\ldots,p_n>0$ to independent observations. A thousand factors of $1/10$ give $10^{-1000}$, small enough to round to zero on a calculator. The sum $\sum_i\ln p_i$ avoids forming that product. The model with the largest product also has the largest sum of logarithms.]{class="pending-review"}
+
+:::
 
 ::::figure{id="fig:analysis-i:logarithm-monotonicity"}
 
@@ -621,11 +629,11 @@ which is the required identity. No division by an endpoint difference is needed,
 
 ## 6.3 Taylor’s theorem {id="sec:analysis-i:taylor-theorem"}
 
-[^44]
+[^66]
 
-:::notes{id="footnotes-43"}
+:::notes{id="footnotes-64"}
 
-[^44]: Taylor’s *Methodus incrementorum* (1715) develops the expansion bearing his name ([Taylor 1715](/notes/maths-analysis/references/#ref-Taylor1715)). Lagrange’s later analysis makes the finite remainder central ([Lagrange 1797](/notes/maths-analysis/references/#ref-Lagrange1797)). The distinction matters: an approximating polynomial with a controlled error is useful even before any infinite expansion is justified. This is fundamental in approximation and numerical error estimates. See [Figure 6.8](/notes/maths-analysis/analysis-i/differentiation-and-applications/#fig:portrait:taylor-lagrange).
+[^66]: Taylor’s *Methodus incrementorum* (1715) develops the expansion bearing his name ([Taylor 1715](/notes/maths-analysis/references/#ref-Taylor1715)). Lagrange’s later analysis makes the finite remainder central ([Lagrange 1797](/notes/maths-analysis/references/#ref-Lagrange1797)). The distinction matters: an approximating polynomial with a controlled error is useful even before any infinite expansion is justified. This is fundamental in approximation and numerical error estimates. See [Figure 6.8](/notes/maths-analysis/analysis-i/differentiation-and-applications/#fig:portrait:taylor-lagrange).
 
 :::
 
@@ -742,13 +750,19 @@ The definition of $H(a)$ is exactly the required Taylor error. ◻
 
 ### A polynomial approximation with an error bound {id="a-polynomial-approximation-with-an-error-bound"}
 
-If $|f^{(n+1)}(t)|\le M$ on the segment from $a$ to $x$, then [Theorem 6.3.1](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:taylor-lagrange) gives
+[^67] If $|f^{(n+1)}(t)|\le M$ on the segment from $a$ to $x$, then [Theorem 6.3.1](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:taylor-lagrange) gives
 
 $$
 |f(x)-P_n(x)|\le\frac{M|x-a|^{n+1}}{(n+1)!}.
 $$
 
 For $f(x)=e^x$ and $a=0$, the quadratic approximation is $P_2(x)=1+x+x^2/2$. On $[0,1]$, its error is at most $ex^3/6$. The vertical distance in [Figure 6.9](/notes/maths-analysis/analysis-i/differentiation-and-applications/#fig:analysis-i:taylor-error) is the error controlled by this bound.
+
+:::notes{id="footnotes-65"}
+
+[^67]: :span[How small is a small angle? In radians, the quadratic Taylor polynomial of $\sin x$ at zero is just $x$. Since $|\cos t|\le1$, the error is at most $|x|^3/6$. At $0.1$ radians it is below $0.00017$. Halving the angle divides the bound by eight.]{class="pending-review"}
+
+:::
 
 ::::figure{id="fig:analysis-i:taylor-error"}
 
@@ -824,6 +838,14 @@ Figure 6.10. For $f(x)=x^2$, the chord from $x=0$ to $x=2$ lies above the graph,
 3.  $f''(x)\ge0$ for every $x\in I$.
 
 Reversing the inequalities gives the concave case.
+
+:::
+
+[^68]
+
+:::notes{id="footnotes-66"}
+
+[^68]: :span[Two identical machines share a load. If running one at load $x$ costs $x^2$ per hour, splitting $10$ units as $8$ and $2$ costs $68$. Splitting them evenly costs $50$. For any convex cost, the midpoint inequality guarantees that an even split costs no more than any other.]{class="pending-review"}
 
 :::
 
@@ -920,11 +942,11 @@ $$
 
 :::
 
-[^45]
+[^69]
 
-:::notes{id="footnotes-44"}
+:::notes{id="footnotes-67"}
 
-[^45]: Johan Ludwig William Valdemar Jensen’s 1906 paper begins with Cauchy’s arithmetic–geometric mean argument and uses convexity to organise inequalities between means ([Jensen 1906, 175–76](/notes/maths-analysis/references/#ref-Jensen1906)). The historical definition starts with midpoint comparisons. The all-weight definition used here makes the averaging principle explicit, and does not require differentiability.
+[^69]: Johan Ludwig William Valdemar Jensen’s 1906 paper begins with Cauchy’s arithmetic–geometric mean argument and uses convexity to organise inequalities between means ([Jensen 1906, 175–76](/notes/maths-analysis/references/#ref-Jensen1906)). The historical definition starts with midpoint comparisons. The all-weight definition used here makes the averaging principle explicit, and does not require differentiability.
 
 :::
 
@@ -943,11 +965,11 @@ The functions are continuous, so these integrals exist. Integrate the inequality
 
 ## 6.5 L’Hôpital’s rules {id="sec:analysis-i:lhopital-rules"}
 
-L’Hôpital’s rules resolve certain indeterminate quotients by comparing derivatives. [^46]
+L’Hôpital’s rules resolve certain indeterminate quotients by comparing derivatives. [^70]
 
-:::notes{id="footnotes-45"}
+:::notes{id="footnotes-68"}
 
-[^46]: On 17 March 1694 the marquis de L’Hôpital offered Johann Bernoulli a retainer of 300 French livres and requested exclusive communication of discoveries ([L’Hôpital 1694](/notes/maths-analysis/references/#ref-LHopital1694Letter)). The correspondence, reviewed by Truesdell, supports Bernoulli’s mathematical contribution ([Truesdell 1958](/notes/maths-analysis/references/#ref-Truesdell1958)). Financial need is part of that historical interpretation, rather than a clause proving his motive. See [Figure 6.11](/notes/maths-analysis/analysis-i/differentiation-and-applications/#fig:portrait:lhopital-bernoulli).
+[^70]: On 17 March 1694 the marquis de L’Hôpital offered Johann Bernoulli a retainer of 300 French livres and requested exclusive communication of discoveries ([L’Hôpital 1694](/notes/maths-analysis/references/#ref-LHopital1694Letter)). The correspondence, reviewed by Truesdell, supports Bernoulli’s mathematical contribution ([Truesdell 1958](/notes/maths-analysis/references/#ref-Truesdell1958)). Financial need is part of that historical interpretation, rather than a clause proving his motive. See [Figure 6.11](/notes/maths-analysis/analysis-i/differentiation-and-applications/#fig:portrait:lhopital-bernoulli).
 
 :::
 
@@ -967,11 +989,11 @@ Figure 6.11. Guillaume de L’Hôpital (left) and Johann Bernoulli (right). Port
 
 :::::
 
-[^47]
+[^71]
 
-:::notes{id="footnotes-46"}
+:::notes{id="footnotes-69"}
 
-[^47]: The rule supplied by Johann Bernoulli appeared in L’Hôpital’s 1696 textbook ([Truesdell 1958](/notes/maths-analysis/references/#ref-Truesdell1958)), section IX, article 163. Its preface acknowledges a special debt to Bernoulli ([L’Hôpital 1696](/notes/maths-analysis/references/#ref-LHopital1696)). Patronage and textbook publication help explain the familiar name. The episode distinguishes discovering mathematics from teaching and disseminating it. The rule became a standard tool for evaluating limits.
+[^71]: The rule supplied by Johann Bernoulli appeared in L’Hôpital’s 1696 textbook ([Truesdell 1958](/notes/maths-analysis/references/#ref-Truesdell1958)), section IX, article 163. Its preface acknowledges a special debt to Bernoulli ([L’Hôpital 1696](/notes/maths-analysis/references/#ref-LHopital1696)). Patronage and textbook publication help explain the familiar name. The episode distinguishes discovering mathematics from teaching and disseminating it. The rule became a standard tool for evaluating limits.
 
 :::
 
@@ -1019,7 +1041,7 @@ does turn the expression into $0/0$, but it does not by itself prove the rule, s
 
 ### Logarithms and limits of variable powers {id="logarithms-and-limits-of-variable-powers"}
 
-Taking a logarithm turns a power into a product. To recover the original limit, we use continuity of the exponential. The required continuity and positive-base power identities are developed in [Theorem 8.6.5](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:exponential-properties) and [Definition 8.6.6](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:logarithm-real-powers).
+Taking a logarithm turns a power into a product. To recover the original limit, we use continuity of the exponential. The required continuity and positive-base power identities are developed in [Theorem 8.6.7](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:exponential-properties) and [Definition 8.6.8](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:logarithm-real-powers).
 
 First distinguish the two directions of this argument. If $u(x)>0$ near $a$ and $u(x)\to A>0$, continuity of $\ln$ on $(0,\infty)$ gives
 
@@ -1118,7 +1140,7 @@ The elementary derivative formulas in [§ 6.1](/notes/maths-analysis/analysis-i/
 
 ## 6.6 Inverse function theorem {id="sec:analysis-i:inverse-function-theorem"}
 
-The inverse differentiation rule used for roots and logarithms is a one-dimensional statement. Continuity of a strictly monotone inverse was established in [Theorem 5.3.6](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:continuous-inverse).
+The inverse differentiation rule used for roots and logarithms is a one-dimensional statement. Continuity of a strictly monotone inverse was established in [Theorem 5.3.7](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:continuous-inverse).
 
 :::div{id="thm:analysis-i:inverse-derivative" class="result theorem"}
 
@@ -1132,7 +1154,7 @@ $$
 
 :::div{class="proof"}
 
-*Proof.* Restrict $f$ to a closed subinterval of $I$ containing $x$ in its interior. By [Theorem 5.3.6](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:continuous-inverse) and its decreasing analogue, its inverse, and hence $g$, is continuous near $y$. For $k\ne0$ sufficiently small, set $h=g(y+k)-g(y)$. Injectivity gives $h\ne0$, and continuity of $g$ gives $h\to0$ as $k\to0$. Also $k=f(x+h)-f(x)$, so
+*Proof.* Restrict $f$ to a closed subinterval of $I$ containing $x$ in its interior. By [Theorem 5.3.7](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:continuous-inverse) and its decreasing analogue, its inverse, and hence $g$, is continuous near $y$. For $k\ne0$ sufficiently small, set $h=g(y+k)-g(y)$. Injectivity gives $h\ne0$, and continuity of $g$ gives $h\to0$ as $k\to0$. Also $k=f(x+h)-f(x)$, so
 
 $$
 \frac{g(y+k)-g(y)}{k}
@@ -1144,7 +1166,13 @@ $$
 
 :::
 
-This difference-quotient argument establishes that the inverse derivative exists before applying the chain rule.
+This difference-quotient argument establishes that the inverse derivative exists before applying the chain rule. [^73]
+
+:::notes{id="footnotes-71"}
+
+[^73]: :span[A thermometer converts temperature into voltage. Where its reading changes by $2$ millivolts per degree, the inverse calibration changes by half a degree per millivolt. A nearly flat calibration curve can turn a small voltage error into a large temperature error.]{class="pending-review"}
+
+:::
 
 Differentiating $g(f(x))=x$ now gives the identity
 

@@ -1,5 +1,5 @@
 % !TEX root = ../../../main.tex
-% Retained Taylor-remainder identification from Homework 02, Question 5.
+% Retained Taylor-remainder identification from Problem Set 2, Question 5.
 \section{Taylor's theorem}
 \label{sec:analysis-i:taylor-theorem}
 \historynote*{Taylor's \emph{Methodus incrementorum} (1715) develops
@@ -108,7 +108,13 @@ finite error term.
   The definition of $H(a)$ is exactly the required Taylor error.
 \end{proof}
 
+
 \subsection{A polynomial approximation with an error bound}
+\marginnote{\pendingreviewtext{How small is a small angle? In
+  radians, the quadratic Taylor polynomial of $\sin x$ at zero
+  is just $x$. Since $|\cos t|\le1$, the error is at most
+  $|x|^3/6$. At $0.1$ radians it is below $0.00017$.
+  Halving the angle divides the bound by eight.}}
 If $|f^{(n+1)}(t)|\le M$ on the segment from $a$ to $x$, then
 \autoref{thm:analysis-i:taylor-lagrange} gives
 \[

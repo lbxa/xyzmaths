@@ -1,13 +1,37 @@
-% Schematic average-height sketch from LEC06/IMG_9354.
-\begin{tikzpicture}[interval diagram,x=1cm,y=1cm]
-  \draw[->] (0,0)--(4.1,0) node[right=4pt] {$x$};
-  \draw[->] (0,0)--(0,2.55) node[above=4pt] {$\phi$};
-  \draw[domain=.45:3.55,samples=100]
-    plot (\x,{1.55+.32*cos(360*(\x-.45)/1.55)});
-  \draw[gray,dashed] (.45,1.55)--(3.55,1.55);
-  \draw[gray,dashed] (.45,0)--(.45,1.87);
-  \draw[gray,dashed] (3.55,0)--(3.55,1.87);
-  \node[below=5pt] at (.45,0) {$a$};
-  \node[below=5pt] at (3.55,0) {$b$};
-  \node[above=5pt] at (2,2.05) {$\overline\phi$};
+% LEC06/IMG_9354. Realise the schematic derivative on an interval of length
+% one. With t=x-a, phi=1+0.85 cos(4 pi t) has mean 1 and f'=phi.
+\begin{tikzpicture}[analysis diagram,x=35mm,y=15mm,
+  declare function={
+    slopeAt(\t)=1+.85*cos(720*\t);
+    heightAt(\t)=.1+\t+.85*sin(720*\t)/(4*pi);
+  }]
+  \begin{scope}
+    \foreach \a/\b/\shade in {0/.125/12,.125/.375/28,.375/.625/12,
+        .625/.875/28,.875/1/12} {
+      \fill[black!\shade] (\a,1) --
+        plot[domain=\a:\b,samples=33] (\x,{slopeAt(\x)}) -- (\b,1) -- cycle;
+    }
+    \draw[->] (-.06,0) -- (1.14,0) node[right=2pt] {$x$};
+    \draw[->] (0,0) -- (0,2.1) node[above=2pt] {$\phi=f'$};
+    \draw[analysis guide] (0,1) -- (1,1);
+    \draw[black!55,densely dotted] (.625,0) -- (.625,1) (1,0) -- (1,1.85);
+    \draw[domain=0:1,samples=129] plot (\x,{slopeAt(\x)});
+    \fill (.625,1) circle[radius=1.6pt];
+    \node[left=3pt] at (0,1) {$\overline\phi$};
+    \foreach \t/\name in {0/a,.625/c,1/b}
+      \node[below=3pt] at (\t,0) {$\name$};
+  \end{scope}
+  \begin{scope}[shift={(1.51,0)},y=26mm]
+    \draw[->] (-.06,0) -- (1.14,0) node[right=2pt] {$x$};
+    \draw[->] (0,0) -- (0,1.21) node[above=2pt] {$f$};
+    \draw[black!55,densely dotted] (.625,0) -- (.625,{heightAt(.625)})
+      (1,0) -- (1,1.1);
+    \draw[analysis guide] (0,.1) -- (1,1.1);
+    \draw[domain=0:1,samples=129] plot (\x,{heightAt(\x)});
+    \draw (.38,{heightAt(.625)-.245}) -- (.87,{heightAt(.625)+.245});
+    \foreach \t/\name in {0/a,.625/c,1/b} {
+      \fill (\t,{heightAt(\t)}) circle[radius=1.5pt];
+      \node[below=3pt] at (\t,0) {$\name$};
+    }
+  \end{scope}
 \end{tikzpicture}

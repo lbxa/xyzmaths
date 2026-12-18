@@ -4,7 +4,7 @@ group: "Part I"
 order: 6
 part: "Part I"
 chapter: 1
-page: "17"
+page: "19"
 outline: [{"id": "sec:analysis-i:sets-and-countable-sets", "title": "1.1 Sets and countable sets", "level": 2}, {"id": "sets-operations-and-maps", "title": "Sets, operations, and maps", "level": 3}, {"id": "induction-and-the-least-natural-number", "title": "Induction and the least natural number", "level": 3}, {"id": "combining-countable-sets", "title": "Combining countable sets", "level": 3}, {"id": "counting-the-rationals", "title": "Counting the rationals", "level": 3}, {"id": "exercise-on-enumeration", "title": "Exercise on enumeration", "level": 3}, {"id": "sec:analysis-i:rational-gaps", "title": "1.2 Rational gaps and irrational numbers", "level": 2}, {"id": "a-gap-in-the-rational-line", "title": "A gap in the rational line", "level": 3}, {"id": "limits-can-reveal-further-gaps", "title": "Limits can reveal further gaps", "level": 3}, {"id": "sec:analysis-i:power-sets", "title": "1.3 Power sets and the size of the real line", "level": 2}, {"id": "digits-as-subsets", "title": "Digits as subsets", "level": 3}, {"id": "from-the-unit-interval-to-the-real-line", "title": "From the unit interval to the real line", "level": 3}, {"id": "from-an-interval-to-a-square", "title": "From an interval to a square", "level": 3}, {"id": "sec:analysis-i:algebraic-transcendental", "title": "Algebraic and transcendental numbers", "level": 3}, {"id": "exercises-on-transcendence", "title": "Exercises on transcendence", "level": 3}, {"id": "sec:analysis-i:jacobian-conjecture", "title": "The Jacobian conjecture", "level": 3}, {"id": "sec:analysis-i:convergence-preview", "title": "1.4 Convergence and iteration", "level": 2}, {"id": "distance-and-the-triangle-inequality", "title": "Distance and the triangle inequality", "level": 3}, {"id": "convergence-and-its-elementary-rules", "title": "Convergence and its elementary rules", "level": 3}, {"id": "newtons-idea", "title": "Newton’s idea", "level": 3}, {"id": "what-kind-of-limit-can-a-recurrence-produce", "title": "What kind of limit can a recurrence produce?", "level": 3}, {"id": "sec:analysis-i:fields-and-order", "title": "1.5 Fields and order", "level": 2}, {"id": "ordering-the-arithmetic", "title": "Ordering the arithmetic", "level": 3}, {"id": "sec:analysis-i:supremum", "title": "1.6 Supremum and completeness", "level": 2}, {"id": "an-immediate-consequence-of-lubp", "title": "An immediate consequence of LUBP", "level": 3}, {"id": "six-forms-of-completeness", "title": "Six forms of completeness", "level": 3}, {"id": "sec:analysis-i:completeness-equivalences", "title": "1.7 The completeness proof chain", "level": 2}, {"id": "lubp-implies-mct", "title": "LUBP implies MCT", "level": 3}, {"id": "mct-implies-nip", "title": "MCT implies NIP", "level": 3}, {"id": "nip-implies-bwt", "title": "NIP implies BWT", "level": 3}, {"id": "bwt-implies-cc", "title": "BWT implies CC", "level": 3}, {"id": "cc-implies-dc", "title": "CC implies DC", "level": 3}, {"id": "dc-implies-lubp", "title": "DC implies LUBP", "level": 3}, {"id": "exercise-on-the-greatest-lower-bound-property", "title": "Exercise on the greatest lower bound property", "level": 3}, {"id": "exercises-on-the-nested-interval-hypotheses", "title": "Exercises on the nested interval hypotheses", "level": 3}, {"id": "sec:analysis-i:mathematical-induction", "title": "1.8 Induction and the Archimedean property", "level": 2}, {"id": "the-natural-number-tools", "title": "The natural-number tools", "level": 3}, {"id": "small-steps-eventually-pass-any-bound", "title": "Small steps eventually pass any bound", "level": 3}, {"id": "the-integer-part", "title": "The integer part", "level": 3}, {"id": "exercise-on-bounds-and-convergence", "title": "Exercise on bounds and convergence", "level": 3}, {"id": "sec:analysis-i:denseness", "title": "1.9 Denseness, closure, and completion", "level": 2}, {"id": "upper-and-lower-limits", "title": "Upper and lower limits", "level": 3}, {"id": "which-points-can-a-set-approach", "title": "Which points can a set approach?", "level": 3}, {"id": "rationals-occur-in-every-interval", "title": "Rationals occur in every interval", "level": 3}, {"id": "closure-is-relative-to-an-ambient-space", "title": "Closure is relative to an ambient space", "level": 3}, {"id": "exercises-on-the-missing-limits-in-mathbbq", "title": "Exercises on the missing limits in \\mathbb{Q}", "level": 3}, {"id": "geometric-sums-and-factorial-limits", "title": "Geometric sums and factorial limits", "level": 3}, {"id": "completeness-justifies-positional-notation", "title": "Completeness justifies positional notation", "level": 3}, {"id": "the-irrationality-of-e", "title": "The irrationality of e", "level": 3}, {"id": "exercise-on-small-interval-covers", "title": "Exercise on small interval covers", "level": 3}, {"id": "sec:analysis-i:elementary-functions", "title": "1.10 Polynomial functions and absolute value", "level": 2}, {"id": "absolute-value-and-distance", "title": "Absolute value and distance", "level": 3}, {"id": "positive-and-negative-parts", "title": "Positive and negative parts", "level": 3}, {"id": "sec:analysis-i:roots-and-powers", "title": "1.11 Roots and rational powers", "level": 2}, {"id": "a-difference-of-powers", "title": "A difference of powers", "level": 3}, {"id": "completeness-supplies-every-root", "title": "Completeness supplies every root", "level": 3}, {"id": "exercises-on-roots-and-boundaries", "title": "Exercises on roots and boundaries", "level": 3}, {"id": "a-rational-exponent-must-be-well-defined", "title": "A rational exponent must be well defined", "level": 3}, {"id": "exercise-on-odd-roots-of-real-numbers", "title": "Exercise on odd roots of real numbers", "level": 3}, {"id": "returning-to-iteration", "title": "Returning to iteration", "level": 3}, {"id": "exercise-on-fibonacci-ratios", "title": "Exercise on Fibonacci ratios", "level": 3}, {"id": "sec:analysis-i:number-systems", "title": "1.12 Number systems and cardinalities", "level": 2}, {"id": "where-algebraic-and-transcendental-numbers-belong", "title": "Where algebraic and transcendental numbers belong", "level": 3}, {"id": "their-infinite-sizes", "title": "Their infinite sizes", "level": 3}, {"id": "aleph-one-and-beyond", "title": "Aleph one and beyond", "level": 3}]
 ---
 
@@ -141,11 +141,13 @@ The map is *injective* if $f(a)=f(a')$ implies $a=a'$, and *surjective* if every
 
 :::
 
-The notation $|\mathbb{N}|=\aleph_0$ is read “aleph zero.” Infinite does not mean uncountable. For example, the even positive integers form a proper subset of $\mathbb{N}$, yet $n\mapsto 2n$ is a bijection between these two sets. [^2]
+The notation $|\mathbb{N}|=\aleph_0$ is read “aleph zero.” Infinite does not mean uncountable. For example, the even positive integers form a proper subset of $\mathbb{N}$, yet $n\mapsto 2n$ is a bijection between these two sets. [^2] [^3]
 
 :::notes{id="footnotes-2"}
 
 [^2]: For finite sets a proper subset has fewer elements. For infinite sets, containment alone does not determine whether cardinality is smaller.
+
+[^3]: :span[In Galileo’s 1638 dialogue, Salviati counts ten squares among the first hundred positive integers and only a thousand among the first million ([Galilei \[1638\] 1914](/notes/maths-analysis/references/#ref-Galilei1914)). The squares grow ever sparser, yet $n\mapsto n^2$ pairs every positive integer with one of them. What fraction do they occupy? How many are there? These are different questions.]{class="pending-review"}
 
 :::
 
@@ -207,7 +209,7 @@ Every element of $A\cup B$ appears. If the sets overlap, discard repeated appear
 
 What happens when there are two indices? The sum $m+n$ alone will not distinguish $(m,n)$ from $(n,m)$. The following encoding retains both pieces of information.
 
-:::div{id="web:sections/analysis-i/01-sets-and-foundations/01-sets-and-countable-sets:7966" class="result proposition"}
+:::div{id="web:sections/analysis-i/01-sets-and-foundations/01-sets-and-countable-sets:8330" class="result proposition"}
 
 **Proposition 1.1.4.** The map $h:\mathbb{N}^2\to\mathbb{N}$ given by
 
@@ -227,7 +229,7 @@ is injective. Consequently, the Cartesian product of two countable sets is count
 
 For the next argument, we use the axiom of countable choice to select one enumeration for each nonempty set in a countable family.
 
-:::div{id="web:sections/analysis-i/01-sets-and-foundations/01-sets-and-countable-sets:8729" class="result proposition"}
+:::div{id="web:sections/analysis-i/01-sets-and-foundations/01-sets-and-countable-sets:9093" class="result proposition"}
 
 **Proposition 1.1.5.** A countable union of countable sets is countable.
 
@@ -320,11 +322,11 @@ In particular, $p\mid a^2$ implies $p\mid a$, since $a^2=a\cdot a$.
 
 :::
 
-[^3]
+[^4]
 
 :::notes{id="footnotes-3"}
 
-[^3]: Euclid states this result in Book VII, Proposition 30 of the *Elements* ([Euclid n.d.](/notes/maths-analysis/references/#ref-EuclidElementsVII30)). His word “measures” means “divides.” His proof uses coprimality and ratios of whole numbers, showing how ancient arithmetic already isolated this decisive property of primes.
+[^4]: Euclid states this result in Book VII, Proposition 30 of the *Elements* ([Euclid n.d.](/notes/maths-analysis/references/#ref-EuclidElementsVII30)). His word “measures” means “divides.” His proof uses coprimality and ratios of whole numbers, showing how ancient arithmetic already isolated this decisive property of primes.
 
 :::
 
@@ -344,7 +346,7 @@ Both terms on the right are divisible by $p$, since $p\mid ab$. Therefore $p\mid
 
 :::
 
-Repeated application gives the consequence used in the root arguments, [^4]
+Repeated application gives the consequence used in the root arguments, [^5]
 
 $$
 p\mid a^k\quad\Longrightarrow\quad p\mid a
@@ -355,7 +357,7 @@ Consequently, coprime integers have coprime positive powers. To see this, every 
 
 :::notes{id="footnotes-4"}
 
-[^4]: The lemma is the key to uniqueness of prime factorisation. A prime in one factorisation must divide a prime in any other, so the two primes are equal. Cancel and repeat to match all the factors. In [§ 1.11](/notes/maths-analysis/analysis-i/sets-and-foundations/#sec:analysis-i:roots-and-powers), the same principle detects prime divisors hidden inside powers, forcing the common-factor contradiction in irrationality proofs.
+[^5]: The lemma is the key to uniqueness of prime factorisation. A prime in one factorisation must divide a prime in any other, so the two primes are equal. Cancel and repeat to match all the factors. In [§ 1.11](/notes/maths-analysis/analysis-i/sets-and-foundations/#sec:analysis-i:roots-and-powers), the same principle detects prime divisors hidden inside powers, forcing the common-factor contradiction in irrationality proofs.
 
 :::
 
@@ -376,11 +378,11 @@ $$
 
 Both sets are nonempty, every rational belongs to one of them, and every element of $L$ is less than every element of $U$. There is no rational boundary between them. Indeed, if a rational boundary $c$ satisfied $c^2<2$, a sufficiently small positive rational increment would leave its square below two, contradicting its being a boundary. If $c^2>2$, a sufficiently small rational decrement gives the opposite contradiction. The case $c^2=2$ has just been ruled out. Here a boundary must be positive, since $1\in L$. The small increments can be checked directly from $(c+h)^2=c^2+2ch+h^2$.
 
-[^5]
+[^6]
 
 :::notes{id="footnotes-5"}
 
-[^5]: Richard Dedekind traced his cuts to teaching calculus in Zürich in 1858. He wanted an arithmetic account of continuity rather than an appeal to a geometric line. His 1872 preface also acknowledges related work by Heine and Cantor ([Dedekind 1872](/notes/maths-analysis/references/#ref-Dedekind1872), Preface; §§ 3–5). This construction supplies the real-number foundation needed for limits. See [Figure 1.8](/notes/maths-analysis/analysis-i/sets-and-foundations/#fig:portrait:dedekind).
+[^6]: Richard Dedekind traced his cuts to teaching calculus in Zürich in 1858. He wanted an arithmetic account of continuity rather than an appeal to a geometric line. His 1872 preface also acknowledges related work by Heine and Cantor ([Dedekind 1872](/notes/maths-analysis/references/#ref-Dedekind1872), Preface; §§ 3–5). This construction supplies the real-number foundation needed for limits. See [Figure 1.8](/notes/maths-analysis/analysis-i/sets-and-foundations/#fig:portrait:dedekind).
 
 :::
 
@@ -400,11 +402,11 @@ Figure 1.8. Richard Dedekind. ([MacTutor History of Mathematics n.d.y](/notes/m
 
 :::::
 
-This is the idea behind a *Dedekind cut*. Completing the rational line means supplying its missing boundaries. An equivalent approach supplies limits of rational Cauchy sequences. We will formulate both versions of completeness in [§ 1.6](/notes/maths-analysis/analysis-i/sets-and-foundations/#sec:analysis-i:supremum). [^6]
+This is the idea behind a *Dedekind cut*. Completing the rational line means supplying its missing boundaries. An equivalent approach supplies limits of rational Cauchy sequences. We will formulate both versions of completeness in [§ 1.6](/notes/maths-analysis/analysis-i/sets-and-foundations/#sec:analysis-i:supremum). [^7]
 
 :::notes{id="footnotes-6"}
 
-[^6]: The condition $q\leq0$ in $L$ is necessary. The sets defined only by $q^2<2$ and $q^2>2$ would put large negative rationals on the wrong side.
+[^7]: The condition $q\leq0$ in $L$ is necessary. The sets defined only by $q^2<2$ and $q^2>2$ would put large negative rationals on the wrong side.
 
 :::
 
@@ -424,11 +426,11 @@ The smallest case distinguishes the empty set from the set containing it.
 
 ::statement{key="hw01:power-set"}
 
-Cantor’s theorem extends the strict increase in size to every set. [^7]
+Cantor’s theorem extends the strict increase in size to every set. [^8]
 
 :::notes{id="footnotes-7"}
 
-[^7]: Cantor’s 1874 paper separated countable algebraic numbers from the uncountable real line. His later diagonal argument, in the volume dated 1891, gives the general obstruction behind the power-set theorem ([Cantor 1874](/notes/maths-analysis/references/#ref-Cantor1874), [1891](/notes/maths-analysis/references/#ref-Cantor1891)). This changed infinity from a single size into a subject of comparison and founded transfinite set theory.
+[^8]: Cantor’s 1874 paper separated countable algebraic numbers from the uncountable real line. His later diagonal argument, in the volume dated 1891, gives the general obstruction behind the power-set theorem ([Cantor 1874](/notes/maths-analysis/references/#ref-Cantor1874), [1891](/notes/maths-analysis/references/#ref-Cantor1891)). This changed infinity from a single size into a subject of comparison and founded transfinite set theory.
 
 :::
 
@@ -454,21 +456,21 @@ The map $x\mapsto\{x\}$ is injective, so the theorem is expressed as $|X|<|\math
 
 ::::div{id="thm:analysis-i:cantor-bernstein" class="result theorem"}
 
-**Theorem 1.3.3 (Cantor–Bernstein).** [^8] If there are injections $A\to B$ and $B\to A$, then there is a bijection $A\to B$.
+**Theorem 1.3.3 (Cantor–Bernstein).** [^9] If there are injections $A\to B$ and $B\to A$, then there is a bijection $A\to B$.
 
 :::notes{id="footnotes-8"}
 
-[^8]: Also called the *Cantor–Schröder–Bernstein theorem*. Injections both ways give a perfect pairing. They need not be inverses.
+[^9]: Also called the *Cantor–Schröder–Bernstein theorem*. Injections both ways give a perfect pairing. They need not be inverses.
 
 :::
 
 ::::
 
-[^9]
+[^10]
 
 :::notes{id="footnotes-9"}
 
-[^9]: Cantor posed the comparison problem. Bernstein supplied a correct proof in 1897, published by Borel in 1898. Schröder’s published argument contained a gap. Dedekind had an earlier, unpublished proof in 1887 ([O’Connor and Robertson 2008](/notes/maths-analysis/references/#ref-MacTutorBernstein); [Sieg 2019](/notes/maths-analysis/references/#ref-Sieg2019CantorBernstein)). The theorem makes two injections sufficient for comparing infinite sizes. The names record different contributions, rather than a joint paper. See [Figure 1.9](/notes/maths-analysis/analysis-i/sets-and-foundations/#fig:portrait:cantor-bernstein) and [Figure 1.10](/notes/maths-analysis/analysis-i/sets-and-foundations/#fig:portrait:schroder).
+[^10]: Cantor posed the comparison problem. Bernstein supplied a correct proof in 1897, published by Borel in 1898. Schröder’s published argument contained a gap. Dedekind had an earlier, unpublished proof in 1887 ([O’Connor and Robertson 2008](/notes/maths-analysis/references/#ref-MacTutorBernstein); [Sieg 2019](/notes/maths-analysis/references/#ref-Sieg2019CantorBernstein)). The theorem makes two injections sufficient for comparing infinite sizes. The names record different contributions, rather than a joint paper. See [Figure 1.9](/notes/maths-analysis/analysis-i/sets-and-foundations/#fig:portrait:cantor-bernstein) and [Figure 1.10](/notes/maths-analysis/analysis-i/sets-and-foundations/#fig:portrait:schroder).
 
 :::
 
@@ -686,11 +688,11 @@ The Cantor–Bernstein theorem now gives $|[0,1]|=2^{|\mathbb{N}|}$. ◻
 
 :::::
 
-The points that survive every removal form the *middle-thirds Cantor set*, denoted here by $\mathcal K$. [^10]
+The points that survive every removal form the *middle-thirds Cantor set*, denoted here by $\mathcal K$. [^11]
 
 :::notes{id="footnotes-10"}
 
-[^10]: Georg Cantor described this set in 1883 ([Cantor 1883](/notes/maths-analysis/references/#ref-Cantor1883PointSets)). Related constructions had appeared in Henry J. S. Smith’s 1875 work on integration ([Smith 1875](/notes/maths-analysis/references/#ref-Smith1875)). See [Figure 1.13](/notes/maths-analysis/analysis-i/sets-and-foundations/#fig:portrait:smith).
+[^11]: Georg Cantor described this set in 1883 ([Cantor 1883](/notes/maths-analysis/references/#ref-Cantor1883PointSets)). Related constructions had appeared in Henry J. S. Smith’s 1875 work on integration ([Smith 1875](/notes/maths-analysis/references/#ref-Smith1875)). See [Figure 1.13](/notes/maths-analysis/analysis-i/sets-and-foundations/#fig:portrait:smith).
 
 :::
 
@@ -724,11 +726,11 @@ $$
 |\mathcal K|=2^{\aleph_0}=|[0,1]|.
 $$
 
-[^11] The gaps preserve distinct codes while still leaving as many points as the whole interval.
+[^12] The gaps preserve distinct codes while still leaving as many points as the whole interval.
 
 :::notes{id="footnotes-11"}
 
-[^11]: After $n$ steps there are $2^n$ intervals of length $3^{-n}$, with total length $(2/3)^n\to0$. Yet their common surviving set has continuum cardinality. Counting points and measuring length are different notions of size.
+[^12]: After $n$ steps there are $2^n$ intervals of length $3^{-n}$, with total length $(2/3)^n\to0$. Yet their common surviving set has continuum cardinality. Counting points and measuring length are different notions of size.
 
 :::
 
@@ -830,11 +832,11 @@ $$
 |\mathbb{R}|=|[0,1]|=2^{|\mathbb{N}|}=2^{\aleph_0}=:\mathfrak c.
 $$
 
-There is also an algebraic comparison that avoids the exponential and logarithm. The function $x\mapsto\tfrac12(1+x/(1+|x|))$ injects $\mathbb{R}$ into $(0,1)$. To see injectivity, $x/(1+|x|)$ is strictly increasing on each side of zero by cross multiplication, and has the sign of $x$. Together with the inclusion $[0,1]\subseteq\mathbb{R}$, Cantor–Bernstein gives the same comparison $|\mathbb{R}|=|[0,1]|$. [^12]
+There is also an algebraic comparison that avoids the exponential and logarithm. The function $x\mapsto\tfrac12(1+x/(1+|x|))$ injects $\mathbb{R}$ into $(0,1)$. To see injectivity, $x/(1+|x|)$ is strictly increasing on each side of zero by cross multiplication, and has the sign of $x$. Together with the inclusion $[0,1]\subseteq\mathbb{R}$, Cantor–Bernstein gives the same comparison $|\mathbb{R}|=|[0,1]|$. [^13]
 
 :::notes{id="footnotes-12"}
 
-[^12]: The *continuum hypothesis* is the additional assertion that there is no cardinality strictly between $\aleph_0$ and $\mathfrak c$. The identity $|\mathbb{R}|=2^{\aleph_0}$ does not assume that hypothesis.
+[^13]: The *continuum hypothesis* is the additional assertion that there is no cardinality strictly between $\aleph_0$ and $\mathfrak c$. The identity $|\mathbb{R}|=2^{\aleph_0}$ does not assume that hypothesis.
 
 :::
 
@@ -848,13 +850,13 @@ Here $\aleph$ denotes $|\mathbb{R}|=\mathfrak c$. For the square, use the unique
 
 ### Algebraic and transcendental numbers {id="sec:analysis-i:algebraic-transcendental"}
 
-[^13] A polynomial is a finite sum $a_0+a_1X+\cdots+a_mX^m$. If $a_m\ne0$, its degree is $m$. A real number is *algebraic* if it is a root of a nonzero polynomial with rational coefficients. It is *transcendental* otherwise. [^14] For instance, $\sqrt{2}$ is algebraic because it satisfies $x^2-2=0$. Rational numbers are algebraic as well, since $p/q$ satisfies $qx-p=0$. Clearing denominators shows that rational and integer coefficients give the same notion of algebraicity. :span[]{id="index:algebraic-number:1"}:span[]{id="index:transcendental-number:1"}
+[^14] A polynomial is a finite sum $a_0+a_1X+\cdots+a_mX^m$. If $a_m\ne0$, its degree is $m$. A real number is *algebraic* if it is a root of a nonzero polynomial with rational coefficients. It is *transcendental* otherwise. [^15] For instance, $\sqrt{2}$ is algebraic because it satisfies $x^2-2=0$. Rational numbers are algebraic as well, since $p/q$ satisfies $qx-p=0$. Clearing denominators shows that rational and integer coefficients give the same notion of algebraicity. :span[]{id="index:algebraic-number:1"}:span[]{id="index:transcendental-number:1"}
 
 :::notes{id="footnotes-13"}
 
-[^13]: Cantor sent Dedekind a proposed uncountability argument on 7 December 1873 ([Cantor 1873](/notes/maths-analysis/references/#ref-CantorDedekind1873)). The 1874 paper then contrasts the algebraic numbers with the real continuum  ([Cantor 1874](/notes/maths-analysis/references/#ref-Cantor1874)). The correspondence documents an exchange of ideas. It should be distinguished from a joint publication. The result proves the existence of transcendental numbers by counting.
+[^14]: Cantor sent Dedekind a proposed uncountability argument on 7 December 1873 ([Cantor 1873](/notes/maths-analysis/references/#ref-CantorDedekind1873)). The 1874 paper then contrasts the algebraic numbers with the real continuum  ([Cantor 1874](/notes/maths-analysis/references/#ref-Cantor1874)). The correspondence documents an exchange of ideas. It should be distinguished from a joint publication. The result proves the existence of transcendental numbers by counting.
 
-[^14]: [§ 1.12](/notes/maths-analysis/analysis-i/sets-and-foundations/#sec:analysis-i:number-systems) brings these sets together in a nesting diagram and compares their sizes with the natural, rational, real, and complex numbers.
+[^15]: [§ 1.12](/notes/maths-analysis/analysis-i/sets-and-foundations/#sec:analysis-i:number-systems) brings these sets together in a nesting diagram and compares their sizes with the natural, rational, real, and complex numbers.
 
 :::
 
@@ -880,7 +882,13 @@ $$
 \ell=\sum_{n=1}^{\infty}10^{-n!}.
 $$
 
-Their transcendence is stated here without proof. Including the $n=0$ term gives $\ell+1/10$, which is transcendental as well. These stronger results belong to transcendental number theory ([Waldschmidt 2017](/notes/maths-analysis/references/#ref-Waldschmidt2017)). The elementary factorial argument in [§ 1.9](/notes/maths-analysis/analysis-i/sets-and-foundations/#sec:analysis-i:denseness) will establish only the irrationality of $e$.
+Their transcendence is stated here without proof. Including the $n=0$ term gives $\ell+1/10$, which is transcendental as well. These stronger results belong to transcendental number theory ([Waldschmidt 2017](/notes/maths-analysis/references/#ref-Waldschmidt2017)). The elementary factorial argument in [§ 1.9](/notes/maths-analysis/analysis-i/sets-and-foundations/#sec:analysis-i:denseness) will establish only the irrationality of $e$. [^16]
+
+:::notes{id="footnotes-14"}
+
+[^16]: :span[Imagine a library containing every finite string over a fixed alphabet of finitely many symbols. List the strings by length, then alphabetically. Even if each book specified a different real number, the whole library would still miss uncountably many reals.]{class="pending-review"}
+
+:::
 
 ### Exercises on transcendence {id="exercises-on-transcendence"}
 
@@ -1052,11 +1060,11 @@ Changing or discarding finitely many terms does not affect a limit. In particula
 
 ### Newton’s idea {id="newtons-idea"}
 
-[^15]
+[^17]
 
-:::notes{id="footnotes-14"}
+:::notes{id="footnotes-15"}
 
-[^15]: Newton’s 1669 manuscript approximates polynomial roots by successive corrections ([Newton 1669](/notes/maths-analysis/references/#ref-Newton1669)). Raphson made the calculation iterative in 1690 ([Raphson 1690](/notes/maths-analysis/references/#ref-Raphson1690)). Simpson presented the general derivative formulation in 1740 ([Simpson 1740](/notes/maths-analysis/references/#ref-Simpson1740); [Kollerstrom 1992](/notes/maths-analysis/references/#ref-Kollerstrom1992)). Thus the modern Newton–Raphson method has several contributors. Its lasting role is numerical equation solving, including problems without a closed-form root. See [Figure 1.18](/notes/maths-analysis/analysis-i/sets-and-foundations/#fig:portrait:newton-simpson).
+[^17]: Newton’s 1669 manuscript approximates polynomial roots by successive corrections ([Newton 1669](/notes/maths-analysis/references/#ref-Newton1669)). Raphson made the calculation iterative in 1690 ([Raphson 1690](/notes/maths-analysis/references/#ref-Raphson1690)). Simpson presented the general derivative formulation in 1740 ([Simpson 1740](/notes/maths-analysis/references/#ref-Simpson1740); [Kollerstrom 1992](/notes/maths-analysis/references/#ref-Kollerstrom1992)). Thus the modern Newton–Raphson method has several contributors. Its lasting role is numerical equation solving, including problems without a closed-form root. See [Figure 1.18](/notes/maths-analysis/analysis-i/sets-and-foundations/#fig:portrait:newton-simpson).
 
 :::
 
@@ -1145,11 +1153,11 @@ $$
 \sum_{n=1}^{\infty}\frac{1}{n^2}=\frac{\pi^2}{6},
 $$
 
-stated here without proof ([Waldschmidt 2017](/notes/maths-analysis/references/#ref-Waldschmidt2017)). [^16]
+whose Fourier-series proof appears in [Example 9.2.7](/notes/maths-analysis/analysis-i/fourier-analysis/#thm:analysis-i:basel-sum) ([Waldschmidt 2017](/notes/maths-analysis/references/#ref-Waldschmidt2017)). [^18]
 
-:::notes{id="footnotes-15"}
+:::notes{id="footnotes-16"}
 
-[^16]: Euler obtained this Basel-problem evaluation in 1735. The paper appeared in 1740 ([Euler 1740](/notes/maths-analysis/references/#ref-Euler1740Basel)). He compared the power series for sine with a product built from its zeros. This connected infinite sums, trigonometric functions, and what became zeta-function theory. The convergence proof and the exact evaluation are separate tasks. See [Figure 1.20](/notes/maths-analysis/analysis-i/sets-and-foundations/#fig:portrait:euler).
+[^18]: Euler obtained this Basel-problem evaluation in 1735. The paper appeared in 1740 ([Euler 1740b](/notes/maths-analysis/references/#ref-Euler1740Basel)). He compared the power series for sine with a product built from its zeros. This connected infinite sums, trigonometric functions, and what became zeta-function theory. The convergence proof and the exact evaluation are separate tasks. See [Figure 1.20](/notes/maths-analysis/analysis-i/sets-and-foundations/#fig:portrait:euler).
 
 :::
 
@@ -1229,7 +1237,13 @@ Every nonzero square is positive, so $1>0$. Consequently every positive integer 
 
 :::
 
-If a supremum belongs to $S$, it is the maximum of $S$. Membership is not required for a supremum. For example, $(0,1)$ has supremum $1$, but no maximum. Also, whenever the infimum exists, $\inf S=-\sup\{-s\mid s\in S\}$.
+If a supremum belongs to $S$, it is the maximum of $S$. Membership is not required for a supremum. For example, $(0,1)$ has supremum $1$, but no maximum. Also, whenever the infimum exists, $\inf S=-\sup\{-s\mid s\in S\}$. [^19]
+
+:::notes{id="footnotes-17"}
+
+[^19]: :span[A parcel must weigh strictly less than $2$ kg. In a model allowing every positive real weight below that limit, there is no heaviest parcel. If the scale admits only whole grams, the heaviest permitted reading is $1999$ g. Changing the set of possible values changes the answer.]{class="pending-review"}
+
+:::
 
 We take the following completeness property as part of the description of the real numbers.
 
@@ -1251,11 +1265,11 @@ is nonempty and bounded above, but has no rational supremum. Its supremum in $\m
 
 ### An immediate consequence of LUBP {id="an-immediate-consequence-of-lubp"}
 
-[^17] An ordered field is *Archimedean* if, for every $\varepsilon>0$ and every $M$, there is an $n\in\mathbb{N}$ with $n\varepsilon>M$. We establish this property before using it to shrink intervals.
+[^20] An ordered field is *Archimedean* if, for every $\varepsilon>0$ and every $M$, there is an $n\in\mathbb{N}$ with $n\varepsilon>M$. We establish this property before using it to shrink intervals.
 
-:::notes{id="footnotes-16"}
+:::notes{id="footnotes-18"}
 
-[^17]: The name recalls the comparison of magnitudes used in ancient exhaustion arguments. Archimedes states a related assumption in *On the Sphere and Cylinder* ([Archimedes 1897](/notes/maths-analysis/references/#ref-ArchimedesHeath1897)). Here it becomes an ordered-field property, letting finite multiples exceed any prescribed bound. Its ancient geometric role should be distinguished from this modern real-number formulation.
+[^20]: The name recalls the comparison of magnitudes used in ancient exhaustion arguments. Archimedes states a related assumption in *On the Sphere and Cylinder* ([Archimedes 1897](/notes/maths-analysis/references/#ref-ArchimedesHeath1897)). Here it becomes an ordered-field property, letting finite multiples exceed any prescribed bound. Its ancient geometric role should be distinguished from this modern real-number formulation.
 
 :::
 
@@ -1443,13 +1457,13 @@ $$
 c<\frac{c+s_0}{2}<s_0.
 $$
 
-This midpoint cannot belong to $A$, since it exceeds $c$, and cannot belong to $B$, since it is smaller than the element $s_0$ of $S$. That contradicts the partition. Hence $c$ is an upper bound of $S$. Since $c\leq b$ for every upper bound $b$, it is the least upper bound.[^18] ◻
+This midpoint cannot belong to $A$, since it exceeds $c$, and cannot belong to $B$, since it is smaller than the element $s_0$ of $S$. That contradicts the partition. Hence $c$ is an upper bound of $S$. Since $c\leq b$ for every upper bound $b$, it is the least upper bound.[^21] ◻
 
 :::
 
-:::notes{id="footnotes-17"}
+:::notes{id="footnotes-19"}
 
-[^18]: The midpoint is the useful choice. Adding a fixed amount such as $1$ to $c$ need not leave the result below $s_0$.
+[^21]: The midpoint is the useful choice. Adding a fixed amount such as $1$ to $c$ need not leave the result below $s_0$.
 
 :::
 
@@ -1786,6 +1800,14 @@ Equal values therefore require a digit difference of exactly one, followed by al
 
 :::
 
+[^22]
+
+:::notes{id="footnotes-20"}
+
+[^22]: :span[Why is a tenth awkward in binary? A finite binary fraction has the form $m/2^n$. Equality with $1/10$ would force $2^n=10m$, impossible because $5$ never divides a power of $2$. Even a short decimal can require rounding in a binary calculation.]{class="pending-review"}
+
+:::
+
 ### The irrationality of $e$ {id="the-irrationality-of-e"}
 
 Set $s_n=\sum_{k=0}^{n}1/k!$. These partial sums increase. For $k\geq2$, the bound $k!\geq2^{k-1}$ gives
@@ -1804,11 +1826,11 @@ An alternative formula is $e=\lim_{n\to\infty}(1+1/n)^n$. Its equivalence with t
 
 ::::div{id="thm:analysis-i:e-irrational" class="result proposition"}
 
-**Proposition 1.9.9.** The number $e$ is irrational.[^19]
+**Proposition 1.9.9.** The number $e$ is irrational.[^23]
 
-:::notes{id="footnotes-18"}
+:::notes{id="footnotes-21"}
 
-[^19]: What can we say about $\pi+e$ or $\pi/e$? Their irrationality is still unknown ([Weisstein n.d.](/notes/maths-analysis/references/#ref-WeissteinPi)). Knowing that $\pi$ and $e$ are individually transcendental does not settle either question.
+[^23]: What can we say about $\pi+e$ or $\pi/e$? Their irrationality is still unknown ([Weisstein n.d.](/notes/maths-analysis/references/#ref-WeissteinPi)). Knowing that $\pi$ and $e$ are individually transcendental does not settle either question.
     
     These questions matter because other proofs and theorems may require rationality or irrationality as a hypothesis. For example, irrationality of $\pi/e$ would imply that $a\pi+be=0$ with $a,b\in\mathbb{Q}$ forces $a=b=0$. Irrationality of $\pi+e$ would rule out $\pi+e=q$ for every $q\in\mathbb{Q}$. Such results exclude exact rational relations and supply hypotheses for later arguments. Until proved, any argument depending on these exclusions remains conditional.
 
@@ -2014,11 +2036,11 @@ Now [Equation 1.4](/notes/maths-analysis/analysis-i/sets-and-foundations/#eq:ana
 
 :::
 
-We may now define $y^{1/n}$ to be this unique nonnegative root.[^20] The inverse is strictly increasing too. Indeed, if $u<v$ but $u^{1/n}\geq v^{1/n}$, taking $n$th powers contradicts $u<v$.
+We may now define $y^{1/n}$ to be this unique nonnegative root.[^24] The inverse is strictly increasing too. Indeed, if $u<v$ but $u^{1/n}\geq v^{1/n}$, taking $n$th powers contradicts $u<v$.
 
-:::notes{id="footnotes-19"}
+:::notes{id="footnotes-22"}
 
-[^20]: This proof uses completeness and an algebraic estimate. It does not require continuity or the intermediate value theorem, developed in [Chapter 5](/notes/maths-analysis/analysis-i/continuity/#ch:analysis-i:continuity). The two perturbations rule out being below and above $y$.
+[^24]: This proof uses completeness and an algebraic estimate. It does not require continuity or the intermediate value theorem, developed in [Chapter 5](/notes/maths-analysis/analysis-i/continuity/#ch:analysis-i:continuity). The two perturbations rule out being below and above $y$.
 
 :::
 
@@ -2064,7 +2086,13 @@ because $mq=pn$. Both $u$ and $v$ are nonnegative, and the $(nq)$th power map is
 
 :::
 
-Thus positive rational powers have a consistent meaning. At zero they equal zero. For $x>0$, negative rational powers can subsequently be defined by reciprocals. Real exponents require a further limiting construction. The exponential series supplies this extension in [Definition 8.6.6](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:logarithm-real-powers).
+Thus positive rational powers have a consistent meaning. At zero they equal zero. For $x>0$, negative rational powers can subsequently be defined by reciprocals. Real exponents require a further limiting construction. The exponential series supplies this extension in [Definition 8.6.8](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:logarithm-real-powers). [^25]
+
+:::notes{id="footnotes-23"}
+
+[^25]: :span[An octave doubles the frequency of a note. Divide it into twelve steps of equal frequency ratio $r$. Then $r^{12}=2$, so seven steps multiply the frequency by $2^{7/12}\approx1.4983$. This comes remarkably close to the simple ratio $3/2$ of a pure fifth.]{class="pending-review"}
+
+:::
 
 For the next exercise, $\mathbb{Q}_+$ denotes the positive rational numbers, and $\mathbb{R}_+=[0,\infty)$ as above. Its second part revisits the equivalent definitions of rational powers before establishing their algebraic laws.
 
@@ -2092,11 +2120,11 @@ The next exercise applies the tangent slopes from [§ 1.4](/notes/maths-analysis
 
 ### Exercise on Fibonacci ratios {id="exercise-on-fibonacci-ratios"}
 
-[^21] The final recurrence connects an integer sequence with bounded ratios. Use induction for its growth and bounds, and the limit laws to identify a possible limit. The square root appearing in that calculation now has a rigorous construction. The last part assumes that the ratios converge. It does not ask for a convergence proof.
+[^26] The final recurrence connects an integer sequence with bounded ratios. Use induction for its growth and bounds, and the limit laws to identify a possible limit. The square root appearing in that calculation now has a rigorous construction. The last part assumes that the ratios converge. It does not ask for a convergence proof.
 
-:::notes{id="footnotes-20"}
+:::notes{id="footnotes-24"}
 
-[^21]: Leonardo of Pisa’s *Liber abaci* (1202, revised 1228) includes a rabbit-population problem producing this recurrence  ([Pisa 1228](/notes/maths-analysis/references/#ref-FibonacciLiberAbaci)). The book’s wider purpose was to teach calculation with Indo-Arabic numerals for practical problems. Here the ratios connect integer recurrences with algebraic limits. The rabbit story illustrates the sequence, rather than proving its first discovery.
+[^26]: Leonardo of Pisa’s *Liber abaci* (1202, revised 1228) includes a rabbit-population problem producing this recurrence  ([Pisa 1228](/notes/maths-analysis/references/#ref-FibonacciLiberAbaci)). The book’s wider purpose was to teach calculation with Indo-Arabic numerals for practical problems. Here the ratios connect integer recurrences with algebraic limits. The rabbit story illustrates the sequence, rather than proving its first discovery.
 
 :::
 

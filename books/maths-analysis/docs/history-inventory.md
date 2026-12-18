@@ -1,12 +1,9 @@
 # Historical context inventory
 
-Scope: the current Analysis I manuscript, its named methods and examples,
-and the relevant shared exercises. Analysis II has no supplied mathematics.
-This is an inventory of this repository, **not all named mathematics**.
-The author approved all current passages and captions on 6 November 2026,
-including historical notes and portraits. Future additions use the shared
-pending-review style until approved. Mathematical omissions and source
-limitations remain explicitly recorded.
+This record covers the Analysis I manuscript, its named methods and examples,
+and the relevant shared exercises. The author approved the passages, historical
+notes and portraits then in the book on 6 November 2026. Later additions
+use the shared pending-review style until approved.
 
 The editorial aim is a short note at the substantive treatment: the problem
 being addressed, date, formulation decisions, peers or predecessors, and
@@ -16,7 +13,7 @@ collective development; they are inventoried below without invented authors.
 
 Citations use the shared alphabetic AMS style from `main`, with Biber-generated
 bracketed author/year labels and author/year/title sorting. The book and
-Homework 03 use `\printbibliography` with the same bundled styles. Historical
+Problem Set 3 use `\printbibliography` with the same bundled styles. Historical
 sources keep dates, journal names, locations, identifiers, and links in their
 dedicated BibLaTeX fields; contextual notes distinguish composition, publication,
 and later digitisation.
@@ -70,6 +67,33 @@ and later digitisation.
 | 8.6 | Analytic functions and multiplicity | Supplied IMG_9425 and modern power-series terminology | No sole-inventor claim. Distinguish convergent local series, Taylor remainder control, and a nonzero leading coefficient. |
 | 8.6 | Weierstrass approximation and Bernstein polynomials | Bernstein 1912, Kharkov 13(1):1--2 | Reviewed constructive proof supplied in IMG_9426--IMG_9428. Explain binomial averaging and distinguish Sergei Bernstein from Felix Bernstein. |
 | 9.1 / 9.2 | Fourier series; convergence | Fourier 1822; Dirichlet 1829; Riemann 1854/1867 | New heat-conduction motivation and the distinction between representation and convergence. |
+
+## December margin notes
+
+The 18 December 2026 pass added 42 short applications, questions and
+calculations and nine historical notes. All 51 await review. The book cites
+each historical source beside the passage. The links below identify the
+specific evidence and distinguish it from the examples worked out for the
+reader.
+
+| Chapter | Source | Scope of the note |
+| --- | --- | --- |
+| 1 | [Galileo, First Day, Crew and de Salvio translation](https://oll-resources.s3.us-east-2.amazonaws.com/oll3/store/titles/753/Galileo_0416_EBk_v6.0.pdf#page=40) | Salviati counts the squares up to one hundred and one million. The distinction between frequency and cardinality is a modern reading. |
+| 2 | [Hamming, 1950, §5](https://zoo.cs.yale.edu/classes/cs323/doc/Hamming.pdf) | The number of differing binary positions gives a distance. The three-bit decoding example illustrates the definition. |
+| 3 | [Archimedes, Measurement of a Circle, Proposition 3, Heath translation](https://tonywilliams1990.github.io/great_works/Archimedes/The_Works_of_Archimedes.pdf#page=159) | The inscribed and circumscribed polygons have 96 sides. Subtracting the reported bounds gives the width of the interval. |
+| 4 | [Aristotle, Physics VI.9](https://classics.mit.edu/Aristotle/physics.6.vi.html) | Aristotle reports the pursuit argument. The speed ratio and the elapsed times are a worked example. |
+| 7 | [Riemann, §6, Wilkins transcription](https://www.maths.tcd.ie/pub/HistMath/People/Riemann/Trig/Trig.pdf#page=15) | Riemann's function has jumps at reduced fractions with even denominators. Thomae's function shares the finiteness property for large oscillations on a bounded interval. These are distinct examples. |
+| 7 | [Euler Archive, E43](https://scholarlycommons.pacific.edu/euler-works/43/) and [Aycock translation, §11](https://download.uni-mainz.de/mathematik/Algebraische%20Geometrie/Euler-Kreis%20Mainz/E43.pdf#page=8) | Printed in 1740. Euler subtracts the logarithm of the next integer and estimates the constant as 0.577218. The final rectangle connects that choice to the book's convention. |
+| 9 | [Thomson and Tait, Continuous Calculating Machines](https://doi.org/10.1017/CBO9780511703928.006) | The 1883 account describes a mechanical sum of harmonic motions. The comparison concerns addition of waves. Tidal frequencies need not be integer multiples of a common frequency. |
+| 9 | [Legendre, appendix on least squares, pp. 72–75, Ruger and Walker translation](https://www.york.ac.uk/depts/maths/histstat/legendre.pdf) | The example of equal masses explains the choice of squared distance. The projection proof uses modern notation. |
+| 9 | [Fourier, Théorie analytique de la chaleur, Chapter IV](https://fr.wikisource.org/wiki/Th%C3%A9orie_analytique_de_la_chaleur/Chapitre_4) | For the insulated ring of unit radius, the decay rates scale with the square of the frequency. Comparing the first and third modes gives the ratio of half-lives. |
+
+Applications use simple models so that the reader can check the arithmetic
+in the margin. Background for the examples includes [equal temperament](https://math.ucr.edu/home/baez/tuning_book/),
+[Gabriel's horn](https://mathworld.wolfram.com/GabrielsHorn.html) and
+[Bézier curves in Bernstein form](https://pages.mtu.edu/~shene/COURSES/cs3621/NOTES/spline/bezier-construct.html).
+The displacement of a control point, the echo amplitudes and the sampling
+times are illustrative choices.
 
 ## Evidence boundaries
 
@@ -136,11 +160,10 @@ were changed by the historical annotations.
 
 ## Formal statement inventory
 
-Every substantive `theorem`, `lemma`, `proposition`, `corollary`, `definition`,
-and `property` block in the Analysis I topic files is listed below. Template
-specimens are excluded. An unnamed entry does not imply an unknown theorem
-has been assigned a historical discoverer. Topic-level notes can cover several
-related statements; the map above identifies the corresponding context.
+The original survey below records 103 statements from the Analysis I topic
+files before the later lecture imports. Its line numbers refer to that
+edition. Use the labels to locate the statements in the current manuscript.
+One historical note can cover several related statements.
 
 Count: **103 formal blocks**. Source line numbers refer to the current text.
 
@@ -253,7 +276,7 @@ Count: **103 formal blocks**. Source line numbers refer to the current text.
 ## Validation
 
 The shared bibliography change requires `make check`, including the book,
-standalone formula sheet, and every homework from both supported working
+standalone formula sheet, and every problem set from both supported working
 directories. Inspect the rendered historical/portrait pages and the bibliography
 for collisions, unresolved references, and licence credits. Build outcomes are
 recorded in the task completion message; this inventory is an editorial record,

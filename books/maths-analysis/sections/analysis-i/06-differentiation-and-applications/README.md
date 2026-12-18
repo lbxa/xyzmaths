@@ -10,6 +10,12 @@ identities separate from the book's chapter and section numbering.
 
 ## Changelog
 
+### 2026-12-18
+
+- Pair the average-height sketch from IMG_9354 with a matching
+  antiderivative. The marked input is the same in both graphs. The
+  tangent there has the slope of the secant through the endpoints.
+
 ### 2026-11-06
 
 - The author approved all remaining pending content and requested restoration

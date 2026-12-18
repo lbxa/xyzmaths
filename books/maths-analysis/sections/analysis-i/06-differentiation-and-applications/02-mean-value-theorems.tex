@@ -83,14 +83,16 @@ for this integral interpretation. The mean value theorem itself only
 requires differentiability on the open interval. A schematic illustration
 of average height appears in
 \autoref{fig:analysis-i:average-height}.
-\begin{marginfigure}
+\begin{figure}[htbp]
   \centering
   \input{figures/differentiation/average-height}
-  \caption[Average height of a continuous graph.]{A
-    schematic continuous function $\phi$ and its average height
-    $\overline\phi=(b-a)^{-1}\int_a^b\phi(x)\,dx$ (dashed).}
+  \caption[Average derivative and secant slope.]{\pendingreviewtext{At
+    left the light areas above the mean height $\overline\phi$ balance
+    the dark areas below it. At $c$ the derivative equals this mean.
+    At right the tangent to $f$ at the same $c$ is parallel to the
+    dashed secant.}}
   \label{fig:analysis-i:average-height}
-\end{marginfigure}
+\end{figure}
 
 \subsection{Derivative signs and monotonicity}
 \begin{corollary}
@@ -129,6 +131,12 @@ The essential property is that $\ln$ is strictly increasing on
 $(0,\infty)$. The exponential and logarithm used here are constructed
 in \autoref{thm:analysis-i:exponential-properties} and
 \autoref{thm:analysis-i:logarithm-real-powers}.
+\marginnote{\pendingreviewtext{Suppose a model assigns probabilities
+  $p_1,\ldots,p_n>0$ to independent observations. A thousand
+  factors of $1/10$ give $10^{-1000}$, small enough to round to
+  zero on a calculator. The sum $\sum_i\ln p_i$ avoids forming
+  that product. The model with the largest product also has the
+  largest sum of logarithms.}}
 
 \begin{figure*}[htbp]
   \centering

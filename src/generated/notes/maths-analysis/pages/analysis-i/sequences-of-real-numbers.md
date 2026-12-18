@@ -4,7 +4,7 @@ group: "Part I"
 order: 8
 part: "Part I"
 chapter: 3
-page: "63"
+page: "71"
 outline: [{"id": "sec:analysis-i:convergent-sequences", "title": "3.1 Convergent sequences", "level": 2}, {"id": "rules-for-limits", "title": "Rules for limits", "level": 3}, {"id": "divergence-to-infinity", "title": "Divergence to infinity", "level": 3}, {"id": "geometric-sequences", "title": "Geometric sequences", "level": 3}, {"id": "taking-increasingly-high-roots", "title": "Taking increasingly high roots", "level": 3}, {"id": "exercises-on-root-limits", "title": "Exercises on root limits", "level": 3}, {"id": "sec:analysis-i:monotone-bounded-sequence-theorem", "title": "3.2 Monotone bounded sequence theorem", "level": 2}, {"id": "the-sequence-11nn", "title": "The sequence (1+1/n)^n", "level": 3}, {"id": "sec:analysis-i:bolzano-weierstrass-theorem", "title": "3.3 Bolzano–Weierstrass theorem", "level": 2}, {"id": "sec:analysis-i:upper-and-lower-limits", "title": "3.4 Upper and lower limits (lim sup and lim inf)", "level": 2}, {"id": "allowing-infinite-tail-bounds", "title": "Allowing infinite tail bounds", "level": 3}, {"id": "cauchy-sequences", "title": "Cauchy sequences", "level": 2}]
 ---
 
@@ -29,7 +29,13 @@ We write $a_n\to L$ or $\lim_{n\to\infty}a_n=L$.
 
 :::
 
-The index $N$ may depend on $\varepsilon$. Once it has been chosen, *every* term with index at least $N$ must lie in $(L-\varepsilon,L+\varepsilon)$, as in [Figure 3.1](/notes/maths-analysis/analysis-i/sequences-of-real-numbers/#fig:sequence-convergence-band). Finding a few terms near $L$ would not be enough.
+The index $N$ may depend on $\varepsilon$. Once it has been chosen, *every* term with index at least $N$ must lie in $(L-\varepsilon,L+\varepsilon)$, as in [Figure 3.1](/notes/maths-analysis/analysis-i/sequences-of-real-numbers/#fig:sequence-convergence-band). Finding a few terms near $L$ would not be enough. [^32]
+
+:::notes{id="footnotes-30"}
+
+[^32]: :span[Write a $1$ at the square positions $1,4,9,16,\ldots$ and a $0$ everywhere else. You will see longer and longer runs of zeros. Could the limit be zero? However far along you start reading, another $1$ awaits you.]{class="pending-review"}
+
+:::
 
 ::::figure{id="fig:sequence-convergence-band"}
 
@@ -84,6 +90,14 @@ Choose $N$ so that the denominator bound holds and the two errors are respective
 
 :::
 
+[^33]
+
+:::notes{id="footnotes-31"}
+
+[^33]: :span[Archimedes trapped a circle between regular polygons with $96$ sides. His bounds give $3+10/71<\pi<3+1/7$  ([Archimedes 1897](/notes/maths-analysis/references/#ref-ArchimedesHeath1897), Measurement of a Circle, Prop. 3). The familiar approximation $22/7$ is the upper bound. The two bounds are only $1/497$ apart.]{class="pending-review"}
+
+:::
+
 :::div{class="proof"}
 
 *Proof.* Subtracting $L$ gives
@@ -116,7 +130,7 @@ Figure 3.2. The terms $b_n=1+(-1)^n/(2n)$ are trapped between $a_n=1-1/n$ and $c
 
 ### Divergence to infinity {id="divergence-to-infinity"}
 
-:::div{id="web:sections/analysis-i/03-sequences-of-real-numbers/01-convergent-sequences:3812" class="result definition"}
+:::div{id="web:sections/analysis-i/03-sequences-of-real-numbers/01-convergent-sequences:4348" class="result definition"}
 
 **Definition 3.1.4 (Infinite limits of a sequence).** We write $a_n\to+\infty$ if
 
@@ -150,11 +164,11 @@ $$
   \qquad \binom nk=\frac{n!}{k!(n-k)!}.
 $$
 
-If $h>0$, all terms in the expansion of $(1+h)^n$ are nonnegative, so $(1+h)^n\ge1+nh$. [^24]
+If $h>0$, all terms in the expansion of $(1+h)^n$ are nonnegative, so $(1+h)^n\ge1+nh$. [^34]
 
-:::notes{id="footnotes-23"}
+:::notes{id="footnotes-32"}
 
-[^24]: This estimate is usually called Bernoulli’s inequality. Jakob Bernoulli used it in his 1689 work on infinite series  ([Bernoulli 1689](/notes/maths-analysis/references/#ref-Bernoulli1689)). He is Johann Bernoulli’s elder brother, not the Bernoulli in the L’Hôpital correspondence. Here its linear lower bound turns exponential growth into an elementary limit estimate. The modern version also includes negative increments down to $-1$. See [Figure 3.3](/notes/maths-analysis/analysis-i/sequences-of-real-numbers/#fig:portrait:bernoulli-jacob).
+[^34]: This estimate is usually called Bernoulli’s inequality. Jakob Bernoulli used it in his 1689 work on infinite series  ([Bernoulli 1689](/notes/maths-analysis/references/#ref-Bernoulli1689)). He is Johann Bernoulli’s elder brother, not the Bernoulli in the L’Hôpital correspondence. Here its linear lower bound turns exponential growth into an elementary limit estimate. The modern version also includes negative increments down to $-1$. See [Figure 3.3](/notes/maths-analysis/analysis-i/sequences-of-real-numbers/#fig:portrait:bernoulli-jacob).
 
 :::
 
@@ -255,15 +269,15 @@ We first establish a finite limit by proving monotonicity and an upper bound. We
 
 ::::div{id="web:sections/analysis-i/03-sequences-of-real-numbers/02-monotone-bounded-sequence-theorem:980" class="result proposition"}
 
-**Proposition 3.2.2 (Arithmetic–geometric mean inequality).** [^25] :anchor[]{id="thm:analysis-i:am-gm"} For an integer $k\ge1$ and positive real numbers $a_1,\ldots,a_k$,
+**Proposition 3.2.2 (Arithmetic–geometric mean inequality).** [^35] :anchor[]{id="thm:analysis-i:am-gm"} For an integer $k\ge1$ and positive real numbers $a_1,\ldots,a_k$,
 
 $$
 (a_1\cdots a_k)^{1/k}\le\frac{a_1+\cdots+a_k}{k}.
 $$
 
-:::notes{id="footnotes-24"}
+:::notes{id="footnotes-33"}
 
-[^25]: Cauchy’s 1821 *Cours d’analyse* gives a general arithmetic–geometric mean argument in its note on means  ([Cauchy 1821, n. II](/notes/maths-analysis/references/#ref-Cauchy1821)). The two-variable inequality has a much older geometric background. Its use here is an estimate for a sequence. In optimisation it compares products under a fixed sum. This is not an attribution of the inequality’s first discovery to Cauchy.
+[^35]: Cauchy’s 1821 *Cours d’analyse* gives a general arithmetic–geometric mean argument in its note on means  ([Cauchy 1821, n. II](/notes/maths-analysis/references/#ref-Cauchy1821)). The two-variable inequality has a much older geometric background. Its use here is an estimate for a sequence. In optimisation it compares products under a fixed sum. This is not an attribution of the inequality’s first discovery to Cauchy.
 
 :::
 
@@ -366,6 +380,14 @@ This sum has a fixed number of terms. Each factor tends to $1$ as $n\to\infty$, 
 
 :::
 
+[^36]
+
+:::notes{id="footnotes-34"}
+
+[^36]: :span[Start with one pound. At each of $n$ equal intervals over a year, a generous bank adds $1/n$ of your current balance. One payment leaves you with two pounds. Two leave you with two pounds and twenty-five pence, since the first payment earns interest too. As $n$ grows, the year-end balance approaches $e$ pounds.]{class="pending-review"}
+
+:::
+
 There is also a direct proof of strict monotonicity using differences of powers.
 
 :::div{id="ex:analysis-i:binomial-sequence-powers" class="result example"}
@@ -397,7 +419,7 @@ and therefore $c_n<c_{n+1}$.
 
 :::
 
-:::div{id="web:sections/analysis-i/03-sequences-of-real-numbers/02-monotone-bounded-sequence-theorem:5875" class="result remark"}
+:::div{id="web:sections/analysis-i/03-sequences-of-real-numbers/02-monotone-bounded-sequence-theorem:6231" class="result remark"}
 
 **Remark 3.2.6 (Changing the exponent).** The related expression with exponent $1/n$ has a different limit. Indeed,
 
@@ -415,11 +437,11 @@ The two-variable case of AM–GM admits a direct proof that also allows zero inp
 
 ## 3.3 Bolzano–Weierstrass theorem {id="sec:analysis-i:bolzano-weierstrass-theorem"}
 
-[^26]
+[^37]
 
-:::notes{id="footnotes-25"}
+:::notes{id="footnotes-35"}
 
-[^26]: Bolzano’s 1817 search for an analytic proof of the intermediate value theorem led him to boundedness and limiting-point arguments ([Bolzano 1817](/notes/maths-analysis/references/#ref-Bolzano1817)). The familiar name also honours Weierstrass’s later development of rigorous analysis. The sequence form used here is modern. Its role is to extract a convergent subsequence, the mechanism behind many compactness arguments. See [Figure 3.5](/notes/maths-analysis/analysis-i/sequences-of-real-numbers/#fig:portrait:bolzano-weierstrass).
+[^37]: Bolzano’s 1817 search for an analytic proof of the intermediate value theorem led him to boundedness and limiting-point arguments ([Bolzano 1817](/notes/maths-analysis/references/#ref-Bolzano1817)). The familiar name also honours Weierstrass’s later development of rigorous analysis. The sequence form used here is modern. Its role is to extract a convergent subsequence, the mechanism behind many compactness arguments. See [Figure 3.5](/notes/maths-analysis/analysis-i/sequences-of-real-numbers/#fig:portrait:bolzano-weierstrass).
 
 :::
 
@@ -540,11 +562,11 @@ The feature we will need is an eventual bound. If $\limsup a_n<r$, then $\beta_N
 
 ## Cauchy sequences {id="cauchy-sequences"}
 
-[^27]
+[^38]
 
-:::notes{id="footnotes-26"}
+:::notes{id="footnotes-36"}
 
-[^27]: Cauchy’s *Cours d’analyse* (1821) tests series by comparing partial sums far out in the sequence ([Cauchy 1821](/notes/maths-analysis/references/#ref-Cauchy1821), ch. VI). The useful decision is to test convergence without first knowing its limit. The modern Cauchy-sequence definition extends that idea and is central to completing spaces. It needs completeness to guarantee that the limit belongs to the space. See [Figure 3.8](/notes/maths-analysis/analysis-i/sequences-of-real-numbers/#fig:portrait:cauchy).
+[^38]: Cauchy’s *Cours d’analyse* (1821) tests series by comparing partial sums far out in the sequence ([Cauchy 1821](/notes/maths-analysis/references/#ref-Cauchy1821), ch. VI). The useful decision is to test convergence without first knowing its limit. The modern Cauchy-sequence definition extends that idea and is central to completing spaces. It needs completeness to guarantee that the limit belongs to the space. See [Figure 3.8](/notes/maths-analysis/analysis-i/sequences-of-real-numbers/#fig:portrait:cauchy).
 
 :::
 
@@ -603,4 +625,10 @@ Convergence compares late terms with a proposed limit. The Cauchy condition comp
 
 :::
 
-If $a_n\to L$, choose $N$ so that $|a_n-L|<\varepsilon/2$ for $n\ge N$. The triangle inequality then gives $|a_m-a_n|\le|a_m-L|+|a_n-L|<\varepsilon$. The converse uses completeness, as proved in [§ 1.7](/notes/maths-analysis/analysis-i/sets-and-foundations/#sec:analysis-i:completeness-equivalences). A Cauchy sequence is bounded, hence has a convergent subsequence. Its Cauchy property then forces every sufficiently late term towards the same limit. We will apply this theorem to partial sums of series.
+If $a_n\to L$, choose $N$ so that $|a_n-L|<\varepsilon/2$ for $n\ge N$. The triangle inequality then gives $|a_m-a_n|\le|a_m-L|+|a_n-L|<\varepsilon$. The converse uses completeness, as proved in [§ 1.7](/notes/maths-analysis/analysis-i/sets-and-foundations/#sec:analysis-i:completeness-equivalences). A Cauchy sequence is bounded, hence has a convergent subsequence. Its Cauchy property then forces every sufficiently late term towards the same limit. We will apply this theorem to partial sums of series. [^39]
+
+:::notes{id="footnotes-37"}
+
+[^39]: :span[A clock gains $1/n$ seconds on day $n$. The daily gains tend to zero. From day $N+1$ through day $2N$ it still gains at least half a second, however large $N$ becomes. The accumulated error fails the Cauchy test. Watch for this same block in [§ 4.1](/notes/maths-analysis/analysis-i/infinite-series-of-numbers/#sec:analysis-i:number-series).]{class="pending-review"}
+
+:::
