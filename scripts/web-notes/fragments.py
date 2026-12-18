@@ -21,7 +21,7 @@ def frontmatter(metadata):
 def fragments(pages, exercises, figures):
     files = {}
     for page in pages:
-        attrs = {key: page[key] for key in ("title", "group", "order", "part", "page")}
+        attrs = {key: page[key] for key in ("title", "group", "order", "part", "chapter", "page")}
         if page["outline"]:
             attrs["outline"] = page["outline"]
         blocks = []

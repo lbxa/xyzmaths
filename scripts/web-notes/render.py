@@ -271,6 +271,7 @@ def render(book, binary, pagination):
 
 def partition(markdown, book, pagination, base):
     group = "Front matter"
+    group_path = slug(group)
     part_id = None
     part = None
     pages = []
@@ -328,18 +329,21 @@ def partition(markdown, book, pagination, base):
             append(indent + ":" * fences[pos])
         elif kind == "part":
             group, part_id = value
-            number = book.labels[part_id][0] if part_id in book.labels else ""
-            part = f"Part {number} · {group}" if number else None
+            # A numbered part's stable TeX label owns its URL, even without a subtitle.
+            part = f"Part {book.labels[part_id][0]}" if part_id else None
+            group_path = part_id.removeprefix("part:") if part_id else slug(group)
+            group = part or group
         elif kind == "page":
             label, title, outline = value
             name = slug(label.split(":")[-1])
             group_name = "References" if title == "References" else group
-            page_id = "references" if title == "References" else slug(group_name) + "/" + name
+            page_id = "references" if title == "References" else group_path + "/" + name
             number, _, level = book.labels.get(label, ("", "", ""))
             print_key = f"{level}.{number}" if number else title
             if title == "References":
                 print_key = "Bibliography"
             page = dict(id=page_id, title=title, group=group_name, order=len(pages),
+                        chapter=int(number) if level == "chapter" and number else None,
                         part=part, page=pagination.get(print_key), outline=outline, blocks=[])
             if any(p["id"] == page_id for p in pages):
                 raise ValueError(f"Duplicate page {page_id}")
