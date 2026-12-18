@@ -2,7 +2,7 @@
 key: "hw06:eigenvalue-true-or-false"
 source: "problems/hw06/03-eigenvalue-true-or-false/problem"
 title: "Exercise"
-number: "7.4.5"
+number: "7.4.7"
 assignment: "hw06"
 question: 3
 statement-page: "linear-algebra-i/eigenvalues-and-diagonalization"

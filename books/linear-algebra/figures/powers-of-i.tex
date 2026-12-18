@@ -1,0 +1,14 @@
+% Lucas's review, Problem 11. Each application of f(i) is a quarter-turn.
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,line cap=round,
+  turn/.style={line width=.65pt,-{Latex[length=2mm,width=1.4mm]}}]
+  \draw[black!40] (-15,0) -- (15,0) (0,-15) -- (0,15);
+  \foreach \angle in {0,90,180,270} {
+    \draw[turn] (\angle:15)
+      arc[start angle=\angle,delta angle=84,radius=15mm];
+    \fill (\angle:15) circle[radius=1.35pt];
+  }
+  \node[right=1pt] at (15,0) {\(1\)};
+  \node[above=1pt] at (0,15) {\(i\)};
+  \node[left=1pt] at (-15,0) {\(-1\)};
+  \node[below=1pt] at (0,-15) {\(-i\)};
+\end{tikzpicture}

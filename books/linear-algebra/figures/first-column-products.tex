@@ -1,0 +1,18 @@
+% Lucas's review, Problems 5 and 6. The products send e_1 to (4,2) and (4,1).
+\begin{tikzpicture}[x=7.5mm,y=7.5mm,font=\footnotesize,
+  line cap=round,line join=round,
+  axis/.style={black!55,line width=.45pt,-{Latex[length=1.5mm]}},
+  vector/.style={line width=.7pt,-{Latex[length=2.2mm,width=1.5mm]}}]
+  \draw[axis] (-.25,0) -- (4.8,0) node[below,black] {\(x\)};
+  \draw[axis] (0,-.25) -- (0,2.8) node[left,black] {\(y\)};
+  \foreach \h in {1,2} {
+    \draw[black!45,densely dotted] (0,\h) -- (4,\h);
+    \node[left] at (0,\h) {\(\h\)};
+  }
+  \draw[black!45,densely dotted] (4,0) -- (4,2);
+  \node[below] at (4,0) {\(4\)};
+  \draw[vector] (0,0) -- (1,0) node[below=1pt] {\(e_1\)};
+  \draw[vector,black!65] (0,0) -- (4,1) node[right,black] {\(BAe_1\)};
+  \draw[vector] (0,0) -- (4,2) node[right] {\(ABe_1\)};
+  \fill (0,0) circle[radius=1.05pt];
+\end{tikzpicture}

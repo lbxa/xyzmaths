@@ -2,7 +2,7 @@
 key: "hw06:rotation-eigenvalues"
 source: "problems/hw06/05-rotation-eigenvalues/problem"
 title: "Exercise"
-number: "7.4.1"
+number: "7.4.3"
 assignment: "hw06"
 question: 5
 statement-page: "linear-algebra-i/eigenvalues-and-diagonalization"

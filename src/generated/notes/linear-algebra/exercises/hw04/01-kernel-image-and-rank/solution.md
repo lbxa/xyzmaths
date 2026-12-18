@@ -79,7 +79,7 @@ a\begin{pmatrix}1\\0\\1\end{pmatrix}
       =\begin{pmatrix}a\\b\\a+b\end{pmatrix}=0,
 $$
 
-which gives $a=b=0$. Thus $(c_1,c_3)$ is a basis of $\operatorname{im}T$. [^14]
+which gives $a=b=0$. Thus $(c_1,c_3)$ is a basis of $\operatorname{im}T$. [^51]
 
 **(iii)** Both bases have two vectors, so
 
@@ -100,8 +100,8 @@ $$
 
 :::
 
-:::notes{id="footnotes-13"}
+:::notes{id="footnotes-49"}
 
-[^14]: To identify a span with the image, prove both inclusions. Then check linear independence to obtain a basis.
+[^51]: To identify a span with the image, prove both inclusions. Then check linear independence to obtain a basis.
 
 :::

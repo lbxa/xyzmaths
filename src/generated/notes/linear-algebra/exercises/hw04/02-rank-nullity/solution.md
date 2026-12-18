@@ -32,12 +32,12 @@ $$
         =3-5=-2.
 $$
 
-Nullity is a dimension and is therefore nonnegative. This contradiction shows that no such linear map can be surjective. [^15] ◻
+Nullity is a dimension and is therefore nonnegative. This contradiction shows that no such linear map can be surjective. [^52] ◻
 
 :::
 
-:::notes{id="footnotes-14"}
+:::notes{id="footnotes-50"}
 
-[^15]: A negative value of nullity contradicts its meaning as the dimension of the kernel.
+[^52]: A negative value of nullity contradicts its meaning as the dimension of the kernel.
 
 :::

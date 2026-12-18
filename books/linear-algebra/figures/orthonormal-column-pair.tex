@@ -1,0 +1,11 @@
+% Lucas's review, Problem 16. Two columns drawn in their common plane.
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,line cap=round,line join=round,
+  vector/.style={line width=.7pt,-{Latex[length=2.2mm,width=1.5mm]}}]
+  \draw[black!55] (0,0) circle[radius=16mm];
+  \draw[black!55,dashed] (0,0) -- (0,-16) node[midway,right,black] {\(1\)};
+  \draw[black!65] (26:3) -- ++(116:3) -- (116:3);
+  \draw[vector] (0,0) -- (26:16) node[right=2pt] {\(v_i\)};
+  \draw[vector] (0,0) -- (116:16) node[above left=1pt] {\(v_j\)};
+  \fill (0,0) circle[radius=1.2pt];
+  \path (0,-18);
+\end{tikzpicture}
