@@ -1,0 +1,17 @@
+% Redrawn from the author's notes, LEC11/IMG_9659.
+\begin{tikzpicture}[analysis diagram,x=16mm,y=16mm]
+  \coordinate (P) at (52:1);
+  \coordinate (Q) at (-52:1);
+  \fill[black!8] (0,0) -- (P) -- (Q) -- cycle;
+  \draw[black!60,->] (-1.15,0) -- (1.25,0) node[right=2pt,black] {$x$};
+  \draw[black!60,->] (0,-1.15) -- (0,1.24) node[above=2pt,black] {$y$};
+  \draw (0,0) circle[radius=16mm];
+  \draw (P) -- (0,0) -- (Q);
+  \draw[analysis guide] (P) -- (Q);
+  \draw (.25,0) arc[start angle=0,end angle=52,radius=4mm];
+  \node at (26:.45) {$t$};
+  \fill (P) circle[radius=1.6pt] node[above right=3pt] {$P$};
+  \fill (Q) circle[radius=1.6pt] node[below right=3pt] {$Q$};
+  \fill (1,0) circle[radius=1.6pt] node[below right=4pt] {$(1,0)$};
+  \node[below left=2pt] at (0,0) {$0$};
+\end{tikzpicture}

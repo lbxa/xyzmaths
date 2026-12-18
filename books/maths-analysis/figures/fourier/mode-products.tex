@@ -1,0 +1,27 @@
+% One period, in units of pi. Separate the two signs at the horizontal axis.
+\begin{tikzpicture}[analysis diagram,x=18.5mm,y=14.5mm]
+  \foreach \offset/\m in {0/2,2.88/1} {
+    \begin{scope}[shift={(\offset,0)}]
+      \foreach \side/\shade in {1/12,-1/30} {
+        \begin{scope}
+          \clip (-1,0) rectangle (1,\side);
+          \fill[black!\shade] (-1,0) --
+            plot[domain=-1:1,samples=121] (\x,{cos(180*\x)*cos(180*\m*\x)})
+            -- (1,0) -- cycle;
+        \end{scope}
+      }
+      \draw[black!55] (0,-1.08) -- (0,1.15);
+      \draw[black!55,->] (-1.11,0) -- (1.24,0) node[right=2pt,black] {$t$};
+      \draw[analysis guide] (-1,0) -- (-1,{3-2*\m}) (1,0) -- (1,{3-2*\m});
+      \draw[domain=-1:1,samples=121] plot (\x,{cos(180*\x)*cos(180*\m*\x)});
+      \node[below=3pt] at (-1,-1.08) {$-\pi$};
+      \node[below=3pt] at (0,-1.08) {$0$};
+      \node[below=3pt] at (1,-1.08) {$\pi$};
+      \ifnum\m=2
+        \node at (0,1.54) {$\cos t\cos(2t)$};
+      \else
+        \node at (0,1.54) {$\cos^2t$};
+      \fi
+    \end{scope}
+  }
+\end{tikzpicture}

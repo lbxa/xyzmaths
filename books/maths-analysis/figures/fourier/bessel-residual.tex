@@ -1,0 +1,20 @@
+% Schematic squared norms. The vertical guides fix the same total in each row.
+\begin{tikzpicture}[analysis diagram,x=8.8mm,y=10mm]
+  \foreach \edge in {0,5.4,10}
+    \draw[analysis guide] (\edge,.5) -- (\edge,1.1);
+  \draw[<->] (0,2.56) -- (10,2.56) node[midway,above=2pt] {$\|u\|^2$};
+  \foreach \height/\terms in {1.55/N,0/{N+1}} {
+    \begin{scope}[shift={(0,\height)}]
+      \fill[black!12] (0,-.5) rectangle (5.4,.5);
+      \node[left=5pt] at (0,0) {$\terms$};
+      \node at (2.7,0) {$\sum_{i=1}^N a_i^2$};
+      \draw (5.4,-.5) -- (5.4,.5);
+    \end{scope}
+  }
+  \node at (7.7,1.55) {$\|w_N\|^2$};
+  \draw[fill=black!27] (5.4,-.5) rectangle (7.1,.5);
+  \node at (6.25,0) {$a_{N+1}^2$};
+  \node at (8.55,0) {$\|w_{N+1}\|^2$};
+  \draw (0,1.05) rectangle (10,2.05);
+  \draw (0,-.5) rectangle (10,.5);
+\end{tikzpicture}

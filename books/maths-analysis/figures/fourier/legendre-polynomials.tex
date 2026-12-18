@@ -1,0 +1,32 @@
+% Gram--Schmidt on 1,x,x^2,x^3, scaled so that each polynomial is 1 at x=1.
+\begin{tikzpicture}[analysis diagram,x=13.6mm,y=12.5mm]
+  \foreach \degree in {0,1,2,3} {
+    \begin{scope}[shift={({3*\degree},0)}]
+      \ifcase\degree
+        \def\poly{1}
+      \or
+        \def\poly{\x}
+      \or
+        \def\poly{(3*\x*\x-1)/2}
+      \or
+        \def\poly{(5*\x*\x-3)*\x/2}
+      \fi
+      \foreach \side/\shade in {1/12,-1/30} {
+        \begin{scope}
+          \clip (-1,0) rectangle (1,\side);
+          \fill[black!\shade] (-1,0) --
+            plot[domain=-1:1,samples=101] (\x,{\poly}) -- (1,0) -- cycle;
+        \end{scope}
+      }
+      \draw[analysis guide] (-1,0) -- (-1,{(-1)^\degree}) (1,0) -- (1,1);
+      \draw[black!55,->] (-1.12,0) -- (1.28,0) node[right=1pt,black] {$x$};
+      \draw[black!55] (0,-1.1) -- (0,1.16);
+      \draw[domain=-1:1,samples=101] plot (\x,{\poly});
+      \fill (1,1) circle[radius=1.4pt];
+      \node at (0,1.6) {$P_{\degree}(x)$};
+      \node[below=2pt] at (-1,-1.1) {$-1$};
+      \node[below=2pt] at (0,-1.1) {$0$};
+      \node[below=2pt] at (1,-1.1) {$1$};
+    \end{scope}
+  }
+\end{tikzpicture}
