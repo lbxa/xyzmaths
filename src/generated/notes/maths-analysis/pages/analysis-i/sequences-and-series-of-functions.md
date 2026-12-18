@@ -1,9 +1,10 @@
 ---
 title: "Sequences and series of functions"
-group: "Analysis I"
+group: "Part I"
 order: 13
-part: "Part I · Analysis I"
-page: "121"
+part: "Part I"
+chapter: 8
+page: "119"
 outline: [{"id": "sec:analysis-i:sequences-of-functions", "title": "8.1 Sequences of functions", "level": 2}, {"id": "sec:analysis-i:series-of-functions", "title": "8.2 Series of functions", "level": 2}, {"id": "sec:analysis-i:uniform-convergence", "title": "8.3 Uniform convergence", "level": 2}, {"id": "the-normed-space-cab", "title": "The normed space C[a,b]", "level": 3}, {"id": "uniform-convergence-and-arithmetic-operations", "title": "Uniform convergence and arithmetic operations", "level": 3}, {"id": "a-further-moving-input-example", "title": "A further moving-input example", "level": 3}, {"id": "equicontinuity", "title": "Equicontinuity", "level": 3}, {"id": "sec:analysis-i:cauchy-criterion-for-uniform-convergence", "title": "8.4 Cauchy criterion for uniform convergence", "level": 2}, {"id": "the-criterion-for-a-series", "title": "The criterion for a series", "level": 3}, {"id": "the-weierstrass-majorant-test", "title": "The Weierstrass majorant test", "level": 3}, {"id": "sec:analysis-i:uniform-convergence-and-integration", "title": "8.5 Uniform convergence and integration", "level": 2}, {"id": "sec:analysis-i:power-series", "title": "8.6 Power series", "level": 2}, {"id": "computing-the-radius-and-controlling-interior-intervals", "title": "Computing the radius and controlling interior intervals", "level": 3}, {"id": "the-geometric-power-series", "title": "The geometric power series", "level": 3}, {"id": "algebraic-and-transcendental-functions", "title": "Algebraic and transcendental functions", "level": 3}, {"id": "the-exponential-series", "title": "The exponential series", "level": 3}, {"id": "exponential-and-logarithmic-properties", "title": "Exponential and logarithmic properties", "level": 3}, {"id": "exponential-and-logarithmic-limits", "title": "Exponential and logarithmic limits", "level": 3}, {"id": "a-family-with-different-endpoints", "title": "A family with different endpoints", "level": 3}, {"id": "sec:analysis-i:analytic-functions", "title": "Analytic functions and the multiplicity of a zero", "level": 3}, {"id": "sec:analysis-i:polynomial-approximation", "title": "Uniform polynomial approximation", "level": 3}]
 ---
 
@@ -494,7 +495,7 @@ A power series uses a variable as the base of each term. For each fixed value of
 
 :::div{id="web:sections/analysis-i/08-sequences-and-series-of-functions/06-power-series:257" class="result definition"}
 
-**Definition 8.6.1.** A *power series centred at zero* has the form
+**Definition 8.6.1 (Power series and radius of convergence).** A *power series centred at zero* has the form
 
 $$
 \sum_{n=0}^{\infty}c_nx^n,
@@ -678,7 +679,7 @@ $$
 
 For rational $r=m/n$, the positive number $E(r\ln a)$ has $n$th power $a^m$, so uniqueness of positive roots identifies it with the earlier rational power. The real-exponent definition therefore extends that construction. Continuity of $E$ and $\ln$ makes $a^r$ continuous in each variable on its domain. As a function of $r$ it is strictly increasing for $a>1$, constant for $a=1$, and strictly decreasing for $0<a<1$, according to the sign of $\ln a$.
 
-:::div{id="web:sections/analysis-i/08-sequences-and-series-of-functions/06-power-series:9557" class="result example"}
+:::div{id="web:sections/analysis-i/08-sequences-and-series-of-functions/06-power-series:9597" class="result example"}
 
 **Example 8.6.7 (Why the exponential and logarithm are transcendental).** Suppose a nonzero polynomial relation held for $E$ on $\mathbb{R}$. Write it as $\sum_{k=0}^{m}p_k(x)E(x)^k=0$, with $p_m$ a nonzero polynomial. A relation with $m=0$ would already make a nonzero polynomial vanish everywhere, which is impossible. For $m\ge1$, division by $E(x)^m$ gives
 

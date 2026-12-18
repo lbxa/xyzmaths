@@ -2,8 +2,8 @@
 title: "References"
 group: "References"
 order: 15
-part: "Part I · Analysis I"
-page: "141"
+part: "Part I"
+page: "139"
 ---
 
 # References {id="references" class="unnumbered"}

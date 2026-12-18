@@ -1,9 +1,10 @@
 ---
 title: "Fourier analysis"
-group: "Analysis I"
+group: "Part I"
 order: 14
-part: "Part I · Analysis I"
-page: "139"
+part: "Part I"
+chapter: 9
+page: "137"
 outline: [{"id": "sec:analysis-i:fourier-series", "title": "9.1 Fourier series", "level": 2}, {"id": "sec:analysis-i:convergence-of-fourier-series", "title": "9.2 Convergence of Fourier series", "level": 2}]
 ---
 

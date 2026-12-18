@@ -134,6 +134,20 @@
 \theoremstyle{remark}
 \newsharedtheorem{remark}{Remark}
 
+% Only a standalone set uses local problem numbers. The book and its
+% appendix keep the shared exercise counter and the same reference targets.
+\newcommand{\problemset}[1]{%
+  \theoremstyle{definition}%
+  \newtheorem{setproblem}{Problem}%
+  \providecommand*{\setproblemautorefname}{Problem}%
+  \renewenvironment{exercise}{\begin{setproblem}}{\end{setproblem}}%
+  \title[Mathematical Analysis I, Problem Set #1]{Mathematical Analysis I\\Problem Set #1}%
+  \author{Lucas Barbosa}%
+  \date{}%
+  \fancyhead{}%
+  \fancyhead[LE,RO]{\footnotesize Mathematical Analysis I, Problem Set #1\quad\thepage}%
+}
+
 % Catalogue numbered theorem statements using their existing counters and
 % hyperlink anchors. Match the book's figure/table list formatting.
 \makeatletter

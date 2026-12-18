@@ -2,7 +2,7 @@
 title: "About these notes"
 group: "Front matter"
 order: 4
-page: "13"
+page: "11"
 ---
 
 # About these notes {id="about-these-notes" class="unnumbered"}

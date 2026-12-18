@@ -2,8 +2,8 @@
 
 This chapter contains the first three weeks of Analysis I. Its first eleven
 sections retain the lecturer's syllabus headings and order. A closing overview
-of number systems and cardinalities supplements that sequence. The [homework placement
-map](../../../README.md#homework-placement-map) records every shared exercise
+of number systems and cardinalities supplements that sequence. The [problem set placement
+map](../../../README.md#problem-set-placement-map) records every shared exercise
 and its appendix order; the [book-wide changelog](../../../README.md#changelog)
 records the constraint on the syllabus structure.
 

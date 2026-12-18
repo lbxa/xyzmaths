@@ -1,9 +1,10 @@
 ---
 title: "Infinite series of numbers"
-group: "Analysis I"
+group: "Part I"
 order: 9
-part: "Part I · Analysis I"
-page: "75"
+part: "Part I"
+chapter: 4
+page: "73"
 outline: [{"id": "sec:analysis-i:number-series", "title": "4.1 Number series", "level": 2}, {"id": "the-harmonic-series", "title": "The harmonic series", "level": 3}, {"id": "the-geometric-series", "title": "The geometric series", "level": 3}, {"id": "sec:analysis-i:comparison-tests", "title": "4.2 Comparison tests", "level": 2}, {"id": "the-p-series", "title": "The p-series", "level": 3}, {"id": "exercises-on-comparison", "title": "Exercises on comparison", "level": 3}, {"id": "the-ratio-test", "title": "The ratio test", "level": 3}, {"id": "the-root-test", "title": "The root test", "level": 3}, {"id": "sec:analysis-i:dirichlet-test", "title": "4.3 Dirichlet test", "level": 2}, {"id": "conditional-convergence", "title": "Conditional convergence", "level": 2}, {"id": "the-cauchy-product", "title": "The Cauchy product", "level": 3}]
 ---
 
@@ -17,7 +18,7 @@ An infinite sum is defined through finite sums. This lets us use the sequence to
 
 :::div{id="web:sections/analysis-i/04-infinite-series-of-numbers/01-number-series:175" class="result definition"}
 
-**Definition 4.1.1.** Given real numbers $a_1,a_2,\ldots$, their *partial sums* are $S_n=\sum_{k=1}^n a_k$. The series $\sum_{k=1}^{\infty}a_k$ *converges* to $S\in\mathbb{R}$ if $S_n\to S$. If the partial sums have no finite limit, the series *diverges*.
+**Definition 4.1.1 (Partial sums and convergence of a series).** Given real numbers $a_1,a_2,\ldots$, their *partial sums* are $S_n=\sum_{k=1}^n a_k$. The series $\sum_{k=1}^{\infty}a_k$ *converges* to $S\in\mathbb{R}$ if $S_n\to S$. If the partial sums have no finite limit, the series *diverges*.
 
 :::
 
@@ -122,7 +123,7 @@ The Cauchy criterion can also establish convergence when the terms alternate in 
 
 :::div{id="web:sections/analysis-i/04-infinite-series-of-numbers/02-comparison-tests:68" class="result definition"}
 
-**Definition 4.2.1.** A series $\sum a_n$ is *absolutely convergent* if $\sum |a_n|$ converges.
+**Definition 4.2.1 (Absolute convergence).** A series $\sum a_n$ is *absolutely convergent* if $\sum |a_n|$ converges.
 
 :::
 
@@ -278,7 +279,7 @@ The next exercise focuses on the divergence implications, using a lower limit to
 
 :::div{id="web:sections/analysis-i/04-infinite-series-of-numbers/04-conditional-convergence:460" class="result definition"}
 
-**Definition 4.4.1.** A series is *conditionally convergent* if it converges but does not converge absolutely.
+**Definition 4.4.1 (Conditional convergence).** A series is *conditionally convergent* if it converges but does not converge absolutely.
 
 :::
 

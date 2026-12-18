@@ -1,9 +1,8 @@
-# Mathematical Analysis I - Homework No. 8
+# Mathematical Analysis I — Problem Set 8
 
-**Course:** MA-GY-6213  
-**Due:** Friday 11/13/2026
+<!-- Source: MA-GY-6213, Homework No. 8, due Friday 11/13/2026. -->
 
-## 1.
+## Problem 1
 
 **(i)** Obtain the Taylor series for the functions $\sin x$ and $\cos x$ around $x=0$ and explain their convergence in the entire real interval $(-\infty,\infty)$.
 
@@ -19,7 +18,7 @@ $$
 e^{ix}=\cos x+i\sin x.
 $$
 
-## 2.
+## Problem 2
 
 Consider the function $f(x)=\ln(1+x)$ defined in $-1<x<\infty$.
 
@@ -35,7 +34,7 @@ $$
 
 **Hint:** $g(x)=f(x-1)$.
 
-## 3.
+## Problem 3
 
 Let $f$ be an $n$-time differentiable function over an open interval $I$. Show that, if there is a point $a\in I$ such that
 
@@ -45,7 +44,7 @@ $$
 
 then $f$ is identically zero if $f^{(n)}=0$ in $I$.
 
-## 4.
+## Problem 4
 
 Let $f$ be a twice differentiable function over an open interval $I$ satisfying $f''(x)\ge0$ for $x\in I$. Establish the general inequality
 
@@ -62,7 +61,7 @@ p_1+\cdots+p_n=1,\qquad
 x_1,\ldots,x_n\in I.
 $$
 
-## 5.
+## Problem 5
 
 Use Problem 4 and the function $e^s$ to establish the generalized Young's inequality
 
@@ -79,7 +78,7 @@ p_1,\ldots,p_n>1,\qquad
 \frac1{p_1}+\cdots+\frac1{p_n}=1.
 $$
 
-## 6.
+## Problem 6
 
 Use Problem 5 to establish the generalized AM-GM inequality
 
@@ -89,7 +88,7 @@ $$
 a_1,\ldots,a_n\ge0.
 $$
 
-## 7.
+## Problem 7
 
 Consider the function
 
@@ -99,7 +98,7 @@ $$
 
 and use $P_n(x)$ to denote the $n$th degree Bernstein polynomial of $f(x)$. Obtain $P_4(x)$.
 
-## 8.
+## Problem 8
 
 For $f(x)=x^2$ over $[0,1]$, obtain its Bernstein polynomial $P_n(x)$ explicitly and use it to find the absolute error
 
@@ -123,7 +122,7 @@ $$
 
 will be useful.
 
-## Topics covered in Week 9
+## Topics covered
 
 Taylor's theorem, Lagrange remainder, convex functions, convex inequalities, Young's inequality, Jensen's inequality, Taylor's series, analytic functions, Bernstein's polynomials, the Weierstrass polynomial approximation theorem.
 

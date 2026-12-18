@@ -146,7 +146,7 @@ Count: **103 formal blocks**. Source line numbers refer to the current text.
 
 | Topic source | Line | Kind | Title | Stable label |
 | --- | --- | --- | --- | --- |
-| [01-sets-and-foundations/01-sets-and-countable-sets.tex](../sections/analysis-i/01-sets-and-foundations/01-sets-and-countable-sets.tex) | 81 | definition | Unnamed | `—` |
+| [01-sets-and-foundations/01-sets-and-countable-sets.tex](../sections/analysis-i/01-sets-and-foundations/01-sets-and-countable-sets.tex) | 81 | definition | Cardinality and countability | `—` |
 | [01-sets-and-foundations/01-sets-and-countable-sets.tex](../sections/analysis-i/01-sets-and-foundations/01-sets-and-countable-sets.tex) | 180 | proposition | Unnamed | `—` |
 | [01-sets-and-foundations/01-sets-and-countable-sets.tex](../sections/analysis-i/01-sets-and-foundations/01-sets-and-countable-sets.tex) | 199 | proposition | Unnamed | `—` |
 | [01-sets-and-foundations/02-rational-gaps.tex](../sections/analysis-i/01-sets-and-foundations/02-rational-gaps.tex) | 18 | proposition | Unnamed | `—` |
@@ -157,44 +157,44 @@ Count: **103 formal blocks**. Source line numbers refer to the current text.
 | [01-sets-and-foundations/03-power-sets-and-real-numbers.tex](../sections/analysis-i/01-sets-and-foundations/03-power-sets-and-real-numbers.tex) | 139 | proposition | Unnamed | `thm:analysis-i:binary-interval-cardinality` |
 | [01-sets-and-foundations/03-power-sets-and-real-numbers.tex](../sections/analysis-i/01-sets-and-foundations/03-power-sets-and-real-numbers.tex) | 450 | proposition | Unnamed | `thm:analysis-i:algebraic-transcendental-cardinalities` |
 | [01-sets-and-foundations/04-convergence-and-iteration.tex](../sections/analysis-i/01-sets-and-foundations/04-convergence-and-iteration.tex) | 31 | proposition | Unnamed | `thm:analysis-i:absolute-value-inequalities` |
-| [01-sets-and-foundations/04-convergence-and-iteration.tex](../sections/analysis-i/01-sets-and-foundations/04-convergence-and-iteration.tex) | 51 | definition | Unnamed | `—` |
+| [01-sets-and-foundations/04-convergence-and-iteration.tex](../sections/analysis-i/01-sets-and-foundations/04-convergence-and-iteration.tex) | 51 | definition | Convergence of a sequence | `—` |
 | [01-sets-and-foundations/04-convergence-and-iteration.tex](../sections/analysis-i/01-sets-and-foundations/04-convergence-and-iteration.tex) | 71 | proposition | Unnamed | `thm:analysis-i:limit-laws` |
-| [01-sets-and-foundations/05-fields-and-order.tex](../sections/analysis-i/01-sets-and-foundations/05-fields-and-order.tex) | 11 | definition | Unnamed | `—` |
+| [01-sets-and-foundations/05-fields-and-order.tex](../sections/analysis-i/01-sets-and-foundations/05-fields-and-order.tex) | 11 | definition | Field | `—` |
 | [01-sets-and-foundations/05-fields-and-order.tex](../sections/analysis-i/01-sets-and-foundations/05-fields-and-order.tex) | 24 | proposition | Unnamed | `—` |
-| [01-sets-and-foundations/05-fields-and-order.tex](../sections/analysis-i/01-sets-and-foundations/05-fields-and-order.tex) | 52 | definition | Unnamed | `—` |
-| [01-sets-and-foundations/06-supremum.tex](../sections/analysis-i/01-sets-and-foundations/06-supremum.tex) | 6 | definition | Unnamed | `—` |
+| [01-sets-and-foundations/05-fields-and-order.tex](../sections/analysis-i/01-sets-and-foundations/05-fields-and-order.tex) | 52 | definition | Ordered field | `—` |
+| [01-sets-and-foundations/06-supremum.tex](../sections/analysis-i/01-sets-and-foundations/06-supremum.tex) | 6 | definition | Bounds, supremum and infimum | `—` |
 | [01-sets-and-foundations/06-supremum.tex](../sections/analysis-i/01-sets-and-foundations/06-supremum.tex) | 21 | property | Least upper bound property (LUBP) | `thm:analysis-i:lubp` |
 | [01-sets-and-foundations/06-supremum.tex](../sections/analysis-i/01-sets-and-foundations/06-supremum.tex) | 52 | theorem | Archimedean property | `thm:analysis-i:archimedean` |
 | [01-sets-and-foundations/07-completeness-equivalences.tex](../sections/analysis-i/01-sets-and-foundations/07-completeness-equivalences.tex) | 11 | theorem | Completeness equivalences | `—` |
 | [01-sets-and-foundations/08-induction-and-archimedean-property.tex](../sections/analysis-i/01-sets-and-foundations/08-induction-and-archimedean-property.tex) | 23 | proposition | Unnamed | `—` |
-| [01-sets-and-foundations/09-denseness-and-closure.tex](../sections/analysis-i/01-sets-and-foundations/09-denseness-and-closure.tex) | 10 | definition | Unnamed | `—` |
+| [01-sets-and-foundations/09-denseness-and-closure.tex](../sections/analysis-i/01-sets-and-foundations/09-denseness-and-closure.tex) | 10 | definition | Subsequences and limit points | `—` |
 | [01-sets-and-foundations/09-denseness-and-closure.tex](../sections/analysis-i/01-sets-and-foundations/09-denseness-and-closure.tex) | 78 | proposition | Unnamed | `thm:analysis-i:extreme-limit-points` |
-| [01-sets-and-foundations/09-denseness-and-closure.tex](../sections/analysis-i/01-sets-and-foundations/09-denseness-and-closure.tex) | 131 | definition | Unnamed | `—` |
+| [01-sets-and-foundations/09-denseness-and-closure.tex](../sections/analysis-i/01-sets-and-foundations/09-denseness-and-closure.tex) | 131 | definition | Closure of a set | `—` |
 | [01-sets-and-foundations/09-denseness-and-closure.tex](../sections/analysis-i/01-sets-and-foundations/09-denseness-and-closure.tex) | 160 | proposition | Unnamed | `—` |
-| [01-sets-and-foundations/09-denseness-and-closure.tex](../sections/analysis-i/01-sets-and-foundations/09-denseness-and-closure.tex) | 176 | definition | Unnamed | `—` |
+| [01-sets-and-foundations/09-denseness-and-closure.tex](../sections/analysis-i/01-sets-and-foundations/09-denseness-and-closure.tex) | 176 | definition | Dense subset of the real line | `—` |
 | [01-sets-and-foundations/09-denseness-and-closure.tex](../sections/analysis-i/01-sets-and-foundations/09-denseness-and-closure.tex) | 184 | theorem | Density of the rational numbers | `thm:analysis-i:rational-density` |
 | [01-sets-and-foundations/09-denseness-and-closure.tex](../sections/analysis-i/01-sets-and-foundations/09-denseness-and-closure.tex) | 357 | proposition | Unnamed | `thm:analysis-i:e-irrational` |
 | [01-sets-and-foundations/11-roots-and-rational-powers.tex](../sections/analysis-i/01-sets-and-foundations/11-roots-and-rational-powers.tex) | 35 | theorem | Existence and uniqueness of roots | `thm:analysis-i:positive-roots` |
 | [01-sets-and-foundations/11-roots-and-rational-powers.tex](../sections/analysis-i/01-sets-and-foundations/11-roots-and-rational-powers.tex) | 136 | proposition | Unnamed | `—` |
-| [03-sequences-of-real-numbers/01-convergent-sequences.tex](../sections/analysis-i/03-sequences-of-real-numbers/01-convergent-sequences.tex) | 11 | definition | Unnamed | `—` |
+| [03-sequences-of-real-numbers/01-convergent-sequences.tex](../sections/analysis-i/03-sequences-of-real-numbers/01-convergent-sequences.tex) | 11 | definition | Convergence of a sequence | `—` |
 | [03-sequences-of-real-numbers/01-convergent-sequences.tex](../sections/analysis-i/03-sequences-of-real-numbers/01-convergent-sequences.tex) | 74 | theorem | Squeeze principle | `thm:analysis-i:squeeze` |
-| [03-sequences-of-real-numbers/01-convergent-sequences.tex](../sections/analysis-i/03-sequences-of-real-numbers/01-convergent-sequences.tex) | 108 | definition | Unnamed | `—` |
+| [03-sequences-of-real-numbers/01-convergent-sequences.tex](../sections/analysis-i/03-sequences-of-real-numbers/01-convergent-sequences.tex) | 108 | definition | Infinite limits of a sequence | `—` |
 | [03-sequences-of-real-numbers/01-convergent-sequences.tex](../sections/analysis-i/03-sequences-of-real-numbers/01-convergent-sequences.tex) | 160 | proposition | Unnamed | `thm:analysis-i:root-sequence-limits` |
 | [03-sequences-of-real-numbers/02-monotone-bounded-sequence-theorem.tex](../sections/analysis-i/03-sequences-of-real-numbers/02-monotone-bounded-sequence-theorem.tex) | 7 | theorem | Monotone bounded sequence theorem | `thm:analysis-i:monotone-convergence` |
 | [03-sequences-of-real-numbers/02-monotone-bounded-sequence-theorem.tex](../sections/analysis-i/03-sequences-of-real-numbers/02-monotone-bounded-sequence-theorem.tex) | 29 | proposition | Arithmetic--geometric mean inequality | `thm:analysis-i:am-gm` |
 | [03-sequences-of-real-numbers/02-monotone-bounded-sequence-theorem.tex](../sections/analysis-i/03-sequences-of-real-numbers/02-monotone-bounded-sequence-theorem.tex) | 111 | proposition | The binomial limit | `thm:analysis-i:binomial-limit` |
 | [03-sequences-of-real-numbers/03-bolzano-weierstrass-theorem.tex](../sections/analysis-i/03-sequences-of-real-numbers/03-bolzano-weierstrass-theorem.tex) | 14 | theorem | Bolzano--Weierstrass | `thm:analysis-i:bolzano-weierstrass` |
 | [03-sequences-of-real-numbers/04-upper-and-lower-limits.tex](../sections/analysis-i/03-sequences-of-real-numbers/04-upper-and-lower-limits.tex) | 66 | proposition | Unnamed | `—` |
-| [03-sequences-of-real-numbers/05-cauchy-sequences.tex](../sections/analysis-i/03-sequences-of-real-numbers/05-cauchy-sequences.tex) | 14 | definition | Unnamed | `—` |
+| [03-sequences-of-real-numbers/05-cauchy-sequences.tex](../sections/analysis-i/03-sequences-of-real-numbers/05-cauchy-sequences.tex) | 14 | definition | Cauchy sequence | `—` |
 | [03-sequences-of-real-numbers/05-cauchy-sequences.tex](../sections/analysis-i/03-sequences-of-real-numbers/05-cauchy-sequences.tex) | 46 | theorem | Cauchy completeness of the real numbers | `thm:analysis-i:cauchy-completeness` |
-| [04-infinite-series-of-numbers/01-number-series.tex](../sections/analysis-i/04-infinite-series-of-numbers/01-number-series.tex) | 9 | definition | Unnamed | `—` |
+| [04-infinite-series-of-numbers/01-number-series.tex](../sections/analysis-i/04-infinite-series-of-numbers/01-number-series.tex) | 9 | definition | Partial sums and convergence of a series | `—` |
 | [04-infinite-series-of-numbers/01-number-series.tex](../sections/analysis-i/04-infinite-series-of-numbers/01-number-series.tex) | 16 | theorem | Cauchy criterion for series | `thm:analysis-i:series-cauchy` |
 | [04-infinite-series-of-numbers/01-number-series.tex](../sections/analysis-i/04-infinite-series-of-numbers/01-number-series.tex) | 55 | proposition | Unnamed | `thm:analysis-i:series-term-test` |
-| [04-infinite-series-of-numbers/02-comparison-tests.tex](../sections/analysis-i/04-infinite-series-of-numbers/02-comparison-tests.tex) | 7 | definition | Unnamed | `—` |
+| [04-infinite-series-of-numbers/02-comparison-tests.tex](../sections/analysis-i/04-infinite-series-of-numbers/02-comparison-tests.tex) | 7 | definition | Absolute convergence | `—` |
 | [04-infinite-series-of-numbers/02-comparison-tests.tex](../sections/analysis-i/04-infinite-series-of-numbers/02-comparison-tests.tex) | 12 | theorem | Comparison with a majorant | `thm:analysis-i:series-comparison` |
 | [04-infinite-series-of-numbers/02-comparison-tests.tex](../sections/analysis-i/04-infinite-series-of-numbers/02-comparison-tests.tex) | 91 | theorem | Ratio test | `thm:analysis-i:ratio-test` |
 | [04-infinite-series-of-numbers/02-comparison-tests.tex](../sections/analysis-i/04-infinite-series-of-numbers/02-comparison-tests.tex) | 141 | theorem | Root test | `thm:analysis-i:root-test` |
-| [04-infinite-series-of-numbers/04-conditional-convergence.tex](../sections/analysis-i/04-infinite-series-of-numbers/04-conditional-convergence.tex) | 14 | definition | Unnamed | `—` |
+| [04-infinite-series-of-numbers/04-conditional-convergence.tex](../sections/analysis-i/04-infinite-series-of-numbers/04-conditional-convergence.tex) | 14 | definition | Conditional convergence | `—` |
 | [04-infinite-series-of-numbers/04-conditional-convergence.tex](../sections/analysis-i/04-infinite-series-of-numbers/04-conditional-convergence.tex) | 75 | definition | Cauchy product | `thm:analysis-i:cauchy-product` |
 | [04-infinite-series-of-numbers/04-conditional-convergence.tex](../sections/analysis-i/04-infinite-series-of-numbers/04-conditional-convergence.tex) | 90 | theorem | Product of absolutely convergent series | `thm:analysis-i:absolute-cauchy-product` |
 | [05-continuity/01-continuity.tex](../sections/analysis-i/05-continuity/01-continuity.tex) | 15 | definition | Limit of a function | `thm:analysis-i:function-limit` |
@@ -241,7 +241,7 @@ Count: **103 formal blocks**. Source line numbers refer to the current text.
 | [08-sequences-and-series-of-functions/04-cauchy-criterion-for-uniform-convergence.tex](../sections/analysis-i/08-sequences-and-series-of-functions/04-cauchy-criterion-for-uniform-convergence.tex) | 11 | definition | Uniformly Cauchy sequence | `thm:analysis-i:uniformly-cauchy` |
 | [08-sequences-and-series-of-functions/04-cauchy-criterion-for-uniform-convergence.tex](../sections/analysis-i/08-sequences-and-series-of-functions/04-cauchy-criterion-for-uniform-convergence.tex) | 23 | theorem | Uniform Cauchy criterion | `thm:analysis-i:uniform-cauchy-criterion` |
 | [08-sequences-and-series-of-functions/04-cauchy-criterion-for-uniform-convergence.tex](../sections/analysis-i/08-sequences-and-series-of-functions/04-cauchy-criterion-for-uniform-convergence.tex) | 66 | theorem | Weierstrass M-test | `thm:analysis-i:weierstrass-m-test` |
-| [08-sequences-and-series-of-functions/06-power-series.tex](../sections/analysis-i/08-sequences-and-series-of-functions/06-power-series.tex) | 11 | definition | Unnamed | `—` |
+| [08-sequences-and-series-of-functions/06-power-series.tex](../sections/analysis-i/08-sequences-and-series-of-functions/06-power-series.tex) | 11 | definition | Power series and radius of convergence | `—` |
 | [08-sequences-and-series-of-functions/06-power-series.tex](../sections/analysis-i/08-sequences-and-series-of-functions/06-power-series.tex) | 26 | proposition | Unnamed | `thm:analysis-i:power-series-radius` |
 | [08-sequences-and-series-of-functions/06-power-series.tex](../sections/analysis-i/08-sequences-and-series-of-functions/06-power-series.tex) | 83 | proposition | Uniform convergence inside the radius | `thm:analysis-i:power-series-local-uniform` |
 | [08-sequences-and-series-of-functions/06-power-series.tex](../sections/analysis-i/08-sequences-and-series-of-functions/06-power-series.tex) | 115 | definition | Algebraic and transcendental functions | `thm:analysis-i:algebraic-function` |

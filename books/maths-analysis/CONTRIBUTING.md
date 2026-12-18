@@ -33,12 +33,15 @@ See [CUSTOMISATION.md](CUSTOMISATION.md) for the book's setup.
   and bibliography entries in `bibliography.bib`.
 - Store figures in `figures/` with descriptive names such as
   `supremum-upper-bounds.pdf`. Include editable diagram sources when available.
-- Add homework as `problems/hwNN.tex`, starting from
+- Add a problem set as `problems/hwNN.tex`, starting from
   [`problems/template.tex`](problems/template.tex) and preserving its
-  `\analysisroot` setup and TeXShop engine directive.
+  `\analysisroot` setup and TeXShop engine directive. Set the number with
+  `\problemset{N}`. Use [exercise numbers](../../AGENTS.md#problem-sets-and-exercises)
+  in the book and record the source identity in the
+  [problem set placement map](README.md#problem-set-placement-map).
   Build it with Make from the book directory or typeset it directly in
   TeXShop. Keep nested problem and solution root directives pointing to that
-  homework. See [TeXShop setup](CUSTOMISATION.md#texshop-homework-previews).
+  handout. See [TeXShop setup](CUSTOMISATION.md#texshop-problem-set-previews).
 
 ## Write consistent mathematics and LaTeX
 
@@ -71,8 +74,8 @@ Use `property` for a formally stated property, with an optional descriptive
 title and a stable `thm:` label. It uses upright text and the shared
 section-based result counter; LUBP in the supremum section is an example.
 
-Use `\marginnote{...}` for secondary observations in the book and homework
-handouts. Notes sit beside the relevant passage without numeric markers in
+Use `\marginnote{...}` for secondary observations in the book and problem
+sets. Notes sit beside the relevant passage without numeric markers in
 either the margin or the main text. Place the command at that passage.
 The shared `marginfix` configuration stacks notes and complete margin figures,
 leaves space between them, and moves excess content intact to the next page.
@@ -136,9 +139,9 @@ check.
 
 ## Preview while editing
 
-Run `make watch` for the book or `make watch-problems HW=hw01` for a homework
-handout. Replace `hw01` with the file's basename, without `.tex`; Homework 01 is
-the default. Open `build/main.pdf` or `build/problems/hw01.pdf` in your PDF
+Run `make watch` for the book or `make watch-problems SET=hw01` for a problem
+set. Use the file's basename without `.tex`. Problem Set 1 is the default.
+Open `build/main.pdf` or `build/problems/hw01.pdf` in your PDF
 viewer. Changes to the selected document and its included files trigger a
 rebuild. Stop with Ctrl-C.
 
@@ -150,7 +153,7 @@ Run in `books/maths-analysis/`.
 make check
 ```
 
-This builds the book, standalone formula sheet, and every homework from both the book directory and
+This builds the book, standalone formula sheet, and every problem set from both the book directory and
 `problems/`. The second pass matches TeXShop's working directory and writes
 `problems/hwNN.pdf`, using a separate cache from `build/problems/`. Either
 build mode failing makes the check fail. Use `make check-texshop` for a

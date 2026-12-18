@@ -6,9 +6,9 @@ This book bundles its AMS bibliography styles in `styles/`. Author-based
 labels such as `[Can83]` and `[Rod20]` appear after Biber and the subsequent
 LaTeX passes complete.
 
-## TeXShop homework previews
+## TeXShop problem set previews
 
-Follow the [handout setup](../../docs/book-tooling.md#texshop-homework-previews).
+Follow the [handout setup](../../docs/book-tooling.md#texshop-problem-set-previews).
 This book's template sets `\analysisroot` before loading the preamble, so
 shared inputs, graphics, and bibliography resources resolve from the book
 directory and from `problems/`. A nested statement or solution selects its

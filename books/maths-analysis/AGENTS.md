@@ -12,34 +12,37 @@ Collaborative Tufte-style notes cover Mathematical Analysis I and II.
 - `sections/analysis-i/part.tex` orders nine chapter directories. Each numbered directory contains `chapter.tex` and one numbered `.tex` file per topic, e.g. `01-sets-and-foundations/06-supremum.tex`.
 - `sections/analysis-ii/part.tex` is reserved and excluded from the book until needed.
 - `sections/front-matter/` holds copyright, introduction, and acknowledgements; `sections/appendices/` contains notation, assumed knowledge, and the solutions chapter.
-- `problems/hwNN.tex` are standalone homework handouts using the shared preamble and macros.
+- `problems/hwNN.tex` are standalone problem sets using the shared preamble and macros.
 - `problems/hwNN/NN-topic/problem.tex` holds a shared exercise statement; the adjacent `solution.tex` holds its solution. Do not add an `exercises/` subdirectory.
 - `figures/` holds mathematical diagrams and credited historical portraits. `bibliography.bib` holds shared references. `build/` contains ignored generated output.
 
-## Builds and homework placement
+## Builds and problem set placement
 
 Run the [shared book commands](../../docs/book-tooling.md#build-commands) in
-this directory. Preserve the homework template's `\analysisroot` detection
+this directory. Preserve the problem set template's `\analysisroot` detection
 and `\input@path` before loading the preamble. Graphics, shared statements,
 and the bibliography must resolve from both the book directory and
-`problems/`. Each nested homework fragment points to its homework entry,
+`problems/`. Each nested exercise fragment points to its handout,
 and chapter fragments point to `main.tex`. See the
-[TeXShop preview guide](CUSTOMISATION.md#texshop-homework-previews).
+[TeXShop preview guide](CUSTOMISATION.md#texshop-problem-set-previews).
 
-Maintain the [homework placement map](README.md#homework-placement-map) using
-the [shared homework workflow](../../.agents/skills/homework-to-book-exercises/SKILL.md).
+Maintain the [problem set placement map](README.md#problem-set-placement-map) using
+the [problem set workflow](../../.agents/skills/problem-set-to-book-exercises/SKILL.md).
+Follow the [shared terminology](../../AGENTS.md#problem-sets-and-exercises).
+Use `\problemset{N}` in the handout and `\autoref{ex:hwNN:topic}` for
+individual exercise references in the book.
 Use the map's Included, Not yet included, or Deferred status and record pending
 solutions. Explain deliberate forward uses in the text. Let the handout and
 appendix paginate naturally. Use `\handoutonly{...}` for a handout-specific
 layout hint in a shared solution. Keep the template unchanged unless requested.
 Use parenthesized lowercase Roman numerals for exercise subparts. For example,
 `\begin{enumerate}[(i)][3]` reserves the width of (iii) for a four-part list.
-Match these labels in solutions and references. [Homework 02](problems/hw02.tex)
+Match these labels in solutions and references. See [Problem Set 2](problems/hw02.tex).
 
 ## Editorial Principles
 
-For the author's supplied homework solutions, use the project
-[homework-solutions-to-book skill](../../.agents/skills/homework-solutions-to-book/SKILL.md).
+For the author's supplied problem set solutions, use the project
+[solutions skill](../../.agents/skills/problem-set-solutions-to-book/SKILL.md).
 Preserve their proof strategy, character, tone, notation, and valid working.
 Correct mathematical errors and gaps with focused amendments. Do not substitute
 a different proof by default or merely to match the assistant's preferred style.
@@ -85,8 +88,8 @@ Present imported lecture questions and tasks as examples with mathematical
 titles, using the shared `example` environment rather than headings such as
 "A question from the lecture". Give the working needed to make the example
 self-contained using established tools, and keep its original classroom
-prompt in internal source comments. Preserve the shared homework exercise
-system for actual assignments.
+prompt in internal source comments. Preserve the shared exercise system
+for problem sets.
 
 Use shared mathematical environments and styles so the same kind of content has consistent typography wherever it appears. Reusing an exercise in an appendix must preserve its identity and presentation as an exercise.
 
@@ -139,7 +142,7 @@ Use bold caption labels and numbers followed by a full stop, for example **Figur
 
 Replace `TUFTE PLACEHOLDER` blocks with reviewed notes; remove unused specimen assets/helpers. Cite sources with stable keys. Coordinate reordering and shared-file edits to reduce conflicts. Preserve the documented `nohyper` contents workaround unless testing a deliberate layout revision.
 
-Use the alphabetic AMS reference style, with bracketed author-based labels such as `[Can83]` and `[Rod20]` and an alphabetically ordered bibliography after the main content and before the appendices. The shared preamble uses Biber, the project AMS style in `styles/analysis-ams.bbx`, and the bundled `ams-alphabetic` citation style. Preserve their portable paths for standalone homework builds. Generate labels from bibliography metadata, including disambiguation where needed; do not substitute numbered citations or type labels by hand. Citation keys must resolve to readable references rather than appearing as raw keys or margin footnotes.
+Use the alphabetic AMS reference style, with bracketed author-based labels such as `[Can83]` and `[Rod20]` and an alphabetically ordered bibliography after the main content and before the appendices. The shared preamble uses Biber, the project AMS style in `styles/analysis-ams.bbx`, and the bundled `ams-alphabetic` citation style. Preserve their portable paths for standalone problem sets. Generate labels from bibliography metadata, including disambiguation where needed. Citation keys must resolve to readable references rather than appearing as raw keys or margin footnotes.
 
 Match the bibliography entry typography in the author's reference paper,
 as documented in `styles/README.md`: author initials, upright article and
