@@ -95,7 +95,7 @@
   --frame-coral: #fa798a;
   --frame-amber: #ffd18c;
   --layout-contents: clamp(var(--spacing-phi-7), 25vw, var(--spacing-phi-8));
-  --layout-margin: clamp(var(--spacing-phi-7), 18vw, var(--spacing-phi-8));
+  --layout-margin: min(100% / 3, var(--spacing-phi-8));
 }
 
 :root[data-color-mode="light"] { color-scheme: light; }

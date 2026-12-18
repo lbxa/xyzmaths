@@ -49,7 +49,13 @@
     }
     check(rail.hidden === !expected.length && list.children.length === expected.length, "Wrong number of notes in the margin");
     if (!expected.length) return;
-    check(rail.getBoundingClientRect().left >= body.getBoundingClientRect().right, "Margin overlaps the manuscript");
+    const spread = body.parentElement;
+    const column = doc.querySelector("#reading-column").getBoundingClientRect();
+    const margin = rail.getBoundingClientRect();
+    const gutter = parseFloat(win.getComputedStyle(spread).columnGap);
+    check(Math.abs(margin.left - column.right - gutter) < 1, "Notes drifted away from the reading column");
+    const rem = parseFloat(win.getComputedStyle(doc.documentElement).fontSize);
+    check(list.firstElementChild.getBoundingClientRect().width >= 13 * rem, "Note text is too narrow");
     const gap = parseFloat(win.getComputedStyle(list).rowGap);
     let nextTop = list.getBoundingClientRect().top;
     for (const [i, { note, ref }] of expected.entries()) {
@@ -61,7 +67,7 @@
   }
   async function resizeReader() {
     // Below the tablet breakpoint the contents drawer gives its width back to the reader.
-    for (const [width, beside] of [[1100, true], [820, false], [760, true], [390, false], [1100, true]]) {
+    for (const [width, beside] of [[1600, true], [820, false], [760, true], [390, false], [1100, true]]) {
       frame.width = String(width);
       await settle();
       verify(beside);
@@ -101,6 +107,16 @@
     await follow("/notes/maths-analysis/analysis-i/continuity/");
     await resizeReader();
     await follow("/notes/maths-analysis/analysis-i/sets-and-foundations/");
+    const marker = doc.getElementById("fnref1");
+    check(marker.parentElement.textContent.trim() !== marker.textContent, "De Morgan reference sits on its own line");
+    frame.width = "1600";
+    await settle();
+    const columnWidth = () => doc.querySelector("#reading-column").getBoundingClientRect().width;
+    const centred = columnWidth();
+    doc.querySelector('[aria-label="Wide text"]').click();
+    await settle();
+    verify(true);
+    check(columnWidth() > centred, "Wide text did not use the space beside the notes");
     await toggleSolution();
     await follow("/books/");
     await follow("/notes/linear-algebra/");

@@ -30,7 +30,17 @@ function bookElement(node) {
     });
   }
   if (!node.children || node.tagName === "code" || node.tagName === "pre") return node;
-  node.children = node.children.flatMap(bookElement);
+  let previous;
+  node.children = node.children.flatMap(child => {
+    // Keep a lone note number with the preceding paragraph, even across a blank line.
+    if (previous?.tagName === "p" && child.tagName === "p" && child.children.length === 1 &&
+        child.children[0].tagName === "book-note-ref") {
+      previous.children.push(bookElement(child.children[0]));
+      return [];
+    }
+    if (child.type !== "text" || child.value.trim()) previous = child;
+    return bookElement(child);
+  });
   if (node.tagName === "a" && node.properties.className?.includes("diagram-link")) {
     node.properties["data-astro-prefetch"] = "false";
   }
