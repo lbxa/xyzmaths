@@ -6,15 +6,22 @@ import { formatProblemDate, problemHref } from "@/lib/weekly-problems";
 
 interface Props {
   problem: CollectionEntry<"weeklyProblems">;
-  heading?: "h3" | "h4";
-  featured?: boolean;
+  placement?: "archive" | "featured" | "previous";
 }
-const { problem: { id, data }, heading: Heading = "h3", featured = false } = Astro.props;
+const { problem: { id, data }, placement = "archive" } = Astro.props;
+const onHome = placement !== "archive";
+const Heading = placement === "previous" ? "h4" : "h3";
 ---
-<p class="font-mono text-meta">
-  {featured && "Latest problem · "}<time datetime={data.date.toISOString().slice(0, 10)}>{formatProblemDate(data.date)}</time>
-  {!featured && <><span aria-hidden="true"> · </span>{data.sourceLabel}</>}
+<header class="flex flex-col gap-phi-0">
+  <Heading class:list={["font-bold", placement !== "previous" && "text-lede", placement === "featured" && "leading-tight"]}>
+    <a href={problemHref(id)} class={readerLinkStyle}>{data.title}</a>
+  </Heading>
+  <p class:list={["font-mono text-meta", !onHome && "order-first"]}>
+    <time datetime={data.date.toISOString().slice(0, 10)}>{formatProblemDate(data.date)}</time>
+    <span aria-hidden="true"> · </span>{data.sourceLabel}
+  </p>
+</header>
+<p class:list={["leading-copy", onHome ? "mt-phi-1 text-pretty" : "mt-phi-0"]}>
+  {onHome && data.teaser ? data.teaser : data.description}
 </p>
-<Heading class="mt-phi-0 text-lede font-bold"><a href={problemHref(id)} class={readerLinkStyle}>{data.title}</a></Heading>
-<p class="mt-phi-0 leading-copy">{data.description}</p>
-<ProblemNavigation id={id} title={data.title} />
+<ProblemNavigation id={id} title={data.title} inline={onHome} problemLabel={placement === "featured" ? "Read problem" : undefined} />

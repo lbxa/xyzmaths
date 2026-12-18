@@ -3,7 +3,7 @@ import BookNotes from "../layouts/BookNotes.astro";
 import BookActions from "./BookActions.astro";
 import BookCover from "./BookCover.astro";
 import { BookContentsIcon, PageIcon } from "@/components/ui/icons";
-import { getBookOverview } from "../lib/book-contents";
+import { getBookOverview, problemSetsTitle } from "../lib/book-contents";
 import type { Book } from "../lib/books";
 import { bookActionStyle, readerLinkStyle } from "../lib/reader-links";
 
@@ -25,10 +25,10 @@ const { groups: overviewGroups, firstChapter } = await getBookOverview(book);
       {firstChapter && <a href={book.href + firstChapter.data.path + "/"} data-astro-prefetch="load" class:list={[bookActionStyle, "font-bold"]}>
         <BookContentsIcon /> Start reading
       </a>}
-      <a href={book.href + "problems/"} class={bookActionStyle} aria-description="Browse problems by assignment">
-        <PageIcon /> All problems
+      <a href={book.href + "problems/"} class={bookActionStyle} aria-description="Browse exercises by problem set">
+        <PageIcon /> {problemSetsTitle}
       </a>
-      <BookActions book={book} compact />
+      <BookActions book={book} pdfLabel="Download PDF" />
     </nav>
   </header>
 
@@ -38,7 +38,11 @@ const { groups: overviewGroups, firstChapter } = await getBookOverview(book);
     return <section class="@container">
       <h2 id={id}>{title}</h2>
       <div class:list={[figure && "grid items-start @4xl:grid-cols-2 @4xl:gap-phi-4"]}>
-        <List>{entries.map(({ data }) => <li><a href={book.href + data.path + "/"} class={readerLinkStyle}>{data.title}</a></li>)}</List>
+        <List class:list={[numbered && "space-y-phi-tight"]}>
+          {entries.map(({ data }) => <li value={data.chapter}>
+            <a href={book.href + data.path + "/"} class={readerLinkStyle}>{data.title}</a>
+          </li>)}
+        </List>
         {figure && <figure class="min-w-0 text-center @4xl:mt-phi-0!">
           <a href={book.href + figure.destination} class:list={[readerLinkStyle, "block"]}>
             <img src={book.href + figure.image} alt={figure.alt} class="w-full max-h-none! object-contain" />

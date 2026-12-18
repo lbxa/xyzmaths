@@ -1,0 +1,45 @@
+---
+import { getCollection } from "astro:content";
+import Parallelepiped from "@/assets/books/parallelepiped.svg";
+import RiemannSum from "@/assets/books/riemann-sum.svg";
+import BookActions from "@/components/BookActions.astro";
+import { BookContentsIcon } from "@/components/ui/icons";
+import { linearAlgebra, mathematicalAnalysis, type Book } from "@/lib/books";
+import { bookActionStyle, readerLinkStyle } from "@/lib/reader-links";
+
+interface Props { book: Book }
+
+const { book } = Astro.props;
+const previews = {
+  [linearAlgebra.slug]: {
+    Diagram: Parallelepiped,
+    summary: "From vector spaces and linear maps to the spectral theorem and singular value decomposition.",
+  },
+  [mathematicalAnalysis.slug]: {
+    Diagram: RiemannSum,
+    summary: "Limits, continuity and differentiation on the real line, followed by Riemann integration and Fourier series.",
+  },
+};
+const { Diagram, summary } = previews[book.slug] ?? { summary: book.description };
+const [chapters, exercises] = await Promise.all([
+  getCollection("bookPages", ({ data }) => data.book === book.slug && data.chapter !== undefined),
+  getCollection("bookExercises", ({ data }) => data.book === book.slug),
+]);
+---
+
+<article class="grid grid-cols-[auto_minmax(0,1fr)] grid-rows-[auto_1fr] gap-x-phi-2 pt-phi-3 not-last:pb-phi-3 sm:gap-x-phi-3">
+  {Diagram && <a href={book.href} aria-label={`Read ${book.title}`} class:list={[readerLinkStyle, "self-center sm:row-span-2"]}>
+    <Diagram class="w-phi-5 sm:w-phi-6" aria-hidden="true" focusable="false" />
+  </a>}
+  <div class:list={["self-center", !Diagram && "col-span-full"]}>
+    <h3 class="text-lede leading-tight font-bold"><a href={book.href} class={readerLinkStyle}>{book.title}</a></h3>
+    <p class="mt-phi-0 font-mono text-meta">{chapters.length} chapters · {exercises.length} exercises</p>
+  </div>
+  <div class:list={["col-span-full mt-phi-1 flex flex-col", Diagram && "sm:col-span-1"]}>
+    <p class="text-pretty leading-copy">{summary}</p>
+    <nav aria-label={book.title + " editions"} class="mt-auto flex flex-wrap items-center gap-x-phi-2 gap-y-phi-0 pt-phi-2">
+      <a href={book.href} class:list={[bookActionStyle, "font-bold"]}><BookContentsIcon /> Read online</a>
+      <BookActions book={book} pdfLabel="PDF" />
+    </nav>
+  </div>
+</article>

@@ -13,6 +13,7 @@ export const collections = {
     schema: z.object({
       title: z.string().trim().min(1),
       description: z.string().trim().min(1),
+      teaser: z.string().trim().min(1).optional(),
       date: z.coerce.date(),
       source: z.url(),
       sourceLabel: z.string().trim().min(1),
@@ -32,7 +33,7 @@ export const collections = {
     loader: notesLoader("pages"),
     schema: z.object({
       book: z.string(), path: z.string(), title: z.string(), group: z.string(), order: z.number().int(),
-      part: z.string().optional(), printPage: z.string().optional(),
+      part: z.string().optional(), chapter: z.number().int().positive().optional(), printPage: z.string().optional(),
       previews: z.record(z.string(), excerptSchema),
       outline: z.array(z.object({
         id: z.string(), title: z.string(), level: z.number().int().min(2).max(6).default(2),

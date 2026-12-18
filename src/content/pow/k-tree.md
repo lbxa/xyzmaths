@@ -1,6 +1,7 @@
 ---
 title: "k-Tree"
 description: "Count weighted root paths that reach a target sum while using at least one large edge."
+teaser: "Count paths of a given weight with a large edge."
 date: "2026-07-07"
 source: "https://codeforces.com/problemset/problem/431/C"
 sourceLabel: "Codeforces 431C"
