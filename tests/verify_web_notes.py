@@ -1142,6 +1142,20 @@ class ContentsList(HTMLParser):
 
 
 class PublishedBookContents(unittest.TestCase):
+    def test_published_print_pages_match_the_release(self):
+        records = json.loads((ROOT / "src/data/published-page-numbers.json").read_text())
+        for record in records:
+            book = record["book"]
+            stamp = (ROOT / "src/generated/notes" / book / "checksums.sha256").read_text()
+            if "# outputs " + record["outputs"] not in stamp.splitlines():
+                continue
+            for path, number in record["pages"].items():
+                with self.subTest(edition=record["edition"], page=path):
+                    href = f"/notes/{book}/{path}/"
+                    nav = ContentsList((SITE / href.strip("/") / "index.html").read_text()).root
+                    link = nav.find(f".//a[@href='{href}']")
+                    self.assertEqual(link.get("aria-description"), f"Print page {number}")
+
     def test_contents_labels_use_icons_only_for_disclosure(self):
         for slug in ("linear-algebra-i/vector-spaces-and-bases", "front-matter/copyright",
                      "appendices/notation", "problems"):
