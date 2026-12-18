@@ -12,25 +12,27 @@ XYZ uses a **Web 1.0 hacker-academic aesthetic** with restrained **digital bruta
 - Near-default semantic HTML styling
 - White document canvas on a black surround
 - Dense text balanced by generous unused space
-- Browser-default serif text with selective system monospace
+- Inter navigation and controls, with a separate typeface choice for book text
 - Blue underlined manuscript references and purple visited references
 - Simple lists and narrow navigation
 - Minimal imagery
 - Little animation or decoration
-- Hierarchy created through headings, lists, tables, and rules
+- Hierarchy created through headings, lists, tables, and spacing
 - A rounded dark frame resembling an old terminal or computer display
 
 ## Foundations
 
 ### Structure
 
-Start with semantic document elements: headings, paragraphs, lists, definitions, tables, blockquotes, figures, and horizontal rules. Navigation should read like an index or table of contents. Prefer one strong reading column over cards, dashboards, or modular marketing sections.
+Use semantic headings, paragraphs, lists, definitions, tables, blockquotes and figures. Navigation should read like an index or table of contents. Prefer one strong reading column over cards, dashboards, or modular marketing sections.
 
 ### Typography
 
 Set the three letters of the XYZ name in the KaTeX AMS blackboard-bold face, including in navigation and headings. Keep the surrounding text in its local typeface. The logo uses the matching blackboard-bold Z.
 
-Book notes, their contents lists and the margin rail use `font-serif`, which prefers the reader’s local Times New Roman. With **Auto** selected, Bold and Focus switch the manuscript to the system sans-serif face. An explicit Sans, Serif or Mono choice persists across themes. Unstyled text uses the browser's generic `serif` family.
+Use `font-serif` for the wordmark around XYZ, headings, captions and prose. Links in content inherit the surrounding typeface. Use `font-interface` for navigation, the contents tree, menus and controls. It loads Inter Variable from the local Fontsource package. The [Inter licence](public/fonts/inter-OFL.txt) ships with the site.
+
+Book text starts in `font-serif`, which prefers the reader’s local Times New Roman. With **Auto** selected, Bold and Focus switch the manuscript to the system sans-serif face. An explicit Sans, Serif or Mono choice persists across themes. Only the manuscript, its excerpts and the type samples follow the reading preferences. The margin rail stays serif.
 
 Inline and display equations inherit the surrounding text’s font size, including in captions and footnotes. KaTeX supplies the math fonts and scales subscripts, superscripts, and fraction components. Wide display equations scroll horizontally inside the reading column.
 
@@ -43,9 +45,9 @@ Use the named `meta`, `lede`, `heading`, and `title` tokens to create hierarchy.
 Original in light appearance uses the following palette.
 
 - `canvas`: white document surface
-- `ink`: black text and strong rules
+- `ink`: black text and icons
 - `frame`: near-black outer display
-- `rule`: neutral structural lines
+- `rule`: subdued page numbers, chevrons and the resize handle
 - `link`: classic hyperlink blue
 - `link-visited`: classic visited-link purple
 
@@ -61,11 +63,15 @@ Use smaller intervals inside text and controls, middle intervals between related
 
 ### Surfaces and framing
 
-Below the `lg` breakpoint (64rem), the reading surface fills the viewport edge to edge. On larger screens, leave a 10px dark gutter around the viewport and round the reading surface to the display radius (26px). A single pool starts near the upper-left corner and follows the gutter as the manuscript scrolls. A two-dimensional fluid simulation carries teal, cobalt, violet, coral and amber dye through the pool. A flick stirs counter-rotating eddies that fold the ribbons of dye. The wake coasts after release and dissipates through viscosity and drag. A gentle circulation and a 14-second breath continue at rest. Reduced motion shows a still pool.
+Below the `lg` breakpoint (64rem), the reading surface fills the viewport edge to edge. On larger screens, leave a 10px dark gutter around the viewport and round the reading surface to the display radius (26px). A single pool starts near the upper-left corner and follows the gutter as the manuscript scrolls. A two-dimensional fluid simulation carries teal, cobalt, violet, coral and amber dye through the pool. A flick stirs counter-rotating eddies that fold the ribbons of dye. Run the simulation off the main thread and stop it once the wake settles. At rest, keep only the gentle 14-second breathing motion. Reduced motion shows a still pool.
 
-Give popups and the exposed corners of floating drawers the panel radius (10px). Docked sidebars share a straight divider with the manuscript.
+Give popups and the exposed corners of floating drawers the panel radius (10px). Keep the header, sidebar, menus and controls free of borders and horizontal rules. Leave a short resize handle between the sidebar and manuscript.
 
-On tablets and larger screens, readers resize the contents sidebar by dragging its divider or focusing it and using the arrow keys. Double-click the divider or press Enter while it has focus to restore the responsive default. Keep at least half the pane for the manuscript. Remember the preferred width across chapters and restore it when the window grows.
+Use shadcn’s `scroll-fade` on scrolling panes and lists to show where more content is available. Keep panel backgrounds, fixed headings and docked controls outside the fade. Scope the changing mask to the scrolling pane so its contents keep their styles during a scroll.
+
+On tablets and larger screens, the sidebar button shows or hides the contents pane. Remember visibility and width across chapters. The phone drawer opens and closes independently.
+
+Readers resize the sidebar by dragging its divider or focusing it and using the arrow keys. Double-click the divider or press Enter while it has focus to restore the responsive default. Keep at least half the pane for the manuscript and restore the preferred sidebar width when the window grows.
 
 ### Links and controls
 
@@ -73,7 +79,7 @@ Reader navigation uses plain ink text before and after a visit. Apply this to th
 
 References in manuscript prose, including figures, theorems, and citations, use blue underlined text and turn purple after a visit.
 
-Use the control radius (6px) on buttons, selectors, menu items, and navigation highlights. Give controls a thin inset, typically 2px vertically and 4px horizontally. On touchscreens, centre a touch target of at least 44px around each toolbar button and the book selector, with space between adjacent targets. Joined controls round their outer corners.
+Use the control radius (6px) on buttons, selectors, menu items, and navigation highlights. Match the **Books** link’s padding of 2px vertically and 4px horizontally on toolbar controls. On touchscreens, centre a touch target of at least 44px around each toolbar button and the book selector, with space between adjacent targets.
 
 Use monochrome Hugeicons Stroke Rounded for interface actions. Copy and Close can stand alone as icons. Keep panel names and chapter destinations visible beside their icons. Use the same checkmark for a selected option or a successful copy, with an accessible name or announcement that identifies its meaning.
 
@@ -83,7 +89,7 @@ Site links share one preview after a brief hover or keyboard focus. Show a short
 
 A bibliography preview gives the author and date, followed by the formatted reference and its DOI when available. Expand repeated-author dashes so each citation stands on its own. Links to a source within the References page show the same citation.
 
-Interaction should be immediate and restrained. Add motion only when it materially explains a spatial change, and respect reduced-motion preferences. For page navigation, crossfade the main content over 160ms and keep the surrounding frame steady. Readers who prefer reduced motion get an immediate swap.
+Give controls immediate feedback. Use a 100ms ease-out for short movements such as switching settings panels. Crossfade the main content over 100ms during navigation and keep the surrounding frame steady. Readers who prefer reduced motion get an immediate swap.
 
 ### Imagery
 
@@ -95,26 +101,30 @@ Use imagery sparingly. Appropriate assets include mathematical diagrams, archiva
 - On the homepage, keep the wordmark in the header and the author credit in the footer. Align **Books** and **Problem of the Week** in two columns where space allows. Pair each book with a small mathematical drawing and its chapter and exercise counts. Keep the title pages in the catalog and book overviews. Stack the collections on narrow screens and let descriptions span the full width on phones.
 - Link each weekly problem, its solution and its editorial from the archive and the top of all three pages. Keep the statement spoiler-free. Give the direct answer and calculation in the solution, and explain how to find and justify the method in the editorial. Show the publication date and credit the problem source.
 - Centre the manuscript and its reading-order links together in a column up to 72ch wide. Wide mode fills the main pane within its 16px phone and 26px desktop gutters. Keep prose left-aligned in both modes.
-- Align the reading controls to the right edge of the main pane. Place the two Hugeicons text-width buttons immediately before **Copy for LLM** and show the selected width in reverse contrast.
-- When scrolling would hide the reading controls, dock them at the right end of the header. Slide the site links left to make room. If both groups cannot fit, put the links under **Menu** and keep all four reading buttons visible. Restore the original layout when the reader scrolls back to the top.
-- Place **Reading settings** beside the width control. Use the manuscript’s paper and ink, a left-aligned serif heading, a thin rule and the same monospace controls as the toolbar. Keep the percentage visible between the size buttons. Place the dark mode toggle alongside them. Show six square theme previews in two rows, with a check and a strong outline on the selection. On phones, centre the panel near the bottom of the screen.
-- **Customise** opens the typeface, line height and paragraph spacing controls. Apply and save each change immediately. **Done** returns to the theme grid. **Reset** restores Original, Auto, 100% and both Normal spacings while preserving appearance. Other pages offer Automatic, Light and Dark in the header’s Appearance menu.
-- Let headings and rules carry hierarchy before adding containers.
+- In the reader, put the sidebar toggle in the boxed Z’s place, just left of **XYZ Books**. Keep both the button and wordmark in place during scrolling and when the sidebar opens or closes. Give the button a light tint while the sidebar is open.
+- Keep the header on one line. Place site links to the right of the title. When space runs short, replace the links with a hamburger button at the right edge and align its menu with the button.
+- Keep **Reading settings**, both text-width buttons and **Copy for LLM** in the title row from page load and throughout scrolling. Give the selected width a neutral background. On narrow phones, move Home and any book choices that no longer fit into the site menu.
+- Place **Reading settings** beside the width control. Centre the heading and leave the close button at the top right. On opening, focus the panel itself. Use the manuscript’s paper and ink with Inter labels. On phones, centre the panel near the bottom of the screen.
+- Show the percentage between a small A and a large A on a shared, rounded background. Give dark mode its own button alongside them. Show six square theme previews in two rows. Mark the selection with a check and a semibold label. Keep the full-width **Customise** action below the previews.
+- Keep the panel the same size when switching views. **Customise** shows typeface samples and two rows of spacing icons. Vary the distance between lines and paragraphs to preview each choice. Name the choices Tight, Normal and Loose in tooltips and for screen readers. Apply and save changes immediately. **Done** returns to the theme grid. **Reset** restores Original, Auto, 100% and both Normal spacings while preserving appearance. Other pages offer Automatic, Light and Dark in the header’s Appearance menu.
+- Separate sections with headings and spacing.
 - Preserve real whitespace around the document while allowing the document itself to be information-dense.
 - Place the book selector beside the header title. Show the current book in the control and list books that have a web edition.
 - Label numbered parts **Part I**, **Part II** and so on in the overview and the contents tree. Use the manuscript's chapter numbers before the titles in both views. Keep print page numbers aligned on the right. Give wrapped chapter headings 1.25 line spacing and balance their lines.
 - Chapters sit directly beneath their part in the contents tree. Use `leading-copy` for their titles and indent continuation lines under the title when the column allows. Each heading sits beneath its nearest parent. Open the branch leading to the current destination. A chevron toggles the branch independently of its title link.
-- Above the scrolling list, show the active view’s title and one sidebar menu button with an open book and chevron. The menu marks **Book contents** or **Thumbnails** with a check and places **Book overview** below a divider. The Thumbnails view shows numbered pages from the current published PDF, starting at the chapter’s print page. Selecting a thumbnail opens that page in the reading pane. Closing the preview or returning to Book contents restores the web edition at its previous position.
+- Keep the view picker above the list inside the sidebar. On larger screens, the whole row opens the menu, with the active view at the left and its arrow at the right. On phones, leave room for Close at the right. Give the navigation region the active view’s accessible name. Fade the top and bottom edges of the list wherever more entries are available.
+- The sidebar menu marks **Book contents** or **Thumbnails** with a check and leaves a small gap before **Book overview**. The Thumbnails view shows numbered pages from the current published PDF, starting at the chapter’s print page. Selecting a thumbnail opens that page in the reading pane. Closing the preview or returning to Book contents restores the web edition at its previous position.
 - Keep every figure and its caption in manuscript order in the main reading column, including figures printed in the LaTeX margin. Place a figure after a displayed equation when it would otherwise separate the equation from its introduction.
-- Use the right margin for numbered text notes. Align each with its reference and stack nearby notes so they stay readable. The manuscript and notes scroll together. Pages without text notes use the full reading pane.
-- Show the margin when the reading pane has at least 42rem of usable width. In narrower panes, show notes inline beside their source passages. Keep the contents visible on tablets and accessible from the header on phones. Preserve linked note numbers and return links in either layout.
+- Centre the manuscript and its numbered notes together. Give the notes a third of the reading pane up to 18rem, with a 26px gap between columns. In wide mode, let the manuscript fill the remaining width.
+- Keep a standalone note number with the preceding paragraph when possible. Align each note with its reference and stack nearby notes so they stay readable. The manuscript and notes scroll together. Pages without text notes use the full reading pane.
+- Show the margin when the reading pane has at least 42rem of usable width. In narrower panes, show notes inline beside their source passages. Show the contents by default on tablets and larger screens. Preserve linked note numbers and return links in either layout.
 
 ## Avoid
 
 - SaaS-style cards, pills, badges, dashboards, and feature grids
 - Large decorative gradients, glows, glass effects, or soft shadows
 - Excessive border radii inside the document
-- Sans-serif product typography
+- Applying the book’s typeface to interface labels
 - Manuscript references that are hard to distinguish from surrounding text
 - Animation added only for polish
 - Large imagery that displaces useful content

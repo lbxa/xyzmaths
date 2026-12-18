@@ -1,0 +1,50 @@
+---
+import { dailyQuote } from "@/lib/quotes";
+import { manuscriptLinkStyles } from "@/lib/reader-links";
+
+// Keep a complete citation in the static HTML for readers without JavaScript.
+const { quote, source } = dailyQuote();
+---
+<daily-quote class="block">
+  <figure>
+    <blockquote cite={source} class="text-balance text-lede italic">“<span>{quote.text}</span>”</blockquote>
+    <figcaption class:list={["mt-phi-tight text-pretty", manuscriptLinkStyles]}>
+      — <span>{quote.author}</span>, <cite><a href={source} rel="noopener">{quote.work}</a></cite> (<time>{quote.year}</time>)
+    </figcaption>
+  </figure>
+</daily-quote>
+
+<script>
+  import { dailyQuote } from "@/lib/quotes";
+
+  class DailyQuote extends HTMLElement {
+    private timer?: number;
+
+    connectedCallback() {
+      this.refresh();
+      window.addEventListener("pageshow", this.refresh);
+    }
+
+    disconnectedCallback() {
+      window.clearTimeout(this.timer);
+      window.removeEventListener("pageshow", this.refresh);
+    }
+
+    private refresh = () => {
+      const { quote, source, refreshIn } = dailyQuote();
+      const block = this.querySelector("blockquote")!;
+      const link = this.querySelector("a")!;
+      block.cite = source;
+      block.querySelector("span")!.textContent = quote.text;
+      this.querySelector("figcaption span")!.textContent = quote.author;
+      link.href = source;
+      link.textContent = quote.work;
+      this.querySelector("time")!.textContent = String(quote.year);
+
+      window.clearTimeout(this.timer);
+      this.timer = window.setTimeout(this.refresh, refreshIn);
+    };
+  }
+
+  if (!customElements.get("daily-quote")) customElements.define("daily-quote", DailyQuote);
+</script>

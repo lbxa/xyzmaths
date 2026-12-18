@@ -25,8 +25,9 @@ Until then each link uses the last public edition from the original repository,
 v3 for Linear Algebra and v6 for Analysis. Publishing a new PDF takes effect
 independently of the website build.
 
-The [homepage](homepage.png) uses small mathematical drawings from `src/assets/books/`.
-Its chapter and exercise counts come from the web edition. Each new
+The [homepage](homepage.png) opens with a daily quotation and a link to its
+source. The drawings come from `src/assets/books/` and the chapter and
+exercise counts come from the web edition. Each new
 release pairs its PDF with a PNG of the first page. The catalog and
 overview request `/books/<book>.png` from the same release feed.
 For older editions or an unavailable image the site serves the fingerprinted
@@ -34,9 +35,10 @@ title page from the web export. The reader renders thumbnails and full pages
 from one pinned PDF per session. Reopen Thumbnails to pick up a newer edition
 after the release cache refreshes.
 
-The [reading controls](reading-settings.png) move into the header when
-they scroll out of view. On narrow screens, **Menu** holds the site links
-so readers can still change the text settings and width.
+The [reading controls](reading-settings.png) stay in the header from the
+moment a chapter opens. On narrow screens the site links move into the
+**Site menu**, leaving room to change the text settings and width or copy
+the page as Markdown.
 
 If GitHub’s API is unavailable, the site serves its last successful listing.
 A newly started Worker uses the public release metadata bundled in
@@ -75,8 +77,10 @@ The [Whats new timeline](whats-new-timeline.png) combines these editions
 with dated website announcements in `src/data/website-updates/`. From
 the [book overview](book-overview.png), open the sidebar menu and choose
 [Thumbnails](book-reader-thumbnails.png) to browse the printed edition.
-Select **Book contents** to return to the web edition. The divider resizes
-the sidebar with the mouse or arrow keys.
+Select **Book contents** to return to the web edition. The menu lists the
+keyboard shortcuts for both views and the overview. Use the top-left button
+to hide or show the sidebar. On larger screens the reader remembers that
+choice and the width you set by dragging the divider or using the arrow keys.
 
 Hover or focus a figure reference to see its illustration and caption in place.
 [Figure 9.4 in the reader](reader-figure-preview.webp) · [Projection and Newton iteration in print](projection-and-newton-pages.webp)
@@ -91,12 +95,13 @@ in problem set order.
 Figures appear in the main reading column with their captions, including those
 printed in the book’s margin. If a print figure separates a sentence from the
 equation it introduces, the web edition places the figure after the equation.
-Every book places numbered text notes beside their references when the reading
-pane has at least 42rem of usable width. Opening a solution shows its notes
-beside their references too. Closing it hides them with the solution.
-In a narrower pane, in print, or with
-JavaScript disabled, each note follows its source passage. The note number
-and return link work in both layouts. Pages without text notes use the full pane.
+Both books place [numbered notes beside their references](book-reader-contents.png)
+when the reading pane has at least 42rem of usable width. Notes take up a third
+of the pane, up to 18rem. Centred mode keeps the two columns together.
+Opening a solution shows its notes beside their references too. Closing it
+hides them with the solution. In a narrower pane, in print, or with JavaScript
+disabled, each note follows its source passage. The note number and return
+link work in both layouts. Pages without text notes use the full pane.
 
 In Analysis, paired portraits follow the left-to-right order in their shared
 caption, which links to the image credits. The subject index uses the manuscript’s

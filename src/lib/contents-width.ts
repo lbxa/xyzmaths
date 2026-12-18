@@ -1,5 +1,7 @@
 export const contentsWidthStorageKey = "xyzmaths:contents-width";
+export const contentsHiddenStorageKey = "xyzmaths:contents-hidden";
 export const contentsWidthProperty = "--reader-contents-width";
+const dragWidthProperty = "--contents-drag-width";
 
 function setContentsWidth(width: number | null) {
   const style = document.documentElement.style;
@@ -28,7 +30,7 @@ export function mountContentsDivider(aside: HTMLElement, handle: HTMLElement, do
 
   function updateRange() {
     const range = contentsWidthRange(aside);
-    if (!range || !docked.matches) return;
+    if (!range || !docked.matches || !range.value) return;
     handle.setAttribute("aria-valuemin", String(range.min));
     handle.setAttribute("aria-valuemax", String(range.max));
     handle.setAttribute("aria-valuenow", String(range.value));
@@ -44,7 +46,7 @@ export function mountContentsDivider(aside: HTMLElement, handle: HTMLElement, do
     if (!drag) return;
     const { id } = drag;
     drag = undefined;
-    grid.style.removeProperty(contentsWidthProperty);
+    grid.style.removeProperty(dragWidthProperty);
     delete handle.dataset.dragging;
     if (handle.hasPointerCapture(id)) handle.releasePointerCapture(id);
   }
@@ -59,7 +61,7 @@ export function mountContentsDivider(aside: HTMLElement, handle: HTMLElement, do
   handle.addEventListener("pointermove", event => {
     if (drag?.id !== event.pointerId || !docked.matches) return;
     // The grid clamps the preview without a synchronous layout read on each move.
-    grid.style.setProperty(contentsWidthProperty, `${drag.startWidth + event.clientX - drag.startX}px`);
+    grid.style.setProperty(dragWidthProperty, `${drag.startWidth + event.clientX - drag.startX}px`);
   }, { signal });
   handle.addEventListener("pointerup", event => {
     if (drag?.id !== event.pointerId) return;

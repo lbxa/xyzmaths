@@ -30,8 +30,14 @@
       check(!splashVisible(), "The splash replayed during navigation");
       const main = doc.querySelector("main");
       check(win.getComputedStyle(main).viewTransitionName === "page-content", "Missing main content transition");
-      const animation = win.getComputedStyle(doc.documentElement, "::view-transition-new(page-content)").animationName;
+      const incoming = win.getComputedStyle(doc.documentElement, "::view-transition-new(page-content)");
+      const animation = incoming.animationName;
       check(reduced ? animation === "none" : animation.includes("astroFadeIn"), "Unexpected content animation: " + animation);
+      const group = win.getComputedStyle(doc.documentElement, "::view-transition-group(page-content)");
+      if (!reduced) {
+        check(incoming.animationDuration === "0.1s" && group.animationDuration === incoming.animationDuration,
+          "The browser transition group should finish with the 100ms page fade");
+      }
       await Promise.all([pageLoad, viewTransition.finished]);
       check(win.location.pathname === expectedPath, "Incorrect destination: " + win.location.pathname);
     }
@@ -41,6 +47,9 @@
     const light = doc.querySelector("[data-frame-light]");
     const dye = light.querySelector("canvas");
     const paint = () => new Promise(resolve => win.requestAnimationFrame(resolve));
+    check(win.getComputedStyle(main).maskImage !== "none", "Missing manuscript edge fade");
+    check(!win.getComputedStyle(main.querySelector("article")).getPropertyValue("--scroll-fade-block"),
+      "Scrolling should not propagate the changing fade gradient through the manuscript");
     frame.width = "1023";
     await paint();
     const tablet = shell.getBoundingClientRect();
@@ -52,6 +61,13 @@
     check([desktop.left, desktop.top, win.innerWidth - desktop.right, win.innerHeight - desktop.bottom].every(gap => gap === 10),
       "The wide desktop gutter should measure 10px on every edge");
     check(dye.hidden === reduced, "The fluid simulation should follow the desktop motion preference");
+    if (!reduced && dye.transferControlToOffscreen) {
+      const readyBy = performance.now() + 3000;
+      while (dye.width <= 1 || dye.height <= 1) {
+        check(!dye.hidden && performance.now() < readyBy, "The desktop worker never painted the frame");
+        await paint();
+      }
+    }
     frame.width = "1100";
     await paint();
     const lightY = () => {
@@ -75,14 +91,18 @@
     } while (Math.abs(lightY() - shell.getBoundingClientRect().bottom) > 1);
     const next = doc.querySelector('a[rel="next"]');
     await navigate(() => next.click(), next.pathname);
-    check(!doc.querySelector("[data-reading-bar][data-docked]"), "New chapter inherited the previous toolbar position");
+    const actions = () => doc.querySelector("[data-reading-bar]").getBoundingClientRect();
+    const header = () => doc.querySelector("[data-site-header]").getBoundingClientRect();
+    const insideHeader = () => actions().top >= header().top && actions().bottom <= header().bottom;
+    check(insideHeader(), "Reading tools must be in the header when a chapter opens");
+    const controlsTop = actions().top;
+    const headerHeight = header().height;
     await navigate(() => win.history.back(), chapter);
     check(doc.querySelector("main").scrollTop === savedTop, "Back lost the reading position");
-    await paint();
-    await paint();
-    check(doc.querySelector("[data-reading-bar][data-docked]"), "Back lost the docked reading controls");
+    check(insideHeader() && actions().top === controlsTop && header().height === headerHeight,
+      "Restoring the reading position moved the header or controls");
     await navigate(() => doc.querySelector('nav[aria-label="Primary"] a[href="/books/"]').click(), "/books/");
-    check(!doc.querySelector("[data-reading-bar], reading-controls"), "Reader controls leaked into the catalog");
+    check(!doc.querySelector("[data-reading-bar], [data-drawer-toggle]"), "Reader controls leaked into the catalog");
     result = reduced ? "Reduced motion verified" : "Page fade verified";
   } catch (error) {
     result = error.message;

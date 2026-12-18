@@ -121,8 +121,10 @@ export function mountBookMargin(spread: HTMLElement) {
   const column = body.querySelector("#reading-column");
   if (column) sizes.observe(column);
   for (const { note } of notes) sizes.observe(note);
-  const readerLayout = new MutationObserver(() => {
-    wideMode = undefined;
+  const readerLayout = new MutationObserver(changes => {
+    // Typography affects positions. Only opening or closing a solution can
+    // change which notes belong in the margin without a breakpoint change.
+    if (changes.some(change => change.attributeName === "open")) wideMode = undefined;
     schedule();
   });
   readerLayout.observe(document.documentElement, {

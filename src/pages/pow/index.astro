@@ -15,8 +15,8 @@ const problems = await getWeeklyProblems();
     <p class="mt-phi-1 text-lede italic">Problem of the Week</p>
     <p class="mt-phi-2 leading-copy">Try a problem, check your answer against the solution, or read the editorial for the reasoning behind it.</p>
   </header>
-  <h2 class="border-b border-ink pb-phi-1 text-heading font-bold">Problem archive</h2>
-  <ol class="divide-y divide-rule/50">
+  <h2 class="pb-phi-1 text-heading font-bold">Problem archive</h2>
+  <ol>
     {problems.map(problem => <li class="py-phi-3">
       <WeeklyProblemPreview problem={problem} />
     </li>)}

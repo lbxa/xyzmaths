@@ -13,8 +13,8 @@ interface Props {
 }
 const { id, title, current, inline, problemLabel } = Astro.props;
 const viewLink = inline ? readerLinkStyle + " inline-flex items-center first:font-bold pointer-coarse:min-h-touch-target" : cn(
-  buttonVariants({ variant: "outline", size: "sm" }),
-  "reader-link no-underline aria-[current=page]:border-ink aria-[current=page]:bg-ink aria-[current=page]:font-bold aria-[current=page]:text-canvas",
+  buttonVariants({ variant: "ghost", size: "header" }),
+  "reader-link no-underline aria-[current=page]:bg-settings-control aria-[current=page]:font-bold",
 );
 ---
 

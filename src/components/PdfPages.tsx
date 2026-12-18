@@ -24,7 +24,7 @@ interface Edition {
 
 function LoadingPages() {
   return (
-    <div role="status" className="flex min-h-0 flex-col gap-phi-2 overflow-hidden px-phi-0 py-phi-2">
+    <div role="status" className="flex min-h-0 flex-col gap-phi-2 overflow-hidden px-phi-0 py-phi-3">
       <span className="sr-only">Loading PDF pages…</span>
       {Array.from({ length: 5 }, (_, index) => (
         <div key={index} className="flex w-full shrink-0 flex-col items-center gap-phi-0">
@@ -121,14 +121,14 @@ function ContinuousPages({ edition, destination, current, onSelect }: Continuous
 
   return (
     <div ref={viewer} tabIndex={-1}
-      className="relative flex min-h-0 flex-1 flex-col gap-phi-2 overflow-auto overscroll-contain p-phi-2 outline-none [overflow-anchor:none]">
+      className="relative flex min-h-0 flex-1 scroll-fade flex-col gap-phi-2 overflow-auto overscroll-contain p-phi-2 outline-none [overflow-anchor:none]">
       {labels.slice(rows.first - 1, rows.last).map((label, index) => {
         const number = rows.first + index;
         return (
           <button key={number} type="button" aria-label={`Enlarge PDF page ${label}`} aria-pressed={enlarged}
             tabIndex={current === number ? 0 : -1} style={{ aspectRatio: aspect, ...rows.margins(number) }}
             onClick={() => setEnlarged(!enlarged)}
-            className="mx-auto block w-full max-w-directory shrink-0 cursor-zoom-in overflow-hidden bg-white ring-1 ring-rule/50 aria-pressed:w-[200%] aria-pressed:max-w-none aria-pressed:cursor-zoom-out focus-visible:outline-2 focus-visible:outline-link">
+            className="mx-auto block w-full max-w-directory shrink-0 cursor-zoom-in overflow-hidden bg-white aria-pressed:w-[200%] aria-pressed:max-w-none aria-pressed:cursor-zoom-out focus-visible:outline-2 focus-visible:outline-link">
             <PageImage edition={edition} number={number} width={Math.min(rows.width, 1920)} />
           </button>
         );
@@ -190,7 +190,7 @@ function PageBrowser({ edition, initialPage, page, onSelect }: Omit<Props, "href
 
   return <>
     <ol ref={list} tabIndex={-1} aria-label="PDF pages" onKeyDown={navigate}
-      className="flex min-h-0 flex-col gap-phi-2 overflow-y-auto overscroll-contain scrollbar-none scroll-p-phi-0 px-phi-0 py-phi-2 [overflow-anchor:none]">
+      className="flex min-h-0 scroll-fade-y flex-col gap-phi-2 overflow-y-auto overscroll-contain scrollbar-none scroll-py-phi-4 px-phi-0 py-phi-3 [--scroll-fade-size:var(--spacing-phi-4)] [--scroll-fade-reveal:var(--spacing-phi-3)] [overflow-anchor:none]">
       {labels.slice(rows.first - 1, rows.last).map((label, index) => {
         const number = rows.first + index;
         const selected = number === current;
@@ -201,10 +201,10 @@ function PageBrowser({ edition, initialPage, page, onSelect }: Omit<Props, "href
             onClick={() => open(number)}
             className="group flex w-full cursor-pointer flex-col items-center gap-phi-0 rounded-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
             <span style={{ aspectRatio: aspect }}
-              className="block w-full overflow-hidden bg-white ring-1 ring-rule/50 group-hover:ring-ink group-aria-[current=page]:ring-2 group-aria-[current=page]:ring-link">
+              className="block w-full overflow-hidden rounded-control bg-white brightness-95 group-hover:brightness-90">
               <PageImage edition={edition} number={number} width={Math.min(rows.width, 640)} />
             </span>
-            <span className="rounded-control px-phi-1 py-phi-fine font-mono text-meta tabular-nums group-aria-[current=page]:bg-ink group-aria-[current=page]:text-canvas">
+            <span className="rounded-control px-phi-1 py-phi-fine text-sidenote tabular-nums group-hover:bg-ink/5 group-aria-[current=page]:bg-settings-control group-aria-[current=page]:font-bold">
               {label}
             </span>
           </button>
@@ -266,9 +266,9 @@ export default function PdfPages(props: Props) {
     };
   }, [props.href, attempt]);
 
-  if (failed) return <div role="alert" className="flex flex-col items-start gap-phi-1 py-phi-2">
+  if (failed) return <div role="alert" className="flex flex-col items-start gap-phi-1 py-phi-3">
     <p>Couldn’t load the PDF pages.</p>
-    <Button variant="outline" onClick={() => { setFailed(false); setAttempt(attempt + 1); }}>Try again</Button>
+    <Button variant="ghost" onClick={() => { setFailed(false); setAttempt(attempt + 1); }}>Try again</Button>
     <a href={props.href} data-astro-reload className="text-link underline">Download PDF</a>
   </div>;
   if (!edition) return <LoadingPages />;

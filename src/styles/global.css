@@ -1,2 +1,5 @@
 @import "tailwindcss";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource-variable/inter/wght-italic.css";
 @import "./tokens.css";

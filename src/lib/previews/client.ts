@@ -23,7 +23,9 @@ async function showLinkPreview(link: Element, signal: AbortSignal, nativeTitle: 
   const context = describeLink(link, signal, read, nativeTitle);
   const preview = context ? await resolveLink(context, providers) : { title: "Link", text: "This address could not be read." };
   signal.throwIfAborted();
-  if (isExcerpt(preview)) {
+  const excerpt = isExcerpt(preview);
+  card.excerpt.classList.toggle("reader-prose", excerpt && context?.local && context.path.startsWith("/notes/"));
+  if (excerpt) {
     card.title.innerHTML = preview.titleHtml;
     card.excerpt.innerHTML = preview.html;
   } else {

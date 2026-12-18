@@ -14,6 +14,7 @@ function DropdownMenuContent({
   container,
   align = "start",
   className,
+  children,
   ...props
 }: MenuPrimitive.Popup.Props &
   Pick<MenuPrimitive.Portal.Props, "container"> &
@@ -24,18 +25,20 @@ function DropdownMenuContent({
         <MenuPrimitive.Popup
           data-slot="dropdown-menu-content"
           className={cn(
-            "max-h-(--available-height) w-max min-w-phi-7 max-w-(--available-width) overflow-y-auto overscroll-contain rounded-panel border border-rule bg-canvas p-phi-tight font-interface text-sm text-ink shadow-settings outline-none",
+            "flex max-h-(--available-height) w-max min-w-phi-7 max-w-(--available-width) flex-col rounded-panel bg-canvas p-phi-tight font-interface text-sm text-ink shadow-settings outline-none",
             className
           )}
           {...props}
-        />
+        >
+          <div className="scroll-fade overflow-y-auto overscroll-contain">{children}</div>
+        </MenuPrimitive.Popup>
       </MenuPrimitive.Positioner>
     </MenuPrimitive.Portal>
   )
 }
 
 const itemStyle =
-  "flex cursor-pointer items-center justify-between gap-phi-2 rounded-control px-phi-1 py-phi-0 outline-hidden select-none data-highlighted:bg-ink data-highlighted:text-canvas pointer-coarse:min-h-touch-target"
+  "flex cursor-pointer items-center gap-phi-0 rounded-control px-phi-1 py-phi-0 outline-hidden select-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink data-highlighted:bg-settings-control pointer-coarse:min-h-touch-target [&_svg]:size-phi-2"
 
 function DropdownMenuLinkItem({ className, ...props }: MenuPrimitive.LinkItem.Props) {
   return (
@@ -54,10 +57,10 @@ function DropdownMenuRadioItem({ className, children, ...props }: MenuPrimitive.
       className={cn(itemStyle, className)}
       {...props}
     >
-      {children}
-      <MenuPrimitive.RadioItemIndicator className="flex [&_svg]:size-phi-2">
+      <MenuPrimitive.RadioItemIndicator keepMounted className="flex shrink-0 data-unchecked:invisible">
         <CheckIcon />
       </MenuPrimitive.RadioItemIndicator>
+      {children}
     </MenuPrimitive.RadioItem>
   )
 }
@@ -66,9 +69,18 @@ function DropdownMenuSeparator({ className, ...props }: MenuPrimitive.Separator.
   return (
     <MenuPrimitive.Separator
       data-slot="dropdown-menu-separator"
-      className={cn("my-phi-tight h-px bg-rule/50", className)}
+      className={cn("my-phi-tight h-px bg-ink/15", className)}
       {...props}
     />
+  )
+}
+
+function DropdownMenuShortcut({ children }: { children: string }) {
+  return (
+    <kbd data-slot="dropdown-menu-shortcut" aria-hidden="true"
+      className="ms-auto ps-phi-3 font-interface text-meta font-medium whitespace-nowrap text-ink/60 tabular-nums">
+      {children}
+    </kbd>
   )
 }
 
@@ -81,4 +93,5 @@ export {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
+  DropdownMenuShortcut,
 }

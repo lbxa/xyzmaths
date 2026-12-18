@@ -2,7 +2,7 @@ import * as React from "react"
 import { Select as SelectPrimitive } from "@base-ui/react/select"
 import { cn } from "cn"
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "./icons"
-import { touchTarget } from "./touch-target"
+import { buttonVariants } from "./button"
 
 const Select = SelectPrimitive.Root
 
@@ -20,7 +20,7 @@ function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
   return (
     <SelectPrimitive.Value
       data-slot="select-value"
-      className={cn("min-w-0 flex-1 truncate text-left text-meta", className)}
+      className={cn("min-w-0 flex-1 truncate text-left", className)}
       {...props}
     />
   )
@@ -29,18 +29,14 @@ function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
 function SelectTrigger({
   className,
   children,
-  variant = "outline",
   ...props
-}: SelectPrimitive.Trigger.Props & { variant?: "outline" | "pill" }) {
+}: SelectPrimitive.Trigger.Props) {
   return (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       className={cn(
-        touchTarget,
-        "inline-flex min-w-0 cursor-pointer items-center text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:opacity-50",
-        variant === "pill"
-          ? "min-h-touch-target justify-center gap-phi-0 rounded-full bg-settings-control px-phi-1 font-interface text-sm font-medium hover:bg-ink/20 data-popup-open:bg-ink/20 [&>svg]:size-(--text-lede) [&_span>svg]:size-phi-1"
-          : "min-h-phi-3 w-fit gap-phi-tight rounded-control border border-rule bg-canvas px-phi-tight py-phi-fine font-mono text-meta hover:border-ink hover:bg-ink/5 data-popup-open:border-ink [&_svg]:size-phi-2",
+        buttonVariants({ variant: "ghost", size: "header" }),
+        "w-fit min-w-0 [&_svg]:size-phi-2",
         className
       )}
       {...props}
@@ -81,13 +77,13 @@ function SelectContent({
           data-slot="select-content"
           data-align-trigger={alignItemWithTrigger}
           className={cn(
-            "relative flex max-h-(--available-height) w-max min-w-(--anchor-width) max-w-(--available-width) flex-col overflow-hidden rounded-panel border border-rule bg-canvas px-phi-tight py-phi-fine font-mono text-ink",
+            "relative flex max-h-(--available-height) w-max min-w-(--anchor-width) max-w-(--available-width) flex-col overflow-hidden rounded-panel bg-canvas p-phi-tight font-interface text-sm text-ink shadow-settings",
             className
           )}
           {...props}
         >
           <SelectScrollUpButton />
-          <SelectPrimitive.List className="min-h-0 overflow-y-auto overscroll-contain">
+          <SelectPrimitive.List className="min-h-0 scroll-fade overflow-y-auto overscroll-contain">
             {children}
           </SelectPrimitive.List>
           <SelectScrollDownButton />
@@ -106,13 +102,13 @@ function SelectItem({
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        "group/select-item flex min-h-phi-3 w-full cursor-pointer items-center rounded-control text-start outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 pointer-coarse:min-h-phi-4",
+        "group/select-item flex min-h-phi-3 w-full cursor-pointer items-center rounded-control text-start outline-hidden select-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink data-disabled:pointer-events-none data-disabled:opacity-50 pointer-coarse:min-h-phi-4",
         className
       )}
       {...props}
     >
-      <span className="grid min-h-phi-3 w-full grid-cols-[minmax(0,1fr)_var(--spacing-phi-2)] items-center gap-phi-tight rounded-control px-phi-tight py-phi-fine group-data-highlighted/select-item:bg-ink group-data-highlighted/select-item:text-canvas [&_svg]:size-phi-2">
-        <SelectPrimitive.ItemText className="min-w-0 text-meta wrap-anywhere">
+      <span className="grid min-h-phi-3 w-full grid-cols-[minmax(0,1fr)_var(--spacing-phi-2)] items-center gap-phi-tight rounded-control px-phi-tight py-phi-fine group-data-highlighted/select-item:bg-settings-control [&_svg]:size-phi-2">
+        <SelectPrimitive.ItemText className="min-w-0 leading-snug wrap-anywhere">
           {children}
         </SelectPrimitive.ItemText>
         <SelectPrimitive.ItemIndicator className="pointer-events-none flex justify-self-end">
@@ -131,7 +127,7 @@ function SelectScrollUpButton({
     <SelectPrimitive.ScrollUpArrow
       data-slot="select-scroll-up-button"
       className={cn(
-        "inset-x-phi-tight top-phi-fine flex min-h-phi-3 items-center justify-center rounded-control bg-canvas px-phi-tight py-phi-fine hover:outline hover:outline-rule [&_svg]:size-phi-2",
+        "inset-x-phi-tight top-phi-fine flex min-h-phi-3 items-center justify-center rounded-control bg-canvas px-phi-tight py-phi-fine hover:bg-ink/5 [&_svg]:size-phi-2",
         className
       )}
       {...props}
@@ -149,7 +145,7 @@ function SelectScrollDownButton({
     <SelectPrimitive.ScrollDownArrow
       data-slot="select-scroll-down-button"
       className={cn(
-        "inset-x-phi-tight bottom-phi-fine flex min-h-phi-3 items-center justify-center rounded-control bg-canvas px-phi-tight py-phi-fine hover:outline hover:outline-rule [&_svg]:size-phi-2",
+        "inset-x-phi-tight bottom-phi-fine flex min-h-phi-3 items-center justify-center rounded-control bg-canvas px-phi-tight py-phi-fine hover:bg-ink/5 [&_svg]:size-phi-2",
         className
       )}
       {...props}

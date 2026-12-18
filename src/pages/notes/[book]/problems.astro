@@ -16,7 +16,7 @@ const problemSets = await getBookProblemSets(book);
     {problems.map(async ({ entry, title }) => {
       const { key, number, statementPage, solutionPage } = entry.data;
       const { Content } = await render(entry);
-      return <section id={key} class="my-phi-3 border-t border-rule">
+      return <section id={key} class="my-phi-3">
         <h3>{title}</h3>
         <div class={manuscriptLinkStyles}><Content /></div>
         <ExerciseSolution exercise={entry.data} appendixPage={`${book.href}${solutionPage}/`} />

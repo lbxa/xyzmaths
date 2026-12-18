@@ -10,6 +10,7 @@ Hugeicons supplies the Stroke Rounded artwork for the reader’s controls and na
 | `books-01.svg` | [Books 01](https://hugeicons.com/icon/books-01) | [Source](https://github.com/hugeicons/hugeicons/blob/81a4218a4e9c209285d579d97fd6da75a2cfb48f/icons/books-01.svg) |
 | `puzzle.svg` | [Puzzle](https://hugeicons.com/icon/puzzle) | [Source](https://github.com/hugeicons/hugeicons/blob/81a4218a4e9c209285d579d97fd6da75a2cfb48f/icons/puzzle.svg) |
 | `megaphone-01.svg` | [Megaphone 01](https://hugeicons.com/icon/megaphone-01) | [Source](https://github.com/hugeicons/hugeicons/blob/81a4218a4e9c209285d579d97fd6da75a2cfb48f/icons/megaphone-01.svg) |
+| `menu-01.svg` | [Menu 01](https://hugeicons.com/icon/menu-01) | [Source](https://github.com/hugeicons/hugeicons/blob/81a4218a4e9c209285d579d97fd6da75a2cfb48f/icons/menu-01.svg) |
 | `download.svg` | [Download 01](https://hugeicons.com/icon/download-01) | [Source](https://github.com/hugeicons/hugeicons/blob/81a4218a4e9c209285d579d97fd6da75a2cfb48f/icons/download-01.svg) |
 | `history.svg` | [History](https://hugeicons.com/icon/history) | [Source](https://github.com/hugeicons/hugeicons/blob/81a4218a4e9c209285d579d97fd6da75a2cfb48f/icons/history.svg) |
 | `reading-centered.svg` | [Fold Horizontal](https://hugeicons.com/icon/fold-horizontal) | [Source](https://github.com/hugeicons/hugeicons/blob/81a4218a4e9c209285d579d97fd6da75a2cfb48f/icons/fold-horizontal.svg) |
@@ -19,6 +20,9 @@ Hugeicons supplies the Stroke Rounded artwork for the reader’s controls and na
 | `alert.svg` | [Triangle Alert](https://hugeicons.com/icon/triangle-alert) | [Source](https://github.com/hugeicons/hugeicons/blob/81a4218a4e9c209285d579d97fd6da75a2cfb48f/icons/triangle-alert.svg) |
 | `close.svg` | [Cancel 01](https://hugeicons.com/icon/cancel-01) | [Source](https://github.com/hugeicons/hugeicons/blob/81a4218a4e9c209285d579d97fd6da75a2cfb48f/icons/cancel-01.svg) |
 | `book-contents.svg` | [Book Open 01](https://hugeicons.com/icon/book-open-01) | [Source](https://github.com/hugeicons/hugeicons/blob/81a4218a4e9c209285d579d97fd6da75a2cfb48f/icons/book-open-01.svg) |
+| `list.svg` | [List](https://hugeicons.com/icon/list) | [Source](https://github.com/hugeicons/hugeicons/blob/81a4218a4e9c209285d579d97fd6da75a2cfb48f/icons/list.svg) |
+| `grid-view.svg` | [Grid View](https://hugeicons.com/icon/grid-view) | [Source](https://github.com/hugeicons/hugeicons/blob/81a4218a4e9c209285d579d97fd6da75a2cfb48f/icons/grid-view.svg) |
+| `sidebar-left.svg` | [Sidebar Left](https://hugeicons.com/icon/sidebar-left) | [Source](https://cdn.jsdelivr.net/npm/@hugeicons/static@0.1.5/icons/sidebar-left.svg) |
 | `folder.svg` | [Folder 01](https://hugeicons.com/icon/folder-01) | [Source](https://github.com/hugeicons/hugeicons/blob/81a4218a4e9c209285d579d97fd6da75a2cfb48f/icons/folder-01.svg) |
 | `page.svg` | [File 01](https://hugeicons.com/icon/file-01) | [Source](https://github.com/hugeicons/hugeicons/blob/81a4218a4e9c209285d579d97fd6da75a2cfb48f/icons/file-01.svg) |
 | `section.svg` | [Paragraph](https://hugeicons.com/icon/paragraph) | [Source](https://github.com/hugeicons/hugeicons/blob/81a4218a4e9c209285d579d97fd6da75a2cfb48f/icons/paragraph.svg) |

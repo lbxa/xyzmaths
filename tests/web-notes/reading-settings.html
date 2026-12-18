@@ -64,13 +64,28 @@
   }
   try {
     await openSettings("/notes/linear-algebra/linear-algebra-i/vector-spaces-and-bases/", "Reading settings");
+    const panel = find('[data-slot="popover-content"]');
+    const panelHeight = panel.offsetHeight;
+    check(style('[data-slot="popover-content"]').borderRadius === style("#section-preview > div").borderRadius,
+      "Reading settings should use the same corners as other panels");
+    const controlRadius = style('[aria-label="Reading settings"]').borderRadius;
+    for (const control of panel.querySelectorAll('button, [role="radio"], [role="group"], [aria-label="Line height"], [aria-label="Paragraph spacing"]')) {
+      check(frame.contentWindow.getComputedStyle(control).borderRadius === controlRadius,
+        "Unexpected corners on " + (control.ariaLabel || control.textContent.trim()));
+    }
     const tiles = [...frame.contentDocument.querySelectorAll('[aria-label="Theme"] [role="radio"]')].map(tile => tile.getBoundingClientRect());
     check(tiles.length === 6 && tiles[0].top === tiles[2].top && tiles[3].top > tiles[0].top && tiles[0].left === tiles[3].left,
       "The six theme previews should form two rows of three");
     check(tiles.every(tile => tile.width >= 44 && Math.abs(tile.width - tile.height) < 1), "Theme previews should be square touch targets");
     const stepper = find('[aria-label="Book text size"]').getBoundingClientRect();
     const appearance = find('button[aria-label="Dark mode"]').getBoundingClientRect();
+    const customise = [...panel.querySelectorAll("button")].find(button => button.textContent.trim() === "Customise");
+    const gaps = [tiles[0].top - stepper.bottom, customise.getBoundingClientRect().top - tiles.at(-1).bottom];
+    check(gaps.every(gap => gap > 0 && gap <= 16), "Keep the desktop theme grid close to the controls above and below");
     check(stepper.right < appearance.left && Math.abs(stepper.top - appearance.top) < 1, "Reading controls should share one row");
+    check(stepper.height >= 44 && appearance.height === stepper.height, "Size and appearance need matching touch targets");
+    check(parseFloat(style('[aria-label="Decrease text size"] span').fontSize) <
+      parseFloat(style('[aria-label="Increase text size"] span').fontSize), "Size controls should preview smaller and larger type");
     const scalable = ["article", "article h1", "article p .katex", "article .katex-display .katex", "article figcaption"];
     const fixed = ["[data-site-header]", "[aria-label='Reading controls']", "#right-aside", "[role='dialog']"];
     const sizes = selectors => selectors.map(selector => parseFloat(style(selector).fontSize));
@@ -97,11 +112,24 @@
     check(style("article").fontFamily === serif, "Paper should restore the book face");
     check(style('[data-slot="popover-content"]').backgroundColor === style("main").backgroundColor, "The settings panel should use the selected paper");
     await action("Customise");
+    check(panel.offsetHeight === panelHeight, "Switching views resized the reading menu");
+    for (const label of ["Line height", "Paragraph spacing"]) {
+      const levels = find('[aria-label="' + label + '"]').querySelectorAll('[role="radio"]');
+      check([...levels].map(level => level.getAttribute("aria-label")).join() === "Tight,Normal,Loose",
+        label + " previews must each have an accessible name");
+    }
     check(parseFloat(style('[aria-label="Typeface"] [role="radio"] span').fontSize) > 24, "Typeface previews are too small");
     await choice("Typeface", "Mono");
     await choice("Line height", "Loose");
     await choice("Paragraph spacing", "Tight");
     check(style("article").fontFamily.includes("mono"), "Typeface did not change");
+    const interfaceFont = style("[data-site-header]").fontFamily;
+    const inter = await frame.contentDocument.fonts.load('14px "Inter Variable"', "Books");
+    check(interfaceFont.includes("Inter Variable") && inter.length > 0, "The interface font did not load");
+    for (const control of ['[data-site-links] a', '[data-drawer-toggle]', 'button[aria-label="Sidebar menu"]', '[aria-label="Book"]', '[aria-label="Reading settings"]', '[aria-label="Typeface"] [role="radio"]']) {
+      check(style(control).fontFamily === interfaceFont, control + " should keep its interface typeface");
+      check(style(control).borderWidth === "0px", control + " should be borderless");
+    }
     check(Math.abs(parseFloat(style("article").lineHeight) - 24 * 1.9) < 0.01, "Loose line height was not applied");
     check(style("article p").marginTop === "18px", "Tight paragraph spacing did not scale with the text");
     await action("Done");

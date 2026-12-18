@@ -34,7 +34,7 @@ const firstEdition = timeline.find(entry => "edition" in entry);
 ---
 <CollectionLayout {...sitePages["/whats-new/"]}>
   <article class={manuscriptLinkStyles}>
-    <header class="mb-phi-4 border-b border-rule/50 pb-phi-3">
+    <header class="mb-phi-4 pb-phi-3">
       <h1 class="text-title font-bold tracking-tight">Whats new</h1>
       <p class="mt-phi-1 text-lede text-ink/75">Website updates and new book editions.</p>
     </header>
@@ -52,7 +52,7 @@ const firstEdition = timeline.find(entry => "edition" in entry);
         </TimelineEntry>
       ))}
     </ol>
-    {!editions.length && <p id="book-editions" class="mt-phi-4 border-t border-rule/50 pt-phi-2 leading-copy">
+    {!editions.length && <p id="book-editions" class="mt-phi-4 pt-phi-2 leading-copy">
       {feedUnavailable
         ? <>Book editions are temporarily unavailable. <a href={repositoryUrl + "/releases"}>View releases on GitHub</a>.</>
         : "No public book editions have been released yet."}

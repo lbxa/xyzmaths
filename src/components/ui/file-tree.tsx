@@ -13,11 +13,11 @@ interface FileTreeState {
 }
 
 const columns = "grid grid-cols-[var(--tree-disclosure)_minmax(0,1fr)]";
-const rowStyle = "min-h-(--tree-disclosure) w-full min-w-0 border-0 text-start font-serif text-base font-normal whitespace-normal";
+const rowStyle = "min-h-(--tree-disclosure) w-full min-w-0 text-start font-normal whitespace-normal";
 const linkStyle = cn(buttonVariants({ variant: "ghost", size: "sm" }), readerLinkStyle, rowStyle,
   "col-start-2 justify-start pointer-coarse:items-start pointer-coarse:pt-phi-1");
 const rootListStyle = "flex flex-col gap-phi-0 [--tree-disclosure:var(--spacing-phi-3)] pointer-coarse:[--tree-disclosure:var(--spacing-touch-target)]";
-const childListStyle = "relative ps-phi-2 before:pointer-events-none before:absolute before:inset-y-0 before:start-[calc(var(--tree-disclosure)/2)] before:border-s before:border-rule/30";
+const childListStyle = "ps-phi-2";
 
 function FileTreeNode({ entry, ...state }: FileTreeState & { entry: ContentsEntry }) {
   const chapter = entry.chapter;
@@ -29,7 +29,7 @@ function FileTreeNode({ entry, ...state }: FileTreeState & { entry: ContentsEntr
         {entry.title}
       </span>
       {entry.page && (
-        <span aria-hidden="true" className="shrink-0 font-mono text-meta font-normal tabular-nums text-rule">{entry.page}</span>
+        <span aria-hidden="true" className="shrink-0 text-meta font-normal tabular-nums text-rule">{entry.page}</span>
       )}
     </span>
   );
@@ -56,7 +56,7 @@ function FileTreeNode({ entry, ...state }: FileTreeState & { entry: ContentsEntr
       <CollapsibleTrigger
         aria-label={action}
         render={<Button variant="ghost" size={link ? "icon-sm" : "sm"} />}
-        className={cn("border-0 hover:bg-ink/5 [&_svg]:size-phi-2", link
+        className={cn("[&_svg]:size-phi-2", link
           ? "size-(--tree-disclosure) p-phi-fine"
           : cn(rowStyle, columns, "items-center gap-0! px-0! leading-snug"))}
       >
