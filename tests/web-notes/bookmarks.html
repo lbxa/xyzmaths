@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Bookmarks after the Chapter 9 split</title>
+<iframe width="1100" height="800" title="Book reader"></iframe>
+<script type="module">
+  const frame = document.querySelector("iframe");
+  const part = "/notes/linear-algebra/linear-algebra-i/";
+  const projections = part + "orthogonal-projections-adjoints-and-isometries/";
+  const adjoints = part + "adjoints-and-isometries/";
+  async function check(path, id) {
+    const deadline = performance.now() + 5000;
+    while (performance.now() < deadline) {
+      const { location } = frame.contentWindow;
+      const target = frame.contentDocument.getElementById(id);
+      if (location.pathname === path && location.search === "?source=test" &&
+          decodeURIComponent(location.hash) === "#" + id && target) {
+        const rect = target.getBoundingClientRect();
+        if (rect.top >= 0 && rect.top < frame.clientHeight) return;
+      }
+      await new Promise(resolve => requestAnimationFrame(resolve));
+    }
+    throw new Error("Bookmark did not reach " + id + " at " + frame.contentWindow.location.href);
+  }
+  let result;
+  try {
+    const exercise = "ex:hw08:hermitian-trace-product";
+    frame.src = projections + "?source=test#" + encodeURIComponent(exercise);
+    await check(adjoints, exercise);
+    frame.src = projections + "?source=test#the-shadow-on-a-line";
+    await check(projections, "the-shadow-on-a-line");
+    frame.contentWindow.location.hash = "sec:linear-algebra-i:unitary-maps";
+    await check(adjoints, "sec:linear-algebra-i:unitary-maps");
+    result = "Chapter bookmarks verified";
+  } catch (error) {
+    result = error.message;
+  }
+  await fetch("/fixture-result", { method: "POST", body: result });
+</script>
+</html>

@@ -931,7 +931,7 @@ class ReaderBrowser(unittest.TestCase):
             def translate_path(self, path):
                 if path in ("/copy-markdown.html", "/book-switcher.html", "/reading-settings.html", "/reading-controls.html",
                             "/contents-width.html", "/margin-notes.html", "/page-transitions.html", "/prefetch.html",
-                            "/section-preview.html", "/link-preview.html", "/splash.html"):
+                            "/section-preview.html", "/link-preview.html", "/splash.html", "/bookmarks.html"):
                     return str(ROOT / "tests/web-notes" / path.lstrip("/"))
                 return super().translate_path(path)
 
@@ -991,6 +991,9 @@ class ReaderBrowser(unittest.TestCase):
         self.assertEqual(self.run_animated_fixture("/reading-controls.html"), "Reading controls verified")
         touch = "--blink-settings=primaryPointerType=2,availablePointerTypes=2"
         self.assertEqual(self.run_animated_fixture("/reading-controls.html#touch", touch), "Reading controls verified")
+
+    def test_bookmarks_after_the_adjoint_chapter_split(self):
+        self.assertEqual(self.run_animated_fixture("/bookmarks.html"), "Chapter bookmarks verified")
 
     def test_page_transitions_and_reduced_motion(self):
         for option, expected in [("--force-prefers-no-reduced-motion", "Page fade verified"),

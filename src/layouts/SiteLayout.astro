@@ -237,11 +237,13 @@ const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${tit
 
     <SectionPreview />
     <script>
-      import { currentFragment } from "../lib/contents-location";
+      import { followMovedBookmark } from "../lib/book-bookmarks";
+      import { currentFragment, watchPageFragment } from "../lib/contents-location";
       import { contentsWidthProperty, contentsWidthStorageKey, mountContentsDivider } from "../lib/contents-width";
       import { getReadingWidth } from "../lib/reading-width";
       import { getReaderPreferences, preferenceEvent, syncStoredPreference } from "../lib/reader-preferences";
 
+      watchPageFragment(followMovedBookmark);
       const tabletQuery = window.matchMedia("(min-width: 48rem)");
       let drawerController: AbortController | undefined;
 
