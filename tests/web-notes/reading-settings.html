@@ -34,6 +34,15 @@
     check(radio, "Missing option " + label);
     radio.click();
   }
+  async function click(selector, text) {
+    const item = [...frame.contentDocument.querySelectorAll(selector)].find(el =>
+      !el.closest("[inert]") && (!text || el.textContent.trim().endsWith(text) || el.getAttribute("aria-label") === text));
+    check(item, "Missing control " + (text || selector));
+    item.click();
+    await new Promise(resolve => setTimeout(resolve, 0));
+  }
+  const action = label => click('[role="dialog"] button', label);
+  const choice = (label, value) => click('[aria-label="' + label + '"] [role="radio"]', value);
   async function chooseAppearance(label) {
     const trigger = find('[role="combobox"][aria-label="Appearance"]');
     trigger.click();
@@ -60,20 +69,57 @@
       "The six theme previews should form two rows of three");
     check(tiles.every(tile => tile.width >= 44 && Math.abs(tile.width - tile.height) < 1), "Theme previews should be square touch targets");
     const stepper = find('[aria-label="Book text size"]').getBoundingClientRect();
-    const appearance = find('[role="combobox"][aria-label="Appearance"]').getBoundingClientRect();
+    const appearance = find('button[aria-label="Dark mode"]').getBoundingClientRect();
     check(stepper.right < appearance.left && Math.abs(stepper.top - appearance.top) < 1, "Reading controls should share one row");
     const scalable = ["article", "article h1", "article p .katex", "article .katex-display .katex", "article figcaption"];
     const fixed = ["[data-site-header]", "[aria-label='Reading controls']", "#right-aside", "[role='dialog']"];
     const sizes = selectors => selectors.map(selector => parseFloat(style(selector).fontSize));
     const before = sizes(scalable);
     const surrounding = sizes(fixed);
+    const serif = style("article").fontFamily;
+    check(serif === style("#reading-column").fontFamily, "Original should use the book's serif face");
+    check(Math.abs(parseFloat(style("article").lineHeight) - before[0] * 1.618) < 0.01, "Original lost the book line height");
+    check(parseFloat(style("article p").marginTop) === before[0], "Normal paragraph spacing should follow the text size");
     for (let i = 0; i < 5; i++) {
-      find('button[aria-label="Increase text size"]').click();
-      await new Promise(resolve => setTimeout(resolve, 0));
+      await click('button[aria-label="Increase text size"]');
+      check(find('[aria-label="Current book text size"]').textContent === (110 + i * 10) + "%", "Size should change by ten points");
     }
     check(find('button[aria-label="Increase text size"]').disabled, "Maximum text size is unbounded");
-    sizes(scalable).forEach((size, i) => check(Math.abs(size - 2 * before[i]) < 0.01, scalable[i] + " did not double"));
+    sizes(scalable).forEach((size, i) => check(Math.abs(size - 1.5 * before[i]) < 0.01, scalable[i] + " did not scale"));
     sizes(fixed).forEach((size, i) => check(size === surrounding[i], fixed[i] + " scaled with the manuscript"));
+    const original = style("main").backgroundColor;
+    await click('button[aria-label="Dark mode"]');
+    const toggled = style("main").backgroundColor;
+    check(original !== toggled, "The appearance button should switch immediately");
+    chooseTheme("Focus");
+    check(style("article").fontFamily !== serif, "Auto should follow the preset");
+    chooseTheme("Paper");
+    check(style("article").fontFamily === serif, "Paper should restore the book face");
+    check(style('[data-slot="popover-content"]').backgroundColor === style("main").backgroundColor, "The settings panel should use the selected paper");
+    await action("Customise");
+    check(parseFloat(style('[aria-label="Typeface"] [role="radio"] span').fontSize) > 24, "Typeface previews are too small");
+    await choice("Typeface", "Mono");
+    await choice("Line height", "Loose");
+    await choice("Paragraph spacing", "Tight");
+    check(style("article").fontFamily.includes("mono"), "Typeface did not change");
+    check(Math.abs(parseFloat(style("article").lineHeight) - 24 * 1.9) < 0.01, "Loose line height was not applied");
+    check(style("article p").marginTop === "18px", "Tight paragraph spacing did not scale with the text");
+    await action("Done");
+    check(!find('[aria-label="Theme"]').closest("[inert]"), "Done should return to the theme grid");
+    await openSettings("/notes/linear-algebra/linear-algebra-i/determinants/", "Reading settings");
+    const state = frame.contentDocument.documentElement.dataset;
+    check(state.readerFace === "mono" && state.readerLeading === "loose" && state.readerFlow === "tight" &&
+      state.readerSize === "150" && state.readerTheme === "paper", "The next chapter lost reading settings");
+    await action("Customise");
+    await action("Reset");
+    check(state.readerSize === "100" && state.readerTheme === "original" && state.readerFace === "auto" &&
+      state.readerLeading === "normal" && state.readerFlow === "normal", "Reset missed a setting");
+    check(style("main").backgroundColor === toggled, "Reset should preserve the dark mode choice");
+    await action("Done");
+    await click('button[aria-label="Decrease text size"]');
+    await click('button[aria-label="Decrease text size"]');
+    check(state.readerSize === "80" && find('button[aria-label="Decrease text size"]').disabled, "Minimum text size is unbounded");
+    await openSettings("/books/", "Appearance settings");
     for (const mode of ["Automatic", "Dark", "Light"]) {
       await chooseAppearance(mode);
       for (const theme of ["Original", "Quiet", "Paper", "Bold", "Calm", "Focus"]) {
@@ -86,12 +132,18 @@
     await chooseAppearance("Dark");
     const dark = style("main").backgroundColor;
     check(light !== dark, "Light and dark look identical");
+    await openSettings("/notes/linear-algebra/linear-algebra-i/determinants/", "Reading settings");
     check(style("#left-aside").backgroundColor === dark, "The contents did not adopt the theme");
+    for (let i = 0; i < 7; i++) await click('button[aria-label="Increase text size"]');
+    chooseTheme("Bold");
+    check(style("article").fontSize === "36px", "Bold should magnify the selected size");
     frame.width = "320";
     await goTo("/notes/linear-algebra/linear-algebra-i/determinants/");
     const main = find("main");
     check(main.scrollWidth <= main.clientWidth + 1, "A wide inline equation pushed the page sideways");
     await openSettings("/books/", "Appearance settings");
+    check(frame.contentDocument.documentElement.dataset.readerTheme === "bold", "The catalog lost the theme");
+    chooseTheme("Calm");
     check(style("main").backgroundColor === dark, "The catalog lost the selected palette");
     check(!find('[aria-label="Book text size"]'), "Catalog exposes book-only text size");
     check(style("main").fontSize === style("html").fontSize, "Book text size leaked into the catalog");

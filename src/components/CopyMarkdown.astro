@@ -6,7 +6,7 @@ interface Props { href: string }
 const { href } = Astro.props;
 ---
 <copy-markdown hidden data-markdown-url={href} class="group/copy relative inline-flex">
-  <span class="pointer-events-none absolute end-0 bottom-full mb-phi-tight w-max max-w-[min(80vw,var(--spacing-phi-7))] text-end">
+  <span class="pointer-events-none absolute end-0 bottom-full mb-phi-tight w-max max-w-[min(80vw,var(--spacing-phi-7))] text-end group-data-[docked]/controls:top-full group-data-[docked]/controls:bottom-auto group-data-[docked]/controls:mt-phi-1 group-data-[docked]/controls:bg-canvas">
     <span role="status" class="sr-only group-data-[copy-state=error]/copy:not-sr-only"></span>
   </span>
   <TooltipButton client:load type="button" variant="outline" size="icon" tip="Copy this page as Markdown for an LLM">

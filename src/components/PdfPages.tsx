@@ -24,7 +24,7 @@ interface Edition {
 
 function LoadingPages() {
   return (
-    <div role="status" className="flex min-h-0 flex-col gap-phi-2 overflow-hidden p-phi-0">
+    <div role="status" className="flex min-h-0 flex-col gap-phi-2 overflow-hidden px-phi-0 py-phi-2">
       <span className="sr-only">Loading PDF pages…</span>
       {Array.from({ length: 5 }, (_, index) => (
         <div key={index} className="flex w-full shrink-0 flex-col items-center gap-phi-0">
@@ -190,7 +190,7 @@ function PageBrowser({ edition, initialPage, page, onSelect }: Omit<Props, "href
 
   return <>
     <ol ref={list} tabIndex={-1} aria-label="PDF pages" onKeyDown={navigate}
-      className="flex min-h-0 flex-col gap-phi-2 overflow-y-auto overscroll-contain scroll-p-phi-0 p-phi-0 [overflow-anchor:none]">
+      className="flex min-h-0 flex-col gap-phi-2 overflow-y-auto overscroll-contain scrollbar-none scroll-p-phi-0 px-phi-0 py-phi-2 [overflow-anchor:none]">
       {labels.slice(rows.first - 1, rows.last).map((label, index) => {
         const number = rows.first + index;
         const selected = number === current;
@@ -266,7 +266,7 @@ export default function PdfPages(props: Props) {
     };
   }, [props.href, attempt]);
 
-  if (failed) return <div role="alert" className="flex flex-col items-start gap-phi-1">
+  if (failed) return <div role="alert" className="flex flex-col items-start gap-phi-1 py-phi-2">
     <p>Couldn’t load the PDF pages.</p>
     <Button variant="outline" onClick={() => { setFailed(false); setAttempt(attempt + 1); }}>Try again</Button>
     <a href={props.href} data-astro-reload className="text-link underline">Download PDF</a>

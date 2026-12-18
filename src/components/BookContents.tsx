@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { ControlTooltip, TooltipProvider } from "@/components/ui/tooltip";
-import { BookContentsIcon, ChevronDownIcon } from "@/components/ui/icons";
+import { BookContentsIcon, ChevronDownIcon, CloseIcon } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuGroup, DropdownMenuLinkItem,
@@ -29,6 +29,7 @@ function selectionFor({ entries, currentPath, bookHref }: Omit<Props, "pdfHref">
 }
 
 const viewTitles = { contents: "Book contents", pages: "Thumbnails" };
+const closeLabel = "Close book contents";
 
 export default function BookContents({ entries, currentPath, bookHref, pdfHref }: Props) {
   const navigation = useRef<HTMLElement>(null);
@@ -56,17 +57,18 @@ export default function BookContents({ entries, currentPath, bookHref, pdfHref }
 
   const overview = !selected && normalizeHref(currentPath) === normalizeHref(bookHref);
   return (
-    <TooltipProvider><nav ref={navigation} aria-labelledby={headingId} className="flex min-h-0 min-w-0 flex-1 flex-col font-serif text-ink">
-      <div className="flex items-center justify-between gap-phi-1">
-        <h2 id={headingId} className="text-lede font-bold">{viewTitles[view]}</h2>
+    <TooltipProvider><nav ref={navigation} aria-labelledby={headingId}
+      className="flex min-h-0 min-w-0 flex-1 flex-col px-phi-1 font-serif text-ink @3xs:px-phi-2 xl:@3xs:px-phi-3">
+      <div className="flex shrink-0 items-center gap-phi-1 py-phi-1">
+        <h2 id={headingId} className="flex-1 text-base leading-snug font-bold">{viewTitles[view]}</h2>
         <DropdownMenu>
           <ControlTooltip tip="Sidebar menu">
             <DropdownMenuTrigger
               aria-label="Sidebar menu"
-              render={<Button variant="ghost" size="icon" />}
-              className="group min-h-touch-target gap-phi-tight hover:bg-ink/5 data-popup-open:bg-ink/10 [@media(scripting:none)]:hidden"
+              render={<Button variant="ghost" size="header" />}
+              className="group hover:bg-ink/5 data-popup-open:bg-ink/10 [@media(scripting:none)]:hidden"
             >
-              <BookContentsIcon />
+              <BookContentsIcon data-icon="inline-start" />
               <ChevronDownIcon data-icon="inline-end" className="group-data-popup-open:rotate-180" />
             </DropdownMenuTrigger>
           </ControlTooltip>
@@ -84,9 +86,15 @@ export default function BookContents({ entries, currentPath, bookHref, pdfHref }
             </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>
+        <ControlTooltip tip={closeLabel}>
+          <Button type="button" data-drawer-close="left" aria-label={closeLabel}
+            variant="ghost" size="icon" className="hover:bg-ink/5 md:hidden">
+            <CloseIcon />
+          </Button>
+        </ControlTooltip>
       </div>
-      <Separator className="my-phi-2" />
-      <div hidden={view !== "contents"} className="min-h-0 overflow-y-auto overscroll-contain">
+      <Separator />
+      <div hidden={view !== "contents"} className="min-h-0 flex-1 overflow-y-auto overscroll-contain py-phi-2 scrollbar-none">
         <FileTree entries={entries} selected={selected} expanded={expanded} onToggle={toggle} />
       </div>
       {view === "pages" && (

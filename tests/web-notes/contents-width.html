@@ -31,6 +31,30 @@
     handle().focus();
     handle().dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
   }
+  async function checkContentsScroll() {
+    const tree = find('#left-aside [data-slot="file-tree"]');
+    const scroller = tree.parentElement;
+    const rule = find('#left-aside [data-slot="separator"]');
+    const height = frame.height;
+    frame.height = "420";
+    await until(() => scroller.scrollHeight > scroller.clientHeight, "Expected a scrollable contents list");
+    const viewport = scroller.getBoundingClientRect();
+    if (Math.abs(viewport.top - rule.getBoundingClientRect().bottom) >= 1 ||
+        Math.abs(viewport.bottom - find("#left-aside").getBoundingClientRect().bottom) >= 1) {
+      throw new Error("The contents must scroll from the header rule to the bottom edge");
+    }
+    scroller.scrollTop = 0;
+    if (tree.firstElementChild.getBoundingClientRect().top <= viewport.top) {
+      throw new Error("Missing space before the first contents entry");
+    }
+    scroller.scrollTop = scroller.scrollHeight;
+    if (tree.lastElementChild.getBoundingClientRect().bottom >= viewport.bottom ||
+        tree.firstElementChild.getBoundingClientRect().top >= viewport.top) {
+      throw new Error("The top space must scroll away and leave space after the last entry");
+    }
+    scroller.scrollTop = 0;
+    frame.height = height;
+  }
   try {
     localStorage.setItem(key, "not-a-width");
     localStorage.setItem("xyzmaths:reading-width", "wide");
@@ -38,6 +62,7 @@
     localStorage.setItem("xyzmaths:appearance:readerTheme", "paper");
     localStorage.setItem("xyzmaths:appearance:colorMode", "dark");
     await open(chapter);
+    await checkContentsScroll();
     const automatic = width();
     const min = Number(handle().getAttribute("aria-valuemin"));
     const max = Number(handle().getAttribute("aria-valuemax"));
@@ -48,6 +73,10 @@
     await until(() => width() === max && find("#right-aside").hidden && find(".footnotes [data-margin-note]"), "Maximum failed to bring notes inline");
     press("Home");
     await until(() => width() === min && !find("#right-aside").hidden, "Minimum failed to restore the margin");
+    const heading = find("#left-aside h2");
+    if (heading.clientHeight > parseFloat(frame.contentWindow.getComputedStyle(heading).lineHeight) + 1) {
+      throw new Error("The contents heading wrapped at the narrowest sidebar width");
+    }
     press("End");
     await open("/notes/maths-analysis/");
     await until(() => width() === max, "The other book lost the chosen width");
@@ -62,6 +91,7 @@
     find("[data-drawer-toggle]").click();
     await until(() => find("#left-aside").getAttribute("aria-modal") === "true" && find("main").inert,
       "Mobile contents did not open as a modal drawer");
+    await checkContentsScroll();
     frame.width = "1100";
     await until(() => visible(handle()) && width() === max && !find("main").inert,
       "Returning to desktop lost the width or left the manuscript inert");
@@ -73,7 +103,7 @@
     if (dialog.querySelector('[aria-controls="left-aside"], [aria-label="Reset contents width"]') || /contents width/i.test(dialog.textContent)) {
       throw new Error("Reading settings exposed a contents width control");
     }
-    find('[aria-label="Close settings"]').click();
+    find('[aria-label="Close reading settings"]').click();
     press("Enter");
     await until(() => width() === automatic && localStorage.getItem(key) === null, "Enter did not restore responsive sizing");
     press("Home");

@@ -4,7 +4,20 @@ The XYZ Books catalog at `/books/` links to *Linear Algebra* at
 `/notes/linear-algebra/` and *Mathematical Analysis* at
 `/notes/maths-analysis/`. Each reading edition follows the active inputs in
 its manuscript’s `main.tex`. Chapters, appendices and front matter have static
-HTML and Markdown editions. Each book’s `problems/` page collects its assignments.
+HTML and Markdown editions. Each book’s `problems/` page collects its problem sets.
+
+Numbered parts use `\part{}` followed by a stable label such as
+`\label{part:analysis-i}`. The label supplies the URL segment and the
+overview anchor. The TeX counters supply the visible part and chapter
+numbers. The overview, sidebar and Markdown directory use the same chapter
+number even when a new part begins. Print page numbers remain separate.
+
+The contents menu, set index, previews and Markdown share the grouping in
+[`getBookProblemSets`](../src/lib/book-contents.ts). Within Problem Set 9,
+Problem 7 links to Exercise 7.4.2 in the Linear Algebra chapter and its
+solution in the appendix. Exercises outside a set appear under **Additional
+exercises** in book order. The original `#hwNN` and `#lecture` anchors keep
+existing bookmarks working.
 
 The catalog and reader link to `/books/<book>/manuscript.pdf`, which resolves
 the highest public `<book>-vN` GitHub Release with that book’s uploaded PDF.
@@ -12,12 +25,18 @@ Until then each link uses the last public edition from the original repository,
 v3 for Linear Algebra and v6 for Analysis. Publishing a new PDF takes effect
 independently of the website build.
 
-Each new release pairs its PDF with a PNG of the first page. The homepage,
-catalog and overview request `/books/<book>.png` from the same release feed.
+The [homepage](homepage.png) uses small mathematical drawings from `src/assets/books/`.
+Its chapter and exercise counts come from the web edition. Each new
+release pairs its PDF with a PNG of the first page. The catalog and
+overview request `/books/<book>.png` from the same release feed.
 For older editions or an unavailable image the site serves the fingerprinted
 title page from the web export. The reader renders thumbnails and full pages
 from one pinned PDF per session. Reopen Thumbnails to pick up a newer edition
 after the release cache refreshes.
+
+The [reading controls](reading-settings.png) move into the header when
+they scroll out of view. On narrow screens, **Menu** holds the site links
+so readers can still change the text settings and width.
 
 If GitHub’s API is unavailable, the site serves its last successful listing.
 A newly started Worker uses the public release metadata bundled in
@@ -59,7 +78,7 @@ footnotes, captions, links and original TeX equations. The first chapter’s
 Markdown file is available at
 `/notes/linear-algebra/linear-algebra-i/vector-spaces-and-bases.md`.
 `index.md` contains the book overview and `problems.md` contains all statements
-in assignment order.
+in problem set order.
 
 Figures appear in the main reading column with their captions, including those
 printed in the book’s margin. If a print figure separates a sentence from the
@@ -103,7 +122,7 @@ To regenerate or check one edition, pass its book directory name, for example
 `bun run notes:check --book linear-algebra`.
 
 The test builds the website and checks the reading editions against their manuscripts.
-It checks chapter and assignment order, repeated statements, solutions and
+It checks chapter and problem set order, repeated statements, solutions and
 pending notices, internal destinations, figure order, image assets, margin-note
 backlinks and selective file writes. It also compares the TeX and display mode
 of each equation in each public Markdown file with its rendered MathML annotation.
@@ -120,10 +139,13 @@ replacing artwork. It compares a moved exercise’s number and the starting
 pages of its chapter and appendix to an independent print build. It also
 checks failed conversions, concurrent repairs, and reuse without TeX.
 
-Preview the site with `bun run dev --background`. Astro also requests a
-fresh export on a build or when a manuscript input changes in development.
-The static notes and graphics are written under
-`dist/client/notes/<book>/`.
+Preview the site with `bun run dev --background`. Astro opens the last
+verified web edition and checks each manuscript in the background. A full
+TeX conversion can take longer than the server’s 30-second startup limit.
+Save again after fixing a TeX error and the reader will refresh when the
+conversion succeeds. Use `bun run dev status` and `bun run dev logs` to check
+progress. A production build waits for a current, verified export before
+writing the static notes and graphics under `dist/client/notes/<book>/`.
 
 Successful `make book` and `make watch` builds and fresh web conversions save
 the finished PDF to the book’s ignored `build/reader.pdf`. The adjacent
@@ -170,29 +192,30 @@ bundles these draft PDFs.
    `bookFigures`. Satteri parses the Markdown, including the book’s directives
    for numbered results, captions and exercise placements. KaTeX renders
    accessible HTML and MathML at build time. The chapter, appendix and problem
-   index each use the same exercise statements. Chapters and the problem index
+   sets use the same exercise statements. Chapters and the problem sets
    put each supplied solution in a disclosure that starts closed, with a
    separate link to the open solution in the appendix. Pending exercises show
    the manuscript’s notice. The Markdown editions preserve the same disclosures.
-   The standalone handouts supply
-   assignment order. The loader also expands each page as portable Markdown
+   The standalone handouts supply the problem order within each set.
+   The loader also expands each page as portable Markdown
    with absolute reader and figure links for the public `.md` route.
 
 ### Generated files
 
 | File within the generated book | Contents |
 | --- | --- |
-| `pages/<page-id>.md` | YAML frontmatter records title, group, order, part, print page and the manuscript’s heading hierarchy and stable anchors. The body holds the chapter or appendix. The directives `::statement{key="…"}` and `::solution{key="…"}` mark exercise placements. |
-| `exercises/<assignment-or-lecture>/<problem>/statement.md` | One canonical Markdown statement with its manuscript key, source, number and placements in frontmatter. |
-| `exercises/<assignment-or-lecture>/<problem>/solution.md` | The supplied Markdown solution or the manuscript’s pending notice. |
+| `pages/<page-id>.md` | YAML frontmatter records title, group, order, part, chapter number when present, print page and the manuscript’s heading hierarchy and stable anchors. The body holds the chapter or appendix. The directives `::statement{key="…"}` and `::solution{key="…"}` mark exercise placements. |
+| `exercises/<source-id>/<problem>/statement.md` | One canonical Markdown statement with its manuscript key, source, number and placements in frontmatter. |
+| `exercises/<source-id>/<problem>/solution.md` | The supplied Markdown solution or the manuscript’s pending notice. |
 | `figures/<asset>` | Individual SVGs and any original raster image files, ready to serve at the existing figure URLs. |
 | `cover.png` | The first PDF page at 72 dpi. The export checksum detects a missing or modified image. |
 | `checksums.sha256` | The inputs fingerprint, rendering date, tool versions and a checksum of the entire file list, followed by a SHA-256 checksum and relative path per file. |
 
 Use `getCollection("bookExercises", ({ data }) => data.book === book.slug)`
-for a book-specific problem view. Each entry
-has its source path, print number, chapter, appendix, assignment and question
-number. Astro’s `render(entry)` supplies the typeset statement and
+for a book-specific problem view. Each entry has its source path, print
+number, chapter and appendix. The `assignment` and `question` fields hold the
+stable set ID and local problem number, or null for additional exercises.
+Astro’s `render(entry)` supplies the typeset statement and
 `entry.body` supplies the portable Markdown. The solution is available as
 `entry.data.solutionMarkdown` and as rendered HTML in `entry.data.solution`.
 Canonical chapter and appendix anchors use

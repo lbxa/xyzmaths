@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import ExerciseSolution from "../../../components/ExerciseSolution";
-import { getBookAssignments, getBookOverview } from "../../book-contents";
+import { getBookOverview, getBookProblemSets, problemSetsTitle } from "../../book-contents";
 import { books } from "../../books";
 import { makeSectionPreview } from "../../section-excerpts";
 import type { PreviewSource } from "../catalog";
@@ -10,10 +10,10 @@ import type { LinkExcerpt } from "../model";
 
 const bookPreviews: PreviewSource = async ({ add, fragments }) => {
   for (const book of books) {
-    const [{ groups }, assignments] = await Promise.all([getBookOverview(book), getBookAssignments(book)]);
+    const [{ groups }, problemSets] = await Promise.all([getBookOverview(book), getBookProblemSets(book)]);
     const problemsPath = book.href + "problems/";
     const chapters = new Map<string, Map<string, LinkExcerpt>>();
-    const statements = Map.groupBy(assignments.flatMap(group => group.problems), ({ entry }) => entry.data.statementPage);
+    const statements = Map.groupBy(problemSets.flatMap(group => group.problems), ({ entry }) => entry.data.statementPage);
     add(book.href, "", textExcerpt(book.title, book.description));
     add("/books/" + book.slug + "/changelog/", "", textExcerpt(book.title + " changelog", "Changes and contributors for published editions of " + book.title + "."));
     for (const { id, title, entries } of groups) {
@@ -32,8 +32,8 @@ const bookPreviews: PreviewSource = async ({ add, fragments }) => {
         chapters.set(data.path, sections);
       }
     }
-    add(problemsPath, "", textExcerpt("All problems", "Exercises from " + book.title + ", grouped by assignment, with links to their statements and solutions."));
-    for (const { id, title, problems } of assignments) {
+    add(problemsPath, "", textExcerpt(problemSetsTitle, "Browse exercises from " + book.title + " by problem set, with links to the chapters and solutions."));
+    for (const { id, title, problems } of problemSets) {
       const first = problems[0].entry.data;
       const opening = chapters.get(first.statementPage)?.get("ex:" + first.key);
       if (opening) add(problemsPath, id, { ...opening, ...makeSectionPreview(title, opening.html) });

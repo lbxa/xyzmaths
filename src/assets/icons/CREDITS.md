@@ -4,6 +4,9 @@ Hugeicons supplies the Stroke Rounded artwork for the reader’s controls and na
 
 | Local asset | Gallery | Original SVG |
 | --- | --- | --- |
+| `settings-01.svg` | [Settings 01](https://hugeicons.com/icon/settings-01) | [Source](https://github.com/hugeicons/hugeicons/blob/81a4218a4e9c209285d579d97fd6da75a2cfb48f/icons/settings-01.svg) |
+| `text-align-justify-center.svg` | [Text Align Justify Center](https://hugeicons.com/icon/text-align-justify-center) | [Source](https://cdn.jsdelivr.net/npm/@hugeicons/static@0.1.5/icons/text-align-justify-center.svg) |
+| `paragraph-spacing.svg` | [Paragraph Spacing](https://hugeicons.com/icon/paragraph-spacing) | [Source](https://cdn.jsdelivr.net/npm/@hugeicons/static@0.1.5/icons/paragraph-spacing.svg) |
 | `books-01.svg` | [Books 01](https://hugeicons.com/icon/books-01) | [Source](https://github.com/hugeicons/hugeicons/blob/81a4218a4e9c209285d579d97fd6da75a2cfb48f/icons/books-01.svg) |
 | `puzzle.svg` | [Puzzle](https://hugeicons.com/icon/puzzle) | [Source](https://github.com/hugeicons/hugeicons/blob/81a4218a4e9c209285d579d97fd6da75a2cfb48f/icons/puzzle.svg) |
 | `megaphone-01.svg` | [Megaphone 01](https://hugeicons.com/icon/megaphone-01) | [Source](https://github.com/hugeicons/hugeicons/blob/81a4218a4e9c209285d579d97fd6da75a2cfb48f/icons/megaphone-01.svg) |
