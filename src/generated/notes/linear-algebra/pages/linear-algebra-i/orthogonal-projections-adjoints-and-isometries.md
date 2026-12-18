@@ -229,7 +229,7 @@ Writing $u=v/\lVert v\rVert$ gives the perpendicular component as $w-\Pi_v(w)=w-
 
 A family of mutually orthogonal nonzero vectors $v_1,\ldots,v_k$ is linearly independent. Indeed, suppose $\sum_{j=1}^k a^jv_j=0$. Taking the inner product with $v_i$ gives $a^i(v_i,v_i)=0$. Since $(v_i,v_i)>0$, each coefficient vanishes. Dividing each $v_i$ by its norm makes the family orthonormal and preserves its span. An *orthonormal basis*:span[]{id="index:orthonormal-basis:2"}:span[]{id="index:basis-orthonormal:1"} $e_1,\ldots,e_n$, sometimes called a *unitary basis*,:span[]{id="index:unitary-basis-see-orthonormal-basis:1"} satisfies $(e_j,e_k)=\delta_{jk}$, as in [§ 8.5](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#sec:linear-algebra-i:orthogonality-and-coordinate-products).
 
-::statement{key="hw09:prescribed-unitary-basis"}
+::statement{key="ps09:prescribed-unitary-basis"}
 
 Suppose $e_1,\ldots,e_k$ form an orthonormal basis of a proper subspace $E_k$. Choose $v$ outside $E_k$, as in [Figure 9.5](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#fig:linear-algebra-i:extending-a-plane). To find a new basis vector perpendicular to $E_k$, subtract from $v$ its component along each of the known basis vectors. The remainder is
 

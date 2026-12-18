@@ -1,0 +1,34 @@
+% !TEX TS-program = pdflatexmk
+% !TEX program = pdflatex
+% Source: MA-GY-6213-hw9 (2).pdf, two pages, Homework No. 9.
+% Source due date: Friday, November 20, 2026.
+\documentclass[nohyper,nobib,nofonts]{tufte-handout}
+\newcommand{\analysisroot}{..}
+\IfFileExists{preamble.tex}{\renewcommand{\analysisroot}{.}}{}
+\makeatletter
+\edef\input@path{{\analysisroot/}}
+\makeatother
+\input{preamble}
+\input{macros}
+
+\problemset{9}
+
+\begin{document}
+\maketitle
+\input{problems/ps09/01-integral-order/problem}
+\input{problems/ps09/01-integral-order/solution}
+\input{problems/ps09/02-positive-integrals/problem}
+\input{problems/ps09/02-positive-integrals/solution}
+\input{problems/ps09/03-quadratic-riemann-sum/problem}
+\input{problems/ps09/03-quadratic-riemann-sum/solution}
+\input{problems/ps09/04-quadratic-average/problem}
+\input{problems/ps09/04-quadratic-average/solution}
+\input{problems/ps09/05-sampled-integral-limit/problem}
+\input{problems/ps09/05-sampled-integral-limit/solution}
+\input{problems/ps09/06-variable-endpoint-limits/problem}
+\input{problems/ps09/06-variable-endpoint-limits/solution}
+\input{problems/ps09/07-uniform-limit-integral/problem}
+\input{problems/ps09/07-uniform-limit-integral/solution}
+\input{problems/ps09/08-integrating-power-series/problem}
+\input{problems/ps09/08-integrating-power-series/solution}
+\end{document}

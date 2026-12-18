@@ -1,0 +1,97 @@
+% !TEX root = ../../../main.tex
+% LEC11, IMG_9646--IMG_9648. Monotonicity and continuity.
+\subsection{Discontinuities of monotone functions}
+\label{sec:analysis-i:monotone-discontinuities}
+
+A monotone function can have jumps. However, an increase in the
+function's value is shared among all its jumps, so the number of jumps
+with size greater than a prescribed positive threshold must be finite.
+
+\begin{theorem}[Discontinuities of a monotone function]
+  \label{thm:analysis-i:monotone-discontinuities}
+  A real-valued monotone function on a closed bounded interval $[a,b]$
+  has at most countably many points of discontinuity.
+\end{theorem}
+
+\begin{proof}
+  Let $f$ be nondecreasing, and let $x_0\in(a,b)$. Since the values of
+  $f$ are bounded between $f(a)$ and $f(b)$, the one-sided limits exist.
+  More explicitly, the left-hand limit is the supremum of the values to
+  the left of $x_0$, and the right-hand limit is the infimum of the values
+  to its right. Monotonicity gives
+  \[
+    \lim_{x\to x_0^-}f(x)\le f(x_0)\le\lim_{x\to x_0^+}f(x).
+  \]
+  Thus $f$ is discontinuous at $x_0$ exactly when its jump
+  \[
+    J(x_0)=\lim_{x\to x_0^+}f(x)-\lim_{x\to x_0^-}f(x)
+  \]
+  is strictly positive, as in \autoref{fig:continuity:monotone-jump}.
+
+  \begin{marginfigure}
+    \centering
+    \input{figures/continuity/monotone-jump}
+    \caption[Jump of a nondecreasing function.]{A schematic nondecreasing
+      function with different one-sided limits at $x_0$. The filled point
+      shows one possible choice of $f(x_0)$ between its limits.}
+    \label{fig:continuity:monotone-jump}
+  \end{marginfigure}
+
+  For any $x'<x_0<x''$ in $[a,b]$, monotonicity gives
+  \[
+    f(x')\le \lim_{x\to x_0^-}f(x)
+    \le \lim_{x\to x_0^+}f(x)\le f(x'').
+  \]
+  Consequently $J(x_0)\le f(x'')-f(x')$.
+
+  Now let $x_1<\cdots<x_N$ be distinct interior points of discontinuity.
+  Choose $y_0,\ldots,y_N$ with
+  \[
+    a\le y_0<x_1<y_1<x_2<\cdots<x_N<y_N\le b,
+  \]
+  as shown in \autoref{fig:continuity:separated-jumps}. Applying the
+  preceding bound with $x'=y_{i-1}$ and $x''=y_i$ gives
+  \begin{align*}
+    \sum_{i=1}^N J(x_i)
+      &\le\sum_{i=1}^N\bigl(f(y_i)-f(y_{i-1})\bigr)\\
+      &=f(y_N)-f(y_0)\le f(b)-f(a).
+  \end{align*}
+
+  \begin{figure}[htbp]
+    \centering
+    \input{figures/continuity/separated-jumps}
+    \caption[Separating finitely many jumps.]{\pendingreviewtext{%
+      Three jumps of a nondecreasing function. The shaded band of
+      height $J(x_i)$ fits between $f(y_{i-1})$ and $f(y_i)$. The
+      bands have disjoint interiors, so their heights add up to at
+      most $f(y_3)-f(y_0)$.}}
+    \label{fig:continuity:separated-jumps}
+  \end{figure}
+
+  If each jump is at least $\delta>0$, then
+  \[
+    N\delta\le\sum_{i=1}^N J(x_i)\le f(b)-f(a).
+  \]
+  Hence there can be at most $(f(b)-f(a))/\delta$ such points.
+
+  Let $S_n$ be the set of interior points where $J(x)\ge 1/n$.
+  Each $S_n$ is finite by the preceding estimate. Every interior
+  discontinuity has a positive jump and therefore belongs to at least
+  one $S_n$. The set of all interior discontinuities is
+  \[
+    S=\bigcup_{n=1}^{\infty}S_n.
+  \]
+  A countable union of finite sets is at most countable. Including the
+  two possible endpoint discontinuities preserves this property. If $f$
+  is nonincreasing, apply the preceding argument to $-f$, whose
+  discontinuities are the same as those of $f$.
+\end{proof}
+
+Thus a monotone function is continuous outside an at most countable
+exceptional set. If these exceptional points are enumerated as $z_n$,
+then for every $\varepsilon>0$ they can be covered by open intervals
+centred at $z_n$ with lengths $\varepsilon/2^{n+1}$ for $n\ge1$.
+Their total length is less than $\varepsilon$. A set that can be
+covered in this way by intervals of arbitrarily small total length
+has measure zero. A monotone function is therefore continuous
+\emph{almost everywhere}.

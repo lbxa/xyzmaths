@@ -64,12 +64,59 @@ theorem proves convergence. When $s\le1$, we have $n^{-s}\ge1/n$
 for $n\ge1$. Comparison with the harmonic partial sums proves
 divergence. Thus the $p$-series converges exactly when $s>1$.
 
-Euler's evaluation $\sum_{n=1}^{\infty}1/n^2=\pi^2/6$ is stated
-here without proof.
-The argument above proves convergence, not that evaluation.
+The proof of convergence applies in particular to
+$\sum_{n=1}^{\infty}1/n^2$. Euler's evaluation of this sum as $\pi^2/6$
+is established in \autoref{thm:analysis-i:basel-sum} using Fourier series.
 \marginnote{How does this relate to Gabriel's horn?
   Keep this question in mind for integration, where volume and surface
   area can be compared.}
+
+% LEC11, IMG_9654 (top). The notes conflate the defining Dirichlet series
+% with its meromorphic continuation, and include the trivial zeros among
+% the zeros asserted to lie on Re(s)=1/2.
+\subsection{The Riemann zeta function}
+\label{sec:analysis-i:riemann-zeta}
+
+The $p$-series also leads to a function of a complex variable $s$.
+\pendingreviewtext{For $\operatorname{Re}(s)>1$,} define
+\[
+  \zeta(s)=\sum_{n=1}^{\infty}\frac1{n^s},
+  \qquad n^{-s}=e^{-s\ln n}.
+\]
+Since $|n^{-s}|=n^{-\operatorname{Re}(s)}$, the series converges
+absolutely in this half-plane by the $p$-series criterion.
+\marginnote{\pendingreviewtext{Where are the primes in this sum?
+  Multiply the geometric series for $1/(1-2^{-s})$ and
+  $1/(1-3^{-s})$. You get one term $n^{-s}$ for each
+  $n=2^a3^b$ with $a,b\ge0$ integers. Adding the factor for
+  $5$ brings in $5,10,15,20,25,\ldots$. Unique factorisation
+  keeps any integer from appearing twice.}}
+
+\begin{pendingreview}
+There is a meromorphic continuation of $\zeta$ to the complex plane,
+with a pole at $s=1$. This continuation, which we do not construct
+here, has zeros at the negative even integers,
+\[
+  \zeta(-2k)=0,\qquad k=1,2,\ldots.
+\]
+These are its trivial zeros. The Riemann hypothesis asks whether all
+the nontrivial zeros have real part $1/2$. It is a conjecture about the
+continued function. The original series definition by itself does not
+describe the zeros outside its half-plane of absolute convergence.
+In \autoref{fig:series:zeta-half-plane}, the entire line in the
+conjecture lies to the left of the shaded half-plane.
+\end{pendingreview}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/series/zeta-half-plane}
+  \caption[The zeta series and its continuation.]{%
+    \pendingreviewtext{The series converges absolutely for
+    $\operatorname{Re}s>1$. The open circle marks the pole at $1$.
+    The two real zeros shown and the dashed line in the Riemann
+    hypothesis concern the continuation.}}
+  \label{fig:series:zeta-half-plane}
+\end{figure}
 
 \subsection{Exercises on comparison}
 
@@ -77,8 +124,8 @@ These exercises use estimates of positive terms and partial sums.
 For the second, recall the eventual bounds supplied by the lower and
 upper limits in \autoref{sec:analysis-i:upper-and-lower-limits}.
 
-\input{problems/hw04/04-shifted-root-series/problem}
-\input{problems/hw04/05-lower-upper-comparison/problem}
+\input{problems/ps04/04-shifted-root-series/problem}
+\input{problems/ps04/05-lower-upper-comparison/problem}
 
 \subsection{The ratio test}
 \historynote*{Cauchy's 1821 treatment places root and ratio estimates
@@ -160,4 +207,4 @@ and $n$th-root limits equal to $1$, but only the second series converges.
 The next exercise focuses on the divergence implications, using a lower
 limit to bound the late terms away from zero.
 
-\input{problems/hw04/06-divergence-tests/problem}
+\input{problems/ps04/06-divergence-tests/problem}

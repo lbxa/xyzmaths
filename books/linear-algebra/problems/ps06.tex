@@ -1,0 +1,36 @@
+% !TEX TS-program = pdflatexmk
+% !TEX program = pdflatex
+% Build with make problem SET=ps06.
+\documentclass[nohyper,nobib,nofonts]{tufte-handout}
+\newcommand{\bookroot}{..}
+\IfFileExists{preamble.tex}{\renewcommand{\bookroot}{.}}{}
+\makeatletter
+\edef\input@path{{\bookroot/}}
+\makeatother
+\input{preamble}
+\input{macros}
+
+\problemset{6}
+
+\begin{document}
+\maketitle
+
+\input{problems/ps06/01-triangular-matrix-eigenvectors/problem}
+\input{problems/ps06/01-triangular-matrix-eigenvectors/solution}
+
+\input{problems/ps06/02-eigenvectors-in-a-basis/problem}
+\input{problems/ps06/02-eigenvectors-in-a-basis/solution}
+
+\input{problems/ps06/03-eigenvalue-true-or-false/problem}
+\input{problems/ps06/03-eigenvalue-true-or-false/solution}
+
+\input{problems/ps06/04-sums-of-eigenvectors/problem}
+\input{problems/ps06/04-sums-of-eigenvectors/solution}
+
+\input{problems/ps06/05-rotation-eigenvalues/problem}
+\input{problems/ps06/05-rotation-eigenvalues/solution}
+
+\input{problems/ps06/06-nilpotent-eigenvalues/problem}
+\input{problems/ps06/06-nilpotent-eigenvalues/solution}
+
+\end{document}

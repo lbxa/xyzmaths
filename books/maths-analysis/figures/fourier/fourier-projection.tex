@@ -1,0 +1,19 @@
+% Redrawn from the author's notes, LEC12/IMG_9661.
+\begin{tikzpicture}[analysis diagram,x=10mm,y=10mm]
+  \coordinate (O) at (.7,0);
+  \coordinate (V) at (2.05,0);
+  \coordinate (T) at (3.75,0);
+  \coordinate (U) at (2.05,2.3);
+  \draw[draw=black!55,fill=black!7]
+    (-.35,-.78) -- (3.9,-.78) -- (4.6,.78) -- (.35,.78) -- cycle;
+  \node at (.65,.45) {$V$};
+  \draw (O) -- (U) -- (V);
+  \draw (O) -- (T);
+  \draw[dashed] (T) -- (U);
+  \draw (2.05,.23) -- (2.28,.23) -- (2.28,0);
+  \node[left=3pt] at (2.05,1.07) {$w$};
+  \fill (U) circle[radius=1.4pt] node[above=3pt] {$u$};
+  \fill (O) circle[radius=1.4pt] node[below=3pt] {$0$};
+  \fill (V) circle[radius=1.4pt] node[below=3pt] {$v$};
+  \fill (T) circle[radius=1.4pt] node[below=3pt] {$v^*$};
+\end{tikzpicture}

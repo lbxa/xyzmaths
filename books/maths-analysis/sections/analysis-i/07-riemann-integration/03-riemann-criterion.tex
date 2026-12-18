@@ -2,6 +2,195 @@
 \section{Riemann criterion}
 \label{sec:analysis-i:riemann-criterion}
 
-% Editorial pass removed unrelated section-numbering specimens.
-The integrability criterion and its proof remain
-to be developed after the definitions of upper and lower sums.
+% LEC09 IMG_9622--IMG_9624 and LEC10 IMG_9628 recall the criterion.
+\begin{theorem}[Riemann criterion]
+  \label{thm:analysis-i:riemann-criterion}
+  Let $f:[a,b]\to\R$ be bounded. The following are equivalent.
+  \begin{enumerate}
+    \item $f$ is Riemann integrable on $[a,b]$.
+    \item The lower and upper integrals of $f$ are equal.
+    \item For every $\varepsilon>0$, there is a partition $\Gamma$ with
+      \[
+        0\le U(f,\Gamma)-L(f,\Gamma)<\varepsilon.
+      \]
+  \end{enumerate}
+  When these conditions hold, the common lower and upper integral is
+  $\int_a^b f(x)\,dx$.
+\end{theorem}
+The third condition is a Cauchy criterion. The gap between two bounds
+for all possible sample sums can be made arbitrarily small.
+
+% The source states the equivalent formulations and recalls the squeeze
+% theorem. This supporting proof makes the refinement step explicit.
+\begin{pendingreview}
+\begin{proof}
+  We first show why the lower and upper sums approach their respective
+  integrals as the mesh tends to zero. Let $|f(x)|\le B$ throughout
+  $[a,b]$, with $B>0$. For a fixed partition $\Gamma_0$, let $r$ denote
+  the number of its interior points, and let $\Gamma$ be an arbitrary
+  partition. Inserting the points of $\Gamma_0$ into $\Gamma$ changes
+  only subintervals containing one or more of these points in their
+  interiors. Their total length is at most $r|\Gamma|$. The contribution
+  of any such subinterval to either sum can change by at most $2B$
+  times its length. Hence, with $\Gamma'=\Gamma\cup\Gamma_0$,
+  \begin{align*}
+    0&\le L(f,\Gamma')-L(f,\Gamma)\le2Br|\Gamma|,\\
+    0&\le U(f,\Gamma)-U(f,\Gamma')\le2Br|\Gamma|.
+  \end{align*}
+  Since $\Gamma'$ refines $\Gamma_0$, it follows that
+  \begin{align*}
+    L(f,\Gamma)&\ge L(f,\Gamma_0)-2Br|\Gamma|,\\
+    U(f,\Gamma)&\le U(f,\Gamma_0)+2Br|\Gamma|.
+  \end{align*}
+  We may choose $\Gamma_0$ with its lower sum within any positive
+  tolerance of the lower integral, or with its upper sum within that
+  tolerance of the upper integral. Then sufficiently small meshes
+  make the error $2Br|\Gamma|$ smaller than the same tolerance.
+  This proves that the sums approach the lower and upper integrals,
+  respectively.
+
+  If $f$ is integrable with integral $I$, all sampled sums approach $I$
+  as the mesh tends to zero. For each partition, choosing $t_i$ with
+  $f(t_i)$ arbitrarily close to $m_i$ or $M_i$ makes the sampled sum
+  arbitrarily close to the lower or upper sum. Therefore both bounds
+  must approach $I$, proving (i)$\Rightarrow$(ii).
+
+  If the two integrals equal $I$, the lower and upper sums both tend
+  to $I$. Since they bound every sampled sum, the squeeze theorem gives
+  (ii)$\Rightarrow$(i). The same convergence allows a sufficiently
+  fine partition to satisfy (iii).
+
+  Finally, suppose (iii) holds. For any such $\Gamma$, we have
+  \[
+    0\le\overline{\int_a^b} f(x)\,dx
+       -\underline{\int_a^b} f(x)\,dx
+       \le U(f,\Gamma)-L(f,\Gamma)<\varepsilon.
+  \]
+  Since $\varepsilon>0$ is arbitrary, the lower and upper integrals
+  must be equal. This proves (iii)$\Rightarrow$(ii).
+\end{proof}
+\end{pendingreview}
+
+\subsection{Two functions discontinuous at every rational point}
+
+\historynote{Riemann built an integrable function that jumps at
+  every rational with an even denominator in lowest terms
+  ~\cite[\S6]{Riemann1867}. Every interval contains infinitely many
+  of its jumps. On a bounded interval only finitely many exceed any
+  fixed positive height. The same idea of isolating the large
+  exceptions will work for Thomae's function.}
+
+\begin{example}[Nonintegrability of the Dirichlet function]
+  The function $D$ from \autoref{thm:analysis-i:dirichlet-function}
+  has $D(x)=1$ for rational $x$ and $D(x)=0$ for irrational $x$.
+  Every subinterval of positive length contains both kinds of numbers
+  by their density in $\R$. Thus every subinterval has $m_i=0$ and
+  $M_i=1$. In particular, on $[0,1]$ every partition satisfies
+  $L(D,\Gamma)=0$ and $U(D,\Gamma)=1$, so
+  \[
+    \underline{\int_0^1} D(x)\,dx=0,
+    \qquad \overline{\int_0^1} D(x)\,dx=1.
+  \]
+  The unequal integrals show that $D$ is not Riemann integrable.
+\end{example}
+
+\begin{example}[Integrability of Thomae's function]
+  \label{thm:analysis-i:thomae-integrability}
+  Recall from \autoref{thm:analysis-i:thomae-function} that, if $x=m/n$
+  is in lowest terms with $n>0$, then $T(x)=1/n$. At an irrational point
+  $x$, we have $T(x)=0$. Although discontinuous at every rational point,
+  Thomae's function is Riemann integrable on every bounded closed
+  interval and its integral is zero.
+
+  % IMG_9623 states the example without its working. The following
+  % estimate is a supporting completion using the denominator argument
+  % already employed in the earlier continuity example.
+  \begin{pendingreview}
+    Each lower sum is zero because every subinterval contains an
+    irrational number. Choose an integer $N$ such that
+    $(b-a)/N<\varepsilon/2$. Only finitely many rational points in
+    $[a,b]$ have denominators at most $N$ when written in lowest terms.
+    Let $K$ be their number. All subintervals containing none of these
+    points satisfy $M_i\le1/N$. The remaining subintervals number
+    at most $2K$, because a partition point belongs to at most two
+    subintervals. In \autoref{fig:integration:thomae-cover}, the same
+    five points give narrower exceptional strips as the mesh decreases.
+    Since $0\le T(x)\le1$, their upper sum contribution
+    is bounded by $2K|\Gamma|$. Consequently,
+    \[
+      0\le U(T,\Gamma)\le\frac{b-a}{N}+2K|\Gamma|.
+    \]
+    Choose the mesh small enough that $2K|\Gamma|<\varepsilon/2$
+    (if $K=0$, this holds for any mesh). The right side is then
+    less than $\varepsilon$, so \autoref{thm:analysis-i:riemann-criterion}
+    gives integrability and integral zero.
+  \end{pendingreview}
+\end{example}
+
+\begin{marginfigure}
+  \centering
+  \input{figures/integration/thomae-cover}
+  \caption[Controlling the large values of Thomae's function.]{%
+    \pendingreviewtext{The dots mark $T(x)$ at the five rationals in
+    $[0,1]$ with denominator at most $3$ in lowest terms. Dark strips cover all
+    mesh intervals touching these points. Elsewhere the light band
+    bounds every value of $T$.}}
+  \label{fig:integration:thomae-cover}
+\end{marginfigure}
+
+\subsection{Continuous and monotone functions}
+
+\begin{theorem}[Integrability of continuous functions]
+  \label{thm:analysis-i:continuous-integrability}
+  A continuous real-valued function on $[a,b]$ is Riemann integrable.
+\end{theorem}
+\begin{proof}
+  By the extreme value theorem the function is bounded, and
+  \autoref{thm:analysis-i:heine-cantor} ensures uniform continuity.
+  Thus for any $\varepsilon>0$ there is a $\delta>0$ such that, for
+  $s,t\in[a,b]$,
+  \[
+    |s-t|<\delta\quad\Longrightarrow\quad
+      |f(s)-f(t)|<\frac{\varepsilon}{b-a}.
+  \]
+  Take a partition with $|\Gamma|<\delta$. On each closed subinterval
+  $I_i$, by the extreme value theorem there are points $s_i,t_i\in I_i$
+  such that $m_i=f(s_i)$ and $M_i=f(t_i)$. Since
+  $|s_i-t_i|\le\Delta x_i\le|\Gamma|<\delta$, we obtain
+  \begin{align*}
+    0&\le U(f,\Gamma)-L(f,\Gamma)\\
+     &=\sum_{i=1}^n|f(t_i)-f(s_i)|\Delta x_i\\
+     &<\frac{\varepsilon}{b-a}\sum_{i=1}^n\Delta x_i\\
+     &=\varepsilon.
+  \end{align*}
+  The criterion therefore implies that $f$ is Riemann integrable.
+\end{proof}
+
+\begin{theorem}[Integrability of monotone functions]
+  \label{thm:analysis-i:monotone-integrability}
+  A monotone real-valued function on $[a,b]$ is Riemann integrable.
+\end{theorem}
+\begin{proof}
+  Suppose $f$ is nondecreasing. It is bounded by its endpoint values.
+  Choose a uniform partition with $\Delta x_i=(b-a)/n$. Monotonicity
+  gives $m_i=f(x_{i-1})$ and $M_i=f(x_i)$, so
+  \begin{align*}
+    U(f,\Gamma)-L(f,\Gamma)
+      &=\frac{b-a}{n}\sum_{i=1}^n\bigl(f(x_i)-f(x_{i-1})\bigr)\\
+      &=\frac{b-a}{n}\bigl(f(b)-f(a)\bigr).
+  \end{align*}
+  The sum telescopes, leaving a quantity tending to zero as $n\to\infty$.
+  The Riemann criterion applies. For a nonincreasing function the
+  infimum and supremum switch endpoints and the same calculation gives
+  $(b-a)(f(a)-f(b))/n$, which also tends to zero.
+\end{proof}
+
+% IMG_9623 states this criterion without its proof and omits boundedness.
+\begin{theorem}[Integrability with finitely many discontinuities]
+  \label{thm:analysis-i:finite-discontinuities-integrability}
+  A \pendingreviewtext{bounded} real-valued function on $[a,b]$
+  that has only finitely many points of discontinuity is Riemann integrable.
+\end{theorem}
+We state this third criterion without proof. Boundedness is essential,
+as the unbounded example $x\mapsto1/x$ extended by zero at $x=0$
+illustrates.

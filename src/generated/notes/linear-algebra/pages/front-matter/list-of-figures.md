@@ -134,14 +134,14 @@ order: 1
 
 - [Figure B.5](/notes/linear-algebra/appendices/assumed-knowledge/#fig:recall:coordinate-swap) Swapping two coordinates
 
-- [Figure C.1](/notes/linear-algebra/appendices/exercise-solutions/#fig:hw09:nilpotent-column-chains) Successive powers of a nilpotent matrix
+- [Figure C.1](/notes/linear-algebra/appendices/exercise-solutions/#fig:ps09:nilpotent-column-chains) Successive powers of a nilpotent matrix
 
-- [Figure C.2](/notes/linear-algebra/appendices/exercise-solutions/#fig:hw09:powers-of-i) Successive powers of $i$
+- [Figure C.2](/notes/linear-algebra/appendices/exercise-solutions/#fig:ps09:powers-of-i) Successive powers of $i$
 
 - [Figure C.3](/notes/linear-algebra/appendices/exercise-solutions/#fig:review:conjugate-product-turns) Two products starting at $i$
 
 - [Figure C.4](/notes/linear-algebra/appendices/exercise-solutions/#fig:review:unit-vector-decomposition) Decomposition along a unit vector
 
-- [Figure C.5](/notes/linear-algebra/appendices/exercise-solutions/#fig:hw09:first-column-products) The two orders of multiplication
+- [Figure C.5](/notes/linear-algebra/appendices/exercise-solutions/#fig:ps09:first-column-products) The two orders of multiplication
 
 - [Figure C.6](/notes/linear-algebra/appendices/exercise-solutions/#fig:review:orthonormal-column-pair) Two columns of an orthogonal matrix

@@ -63,11 +63,13 @@ previews and Markdown editions. A numbered **Problem Set 3** contains
 Exercises outside a numbered set appear under **Additional exercises**.
 
 In the main text, references and solutions appendix, use **Exercise** with
-the book number. Use `\autoref{ex:hwNN:topic}` in shared text so the same
+the book number. Use `\autoref{ex:psNN:topic}` in shared text so the same
 reference also resolves in a standalone set. Readers should be able to use
 the book without a course calendar. Keep original assignment titles, course
-codes, dates and source labels in comments and source records. Preserve
-`hwNN` and `lecNN` identifiers, filenames, editor roots and published anchors.
+codes, dates and source labels in comments and source records. Use the
+handout stem `psNN` in shared paths, editor roots, exercise and solution keys,
+related figure and equation labels, and web anchors. Keep the topic part
+of each key stable. Additional exercises keep their `lecNN` keys.
 
 Label exercise subquestions with parenthesized lowercase Roman numerals
 starting at (i) in each exercise. Use the same labels in hints, solutions,
@@ -78,7 +80,7 @@ Each book's README owns its problem set placement map. Keep one row per supplied
 question, including deferred questions, with course and question identity,
 both source paths, topic, placement, appendix order, stable key, and status.
 Update the map when any of these change. Problem set basenames and keys must
-be unique across the parts of **that book**. Both books can have an `hw01`.
+be unique across the parts of **that book**. Both books can have a `ps01`.
 The handout reuses the statement and solution in set order. The main
 text inputs the statement once. The appendix restates the complete statement
 before the solution in book order. Preserve both links and check for duplicate

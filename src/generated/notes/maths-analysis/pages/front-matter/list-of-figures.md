@@ -68,7 +68,17 @@ order: 1
 
 - [Figure 2.1](/notes/maths-analysis/analysis-i/metric-spaces-and-topology/#fig:portrait:frechet) Maurice Fréchet.
 
-- [Figure 2.2](/notes/maths-analysis/analysis-i/metric-spaces-and-topology/#fig:portrait:borel) Émile Borel.
+- [Figure 2.2](/notes/maths-analysis/analysis-i/metric-spaces-and-topology/#fig:topology:bounded-distance) Compressing distances into a bounded interval.
+
+- [Figure 2.3](/notes/maths-analysis/analysis-i/metric-spaces-and-topology/#fig:topology:interior-neighbourhood) Interior points and nested open balls.
+
+- [Figure 2.4](/notes/maths-analysis/analysis-i/metric-spaces-and-topology/#fig:topology:relative-interval) Relative openness at an endpoint.
+
+- [Figure 2.5](/notes/maths-analysis/analysis-i/metric-spaces-and-topology/#fig:topology:limit-and-isolated) An accumulation point and an isolated point.
+
+- [Figure 2.6](/notes/maths-analysis/analysis-i/metric-spaces-and-topology/#fig:portrait:borel) Émile Borel.
+
+- [Figure 2.7](/notes/maths-analysis/analysis-i/metric-spaces-and-topology/#fig:topology:finite-subcover) Four intervals from an infinite cover.
 
 - [Figure 3.1](/notes/maths-analysis/analysis-i/sequences-of-real-numbers/#fig:sequence-convergence-band) An epsilon band for a convergent sequence.
 
@@ -90,29 +100,41 @@ order: 1
 
 - [Figure 4.1](/notes/maths-analysis/analysis-i/infinite-series-of-numbers/#fig:harmonic-blocks) Harmonic blocks with a constant lower bound.
 
-- [Figure 4.2](/notes/maths-analysis/analysis-i/infinite-series-of-numbers/#fig:geometric-bound-choice) Choosing an eventual geometric bound.
+- [Figure 4.2](/notes/maths-analysis/analysis-i/infinite-series-of-numbers/#fig:series:zeta-half-plane) The zeta series and its continuation.
+
+- [Figure 4.3](/notes/maths-analysis/analysis-i/infinite-series-of-numbers/#fig:geometric-bound-choice) Choosing an eventual geometric bound.
+
+- [Figure 4.4](/notes/maths-analysis/analysis-i/infinite-series-of-numbers/#fig:series:alternating-brackets) Bracketing the alternating harmonic sum.
+
+- [Figure 4.5](/notes/maths-analysis/analysis-i/infinite-series-of-numbers/#fig:series:cauchy-triangle) The index triangle of a Cauchy product.
 
 - [Figure 5.1](/notes/maths-analysis/analysis-i/continuity/#fig:analysis-i:continuity-basic-neighbourhood) Input and output neighbourhoods for continuity.
 
-- [Figure 5.2](/notes/maths-analysis/analysis-i/continuity/#fig:portrait:dirichlet-thomae) Lejeune Dirichlet and Johannes Thomae.
+- [Figure 5.2](/notes/maths-analysis/analysis-i/continuity/#fig:continuity:open-preimage) One interval or two in an open preimage.
 
-- [Figure 5.3](/notes/maths-analysis/analysis-i/continuity/#fig:analysis-i:continuity-basic-thomae) Selected values of Thomae’s function.
+- [Figure 5.3](/notes/maths-analysis/analysis-i/continuity/#fig:portrait:dirichlet-thomae) Lejeune Dirichlet and Johannes Thomae.
 
-- [Figure 5.4](/notes/maths-analysis/analysis-i/continuity/#fig:continuity:attained-extrema) Attaining the extreme values.
+- [Figure 5.4](/notes/maths-analysis/analysis-i/continuity/#fig:analysis-i:continuity-basic-thomae) Selected values of Thomae’s function.
 
-- [Figure 5.5](/notes/maths-analysis/analysis-i/continuity/#fig:continuity:intermediate-crossing) A crossing of an intermediate level.
+- [Figure 5.5](/notes/maths-analysis/analysis-i/continuity/#fig:continuity:attained-extrema) Attaining the extreme values.
 
-- [Figure 5.6](/notes/maths-analysis/analysis-i/continuity/#fig:continuity:inverse-reflection) Reflecting a function to obtain its inverse.
+- [Figure 5.6](/notes/maths-analysis/analysis-i/continuity/#fig:continuity:intermediate-crossing) A crossing of an intermediate level.
 
-- [Figure 5.7](/notes/maths-analysis/analysis-i/continuity/#fig:continuity:uniform-versus-nonuniform) Uniform and nonuniform continuity.
+- [Figure 5.7](/notes/maths-analysis/analysis-i/continuity/#fig:continuity:inverse-reflection) Reflecting a function to obtain its inverse.
 
-- [Figure 5.8](/notes/maths-analysis/analysis-i/continuity/#fig:continuity:paired-subsequences) Paired subsequences approach the same point.
+- [Figure 5.8](/notes/maths-analysis/analysis-i/continuity/#fig:continuity:monotone-jump) Jump of a nondecreasing function.
 
-- [Figure 5.9](/notes/maths-analysis/analysis-i/continuity/#fig:portrait:heine) Eduard Heine.
+- [Figure 5.9](/notes/maths-analysis/analysis-i/continuity/#fig:continuity:separated-jumps) Separating finitely many jumps.
 
-- [Figure 5.10](/notes/maths-analysis/analysis-i/continuity/#fig:portrait:lipschitz) Rudolf Lipschitz.
+- [Figure 5.10](/notes/maths-analysis/analysis-i/continuity/#fig:continuity:uniform-versus-nonuniform) Uniform and nonuniform continuity.
 
-- [Figure 5.11](/notes/maths-analysis/analysis-i/continuity/#fig:continuity:polygonal-approximation) Joining nearby function values by straight segments.
+- [Figure 5.11](/notes/maths-analysis/analysis-i/continuity/#fig:continuity:paired-subsequences) Paired subsequences approach the same point.
+
+- [Figure 5.12](/notes/maths-analysis/analysis-i/continuity/#fig:portrait:heine) Eduard Heine.
+
+- [Figure 5.13](/notes/maths-analysis/analysis-i/continuity/#fig:portrait:lipschitz) Rudolf Lipschitz.
+
+- [Figure 5.14](/notes/maths-analysis/analysis-i/continuity/#fig:continuity:polygonal-approximation) Joining nearby function values by straight segments.
 
 - [Figure 6.1](/notes/maths-analysis/analysis-i/differentiation-and-applications/#fig:portrait:leibniz) Gottfried Wilhelm Leibniz.
 
@@ -120,9 +142,9 @@ order: 1
 
 - [Figure 6.3](/notes/maths-analysis/analysis-i/differentiation-and-applications/#fig:analysis-i:local-extrema) Interior stationary extrema.
 
-- [Figure 6.5](/notes/maths-analysis/analysis-i/differentiation-and-applications/#fig:analysis-i:average-height) Average height of a continuous graph.
-
 - [Figure 6.4](/notes/maths-analysis/analysis-i/differentiation-and-applications/#fig:analysis-i:mean-value-geometry) Rolle and mean-value geometry.
+
+- [Figure 6.5](/notes/maths-analysis/analysis-i/differentiation-and-applications/#fig:analysis-i:average-height) Average derivative and secant slope.
 
 - [Figure 6.6](/notes/maths-analysis/analysis-i/differentiation-and-applications/#fig:analysis-i:logarithm-monotonicity) Logarithms preserve order.
 
@@ -138,7 +160,25 @@ order: 1
 
 - [Figure 7.1](/notes/maths-analysis/analysis-i/riemann-integration/#fig:portrait:riemann) Bernhard Riemann.
 
-- [Figure 7.2](/notes/maths-analysis/analysis-i/riemann-integration/#fig:portrait:darboux) Gaston Darboux.
+- [Figure 7.2](/notes/maths-analysis/analysis-i/riemann-integration/#fig:analysis-i:riemann-partition) Sample points on a nonuniform partition.
+
+- [Figure 7.3](/notes/maths-analysis/analysis-i/riemann-integration/#fig:portrait:darboux) Gaston Darboux.
+
+- [Figure 7.4](/notes/maths-analysis/analysis-i/riemann-integration/#fig:integration:darboux-refinement) The gap between two Darboux sums.
+
+- [Figure 7.5](/notes/maths-analysis/analysis-i/riemann-integration/#fig:integration:thomae-cover) Controlling the large values of Thomae’s function.
+
+- [Figure 7.6](/notes/maths-analysis/analysis-i/riemann-integration/#fig:analysis-i:riemann-trapezoid) Area under a linear function.
+
+- [Figure 7.7](/notes/maths-analysis/analysis-i/riemann-integration/#fig:integration:weighted-mean) Moving the weighted mean.
+
+- [Figure 7.8](/notes/maths-analysis/analysis-i/riemann-integration/#fig:integration:accumulated-increment) An increment of the accumulated integral.
+
+- [Figure 7.9](/notes/maths-analysis/analysis-i/riemann-integration/#fig:integration:principal-value) Two ways of letting the endpoints recede.
+
+- [Figure 7.10](/notes/maths-analysis/analysis-i/riemann-integration/#fig:integration:dirichlet-lobes) Cancellation in the Dirichlet integral.
+
+- [Figure 7.11](/notes/maths-analysis/analysis-i/riemann-integration/#fig:integration:euler-excess) The excess of the harmonic sum over the logarithm.
 
 - [Figure 8.1](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#fig:analysis-i:truncated-powers) Truncated powers and their pointwise limit.
 
@@ -146,11 +186,37 @@ order: 1
 
 - [Figure 8.3](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#fig:analysis-i:reciprocal-powers) Reciprocal powers and their pointwise limit.
 
-- [Figure 8.4](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#fig:power-series-endpoints) Three endpoint patterns for radius one.
+- [Figure 8.4](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#fig:functions:moving-half-height) Moving inputs for the powers of $x$.
 
-- [Figure 8.5](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#fig:analysis-i:bernstein-approximation) Bernstein approximation of a corner.
+- [Figure 8.5](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#fig:functions:shrinking-inputs) A fixed tolerance and shrinking input intervals.
+
+- [Figure 8.6](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#fig:functions:norm-balls) Three closed unit balls in the plane.
+
+- [Figure 8.7](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#fig:functions:maximum-interval) A positive interval near an endpoint maximum.
+
+- [Figure 8.8](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#fig:functions:uniform-integral-bound) Bounding the integral of the absolute error.
+
+- [Figure 8.9](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#fig:power-series-endpoints) Three endpoint patterns for radius one.
+
+- [Figure 8.10](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#fig:functions:bernstein-weights) Concentration of the Bernstein weights.
+
+- [Figure 8.11](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#fig:analysis-i:bernstein-approximation) Bernstein approximation of a corner.
 
 - [Figure 9.1](/notes/maths-analysis/analysis-i/fourier-analysis/#fig:portrait:fourier) Joseph Fourier.
+
+- [Figure 9.2](/notes/maths-analysis/analysis-i/fourier-analysis/#fig:analysis-i:fourier-circle) Angles on the unit circle.
+
+- [Figure 9.3](/notes/maths-analysis/analysis-i/fourier-analysis/#fig:fourier:mode-synthesis) Adding two sine modes.
+
+- [Figure 9.4](/notes/maths-analysis/analysis-i/fourier-analysis/#fig:analysis-i:fourier-projection) Orthogonal projection onto a subspace.
+
+- [Figure 9.5](/notes/maths-analysis/analysis-i/fourier-analysis/#fig:fourier:mode-products) Orthogonality over one period.
+
+- [Figure 9.6](/notes/maths-analysis/analysis-i/fourier-analysis/#fig:fourier:bessel-residual) The change in squared projection error.
+
+- [Figure 9.7](/notes/maths-analysis/analysis-i/fourier-analysis/#fig:fourier:legendre-polynomials) The first four Legendre polynomials.
+
+- [Figure 9.8](/notes/maths-analysis/analysis-i/fourier-analysis/#fig:fourier:linear-partial-sums) Fourier sums and squared errors.
 
 - [Figure B.1](/notes/maths-analysis/appendices/assumed-knowledge/#fig:recall:map-properties) Injective, surjective, and bijective maps.
 
@@ -160,68 +226,68 @@ order: 1
 
 - [Figure B.4](/notes/maths-analysis/appendices/assumed-knowledge/#fig:recall:coordinate-swap) Swapping two coordinates.
 
-- [Figure C.1](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw01:de-morgan) De Morgan’s laws.
+- [Figure C.1](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps01:de-morgan) De Morgan’s laws.
 
-- [Figure C.2](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw01:diagonal-enumeration) Enumerating a countable union.
+- [Figure C.2](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps01:diagonal-enumeration) Enumerating a countable union.
 
-- [Figure C.3](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw01:bijections) Examples of bijections.
+- [Figure C.3](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps01:bijections) Examples of bijections.
 
-- [Figure C.4](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw01:tangent-overview) Mapping an interval onto the real line.
+- [Figure C.4](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps01:tangent-overview) Mapping an interval onto the real line.
 
-- [Figure C.5](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw01:identity-map) The identity misses the endpoints.
+- [Figure C.5](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps01:identity-map) The identity misses the endpoints.
 
-- [Figure C.6](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw01:reciprocal-shift) Shifting a reciprocal sequence.
+- [Figure C.6](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps01:reciprocal-shift) Shifting a reciprocal sequence.
 
-- [Figure C.7](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw01:decimal-interleaving) Interleaving decimal digits.
+- [Figure C.7](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps01:decimal-interleaving) Interleaving decimal digits.
 
-- [Figure C.8](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw01:continuum-gap) The continuum hypothesis.
+- [Figure C.8](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps01:continuum-gap) The continuum hypothesis.
 
-- [Figure C.9](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw02:open-intervals) Nested open intervals.
+- [Figure C.9](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps02:open-intervals) Nested open intervals.
 
-- [Figure C.10](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw02:unbounded-intervals) Nested unbounded intervals.
+- [Figure C.10](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps02:unbounded-intervals) Nested unbounded intervals.
 
-- [Figure C.11](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw03:oscillating-sequence) Three subsequence limits.
+- [Figure C.11](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps03:oscillating-sequence) Three subsequence limits.
 
-- [Figure C.12](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw02:rational-nested-intervals) Nested rational intervals.
+- [Figure C.12](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps02:rational-nested-intervals) Nested rational intervals.
 
-- [Figure C.13](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw03:reverse-triangle-distance) Folding the number line at zero.
+- [Figure C.13](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps03:reverse-triangle-distance) Folding the number line at zero.
 
-- [Figure C.14](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw03:cubic-partition) A cubic Dedekind partition.
+- [Figure C.14](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps03:cubic-partition) A cubic Dedekind partition.
 
-- [Figure C.15](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw03:dedekind-cut-uniqueness) Uniqueness of a Dedekind cut.
+- [Figure C.15](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps03:dedekind-cut-uniqueness) Uniqueness of a Dedekind cut.
 
-- [Figure C.16](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw03:odd-root-inverse) The cubic and its inverse.
+- [Figure C.16](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps03:odd-root-inverse) The cubic and its inverse.
 
-- [Figure C.17](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw02:nonnegative-parabola) A nonnegative quadratic.
+- [Figure C.17](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps02:nonnegative-parabola) A nonnegative quadratic.
 
-- [Figure C.18](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw02:concave-parabola) A quadratic positive between its roots.
+- [Figure C.18](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps02:concave-parabola) A quadratic positive between its roots.
 
-- [Figure C.19](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw03:golden-ratio-fixed-point) The golden ratio as a fixed point.
+- [Figure C.19](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps03:golden-ratio-fixed-point) The golden ratio as a fixed point.
 
-- [Figure C.20](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw03:golden-rectangle-spiral) The golden rectangle and golden spiral.
+- [Figure C.20](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps03:golden-rectangle-spiral) The golden rectangle and golden spiral.
 
-- [Figure C.21](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw04:divergence-convergence-band) The tail condition for convergence.
+- [Figure C.21](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps04:divergence-convergence-band) The tail condition for convergence.
 
-- [Figure C.22](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw05:absolute-value-fold) Absolute value as a fold of the real line.
+- [Figure C.22](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps05:absolute-value-fold) Absolute value as a fold of the real line.
 
-- [Figure C.23](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw05:composition-neighbourhoods) Neighbourhoods for a composition.
+- [Figure C.23](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps05:composition-neighbourhoods) Neighbourhoods for a composition.
 
-- [Figure C.24](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw05:coercive-minimum) A coercive bound traps a minimising sequence.
+- [Figure C.24](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps05:coercive-minimum) A coercive bound traps a minimising sequence.
 
-- [Figure C.25](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw05:interval-fixed-point) A fixed point as a graph intersection.
+- [Figure C.25](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps05:interval-fixed-point) A fixed point as a graph intersection.
 
-- [Figure C.26](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw05:uniform-continuity-chain) Chaining small steps across a bounded interval.
+- [Figure C.26](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps05:uniform-continuity-chain) Chaining small steps across a bounded interval.
 
-- [Figure C.27](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw05:unbounded-reciprocal) An unbounded continuous function on an open interval.
+- [Figure C.27](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps05:unbounded-reciprocal) An unbounded continuous function on an open interval.
 
-- [Figure C.28](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw05:square-output-gap) Small input gaps with large output gaps.
+- [Figure C.28](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps05:square-output-gap) Small input gaps with large output gaps.
 
-- [Figure C.29](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw07:one-sided-slopes) Continuity with unequal one-sided slopes.
+- [Figure C.29](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps07:one-sided-slopes) Continuity with unequal one-sided slopes.
 
-- [Figure C.30](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw07:contractive-steps) Shrinking steps in a contraction iteration.
+- [Figure C.30](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps07:contractive-steps) Shrinking steps in a contraction iteration.
 
-- [Figure C.31](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw07:rational-maximum) A unique maximum from a derivative sign change.
+- [Figure C.31](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps07:rational-maximum) A unique maximum from a derivative sign change.
 
-- [Figure C.32](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw07:decreasing-approximants) Decreasing exponential approximants.
+- [Figure C.32](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps07:decreasing-approximants) Decreasing exponential approximants.
 
-- [Figure C.33](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw05:moving-peaks) Moving peaks prevent uniform convergence.
+- [Figure C.33](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps05:moving-peaks) Moving peaks prevent uniform convergence.

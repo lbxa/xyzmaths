@@ -1,0 +1,37 @@
+% Use x=t/pi, y=S_N f(t)/pi above and y=|f(t)-S_N f(t)|^2/pi^2 below.
+% Odd degrees keep the signs visible in the alternating sine coefficients.
+\begin{tikzpicture}[analysis diagram,x=17.6mm,y=17.6mm,
+  declare function={
+    sumOne(\t)=2*sin(180*\t)/pi;
+    sumThree(\t)=sumOne(\t)+2*(-sin(360*\t)/2+sin(540*\t)/3)/pi;
+    sumNine(\t)=sumThree(\t)+2*(-sin(720*\t)/4+sin(900*\t)/5
+      -sin(1080*\t)/6+sin(1260*\t)/7-sin(1440*\t)/8+sin(1620*\t)/9)/pi;
+  }]
+  \foreach \offset/\n/\wave in {0/1/sumOne,2.91/3/sumThree,5.82/9/sumNine} {
+    \begin{scope}[shift={(\offset,0)}]
+      \node at (0,1.57) {$N=\n$};
+      \draw[black!55,->] (-1.12,0) -- (1.24,0) node[right=1pt,black] {$t$};
+      \draw[black!55] (0,-1.1) -- (0,1.16);
+      \draw[black!50,densely dotted] (-1,0) -- (-1,-1) (1,0) -- (1,1);
+      \draw[black!65,dashed] (-1,-1) -- (1,1);
+      \draw[domain=-1:1,samples=257] plot (\x,{\wave(\x)});
+      \foreach \edge in {-1,1} {
+        \fill[black!65] (\edge,\edge) circle[radius=1.6pt];
+        \fill (\edge,0) circle[radius=1.6pt];
+      }
+      \begin{scope}[shift={(0,-2.65)}]
+        \draw[black!55,densely dotted] (-1,1) -- (1,1);
+        \draw[fill=black!16,domain=-1:1,samples=257] (-1,0) --
+          plot (\x,{(\x-\wave(\x))^2}) -- (1,0);
+        \draw[black!55] (0,0) -- (0,1.10);
+        \draw[black!55,->] (-1.12,0) -- (1.24,0) node[right=1pt,black] {$t$};
+        \node[below=3pt] at (-1,0) {$-\pi$};
+        \node[below=3pt] at (0,0) {$0$};
+        \node[below=3pt] at (1,0) {$\pi$};
+      \end{scope}
+    \end{scope}
+  }
+  \node[left=4pt] at (-1,1) {$\pi$};
+  \node[left=4pt] at (-1,-1) {$-\pi$};
+  \node[left=4pt] at (-1,-1.65) {$\pi^2$};
+\end{tikzpicture}

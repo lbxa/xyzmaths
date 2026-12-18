@@ -16,8 +16,9 @@ the same book as a model. For the author's supplied proofs, use
 
 Follow the [naming convention](../../../AGENTS.md#problem-sets-and-exercises).
 Keep the original title, course, dates and question labels in comments and
-source records. Preserve source files, `hwNN` keys and published anchors.
-Refer to an individual exercise in the book using `\autoref{ex:hwNN:topic}`
+source records. Keep the `psNN` handout stem in exercise and solution keys,
+associated figure and equation labels, and published anchors.
+Refer to an individual exercise in the book using `\autoref{ex:psNN:topic}`
 so the chapter, appendix and handout each resolve the right number.
 
 - Preserve the original source in the project's ignored source location.
@@ -35,17 +36,17 @@ so the chapter, appendix and handout each resolve the right number.
 
 ## Author once and reuse
 
-For a new problem set, choose an unused `hwNN` basename and stable topic keys
+For a new problem set, choose an unused `psNN` basename and stable topic keys
 after checking existing files and map rows across both parts of the selected
 book. Record the original assignment number even if the book's basename differs.
 For updates, reuse the mapped identity and existing shared files.
 
 For each original question without shared files, create
-`problems/hwNN/NN-topic/problem.tex` and its adjacent `solution.tex`.
+`problems/psNN/NN-topic/problem.tex` and its adjacent `solution.tex`.
 Keep all subparts together. Use the shared `exercise` environment with
-`\label{ex:hwNN:topic}`. Put `\solutionlink{hwNN:topic}` after the full
+`\label{ex:psNN:topic}`. Put `\solutionlink{psNN:topic}` after the full
 statement and any hints, immediately before `\end{exercise}`. It links to
-`sol:hwNN:topic` in the main text and is suppressed in handouts and appendix
+`sol:psNN:topic` in the main text and is suppressed in handouts and appendix
 restatements. Keep keys independent of numeric directory prefixes.
 
 Label exercise subparts (i), (ii), (iii), … in source order, starting at (i)
@@ -69,11 +70,11 @@ Keep pending notices outside proof environments.
   solution, in main-text exercise order. Use the existing pattern:
 
   ```tex
-  \solutionheading{hwNN:topic}
+  \solutionheading{psNN:topic}
   \begin{restatedproblem}
-    \input{problems/hwNN/NN-topic/problem}
+    \input{problems/psNN/NN-topic/problem}
   \end{restatedproblem}
-  \input{problems/hwNN/NN-topic/solution}
+  \input{problems/psNN/NN-topic/solution}
   ```
 
   This preserves the book exercise number, its return link, and the solution
@@ -81,7 +82,7 @@ Keep pending notices outside proof environments.
 - **Handout:** copy the book's `problems/template.tex` to the new
   entry file, leaving the template unchanged. Input each statement and solution
   pair in source order. Set `\problemset{N}` to the book's set number, for
-  example `\problemset{9}` in `hw09.tex`. The book's macro supplies the
+  example `\problemset{9}` in `ps09.tex`. The book's macro supplies the
   subject, “Problem Set 9” title, running heads and local “Problem 1” labels.
   Keep set-specific layout local to the entry. Let questions flow naturally
   in the handout and in the appendix.
@@ -94,7 +95,7 @@ they do not input it again.
 Retain the template's TeXShop `pdflatexmk` and pdfLaTeX directives, book-root
 detection, and input path before loading the preamble. The root is also used
 for graphics and bibliography resources. Each nested `problem.tex` and
-`solution.tex` starts with `% !TEX root = ../../hwNN.tex` pointing to its
+`solution.tex` starts with `% !TEX root = ../../psNN.tex` pointing to its
 actual handout. Keep the handout a complete document. Use portable relative
 paths for its dependencies.
 
@@ -121,6 +122,6 @@ use the set number, while chapter links and solution headings use the
 book's exercise number.
 
 For a requested single-file export, check the selected book's Makefile.
-Where it provides `make export-problem SET=hwNN`, compile the resulting
-`build/export/hwNN.tex` in isolation. Keep any portable copy derived from
+Where it provides `make export-problem SET=psNN`, compile the resulting
+`build/export/psNN.tex` in isolation. Keep any portable copy derived from
 the shared sources.

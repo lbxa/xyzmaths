@@ -57,21 +57,21 @@ The identity matrix provides the corresponding unchanged grid. Its columns are $
 
 ### Exercises on matrix multiplication {id="exercises-on-matrix-multiplication"}
 
-::statement{key="hw02:matrix-product-entries"}
+::statement{key="ps02:matrix-product-entries"}
 
-::statement{key="hw02:matrix-product-associativity"}
+::statement{key="ps02:matrix-product-associativity"}
 
-::statement{key="hw02:block-shear-inverses"}
+::statement{key="ps02:block-shear-inverses"}
 
-::statement{key="hw02:characterizing-the-identity"}
+::statement{key="ps02:characterizing-the-identity"}
 
-::statement{key="hw02:matrix-commutation"}
+::statement{key="ps02:matrix-commutation"}
 
-::statement{key="hw02:zero-products"}
+::statement{key="ps02:zero-products"}
 
-::statement{key="hw02:upper-triangular-subspace"}
+::statement{key="ps02:upper-triangular-subspace"}
 
-::statement{key="hw02:two-by-two-matrix-identities"}
+::statement{key="ps02:two-by-two-matrix-identities"}
 
 ## 2.2 Change of basis formula for vectors {id="sec:linear-algebra-i:change-of-basis-for-vectors"}
 

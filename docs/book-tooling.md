@@ -13,21 +13,22 @@ latexmk, Biber, makeindex, biblatex, marginfix, and needspace. Install Python 3
 and Poppler’s `pdftoppm` for the title images. From XYZ Maths,
 `make books` builds both main PDFs and `make check` checks both books.
 For one book, run the commands below in its directory, or use Make's
-`-C` option, for example `make -C books/maths-analysis problem SET=hw02`.
+`-C` option, for example `make -C books/maths-analysis problem SET=ps02`.
 
 | From the book directory | Result |
 | --- | --- |
 | `make` or `make book` | Builds `build/main.pdf`, refreshes the local reader PDF and renders page one to the web edition’s `cover.png`. |
 | `make formula-sheet` | Builds `build/formula-sheet.pdf` from the shared appendix. |
-| `make problem SET=hw02` | Builds Problem Set 2 at `build/problems/hw02.pdf`. The default is `hw01`. |
-| `make problems` | Builds all problem sets in `problems/hw*.tex`, including variants. |
+| `make problem SET=ps02` | Builds Problem Set 2 at `build/problems/ps02.pdf`. The default is `ps01`. |
+| `make problems` | Builds all problem sets in `problems/ps*.tex`, including variants. |
 | `make check` | Builds the book, formula sheet, and every handout in both supported working directories. |
 | `make check-texshop` | Builds every handout from `problems/` with output beside the source. |
-| `make watch` or `make watch-problems SET=hw02` | Rebuilds the selected document while editing. Stop with Ctrl-C. |
+| `make watch` or `make watch-problems SET=ps02` | Rebuilds the selected document while editing. Stop with Ctrl-C. |
 | `make clean` | Removes generated document and auxiliary files for these builds. |
 
-Use the existing file stem as the value of `SET`. Older commands with
-`HW=hw02` still work. If both selectors are present, `SET` takes priority.
+Use the `psNN` file stem as the value of `SET`. Older commands with
+`HW=hw02` or `SET=hw02` still build `ps02`. If both selectors are present,
+`SET` takes priority.
 In a handout, `\problemset{2}` selects the printed title and local problem
 numbers. The book's [exercise numbers](../AGENTS.md#problem-sets-and-exercises)
 remain independent of this order.
@@ -38,8 +39,8 @@ root to refresh the full web export and its checksums. Verify with
 the manuscript. A local build does not publish a release.
 
 Common recipes live in [mk/book.mk](../mk/book.mk). Linear Algebra also has
-`make export-problem SET=hw04`, which uses latexpand to write a portable copy
-to `build/export/hw04.tex`. Edit the shared sources and regenerate the export.
+`make export-problem SET=ps04`, which uses latexpand to write a portable copy
+to `build/export/ps04.tex`. Edit the shared sources and regenerate the export.
 For Overleaf, upload the selected book directory and use `main.tex` with
 pdfLaTeX. Each book includes its own project styles, figures, and bibliography.
 
@@ -49,14 +50,15 @@ the selected book's ignored `images/` directory.
 
 ## VS Code and Cursor
 
-The [workspace settings](../.vscode/settings.json) select latexindent and the
-LaTeX Workshop recipe **latexmk (Biber and references)**. The recipe runs in
-the directory containing the selected TeX root, writes the PDF beside that
-source, and runs the required bibliography and reference passes. Magic program
-comments are disabled for recipe selection. Root-file hints still select the
-appropriate book or handout. Run **LaTeX Workshop: Build LaTeX project** to
-refresh a preview. A citation displayed as its raw key needs a completed
-bibliography pass.
+The [workspace settings](../.vscode/settings.json) select latexindent and
+**pdfLaTeX (single-pass preview)** for automatic builds and **LaTeX Workshop:
+Build LaTeX project**. Root-file hints select the book or handout. The preview
+runs once in the root file’s directory and writes the PDF beside it.
+
+For the first build or to refresh citations, cross-references and the index,
+choose **LaTeX Workshop: Build with recipe** in the Command Palette and select
+**latexmk (Biber and references)**. Subsequent automatic builds use the
+single-pass preview again.
 
 Keep portable team choices in the workspace settings. To configure a local
 executable, use **Preferences: Open User Settings (JSON)** in your active
@@ -75,20 +77,20 @@ and [recipe working-directory documentation](https://github.com/James-Yu/LaTeX-W
 
 ## TeXShop problem set previews
 
-Open a book's `problems/hwNN.tex` in TeXShop and choose **Typeset**. Its
+Open a book's `problems/psNN.tex` in TeXShop and choose **Typeset**. Its
 `pdflatexmk` directive runs the required passes and writes the PDF beside the
 source. While editing a nested statement or solution, its first-line directive
 selects the complete handout.
 
 ```tex
-% !TEX root = ../../hwNN.tex
+% !TEX root = ../../psNN.tex
 ```
 
 Keep the book's root detection and input search path ahead of its preamble
 and macros. Graphics and bibliography resources must resolve from both the
 book directory and `problems/`. Keep the template and new handouts in sync.
 When changing the template, compile it from both directories as well. The
-automatic checks discover `hw*.tex` only.
+automatic checks discover `ps*.tex` only.
 
 If TeXShop's engine menu lacks `pdflatexmk`, move `pdflatexmk.engine` from
 `~/Library/TeXShop/Engines/Inactive/Latexmk/` into `~/Library/TeXShop/Engines/`

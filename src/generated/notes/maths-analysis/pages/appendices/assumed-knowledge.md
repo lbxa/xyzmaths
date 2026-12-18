@@ -2,7 +2,7 @@
 title: "Assumed knowledge"
 group: "Appendices"
 order: 17
-page: "149"
+page: "217"
 outline: [{"id": "sec:appendix:map-properties", "title": "B.1 Injective, surjective, and bijective maps", "level": 2}, {"id": "functions-domains-and-codomains", "title": "Functions, domains, and codomains", "level": 3}, {"id": "surjectivity", "title": "Surjectivity", "level": 3}, {"id": "injectivity", "title": "Injectivity", "level": 3}, {"id": "bijectivity", "title": "Bijectivity", "level": 3}, {"id": "examples-in-euclidean-spaces", "title": "Examples in Euclidean spaces", "level": 3}, {"id": "an-injective-inclusion-of-a-plane.", "title": "An injective inclusion of a plane.", "level": 5}, {"id": "a-surjective-coordinate-projection.", "title": "A surjective coordinate projection.", "level": 5}, {"id": "a-bijective-coordinate-swap.", "title": "A bijective coordinate swap.", "level": 5}, {"id": "sec:appendix:divisibility", "title": "B.2 Divisibility, primes, and greatest common divisors", "level": 2}, {"id": "divisibility-and-multiples", "title": "Divisibility and multiples", "level": 3}, {"id": "greatest-common-divisors-and-lowest-terms", "title": "Greatest common divisors and lowest terms", "level": 3}, {"id": "prime-divisors-and-euclids-lemma", "title": "Prime divisors and Euclid’s lemma", "level": 3}, {"id": "how-the-prime-root-contradiction-uses-gcd", "title": "How the prime-root contradiction uses GCD", "level": 3}]
 ---
 
@@ -42,11 +42,11 @@ $$
 f(a_1)=f(a_2)\quad\Longrightarrow\quad a_1=a_2.
 $$
 
-[^56] Each codomain element has at most one input mapping to it. Some codomain elements may have no such input, as the left panel of [Figure B.1](/notes/maths-analysis/appendices/assumed-knowledge/#fig:recall:map-properties) shows. :span[]{id="index:injective-map:1"}
+[^107] Each codomain element has at most one input mapping to it. Some codomain elements may have no such input, as the left panel of [Figure B.1](/notes/maths-analysis/appendices/assumed-knowledge/#fig:recall:map-properties) shows. :span[]{id="index:injective-map:1"}
 
-:::notes{id="footnotes-55"}
+:::notes{id="footnotes-105"}
 
-[^56]: As a mnemonic, think of the *in* in *injective* as a reminder to check the *inputs*. Different inputs must remain distinguishable through their outputs.
+[^107]: As a mnemonic, think of the *in* in *injective* as a reminder to check the *inputs*. Different inputs must remain distinguishable through their outputs.
 
 :::
 
@@ -193,14 +193,14 @@ In particular, $p\mid a^2$ implies $p\mid a$, since $a^2=a\cdot a$. Repeated app
 
 ### How the prime-root contradiction uses GCD {id="how-the-prime-root-contradiction-uses-gcd"}
 
-In [Exercise 1.11.2](/notes/maths-analysis/analysis-i/sets-and-foundations/#ex:hw01:prime-roots), $p$ is prime and we suppose for a contradiction that $\sqrt p$ has a lowest-terms representation,
+In [Exercise 1.11.2](/notes/maths-analysis/analysis-i/sets-and-foundations/#ex:ps01:prime-roots), $p$ is prime and we suppose for a contradiction that $\sqrt p$ has a lowest-terms representation,
 
 $$
 \sqrt p=\frac ab,\qquad
   a,b\in\mathbb{Z},\quad b>0,\quad\gcd(a,b)=1.
 $$
 
-The [full solution](/notes/maths-analysis/appendices/exercise-solutions/#sol:hw01:prime-roots) uses Euclid’s lemma to establish both $p\mid a$ and $p\mid b$. These conclusions force
+The [full solution](/notes/maths-analysis/appendices/exercise-solutions/#sol:ps01:prime-roots) uses Euclid’s lemma to establish both $p\mid a$ and $p\mid b$. These conclusions force
 
 $$
 \gcd(a,b)\ge p>1,

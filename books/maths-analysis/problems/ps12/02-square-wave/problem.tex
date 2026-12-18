@@ -1,0 +1,29 @@
+% !TEX root = ../../ps12.tex
+% Source: MA-GY-6213-hw12 (1).pdf, page 1, Q2(a)--(c).
+\begin{exercise}[Fourier series of a square wave]
+  \label{ex:ps12:square-wave}
+  Consider the $2\pi$-periodic basic square wave defined over the
+  cell interval $[-\pi,\pi]$ by
+  \[
+    f(t)=
+    \begin{cases}
+      -1,&-\pi<t<0,\\
+      1,&0<t<\pi,\\
+      0,&t=-\pi,0,\pi.
+    \end{cases}
+  \]
+  \begin{enumerate}[(i)]
+    \item Obtain the Fourier series expansion for $f(t)$.
+    \item Plot $f(t)$ and the truncated (finite) Fourier series with
+      $N$ oscillating modes for $N=4$ and $N=10$ in the same coordinate
+      system for $-3\pi\le t\le3\pi$. Use a computer for this part.
+    \item Use Parseval's identity to establish the formula
+      \[
+        \sum_{\substack{n\ge1\\n\ \mathrm{odd}}}\frac1{n^2}
+          =\frac{\pi^2}{8}.
+      \]
+  \end{enumerate}
+  Note that the series over odd integers converges faster than the
+  full series in the Basel problem.
+  \solutionlink{ps12:square-wave}
+\end{exercise}

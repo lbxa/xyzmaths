@@ -91,6 +91,65 @@ neighbourhood is chosen to fit a prescribed output neighbourhood.
   \label{fig:analysis-i:continuity-basic-neighbourhood}
 \end{figure}
 
+\subsection{Continuity and open sets}
+
+% Sources: images/LEC9-13/LEC12/IMG_9674 (bottom) and
+% LEC13/IMG_9677 (middle).
+The neighbourhood formulation of continuity extends to topological
+spaces. The relevant condition is that the inverse image of an open
+set in the codomain must be open in the domain.
+
+\begin{definition}[Continuous map of topological spaces]
+  \label{thm:analysis-i:topological-continuity}
+  Let $(X,\mathcal O_X)$ and $(Y,\mathcal O_Y)$ be topological
+  spaces. A function $f:X\to Y$ is \emph{continuous} if
+  \[
+    f^{-1}(V)=\{x\in X\mid f(x)\in V\}\in\mathcal O_X
+  \]
+  for every $V\in\mathcal O_Y$.
+\end{definition}
+
+\begin{pendingreview}
+  For $f(x)=x^2$ the preimage of $(-1,4)$ is $(-2,2)$. The band
+  contains the vertex of the parabola (\autoref{fig:continuity:open-preimage}).
+
+  Raising the lower edge to $y=1$ splits the preimage into two
+  intervals. Their union $(-2,-1)\cup(1,2)$ is still open.
+\end{pendingreview}
+\begin{figure}[htbp]
+  \centering
+  \input{figures/continuity/open-preimage}
+  \caption[One interval or two in an open preimage.]{%
+    \pendingreviewtext{Follow the portions of the parabola inside the
+    shaded band $V$ down to the input axis. The dark intervals form
+    $f^{-1}(V)$. The second band misses every point of the graph with
+    $|x|\le1$.}}
+  \label{fig:continuity:open-preimage}
+\end{figure}
+
+\begin{pendingreview}
+  When $X$ and $Y$ are metric spaces, this condition recovers
+  the epsilon--delta definition. Suppose first that $f$ satisfies
+  the epsilon--delta condition at every point. Let $V$ be open
+  in $Y$. For $x\in f^{-1}(V)$, choose an output ball
+  $N_\varepsilon(f(x))\subseteq V$. Continuity at $x$ supplies an
+  input ball $N_\delta(x)$ whose image is contained in that output
+  ball. It follows that $N_\delta(x)\subseteq f^{-1}(V)$, hence
+  $f^{-1}(V)$ is open.
+
+  Conversely, suppose inverse images of open sets are open.
+  For $x\in X$ and any $\varepsilon>0$, the set
+  $f^{-1}(N_\varepsilon(f(x)))$ is open and contains $x$.
+  There is therefore a $\delta>0$ such that
+  $N_\delta(x)\subseteq f^{-1}(N_\varepsilon(f(x)))$.
+  Every point of that input ball has image within distance
+  $\varepsilon$ of $f(x)$, which is the epsilon--delta condition
+  at $x$.
+\end{pendingreview}
+
+\input{problems/ps12/07-open-preimages/problem}
+\input{problems/ps13/01-discrete-topology/problem}
+
 \subsection{Algebra of limits}
 
 \begin{proposition}[Limit laws]
@@ -172,7 +231,7 @@ is nonzero. In particular, constant functions and $x\mapsto x$ are
 continuous, so every polynomial is continuous.
 
 
-\input{problems/hw05/06-absolute-value-continuity/problem}
+\input{problems/ps05/06-absolute-value-continuity/problem}
 
 \subsection{Testing continuity with sequences}
 
@@ -180,6 +239,11 @@ continuous, so every polynomial is continuous.
 The following characterization connects the definition above with the
 sequence methods already developed. The sequences approach $c$ through
 the domain of the function, including from only one side at an endpoint.
+\marginnote{\pendingreviewtext{A plotter samples a function at
+  finitely many inputs. Suppose it uses only rational numbers.
+  It will draw exactly the same picture for the constant $1$ and
+  the function that is $1$ on $\Q$ and $0$ elsewhere. Try
+  approaching zero through $\sqrt{2}/n$ instead.}}
 
 \begin{theorem}[Sequential characterization of continuity]
   \label{thm:analysis-i:sequential-continuity}
@@ -209,7 +273,7 @@ the domain of the function, including from only one side at an endpoint.
 \end{proof}
 
 
-\input{problems/hw05/04-continuous-additive-function/problem}
+\input{problems/ps05/04-continuous-additive-function/problem}
 
 \subsection{Examples of discontinuity}
 
@@ -245,12 +309,12 @@ the domain of the function, including from only one side at an endpoint.
 \end{example}
 
 \begin{example}[The Dirichlet function]
+  \label{thm:analysis-i:dirichlet-function}
   \historynote*{Dirichlet's 1829 discussion of trigonometric
   representation includes the rational/irrational distinction
   ~\cite{Dirichlet1829}. Such examples force a broader concept of
   function than a single familiar analytic formula. This one shows
   how dense interwoven sets can prevent continuity everywhere.}
-  \label{thm:analysis-i:dirichlet-function}
   The \emph{Dirichlet function} is
   \[
     D(x)=\mathbf{1}_{\Q}(x)=
@@ -270,6 +334,7 @@ the domain of the function, including from only one side at an endpoint.
 \end{example}
 
 \begin{example}[Thomae's function]
+  \label{thm:analysis-i:thomae-function}
   \historynote*{Thomae's 1875 book on definite integrals uses a
   rational-denominator example to investigate discontinuity
   ~\cite{Thomae1875}. Its values become small as denominators grow.
@@ -278,7 +343,6 @@ the domain of the function, including from only one side at an endpoint.
   integrability criteria. See \autoref{fig:portrait:dirichlet-thomae}.}
 \historyportraitpair*{dirichlet}{Lejeune Dirichlet}{PortraitDirichlet}{thomae}{Johannes Thomae}{PortraitThomae}{dirichlet-thomae}
 
-  \label{thm:analysis-i:thomae-function}
   \emph{Thomae's function}, also called the \emph{popcorn function}, is
   \[
     T(x)=
@@ -354,4 +418,4 @@ the domain of the function, including from only one side at an endpoint.
 \end{proof}
 
 
-\input{problems/hw05/05-composition-continuity/problem}
+\input{problems/ps05/05-composition-continuity/problem}

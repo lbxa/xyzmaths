@@ -1,0 +1,19 @@
+% Stop each line at the edge of the viewing window or the end of [0,1].
+\begin{tikzpicture}[analysis diagram,x=33mm,y=22mm]
+  \fill[black!9] (0,0) rectangle (1,1);
+  \draw[analysis guide] (0,1) -- (1,1);
+  \draw[->] (0,0) -- (1.16,0) node[right=1pt] {$x$};
+  \draw[->] (0,0) -- (0,1.55) node[above=2pt] {$y$};
+  \node[left=3pt] at (0,1) {$1$};
+  \node[below left=2pt] at (0,0) {$0$};
+  \foreach \n in {2,4} {
+    \draw[black!55,densely dotted] (1/\n,0) -- (1/\n,1);
+    \node[below=3pt] at (1/\n,0) {$\frac{1}{\n}$};
+    \draw[->] (0,0) -- (1.42/\n,1.42) node[above=3pt] {$\n x$};
+    \fill (1/\n,1) circle[radius=1.5pt];
+  }
+  \draw[black!55,densely dotted] (1,0) -- (1,1);
+  \draw (0,0) -- (1,1);
+  \fill (1,1) circle[radius=1.5pt] node[above=3pt] {$x$};
+  \node[below=3pt] at (1,0) {$1$};
+\end{tikzpicture}

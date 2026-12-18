@@ -18,12 +18,20 @@ set placement map records where the exercises and their solutions appear.
 
 | Problem set | Question coverage in the shared reference |
 | --- | --- |
-| [Problem Set 1](../../problems/hw01.tex) | Q1 membership and De Morgan; Q2 power sets; Q3 and Q9 divisibility and root contradictions; Q4--Q5 interval maps; Q6 algebraic/transcendental cardinalities and CH; Q7 polynomial contradiction and clearing denominators; Q8 digit encoding and Cantor--Bernstein; Q10 countable unions and diagonal enumeration. |
-| [Problem Set 2](../../problems/hw02.tex) | Q1--Q3 nested-interval hypotheses and missing rational limits; Q4 arithmetic sums, monotonicity, Cauchy estimates, and extrema; Q5 factorial comparison, bounds, and the scaled remainder for e; Q6 Newton's formula, invariant intervals, sign factorisation, and fixed-point limits. |
-| [Problem Set 3](../../problems/hw03.tex) | Q1--Q2 direct Dedekind-cut and boundary arguments; Q3 residue classes and upper/lower limits; Q4 recurrence bounds and Fibonacci ratios; Q5 geometric covering sums, density, and incompleteness; Q6 and Q8 powers and root uniqueness; Q7 reverse triangle inequality and equality. |
-| [Problem Set 4](../../problems/hw04.tex) | Q1--Q2 standard root limits and dominant terms; Q3 alternating tails and Cauchy convergence; Q4 rationalisation, comparison, and telescoping; Q5 lower/upper limit comparison; Q6 ratio/root divergence; Q7 power-series radii and endpoints, including nonpositive integer powers; Q8 AM--GM and its equality condition. |
+| [Problem Set 1](../../problems/ps01.tex) | Q1 membership and De Morgan; Q2 power sets; Q3 and Q9 divisibility and root contradictions; Q4--Q5 interval maps; Q6 algebraic/transcendental cardinalities and CH; Q7 polynomial contradiction and clearing denominators; Q8 digit encoding and Cantor--Bernstein; Q10 countable unions and diagonal enumeration. |
+| [Problem Set 2](../../problems/ps02.tex) | Q1--Q3 nested-interval hypotheses and missing rational limits; Q4 arithmetic sums, monotonicity, Cauchy estimates, and extrema; Q5 factorial comparison, bounds, and the scaled remainder for e; Q6 Newton's formula, invariant intervals, sign factorisation, and fixed-point limits. |
+| [Problem Set 3](../../problems/ps03.tex) | Q1--Q2 direct Dedekind-cut and boundary arguments; Q3 residue classes and upper/lower limits; Q4 recurrence bounds and Fibonacci ratios; Q5 geometric covering sums, density, and incompleteness; Q6 and Q8 powers and root uniqueness; Q7 reverse triangle inequality and equality. |
+| [Problem Set 4](../../problems/ps04.tex) | Q1--Q2 standard root limits and dominant terms; Q3 alternating tails and Cauchy convergence; Q4 rationalisation, comparison, and telescoping; Q5 lower/upper limit comparison; Q6 ratio/root divergence; Q7 power-series radii and endpoints, including nonpositive integer powers; Q8 AM--GM and its equality condition. |
 
 ## Changelog
+
+### 2026-12-18
+
+- Add the 42 statement/solution pairs from Problem Sets 8--13 in book
+  order, with new topic groups for topology, Riemann integration and
+  Fourier analysis. Reuse the eight existing Set 8 solutions and retain
+  awaiting-solution notices for Sets 9--13. The placement map records all
+  104 pairs and their revised order.
 
 ### 2026-11-06
 

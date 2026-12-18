@@ -1,0 +1,23 @@
+% Specialise the interleaving in IMG_9647 to three jumps.
+\begin{tikzpicture}[analysis diagram,x=1mm,y=1mm]
+  \foreach \x/\lo/\hi in {20/8/17,44/21/27,68/31/40}
+    \fill[black!9] (0,\lo) rectangle (83,\hi);
+  \draw[->] (0,0) -- (86,0) node[right=2pt] {$x$};
+  \draw[->] (0,0) -- (0,48) node[above=2pt] {$f(x)$};
+  \foreach \x/\y/\i in {8/6/0,32/19/1,56/29/2,80/42/3} {
+    \draw[black!45,densely dashed] (0,\y) -| (\x,0);
+    \node[left=3pt] at (0,\y) {$f(y_{\i})$};
+    \node[below=3pt] at (\x,0) {$y_{\i}$};
+    \fill (\x,\y) circle[radius=1.4pt];
+  }
+  \draw (8,6) -- (20,8) (20,17) -- (44,21)
+        (44,27) -- (68,31) (68,40) -- (80,42);
+  \foreach \x/\lo/\hi/\i in {20/8/17/1,44/21/27/2,68/31/40/3} {
+    \draw[black!45,densely dotted] (\x,0) -- (\x,\lo);
+    \node[below=3pt] at (\x,0) {$x_{\i}$};
+    \node[interval open] at (\x,\lo) {};
+    \node[interval closed] at (\x,\hi) {};
+    \draw[<->] (\x,\lo+1.3) -- (\x,\hi-1.3);
+    \node[right=3pt] at (\x,{(\lo+\hi)/2}) {$J(x_{\i})$};
+  }
+\end{tikzpicture}

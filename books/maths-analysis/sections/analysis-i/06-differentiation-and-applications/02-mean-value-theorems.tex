@@ -27,7 +27,7 @@ useful bridge from extrema to mean-value arguments.}
 The following polynomial question can be approached
 by constructing a polynomial whose derivative is $P$ and comparing its
 endpoint values. No integration theorem is required.
-\input{problems/hw07/03-polynomial-rolle/problem}
+\input{problems/ps07/03-polynomial-rolle/problem}
 
 \begin{theorem}[Mean value theorem]
   \label{thm:analysis-i:mean-value}
@@ -83,14 +83,16 @@ for this integral interpretation. The mean value theorem itself only
 requires differentiability on the open interval. A schematic illustration
 of average height appears in
 \autoref{fig:analysis-i:average-height}.
-\begin{marginfigure}
+\begin{figure}[htbp]
   \centering
   \input{figures/differentiation/average-height}
-  \caption[Average height of a continuous graph.]{A
-    schematic continuous function $\phi$ and its average height
-    $\overline\phi=(b-a)^{-1}\int_a^b\phi(x)\,dx$ (dashed).}
+  \caption[Average derivative and secant slope.]{\pendingreviewtext{At
+    left the light areas above the mean height $\overline\phi$ balance
+    the dark areas below it. At $c$ the derivative equals this mean.
+    At right the tangent to $f$ at the same $c$ is parallel to the
+    dashed secant.}}
   \label{fig:analysis-i:average-height}
-\end{marginfigure}
+\end{figure}
 
 \subsection{Derivative signs and monotonicity}
 \begin{corollary}
@@ -113,12 +115,12 @@ The next exercise links the mean value theorem to Lipschitz continuity
 from \autoref{sec:analysis-i:uniform-continuity}. Its iteration also uses
 geometric-series tail bounds and the completeness of $\R$ from
 \autoref{sec:analysis-i:cauchy-sequences}.
-\input{problems/hw07/01-contractive-fixed-point/problem}
+\input{problems/ps07/01-contractive-fixed-point/problem}
 
 Derivative signs can also identify a sharp global
 bound on a half-line. The next question asks for both the bound and
 the equality case.
-\input{problems/hw07/05-rational-maximum/problem}
+\input{problems/ps07/05-rational-maximum/problem}
 
 \subsection{Why logarithms preserve monotonicity}
 
@@ -129,6 +131,12 @@ The essential property is that $\ln$ is strictly increasing on
 $(0,\infty)$. The exponential and logarithm used here are constructed
 in \autoref{thm:analysis-i:exponential-properties} and
 \autoref{thm:analysis-i:logarithm-real-powers}.
+\marginnote{\pendingreviewtext{Suppose a model assigns probabilities
+  $p_1,\ldots,p_n>0$ to independent observations. A thousand
+  factors of $1/10$ give $10^{-1000}$, small enough to round to
+  zero on a calculator. The sum $\sum_i\ln p_i$ avoids forming
+  that product. The model with the largest product also has the
+  largest sum of logarithms.}}
 
 \begin{figure*}[htbp]
   \centering
@@ -275,7 +283,7 @@ The next question changes the exponent by one.
 The corresponding limit can be studied after
 \autoref{ex:analysis-i:euler-approximant-limit}, where the logarithmic
 quotient is evaluated. Its monotonicity can already be studied here.
-\input{problems/hw07/06-decreasing-euler-approximants/problem}
+\input{problems/ps07/06-decreasing-euler-approximants/problem}
 
 \subsection{The extended mean value theorem}
 \begin{theorem}[Cauchy's mean value theorem]

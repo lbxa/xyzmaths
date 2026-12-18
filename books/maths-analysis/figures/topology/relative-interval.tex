@@ -1,0 +1,12 @@
+\begin{tikzpicture}[interval diagram,x=1mm,y=1mm]
+  \fill[black!7] (10,-2) rectangle (28,24);
+  \foreach \x/\name in {0/u,10/a,28/c,36/b} {
+    \draw[black!40,densely dotted] (\x,-2) -- (\x,24);
+    \node[above=3pt] at (\x,24) {$\name$};
+  }
+  \foreach \y/\name in {22/E,11/O,0/{E\cap O}}
+    \node[left=3pt] at (0,\y) {$\name$};
+  \draw (10,22) node[interval closed] {} -- (36,22) node[interval closed] {};
+  \draw (0,11) node[interval open] {} -- (28,11) node[interval open] {};
+  \draw (10,0) node[interval closed] {} -- (28,0) node[interval open] {};
+\end{tikzpicture}

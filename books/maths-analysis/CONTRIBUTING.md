@@ -33,7 +33,7 @@ See [CUSTOMISATION.md](CUSTOMISATION.md) for the book's setup.
   and bibliography entries in `bibliography.bib`.
 - Store figures in `figures/` with descriptive names such as
   `supremum-upper-bounds.pdf`. Include editable diagram sources when available.
-- Add a problem set as `problems/hwNN.tex`, starting from
+- Add a problem set as `problems/psNN.tex`, starting from
   [`problems/template.tex`](problems/template.tex) and preserving its
   `\analysisroot` setup and TeXShop engine directive. Set the number with
   `\problemset{N}`. Use [exercise numbers](../../AGENTS.md#problem-sets-and-exercises)
@@ -88,7 +88,7 @@ for ordinary and full-width figures, so their margin captions do not push
 down the main text.
 Do not use numbered `\sidenote` or `\footnote` commands for these notes.
 
-Place each shared problem's `\solutionlink{hwNN:topic}` immediately before
+Place each shared problem's `\solutionlink{psNN:topic}` immediately before
 `\end{exercise}`, after the complete statement and any hints. It appends an
 italic solution link in the main body and is suppressed in handouts and
 appendix restatements.
@@ -139,9 +139,9 @@ check.
 
 ## Preview while editing
 
-Run `make watch` for the book or `make watch-problems SET=hw01` for a problem
+Run `make watch` for the book or `make watch-problems SET=ps01` for a problem
 set. Use the file's basename without `.tex`. Problem Set 1 is the default.
-Open `build/main.pdf` or `build/problems/hw01.pdf` in your PDF
+Open `build/main.pdf` or `build/problems/ps01.pdf` in your PDF
 viewer. Changes to the selected document and its included files trigger a
 rebuild. Stop with Ctrl-C.
 
@@ -155,12 +155,12 @@ make check
 
 This builds the book, standalone formula sheet, and every problem set from both the book directory and
 `problems/`. The second pass matches TeXShop's working directory and writes
-`problems/hwNN.pdf`, using a separate cache from `build/problems/`. Either
+`problems/psNN.pdf`, using a separate cache from `build/problems/`. Either
 build mode failing makes the check fail. Use `make check-texshop` for a
 focused check of all subdirectory builds.
 
-Read `build/main.pdf`, any affected `build/problems/hwNN.pdf`, and the
-corresponding `problems/hwNN.pdf`. Check the
+Read `build/main.pdf`, any affected `build/problems/psNN.pdf`, and the
+corresponding `problems/psNN.pdf`. Check the
 contents and references, equations, citations, figure placement, and margin
 collisions. Inspect build logs for errors, undefined references, and overfull
 boxes. Review mathematical correctness separately from whether LaTeX compiles.

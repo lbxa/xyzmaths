@@ -59,6 +59,19 @@ In particular, taking $s=1$ gives the alternating harmonic series
 It converges by \autoref{ex:analysis-i:alternating-power-series}, but
 its absolute values form the divergent harmonic series. It is therefore
 conditionally convergent.
+\pendingreviewtext{The two ends of each interval in
+\autoref{fig:series:alternating-brackets} move inward. Their distance
+is exactly the last summand's magnitude, $1/(2k)$.}
+
+\begin{marginfigure}
+  \centering
+  \input{figures/series/alternating-brackets}
+  \caption[Bracketing the alternating harmonic sum.]{%
+    \pendingreviewtext{Odd partial sums approach the limit from the
+    left and even partial sums from the right. Each row contains the
+    dashed line marking their common limit.}}
+  \label{fig:series:alternating-brackets}
+\end{marginfigure}
 
 \subsection{The Cauchy product}
 \historynote*{Cauchy's 1821 \emph{Cours d'analyse} treats multiplication
@@ -66,7 +79,7 @@ of series under convergence of their absolute values~\cite[ch.~VI]{Cauchy1821}.
 The problem is to justify collecting infinitely many pairwise products
 into a new single series. This supplies the coefficient rule used in
 power-series multiplication, including the exponential addition law.}
-% Editorial addition authorised by the HW06 topic-coverage request.
+% Editorial addition authorised by the PS06 topic-coverage request.
 
 Multiplying finite sums pairs every term from one sum with every term
 from the other. For infinite sums we must also justify how the resulting
@@ -86,6 +99,12 @@ The first terms are
   c_0=a_0b_0,\qquad c_1=a_0b_1+a_1b_0,\qquad
   c_2=a_0b_2+a_1b_1+a_2b_0.
 \]
+\marginnote{\pendingreviewtext{Roll two independent fair dice.
+  Let $a_k$ and $b_k$ be the probabilities of rolling $k$ on the
+  respective dice, zero outside $1,\ldots,6$. Then $c_n$ is the
+  probability of a total of $n$. Only seven has six ways to
+  occur, from $(1,6)$ through $(6,1)$, so $c_7=6/36$ is the
+  largest coefficient.}}
 
 \begin{theorem}[Product of absolutely convergent series]
   \label{thm:analysis-i:absolute-cauchy-product}
@@ -108,7 +127,11 @@ The first terms are
   Set $A_N=\sum_{i=0}^{N}a_i$, $B_N=\sum_{j=0}^{N}b_j$, and
   $C_N=\sum_{n=0}^{N}c_n$. The finite product $A_NB_N$ includes the
   square of index pairs $0\le i,j\le N$, whereas $C_N$ includes the
-  triangle $i+j\le N$. Every pair in their difference has
+  triangle $i+j\le N$.
+  \pendingreviewtext{In \autoref{fig:series:cauchy-triangle} the
+  diagonal collects the terms of $c_6$ alone. Summing over the
+  whole shaded triangle gives $C_6$.}
+  Every pair in their difference has
   $i>N/2$ or $j>N/2$. Consequently,
   \[
     |A_NB_N-C_N|
@@ -118,6 +141,17 @@ The first terms are
   \]
   Since $A_NB_N\to AB$ by the product law for limits, $C_N\to AB$.
 \end{proof}
+
+\begin{marginfigure}
+  \centering
+  \input{figures/series/cauchy-triangle}
+  \caption[The index triangle of a Cauchy product.]{%
+    \pendingreviewtext{Every dot represents $a_i b_j$ in $A_6B_6$.
+    Filled dots contribute to $C_6$. Each open dot lies above the
+    horizontal cut or to the right of the vertical cut, so at least
+    one factor comes from a tail.}}
+  \label{fig:series:cauchy-triangle}
+\end{marginfigure}
 
 Convergence of both factors alone is insufficient. To see the danger,
 take $a_n=b_n=(-1)^n/\sqrt{n+1}$. Each series converges by

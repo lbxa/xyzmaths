@@ -387,7 +387,7 @@ $$
 
 where $J_r$ is $n$-by-$n$, with its first $r$ diagonal entries equal to $1$ and all other entries zero. Its determinant is zero for $r<n$ and is one for $r=n$. Since $\det F$ and $\det E^{-1}$ are nonzero, the product formula gives the same criterion.
 
-::statement{key="hw09:invertible-composition"}
+::statement{key="ps09:invertible-composition"}
 
 ## 6.4 Transposes and linear systems {id="sec:linear-algebra-i:transposes-and-linear-systems"}
 
@@ -454,7 +454,7 @@ Transposition preserves the diagonal product of a triangular matrix and the dete
 
 :::
 
-::statement{key="hw09:symmetric-products"}
+::statement{key="ps09:symmetric-products"}
 
 ### Square systems of equations {id="square-systems-of-equations"}
 

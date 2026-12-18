@@ -165,7 +165,7 @@ class Manuscript:
         self.stack = []
         self.main = uncomment((book / "main.tex").read_text())
         self.assignments = {}
-        for handout in sorted((book / "problems").glob("hw[0-9][0-9].tex")):
+        for handout in sorted((book / "problems").glob("ps[0-9][0-9].tex")):
             inputs = map(Path, INPUT.findall(uncomment(handout.read_text())))
             problem_paths = (p.with_suffix("").as_posix() for p in inputs if p.stem == "problem")
             for number, path in enumerate(problem_paths, 1):
@@ -208,8 +208,10 @@ class Manuscript:
         if not record:
             environment = RESULT.search(original)
             assignment, number = self.assignments.get(path, (None, None))
-            if path.startswith("problems/hw") and not assignment:
+            if path.startswith("problems/ps") and not assignment:
                 raise ValueError(f"Exercise {path} has no handout placement")
+            if assignment and not key.startswith(assignment + ":"):
+                raise ValueError(f"Exercise key {key} must start with {assignment}: in {name}")
             record = dict(key=key, source=path, assignment=assignment, question=number,
                           number=self.labels[labels[0]][0], title=environment[2] or "Exercise")
             self.problems[key] = record

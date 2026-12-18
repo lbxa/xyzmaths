@@ -1,0 +1,30 @@
+% !TEX TS-program = pdflatexmk
+% !TEX program = pdflatex
+% Source: MA-GY-6213-hw11 (2).pdf, two pages, Homework No. 11.
+% Source due date: Friday, December 4, 2026.
+\documentclass[nohyper,nobib,nofonts]{tufte-handout}
+\newcommand{\analysisroot}{..}
+\IfFileExists{preamble.tex}{\renewcommand{\analysisroot}{.}}{}
+\makeatletter
+\edef\input@path{{\analysisroot/}}
+\makeatother
+\input{preamble}
+\input{macros}
+
+\problemset{11}
+
+\begin{document}
+\maketitle
+\input{problems/ps11/01-reciprocal-substitution/problem}
+\input{problems/ps11/01-reciprocal-substitution/solution}
+\input{problems/ps11/02-improper-power-integral/problem}
+\input{problems/ps11/02-improper-power-integral/solution}
+\input{problems/ps11/03-gaussian-tail/problem}
+\input{problems/ps11/03-gaussian-tail/solution}
+\input{problems/ps11/04-cubic-oscillatory-integral/problem}
+\input{problems/ps11/04-cubic-oscillatory-integral/solution}
+\input{problems/ps11/05-euler-constant-estimate/problem}
+\input{problems/ps11/05-euler-constant-estimate/solution}
+\input{problems/ps11/06-trigonometric-completeness/problem}
+\input{problems/ps11/06-trigonometric-completeness/solution}
+\end{document}

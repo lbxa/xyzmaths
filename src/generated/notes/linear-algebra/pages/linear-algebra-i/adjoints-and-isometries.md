@@ -253,7 +253,7 @@ The matrix $A$ fails this test for the usual dot product. Yet in the basis $(1,0
 
 What happens if moving $L$ across the pairing changes its sign? Test the resulting identity with the same vector in both arguments.
 
-::statement{key="hw08:skew-adjoint-quadratic-form"}
+::statement{key="ps08:skew-adjoint-quadratic-form"}
 
 In [Exercise 9.2.1](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#ex:review:unit-vector-decomposition) the shadow of a vector and the remainder were perpendicular. Projecting the shadow again leaves it fixed. Can we use $L^2=L$ and $L^*=L$ to recover the right angle in [Figure 10.3](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#fig:linear-algebra-i:projection-remainder)?
 
@@ -273,9 +273,9 @@ Figure 10.3. The two shorter arrows add up to $v$. The exercise asks why they me
 
 :::::
 
-::statement{key="hw08:self-adjoint-idempotent"}
+::statement{key="ps08:self-adjoint-idempotent"}
 
-In [Exercise 6.4.4](/notes/linear-algebra/linear-algebra-i/determinants-of-linear-maps/#ex:hw09:symmetric-products) we asked when the product of two symmetric matrices is symmetric. In an orthonormal basis that question becomes the following one about maps.[^36]
+In [Exercise 6.4.4](/notes/linear-algebra/linear-algebra-i/determinants-of-linear-maps/#ex:ps09:symmetric-products) we asked when the product of two symmetric matrices is symmetric. In an orthonormal basis that question becomes the following one about maps.[^36]
 
 :::notes{id="footnotes-34"}
 
@@ -283,7 +283,7 @@ In [Exercise 6.4.4](/notes/linear-algebra/linear-algebra-i/determinants-of-linea
 
 :::
 
-::statement{key="hw09:self-adjoint-composition"}
+::statement{key="ps09:self-adjoint-composition"}
 
 ### The complex case {id="the-complex-case"}
 
@@ -293,13 +293,13 @@ In a complex orthonormal basis the matrix of $L^*$ is the conjugate transpose $C
 
 In [Exercise 8.3.5](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#ex:review:hermitian-positivity) conjugating the second vector gave a sum of squares. In the next pairing, the trace collects the contributions from the columns. Use the axioms in [Definition 8.1.2](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#thm:linear-algebra-i:hermitian-inner-product).
 
-::statement{key="hw08:hermitian-trace-product"}
+::statement{key="ps08:hermitian-trace-product"}
 
-For [Exercise 10.2.8](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#ex:hw08:self-adjoint-complex-matrices), recall the subspace criterion in [Definition 1.2.8](/notes/linear-algebra/linear-algebra-i/vector-spaces-and-bases/#thm:linear-algebra-i:subspace) and the rule for the adjoint of a scalar multiple in [Equation 10.1](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#eq:linear-algebra-i:adjoint-sum-and-scalar).
+For [Exercise 10.2.8](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#ex:ps08:self-adjoint-complex-matrices), recall the subspace criterion in [Definition 1.2.8](/notes/linear-algebra/linear-algebra-i/vector-spaces-and-bases/#thm:linear-algebra-i:subspace) and the rule for the adjoint of a scalar multiple in [Equation 10.1](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#eq:linear-algebra-i:adjoint-sum-and-scalar).
 
-::statement{key="hw08:self-adjoint-complex-matrices"}
+::statement{key="ps08:self-adjoint-complex-matrices"}
 
-::statement{key="hw08:real-spaces-of-complex-matrices"}
+::statement{key="ps08:real-spaces-of-complex-matrices"}
 
 ## 10.3 Kernels and images of adjoints {id="sec:linear-algebra-i:kernels-and-images-of-adjoints"}
 
@@ -399,11 +399,11 @@ The ranks of $L$ and $L^*$ agree. Indeed, $\dim\operatorname{im}L=\dim(\ker L^*)
 
 For the camera, every line of inputs with the same readings meets the plane $(\ker M)^\perp$ in just one point. Can we choose one input for each attainable output in the same way for $L$?
 
-::statement{key="hw08:kernel-complement-restriction"}
+::statement{key="ps08:kernel-complement-restriction"}
 
 The order of the two maps matters. The composite $LL^*$ acts on the output space $W$, as $MM^*$ did for the camera. The composite $L^*L$ acts on $V$. Does applying $L^*$ after $L$ lose any more input directions?
 
-::statement{key="hw08:kernel-of-adjoint-composition"}
+::statement{key="ps08:kernel-of-adjoint-composition"}
 
 ## 10.4 Isometries and translations {id="sec:linear-algebra-i:isometries-and-translations"}
 
@@ -561,9 +561,9 @@ The left side equals $(w,v)_V$ for every $w,v$ exactly when $R^*(R(v))=v$ for ev
 
 :::
 
-Recall the question about composing self-adjoint maps in [Exercise 10.2.5](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#ex:hw09:self-adjoint-composition). What changes when each map preserves inner products?
+Recall the question about composing self-adjoint maps in [Exercise 10.2.5](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#ex:ps09:self-adjoint-composition). What changes when each map preserves inner products?
 
-::statement{key="hw09:orthogonal-composition"}
+::statement{key="ps09:orthogonal-composition"}
 
 If $R$ is a linear isometry and $v\in\ker R$, then $v=R^*(R(v))=R^*(0)=0$. Hence $R$ is injective and $\dim V\le\dim W$. If $L_1:V\to W$ and $L_2:W\to X$ each preserve inner products, so does their composite $L_2\circ L_1$.
 
@@ -739,7 +739,7 @@ Figure 10.8. A counterclockwise quarter-turn takes $u$ to $v$. Choosing the dash
 
 :::::
 
-Since $\det[u\ v]=\cos^2\theta+\sin^2\theta=1$, choosing $-v$ would give determinant $-1$. Thus $\mathrm{SO}(2)$ consists precisely of the rotations from [Exercise 7.4.3](/notes/linear-algebra/linear-algebra-i/eigenvalues-and-diagonalization/#ex:hw06:rotation-eigenvalues), given by
+Since $\det[u\ v]=\cos^2\theta+\sin^2\theta=1$, choosing $-v$ would give determinant $-1$. Thus $\mathrm{SO}(2)$ consists precisely of the rotations from [Exercise 7.4.3](/notes/linear-algebra/linear-algebra-i/eigenvalues-and-diagonalization/#ex:ps06:rotation-eigenvalues), given by
 
 $$
 R_\theta=[u\ v]=

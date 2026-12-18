@@ -1,0 +1,39 @@
+% !TEX root = ../../ps13.tex
+% Source: MA-GY-6213-hw13.pdf, page 1, Q2(a)--(b).
+\begin{exercise}[Construction of a bounded metric]
+  \label{ex:ps13:bounded-metric}
+  Let $(X,\rho)$ be a metric space. Define
+  \[
+    d(x,y)=\frac{\rho(x,y)}{1+\rho(x,y)},\qquad x,y\in X,
+  \]
+  to construct a bounded metric. Justify the construction. Symmetry
+  and positive definiteness are clear. Establish the triangle inequality
+  \[
+    d(x,y)\le d(x,z)+d(z,y),\qquad x,y,z\in X.
+  \]
+  \begin{enumerate}[(i)]
+    \item Use the monotonicity of the function $f(t)=t/(1+t)$ and
+      \[
+        \rho(x,y)\le\rho(x,z)+\rho(z,y),\qquad x,y,z\in X
+      \]
+      to show that
+      \begin{align*}
+        d(x,y)&=\frac{\rho(x,y)}{1+\rho(x,y)}\\
+          &\le\frac{\rho(x,z)+\rho(z,y)}
+            {1+\rho(x,z)+\rho(z,y)},\qquad x,y,z\in X.
+      \end{align*}
+    \item Prove the inequality
+      \[
+        \frac{a+b}{1+a+b}\le\frac{a}{1+a}+\frac{b}{1+b},
+        \qquad a,b\ge0,
+      \]
+      by showing that the function
+      \[
+        g(t)=\frac{a}{1+a}+\frac{t}{1+t}
+          -\frac{a+t}{1+a+t},\qquad t\ge0,
+      \]
+      is nonnegative. Then this result combined with (i) establishes
+      the triangle inequality for $d$.
+  \end{enumerate}
+  \solutionlink{ps13:bounded-metric}
+\end{exercise}

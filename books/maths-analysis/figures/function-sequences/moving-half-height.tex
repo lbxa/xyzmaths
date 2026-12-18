@@ -1,0 +1,22 @@
+% Both curves pass through (2^(-1/n),1/2). Their L^1 areas are 1/(n+1).
+\begin{tikzpicture}[analysis diagram,x=36mm,y=29mm]
+  \foreach \offset/\n/\denom in {0/2/3,1.48/16/17} {
+    \begin{scope}[shift={(\offset,0)}]
+      \pgfmathsetmacro{\crossing}{exp(-ln(2)/\n)}
+      \fill[black!13] plot[domain=0:1,samples=101] (\x,{\x^\n}) -- (1,0) -- cycle;
+      \draw[analysis guide] (0,.5) -| (\crossing,0);
+      \draw[black!50,densely dotted] (0,1) -- (1,1) -- (1,0);
+      \draw[->] (-.04,0) -- (1.13,0) node[right=2pt] {$x$};
+      \draw[->] (0,-.04) -- (0,1.19) node[above=2pt] {$y$};
+      \draw[domain=0:1,samples=101] plot (\x,{\x^\n});
+      \fill (1,1) circle[radius=1.5pt];
+      \fill (\crossing,.5) circle[radius=1.6pt];
+      \node[above left=3pt] at (\crossing,.5) {$x_{\n}^{\n}=\tfrac12$};
+      \node[left=3pt] at (0,.5) {$\frac12$};
+      \node[left=3pt] at (0,1) {$1$};
+      \node[below left=2pt] at (0,0) {$0$};
+      \node[below=3pt] at (1,0) {$1$};
+      \node at (.5,-.32) {$y=x^{\n},\qquad\text{area}=1/\denom$};
+    \end{scope}
+  }
+\end{tikzpicture}

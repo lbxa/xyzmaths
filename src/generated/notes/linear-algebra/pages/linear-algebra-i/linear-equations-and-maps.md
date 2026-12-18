@@ -254,7 +254,7 @@ The reduced equations reveal both the consistency conditions on the right-hand s
 
     there are free variables $x^{k+1},\ldots,x^m$, while the last $n-k$ equations require $(b')^{k+1}=\cdots=(b')^n=0$.
 
-::statement{key="hw02:inconsistent-system"}
+::statement{key="ps02:inconsistent-system"}
 
 ## 3.2 Linear functions and maps {id="sec:linear-algebra-i:linear-functions-and-maps"}
 
@@ -466,7 +466,7 @@ $$
 
 If $\dim V=m$ and $\dim W=n$, choosing bases identifies this space with the space of $n$-by-$m$ matrices. The correspondence is developed in [§ 3.3](/notes/linear-algebra/linear-algebra-i/linear-equations-and-maps/#sec:linear-algebra-i:change-of-basis-for-functions-and-maps).
 
-::statement{key="hw02:matrix-product-bilinearity"}
+::statement{key="ps02:matrix-product-bilinearity"}
 
 ## 3.3 Change of basis formula for functions and maps {id="sec:linear-algebra-i:change-of-basis-for-functions-and-maps"}
 
@@ -715,9 +715,9 @@ Figure 3.6. A real-plane grid under a counterclockwise quarter-turn $R$, followe
 
 ::::
 
-::statement{key="hw03:shift-map-powers"}
+::statement{key="ps03:shift-map-powers"}
 
-::statement{key="hw03:prescribed-nilpotence-index"}
+::statement{key="ps03:prescribed-nilpotence-index"}
 
 ### Invertible maps and inverse matrices {id="invertible-maps-and-inverse-matrices"}
 
@@ -780,11 +780,11 @@ $$
 
 Since $E$ and $F$ are bases, $MN=NM=I$, hence $N=M^{-1}$. The inverse map is represented by the inverse matrix.
 
-::statement{key="hw02:inverse-uniqueness-and-products"}
+::statement{key="ps02:inverse-uniqueness-and-products"}
 
-::statement{key="hw02:one-sided-inverses"}
+::statement{key="ps02:one-sided-inverses"}
 
-::statement{key="hw09:nilpotent-inverse"}
+::statement{key="ps09:nilpotent-inverse"}
 
 ### Changing both bases {id="changing-both-bases"}
 

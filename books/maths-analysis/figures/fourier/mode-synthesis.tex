@@ -1,0 +1,21 @@
+% The horizontal coordinate is t/pi. The three rows use the same scales.
+\begin{tikzpicture}[analysis diagram,x=35mm,y=7.5mm]
+  \draw[analysis guide] (.5,-1.35) -- (.5,6.9);
+  \foreach \height in {0,2.8,5.6} {
+    \begin{scope}[shift={(0,\height)}]
+      \draw[black!60,->] (0,0) -- (2.13,0) node[right=2pt,black] {$t$};
+      \draw[black!60] (0,-1.1) -- (0,1.1);
+      \draw[black!60] (1,-.10) -- (1,.10) (2,-.10) -- (2,.10);
+    \end{scope}
+  }
+  \node[left=6pt] at (0,5.6) {$\sin t$};
+  \node[left=6pt] at (0,2.8) {$\tfrac12\sin(3t)$};
+  \node[left=6pt] at (0,0) {$p_3(t)$};
+  \draw[domain=0:2,samples=121] plot (\x,{5.6+sin(180*\x)});
+  \draw[domain=0:2,samples=121] plot (\x,{2.8+.5*sin(540*\x)});
+  \draw[domain=0:2,samples=121] plot (\x,{sin(180*\x)+.5*sin(540*\x)});
+  \foreach \height in {6.6,2.3,.5}
+    \fill (.5,\height) circle[radius=1.6pt];
+  \foreach \t/\angletext in {0/0,.5/{\pi/2},1/\pi,2/2\pi}
+    \node[below=2pt] at (\t,-1.35) {$\angletext$};
+\end{tikzpicture}

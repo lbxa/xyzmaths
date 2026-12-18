@@ -5,7 +5,36 @@ in `images/LEC05` supply limits and continuity, extreme and intermediate values,
 continuous inverses, uniform continuity, and piecewise linear approximation.
 Their function-sequence examples continue in Chapter 8.
 
+## Topological continuity source coverage
+
+| Photo | Destination | Content and source review |
+| --- | --- | --- |
+| LEC11/IMG_9646 | §5.3 | Monotone functions, one-sided limits, jumps and the graph of a jump discontinuity. |
+| LEC11/IMG_9647 | §5.3 | Bound the sum of finitely many jumps by total variation using interleaving sample points and a telescoping sum; redraw the interval construction. |
+| LEC11/IMG_9648 | §5.3 | Bound the number of jumps above a threshold, express the discontinuities as a countable union of finite sets, and explain continuity almost everywhere. Include the possible endpoint discontinuities. |
+| LEC12/IMG_9674 (bottom) | §5.1 | Define continuous maps between topological spaces through inverse images of open sets in the codomain. Add the equivalence with metric epsilon–delta continuity as a pending explanation. |
+| LEC13/IMG_9675 | §5.3 | Intermediate values as a consequence of connectedness. The closed subinterval observation follows from the same argument on each subinterval. |
+| LEC13/IMG_9677 (middle and bottom) | §5.3 | Continuous surjection from a connected space to its image. |
+| LEC13/IMG_9678 (top) | §5.3 | Pull the open partition of the codomain back to the domain and use connectedness there. Surjectivity ensures that both inverse images are nonempty. This supplies the intermediate overlap assertion questioned by the author in the note. |
+
+The metric-space and connected-interval prerequisites are imported in
+[Chapter 2](../02-metric-spaces-and-topology/README.md).
+
 ## Changelog
+
+### 2026-12-18
+
+- Trace the preimage of an open interval on both branches of the parabola.
+  Use the same shaded band for a single jump and for each term in the
+  finite jump bound, so the reader can see why the heights add.
+- Incorporate the open-inverse-image characterization of continuity and the
+  continuous-image theorem for connected spaces. Retain the existing
+  real-valued intermediate value argument and link the new topological
+  formulation to it. The metric equivalence and interval consequence are
+  pending editorial explanations.
+- Import the monotonicity-versus-continuity argument as a subsection of
+  §5.3 after the definition of monotone functions. Retain the jump bound,
+  telescoping estimate and countability reasoning from LEC11.
 
 ### 2026-11-04
 

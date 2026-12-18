@@ -1,0 +1,29 @@
+% !TEX root = ../../ps11.tex
+% Source: MA-GY-6213-hw11 (2).pdf, page 2, Q5(a)--(b).
+\begin{exercise}[An estimate for Euler's constant]
+  \label{ex:ps11:euler-constant-estimate}
+  Define
+  \[
+    \gamma_n(\alpha)=\sum_{k=1}^n\frac1k-\ln(n+\alpha),
+    \qquad \alpha\ge0.
+  \]
+  \begin{enumerate}[(i)]
+    \item Prove that
+      \[
+        \lim_{n\to\infty}\gamma_n(\alpha)=\gamma,
+      \]
+      for any $\alpha$, where $\gamma$ is Euler's constant.
+    \item More precisely, establish the Euler-type estimate
+      \begin{align*}
+        \gamma_n(\alpha)&=H_n-\ln(n+\alpha)\\
+          &=H_n-\ln n-\frac{\alpha}{n}
+            +\frac{\alpha^2}{2n^2}-\frac{\alpha^3}{3n^3}+\cdots,
+      \end{align*}
+      where $H_n=\sum_{k=1}^n 1/k$ is the $n$-term harmonic sum
+      and $n>\alpha$.
+
+      \emph{Hint.} Use the Taylor expansion for $\ln(1+x)$ when
+      $|x|<1$.
+  \end{enumerate}
+  \solutionlink{ps11:euler-constant-estimate}
+\end{exercise}

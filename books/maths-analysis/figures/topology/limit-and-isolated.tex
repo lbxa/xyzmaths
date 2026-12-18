@@ -1,0 +1,17 @@
+% The same powers of 1/2 in both rows, with their common accumulation point.
+\begin{tikzpicture}[interval diagram,x=36mm,y=1mm]
+  \foreach \y/\leftend/\rightend in {19/-.2/.2,0/.3/.7} {
+    \fill[black!10] (\leftend,\y-1) rectangle (\rightend,\y+8);
+    \draw[gray,->] (-.24,\y) -- (1.09,\y);
+    \draw (\leftend,\y+8) node[interval open] {}
+      -- (\rightend,\y+8) node[interval open] {};
+    \foreach \x in {.125,.25,.5,1}
+      \fill (\x,\y+4) circle[radius=1.5pt];
+    \node[inner sep=0pt] at (.052,\y+4) {$\cdots$};
+    \foreach \x in {0,.5,1}
+      \draw (\x,\y-.7) -- (\x,\y+.7);
+    \node[below=4pt] at (0,\y) {$0$};
+    \node[below=4pt] at (.5,\y) {$\frac12$};
+    \node[below=4pt] at (1,\y) {$1$};
+  }
+\end{tikzpicture}

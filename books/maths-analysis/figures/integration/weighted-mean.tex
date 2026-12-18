@@ -1,0 +1,28 @@
+% For f(x)=x, both weights integrate to 1. Plot the signed excess g(x)(x-xi).
+\begin{tikzpicture}[analysis diagram,x=34mm,y=18mm]
+  \foreach \shiftY/\panel in {2.45/1,0/2} {
+    \begin{scope}[shift={(0,\shiftY)}]
+      \ifnum\panel=1
+        \def\mean{.5}
+        \def\excess{\x-.5}
+        \node at (.5,1.04) {$g(x)=1,\quad \xi=\tfrac12$};
+      \else
+        \def\mean{.666667}
+        \def\excess{2*\x*(\x-2/3)}
+        \node at (.5,1.04) {$g(x)=2x,\quad \xi=\tfrac23$};
+      \fi
+      \fill[black!29] (0,0) --
+        plot[domain=0:\mean,samples=65] (\x,{\excess}) -- cycle;
+      \fill[black!12] (\mean,0) --
+        plot[domain=\mean:1,samples=65] (\x,{\excess}) -- (1,0) -- cycle;
+      \draw[black!55,->] (-.05,0) -- (1.13,0) node[right=1pt,black] {$x$};
+      \draw[black!55] (0,-.55) -- (0,.71);
+      \draw[analysis guide] (1,0) -- (1,{.5+(\panel-1)/6});
+      \draw[domain=0:1,samples=97] plot (\x,{\excess});
+      \fill (\mean,0) circle[radius=1.5pt];
+      \node[below=2pt] at (0,-.55) {$0$};
+      \node[below=2pt] at (\mean,-.55) {$\xi$};
+      \node[below=2pt] at (1,-.55) {$1$};
+    \end{scope}
+  }
+\end{tikzpicture}

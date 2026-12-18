@@ -3,8 +3,12 @@
 \label{sec:analysis-i:integration}
 
 
-Integration will compare accumulated quantities with finite sums,
-leading to a precise condition for their limit.
+% LEC09 IMG_9618 (lower half), IMG_9619 and IMG_9621.
+Differentiation is a local operation. The difference quotient determining
+$f'(x)$ only uses values in a neighbourhood of $x$. To calculate an average
+over an entire interval $[a,b]$, we need a global operation. We begin with
+finite sums of sampled values and then ask whether those sums approach a
+common limit.
 \historynote*{Riemann introduced his integrability framework in his
 1854 study of trigonometric representation. Dedekind published the
 work posthumously in 1867~\cite[\S\S~4--6]{Riemann1867}.
@@ -14,4 +18,120 @@ continuous functions and shaped real analysis. See \autoref{fig:portrait:riemann
 \historyportrait*{riemann}{Bernhard Riemann}{PortraitRiemann}
 
 
-% The definition and course proofs await the supplied lecture material.
+\begin{definition}[Partition and mesh]
+  \label{thm:analysis-i:integration-partition}
+  A partition of $[a,b]$, with $a<b$, is a finite ordered set
+  \[
+    \Gamma=\{a=x_0<x_1<\cdots<x_n=b\}.
+  \]
+  Write $\Delta x_i=x_i-x_{i-1}$ for the length of its $i$th subinterval.
+  The \emph{mesh} (or norm) of the partition is
+  \[
+    |\Gamma|=\max_{1\le i\le n}\Delta x_i.
+  \]
+  The partition is uniform if every $\Delta x_i=(b-a)/n$.
+\end{definition}
+Choose a sample point $t_i\in[x_{i-1},x_i]$ in each subinterval.
+\pendingreviewtext{In \autoref{fig:analysis-i:riemann-partition},
+moving $t_2$ changes the height of just one rectangle. Its width
+$\Delta x_2$ stays fixed and is the mesh of this partition.}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/riemann-partition}
+  \caption[Sample points on a nonuniform partition.]{%
+    \pendingreviewtext{Each dot gives the height of one rectangle.
+    The darker rectangle contributes $f(t_2)\Delta x_2$ to the sum.
+    Here $f$ is positive, so each term is an area.}}
+  \label{fig:analysis-i:riemann-partition}
+\end{figure}
+
+For a uniform partition, the arithmetic mean of the samples is
+\begin{align*}
+  \frac{f(t_1)+\cdots+f(t_n)}{n}
+    &=\sum_{i=1}^n f(t_i)\frac1n\\
+    &=\sum_{i=1}^n f(t_i)\frac{\Delta x_i}{b-a}\\
+    &=\frac1{b-a}\sum_{i=1}^n f(t_i)\Delta x_i.
+\end{align*}
+The expression after $1/(b-a)$ also makes sense for nonuniform
+partitions, as larger subintervals should contribute more to the average.
+\marginnote{\pendingreviewtext{A pump delivers $6$ litres per
+  minute for one minute, then $2$ litres per minute for three.
+  The tank gains $12$ litres in four minutes. The average rate is
+  $3$ litres per minute. Simply averaging the two rates gives $4$
+  because it gives the short interval too much weight.}}
+
+\begin{definition}[Riemann sum and integral]
+  \label{thm:analysis-i:riemann-integral}
+  Let $f:[a,b]\to\R$, where $a<b$. The \emph{Riemann sum} of $f$
+  corresponding to a partition $\Gamma$ and sample points $t_i$ is
+  \[
+    S(f,\Gamma,\{t_i\})=\sum_{i=1}^n f(t_i)\Delta x_i.
+  \]
+  The function $f$ is \emph{Riemann integrable} on $[a,b]$ when there
+  is a real number $I$ such that, for every $\varepsilon>0$, a $\delta>0$
+  exists with
+  \[
+    |S(f,\Gamma,\{t_i\})-I|<\varepsilon
+  \]
+  for every partition $\Gamma$ of mesh $|\Gamma|<\delta$ and every
+  choice of sample points in its subintervals. We then write
+  \[
+    \int_a^b f(x)\,dx
+      =\lim_{|\Gamma|\to0}S(f,\Gamma,\{t_i\})=I.
+  \]
+\end{definition}
+This limit must be independent of the choice of the partitions and
+their sample points. When it exists, the average value of $f$ on
+$[a,b]$ is
+\[
+  \frac1{b-a}\int_a^b f(x)\,dx.
+\]
+
+\begin{proposition}[An integrable function is bounded]
+  \label{thm:analysis-i:riemann-integrable-bounded}
+  If $f$ is Riemann integrable on $[a,b]$, then there is a constant
+  $C>0$ such that $|f(x)|\le C$ for every $x\in[a,b]$.
+\end{proposition}
+\begin{proof}
+  Write $I=\int_a^b f(x)\,dx$ and apply
+  \autoref{thm:analysis-i:riemann-integral} with $\varepsilon=1$.
+  Fix a partition $\Gamma$ of mesh smaller than the resulting $\delta$
+  and fix a choice of sample points $t_i$.
+  For any $x\in[a,b]$, take an index $k$ such that
+  $x\in[x_{k-1},x_k]$. Replace the $k$th sample point with $x$.
+  The other sample points are held fixed, so
+  \[
+    \left|\sum_{i\ne k}f(t_i)\Delta x_i+f(x)\Delta x_k-I\right|<1.
+  \]
+  Rearranging and applying the triangle inequality gives
+  \begin{align*}
+    |f(x)|\Delta x_k
+      &<1+\left|I-\sum_{i\ne k}f(t_i)\Delta x_i\right|\\
+      &\le 1+|I|+\left|\sum_{i\ne k}f(t_i)\Delta x_i\right|\\
+      &=C_k.
+  \end{align*}
+  The constants $C_k$ depend only on the fixed partition and sample points.
+  Since there are finitely many subintervals and all $\Delta x_k>0$,
+  \[
+    C=\max_{1\le k\le n}\frac{C_k}{\Delta x_k}
+  \]
+  bounds $|f(x)|$ throughout $[a,b]$.
+\end{proof}
+% IMG_9621 writes I without its absolute value in the penultimate bound.
+
+\begin{example}[Finite values without a uniform bound]
+  On $[0,1]$, define
+  \[
+    f(x)=\begin{cases}
+      1/x,&x>0,\\
+      0,&x=0.
+    \end{cases}
+  \]
+  Every individual value is finite, but $f$ is unbounded near zero.
+  Consequently, it cannot be Riemann integrable.
+  The same obstruction applies to $x^{-p}$ for $p>0$, extended by zero
+  at $x=0$, and to $\ln x$ even if we assign it a finite value at zero.
+  In \autoref{sec:analysis-i:improper-integrals} we will examine a
+  different sense in which some such integrals can exist.
+\end{example}

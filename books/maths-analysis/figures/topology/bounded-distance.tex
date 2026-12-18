@@ -1,0 +1,17 @@
+% F(1)=1/2 and F(3)=3/4. The upper edge is a strict bound.
+\begin{tikzpicture}[analysis diagram,x=7mm,y=29mm]
+  \fill[black!7] (0,0) rectangle (5,1);
+  \draw[analysis guide] (0,1) -- (5,1);
+  \foreach \t/\height/\value in {1/.5/{\frac12},3/.75/{\frac34}} {
+    \draw[black!50,densely dotted] (0,\height) -| (\t,0);
+    \node[left=3pt] at (0,\height) {$\value$};
+    \node[below=3pt] at (\t,0) {$\t$};
+  }
+  \draw[->] (-.12,0) -- (5.35,0) node[right=2pt] {$t$};
+  \draw[->] (0,-.03) -- (0,1.16) node[above=2pt] {$F(t)$};
+  \node[below left=2pt] at (0,0) {$0$};
+  \node[left=3pt] at (0,1) {$1$};
+  \draw[->,domain=0:5,samples=75] plot (\x,{\x/(1+\x)});
+  \foreach \point in {(0,0),(1,.5),(3,.75)}
+    \fill \point circle[radius=1.5pt];
+\end{tikzpicture}

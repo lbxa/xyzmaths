@@ -3,8 +3,10 @@
 \label{sec:analysis-i:upper-and-lower-sums}
 
 
-Upper and lower sums bound an accumulated quantity from above and below
-on each interval of a partition.
+% LEC09 IMG_9622--IMG_9623 and LEC10 IMG_9628.
+Upper and lower sums bound an accumulated quantity from above and below.
+Instead of having to control every possible choice of the sample points,
+we can bound them all at once using the range of $f$ on each subinterval.
 \historynote*{Darboux's 1875 \emph{M\'emoire sur les fonctions
 discontinues} develops upper and lower integrals
 ~\cite{Darboux1875}. These bounds make integrability a question
@@ -14,4 +16,80 @@ provides a practical way to prove error estimates. See \autoref{fig:portrait:dar
 \historyportrait*{darboux}{Gaston Darboux}{PortraitDarboux}
 
 
-% Definitions and the equivalence with Riemann sums await course material.
+\begin{definition}[Lower and upper sums]
+  \label{thm:analysis-i:darboux-sums}
+  Let $f$ be bounded on $[a,b]$ and let $\Gamma$ be a partition of
+  $[a,b]$. Set $I_i=[x_{i-1},x_i]$ and define
+  \begin{align*}
+    m_i&=\inf\{f(x)\mid x\in I_i\},\\
+    M_i&=\sup\{f(x)\mid x\in I_i\}.
+  \end{align*}
+  The lower and upper sums are, respectively,
+  \begin{align*}
+    L(f,\Gamma)&=\sum_{i=1}^n m_i\Delta x_i,\\
+    U(f,\Gamma)&=\sum_{i=1}^n M_i\Delta x_i.
+  \end{align*}
+\end{definition}
+Every choice of sample points satisfies $m_i\le f(t_i)\le M_i$.
+Multiplying by the positive subinterval lengths and summing gives
+\[
+  L(f,\Gamma)\le S(f,\Gamma,\{t_i\})\le U(f,\Gamma).
+\]
+\marginnote{\pendingreviewtext{The two sums give an error estimate
+  even before you know the integral. If it lies between $3.12$ and
+  $3.18$, reporting $3.15$ guarantees an error of at most $0.03$.
+  To narrow the gap, look for intervals where the product
+  $(M_i-m_i)\Delta x_i$ is large.}}
+
+% IMG_9622 interchanges the infimum and supremum over partitions.
+\begin{pendingreview}
+\begin{definition}[Lower and upper integrals]
+  \label{thm:analysis-i:darboux-integrals}
+  For a bounded function $f:[a,b]\to\R$, the Darboux integrals are
+  \begin{align*}
+    \underline{\int_a^b} f(x)\,dx&=\sup_{\Gamma}L(f,\Gamma),\\
+    \overline{\int_a^b} f(x)\,dx&=\inf_{\Gamma}U(f,\Gamma),
+  \end{align*}
+  where the supremum and infimum range over all partitions of $[a,b]$.
+\end{definition}
+\end{pendingreview}
+\begin{pendingreview}
+  The choice of supremum for lower sums and infimum for upper sums
+  brings the two bounds as close together as possible.
+  Inserting a new partition point subdivides one subinterval.
+  Its lower sum contribution cannot decrease, since each new infimum
+  is at least the old infimum. Its upper sum contribution cannot
+  increase, since each new supremum is at most the old supremum.
+
+  For $f(x)=x^2$ on $[0,1]$, the left and right endpoints of each
+  subinterval give its minimum and maximum. In
+  \autoref{fig:integration:darboux-refinement}, bisecting each
+  subinterval halves the total area between the two staircases.
+\end{pendingreview}
+\begin{figure}[htbp]
+  \centering
+  \input{figures/integration/darboux-refinement}
+  \caption[The gap between two Darboux sums.]{%
+    \pendingreviewtext{The light region gives $L$. Adding the darker
+    rectangles gives $U$. Their widths are $1/n$ and their heights
+    sum to $f(1)-f(0)=1$, so the gap is $1/n$.}}
+  \label{fig:integration:darboux-refinement}
+\end{figure}
+
+\begin{pendingreview}
+  For any two partitions $\Gamma_1$ and $\Gamma_2$, their union is a
+  partition $\Gamma$ containing the points of both. Thus
+  \[
+    L(f,\Gamma_1)\le L(f,\Gamma)
+      \le U(f,\Gamma)\le U(f,\Gamma_2).
+  \]
+  Every lower sum is bounded above by every upper sum, so the two
+  integrals are well defined with
+  $\underline{\int_a^b} f(x)\,dx\le\overline{\int_a^b} f(x)\,dx$.
+\end{pendingreview}
+
+As the mesh tends to zero, the lower and upper sums tend to the
+corresponding lower and upper integrals. Equality of those integrals
+is precisely the condition for Riemann integrability. This is the
+Darboux formulation of the integral, which leads to the criterion in
+\autoref{sec:analysis-i:riemann-criterion}.

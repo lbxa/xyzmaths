@@ -75,6 +75,64 @@ existence arguments and the bracketing step in numerical root finding.}
 
 \end{proof}
 
+\marginnote{\pendingreviewtext{Must two opposite points on a
+  circular track have the same temperature? Assume temperature
+  varies continuously along the track at a fixed instant. Subtract
+  the reading at one end of a diameter from the other. Turning the
+  diameter halfway round reverses the sign, so somewhere the
+  difference is zero.}}
+
+\subsection{Continuous images of connected sets}
+
+% Sources: images/LEC9-13/LEC13/IMG_9675, IMG_9677--IMG_9678.
+% The notes use f(X)=Y in the connectedness argument. Their
+% intermediate 'lemma' O_1 cap O_2 != empty follows from
+% connectedness and the nonempty inverse images, not from
+% the subsequent contradiction. Keep those steps explicit.
+The intermediate value property has a topological formulation through
+\autoref{thm:analysis-i:connected-space}. Every closed real interval is
+connected by \autoref{ex:analysis-i:connected-interval}.
+
+\begin{theorem}[Continuous images preserve connectedness]
+  \label{thm:analysis-i:continuous-image-connected}
+  Let $X$ and $Y$ be topological spaces and let $f:X\to Y$ be
+  continuous and surjective. If $X$ is connected, then $Y$ is
+  connected.
+\end{theorem}
+
+\begin{proof}
+  Suppose $Y$ is disconnected. Then it has a decomposition
+  $Y=\widetilde O_1\cup\widetilde O_2$ into nonempty disjoint
+  open sets. Consider their inverse images
+  \[
+    O_1=f^{-1}(\widetilde O_1),\qquad
+    O_2=f^{-1}(\widetilde O_2).
+  \]
+  They are open in $X$ by continuity and nonempty by surjectivity.
+  Taking inverse images of the union gives
+  \[
+    X=f^{-1}(Y)=O_1\cup O_2.
+  \]
+  Since $X$ is connected, there must be a point
+  $x\in O_1\cap O_2$. Its image $f(x)$ then belongs to both
+  $\widetilde O_1$ and $\widetilde O_2$. This contradicts
+  the assumption that the two sets in $Y$ are disjoint.
+  Consequently $Y$ is connected.
+\end{proof}
+
+\begin{pendingreview}
+  Apply this result to a continuous $f:[a,b]\to\R$ with its
+  image $f([a,b])$ as the codomain, equipped with the relative topology.
+  If an intermediate value $\gamma$ between two attained values
+  were missing, the intersections of the image with
+  $(-\infty,\gamma)$ and $(\gamma,\infty)$ would give a partition
+  into two nonempty relatively open sets. Connectedness rules out
+  this partition. In particular the image of each closed
+  subinterval $[s,t]\subseteq[a,b]$ has the same intermediate
+  value property. This recovers the interval result of
+  \autoref{thm:analysis-i:intermediate-value}.
+\end{pendingreview}
+
 \subsection{Roots as an application}
 
 \begin{example}[Reaching every nonnegative value with a power]
@@ -93,8 +151,8 @@ existence arguments and the bracketing step in numerical root finding.}
     $x^n$, without presupposing continuity of its inverse.
 \end{example}
 
-\input{problems/hw05/01-interval-fixed-point/problem}
-\input{problems/hw05/03-odd-polynomial-root/problem}
+\input{problems/ps05/01-interval-fixed-point/problem}
+\input{problems/ps05/03-odd-polynomial-root/problem}
 
 \subsection{Continuity of an inverse}
 

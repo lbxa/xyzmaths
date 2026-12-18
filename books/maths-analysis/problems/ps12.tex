@@ -1,0 +1,32 @@
+% !TEX TS-program = pdflatexmk
+% !TEX program = pdflatex
+% Source: MA-GY-6213-hw12 (1).pdf, two pages, Homework No. 12.
+% Source due date: Friday, December 11, 2026.
+\documentclass[nohyper,nobib,nofonts]{tufte-handout}
+\newcommand{\analysisroot}{..}
+\IfFileExists{preamble.tex}{\renewcommand{\analysisroot}{.}}{}
+\makeatletter
+\edef\input@path{{\analysisroot/}}
+\makeatother
+\input{preamble}
+\input{macros}
+
+\problemset{12}
+
+\begin{document}
+\maketitle
+\input{problems/ps12/01-riemann-lebesgue-lemma/problem}
+\input{problems/ps12/01-riemann-lebesgue-lemma/solution}
+\input{problems/ps12/02-square-wave/problem}
+\input{problems/ps12/02-square-wave/solution}
+\input{problems/ps12/03-rectified-sine/problem}
+\input{problems/ps12/03-rectified-sine/solution}
+\input{problems/ps12/04-discrete-metric/problem}
+\input{problems/ps12/04-discrete-metric/solution}
+\input{problems/ps12/05-fourier-series-quadratic/problem}
+\input{problems/ps12/05-fourier-series-quadratic/solution}
+\input{problems/ps12/06-power-series-operations/problem}
+\input{problems/ps12/06-power-series-operations/solution}
+\input{problems/ps12/07-open-preimages/problem}
+\input{problems/ps12/07-open-preimages/solution}
+\end{document}

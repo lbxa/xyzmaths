@@ -1,0 +1,28 @@
+% !TEX TS-program = pdflatexmk
+% !TEX program = pdflatex
+% Source: MA-GY-6213-hw13.pdf, two pages, Homework No. 13.
+% Source assigned December 9, 2026 for practice/interest only.
+\documentclass[nohyper,nobib,nofonts]{tufte-handout}
+\newcommand{\analysisroot}{..}
+\IfFileExists{preamble.tex}{\renewcommand{\analysisroot}{.}}{}
+\makeatletter
+\edef\input@path{{\analysisroot/}}
+\makeatother
+\input{preamble}
+\input{macros}
+
+\problemset{13}
+
+\begin{document}
+\maketitle
+\input{problems/ps13/01-discrete-topology/problem}
+\input{problems/ps13/01-discrete-topology/solution}
+\input{problems/ps13/02-bounded-metric/problem}
+\input{problems/ps13/02-bounded-metric/solution}
+\input{problems/ps13/03-equivalent-metrics/problem}
+\input{problems/ps13/03-equivalent-metrics/solution}
+\input{problems/ps13/04-equivalent-p-norms/problem}
+\input{problems/ps13/04-equivalent-p-norms/solution}
+\input{problems/ps13/05-minkowski-sums/problem}
+\input{problems/ps13/05-minkowski-sums/solution}
+\end{document}

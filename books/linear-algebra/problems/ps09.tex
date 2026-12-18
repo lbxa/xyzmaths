@@ -1,0 +1,53 @@
+% !TEX TS-program = pdflatexmk
+% !TEX program = pdflatex
+% Source: ma-gy7033fall2026homework9.pdf. Build with make problem SET=ps09.
+% Both pages say Linear Algebra II. Lucas confirmed Linear Algebra I.
+\documentclass[nohyper,nobib,nofonts]{tufte-handout}
+\newcommand{\bookroot}{..}
+\IfFileExists{preamble.tex}{\renewcommand{\bookroot}{.}}{}
+\makeatletter
+\edef\input@path{{\bookroot/}}
+\makeatother
+\input{preamble}
+\input{macros}
+
+\problemset{9}
+
+\begin{document}
+\maketitle
+
+\input{problems/ps09/01-symmetric-products/problem}
+\input{problems/ps09/01-symmetric-products/solution}
+
+\input{problems/ps09/02-self-adjoint-composition/problem}
+\input{problems/ps09/02-self-adjoint-composition/solution}
+
+\input{problems/ps09/03-orthogonal-composition/problem}
+\input{problems/ps09/03-orthogonal-composition/solution}
+
+\input{problems/ps09/04-invertible-composition/problem}
+\input{problems/ps09/04-invertible-composition/solution}
+
+\Needspace{6\baselineskip}
+\input{problems/ps09/05-nilpotent-inverse/problem}
+\input{problems/ps09/05-nilpotent-inverse/solution}
+
+\input{problems/ps09/06-complex-matrix-isomorphism/problem}
+\input{problems/ps09/06-complex-matrix-isomorphism/solution}
+
+\input{problems/ps09/07-powers-of-i/problem}
+\input{problems/ps09/07-powers-of-i/solution}
+
+\input{problems/ps09/08-inverse-eigenvalues/problem}
+\input{problems/ps09/08-inverse-eigenvalues/solution}
+
+\input{problems/ps09/09-self-adjoint-converse/problem}
+\input{problems/ps09/09-self-adjoint-converse/solution}
+
+\input{problems/ps09/10-positive-definite-eigenvalues/problem}
+\input{problems/ps09/10-positive-definite-eigenvalues/solution}
+
+\input{problems/ps09/11-prescribed-unitary-basis/problem}
+\input{problems/ps09/11-prescribed-unitary-basis/solution}
+
+\end{document}

@@ -1,0 +1,22 @@
+% For a positive increasing example, separate the old area, the rectangle
+% of height f(x_0) and the error in that rectangle.
+\begin{tikzpicture}[analysis diagram,x=1mm,y=1mm,
+    declare function={level(\t)=6+.022*\t*\t;}]
+  \fill[black!8] (3,0) -- plot[domain=3:19,samples=32]
+    (\x,{level(\x)}) -- (19,0) -- cycle;
+  \fill[black!17] (19,0) rectangle (29,{level(19)});
+  \fill[black!38] (19,{level(19)})
+    plot[domain=19:29,samples=30] (\x,{level(\x)}) -- (29,{level(19)}) -- cycle;
+  \draw[analysis guide] (0,{level(19)}) -- (29,{level(19)});
+  \draw[black!60] (3,0) -- (3,{level(3)}) (19,0) -- (19,{level(19)})
+    (29,0) -- (29,{level(29)});
+  \draw[->] (0,0) -- (35,0) node[right=2pt] {$t$};
+  \draw[->] (0,0) -- (0,34) node[above=2pt] {$f(t)$};
+  \draw[domain=3:34,samples=65] plot (\x,{level(\x)});
+  \node[left=2pt] at (0,{level(19)}) {$f(x_0)$};
+  \foreach \x/\name in {3/a,19/x_0,29/{x_0+h}}
+    \node[below=3pt] at (\x,0) {$\name$};
+  \fill (19,{level(19)}) circle[radius=1.4pt];
+  \draw[<->] (19,29) -- (29,29) node[midway,above=2pt] {$h$};
+  \draw[black!50,densely dotted] (19,15) -- (19,30) (29,25.5) -- (29,30);
+\end{tikzpicture}

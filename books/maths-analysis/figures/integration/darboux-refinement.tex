@@ -1,0 +1,21 @@
+% For x^2 on [0,1], each gap has width 1/n and the heights telescope.
+\begin{tikzpicture}[analysis diagram,x=37mm,y=30mm]
+  \foreach \offset/\n in {0/4,1.5/8} {
+    \begin{scope}[shift={(\offset,0)}]
+      \foreach \i in {1,...,\n} {
+        \pgfmathsetmacro{\a}{(\i-1)/\n}
+        \pgfmathsetmacro{\b}{\i/\n}
+        \fill[black!6] (\a,0) rectangle (\b,{\a*\a});
+        \draw[draw=black!50,fill=black!22] (\a,{\a*\a}) rectangle (\b,{\b*\b});
+        \draw[black!30] (\b,0) -- (\b,{\a*\a});
+      }
+      \draw[->] (-.04,0) -- (1.12,0) node[right=2pt] {$x$};
+      \draw[->] (0,-.04) -- (0,1.14) node[above=2pt] {$y$};
+      \draw[domain=0:1,samples=65] plot (\x,{\x*\x});
+      \node[below left=2pt] at (0,0) {$0$};
+      \node[below=3pt] at (1,0) {$1$};
+      \node[left=3pt] at (0,1) {$1$};
+      \node at (.5,-.32) {$n=\n,\qquad U-L=1/\n$};
+    \end{scope}
+  }
+\end{tikzpicture}

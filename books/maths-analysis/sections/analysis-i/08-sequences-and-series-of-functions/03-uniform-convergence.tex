@@ -40,7 +40,20 @@ simultaneously for every input.
   for every $n$. These moving inputs prevent any one $N$ from giving
   an error below $1/2$ throughout the domain. Each fixed input still
   has the pointwise limit found earlier.
+  \pendingreviewtext{Follow the horizontal line at height $1/2$ in
+  \autoref{fig:functions:moving-half-height}. Its intersection with
+  the graph moves towards $1$ but always lies to the left of it,
+  where the limit function is zero.}
 
+\begin{figure}[htbp]
+  \centering
+  \input{figures/function-sequences/moving-half-height}
+  \caption[Moving inputs for the powers of $x$.]{%
+    \pendingreviewtext{Each dot at height $1/2$ gives a moving input
+    $x_n=2^{-1/n}$. The area under $x^n$ on $[0,1]$ shrinks to zero
+    even though the height at $1$ stays fixed.}}
+  \label{fig:functions:moving-half-height}
+\end{figure}
 
 \begin{theorem}[Uniform limits preserve continuity]
   \label{thm:analysis-i:uniform-limit-continuity}
@@ -74,7 +87,7 @@ simultaneously for every input.
   Since $t$ was arbitrary, $f$ is continuous on $[a,b]$.
 \end{proof}
 
-\input{problems/hw05/09-pointwise-not-uniform/problem}
+\input{problems/ps05/09-pointwise-not-uniform/problem}
 
 \subsection{The normed space \texorpdfstring{$C[a,b]$}{C[a,b]}}
 
@@ -86,19 +99,10 @@ $[a,b]$, where $a<b$. Pointwise addition and scalar multiplication,
 make this a real vector space. Continuity is preserved by these
 operations.
 
-\begin{definition}[Norm and supremum norm]
+\begin{definition}[The supremum norm on continuous functions]
   \label{thm:analysis-i:supremum-norm}
-  A \emph{norm} on a real vector space assigns a number $\|v\|$ to each
-  vector, with
-  \[
-    \begin{gathered}
-      \|v\|\ge0,\qquad \|v\|=0\ \Longleftrightarrow\ v=0,\\
-      \|cv\|=|c|\,\|v\|,\qquad
-      \|u+v\|\le\|u\|+\|v\|.
-    \end{gathered}
-  \]
-  A vector space equipped with a norm is a \emph{normed space}.
-  On $C[a,b]$ the \emph{supremum norm} is
+  In the sense of \autoref{thm:analysis-i:normed-space}, the
+  \emph{supremum norm} on $C[a,b]$ is
   \[
     \|h\|_\infty=\sup_{x\in[a,b]}|h(x)|
       =\max_{x\in[a,b]}|h(x)|.
@@ -124,6 +128,11 @@ two graphs at the same input. Thus
 \]
 For example, $f_n(x)=x/n$ on $[0,1]$ has distance $1/n$ from the zero
 function. One bound controls its error at every input.
+\marginnote{\pendingreviewtext{Suppose the brightness at each
+  pixel of a screen settles to within a given tolerance. Wait for
+  the slowest pixel and the whole screen has settled. On a finite
+  screen there is always a last pixel to settle. On an interval
+  the waiting times can grow without bound.}}
 
 
 \subsection{Uniform convergence and arithmetic operations}
@@ -132,22 +141,22 @@ In the next question, membership in $C[a,b]$ is essential
 in part (i). On the entire real line a continuous function need not be
 bounded.
 
-\input{problems/hw06/09-uniform-algebra/problem}
+\input{problems/ps06/09-uniform-algebra/problem}
 
 \subsection{A further moving-input example}
 
 The following question belongs to the pointwise/uniform distinction.
 Its prescribed hint deliberately refers forward to
-\autoref{ex:hw06:arbitrary-base-exponential} and
-\autoref{ex:hw06:exponential-dominates-powers} in
+\autoref{ex:ps06:arbitrary-base-exponential} and
+\autoref{ex:ps06:exponential-dominates-powers} in
 \autoref{sec:analysis-i:power-series}. Return to that hint after the
 exponential exercises. The alternative maximum calculation uses
 \autoref{sec:analysis-i:differentiation}.
 
-\input{problems/hw06/07-moving-peaks/problem}
+\input{problems/ps06/07-moving-peaks/problem}
 
 \subsection{Equicontinuity}
-% Expanded editorial treatment authorised by the HW06 coverage request.
+% Expanded editorial treatment authorised by the PS06 coverage request.
 
 \begin{definition}[Equicontinuity]
   \label{thm:analysis-i:equicontinuity}
@@ -167,6 +176,19 @@ $f_n(x)=nx$ on $[0,1]$ are individually continuous but are not
 equicontinuous at zero. For any $\delta>0$, fix
 $0<x<\min\{\delta,1\}$ and then choose $n>1/x$. The input lies within
 $\delta$ of zero, but $|f_n(x)-f_n(0)|>1$.
+\pendingreviewtext{The dots in \autoref{fig:functions:shrinking-inputs}
+show where each line first reaches height one. These inputs $1/n$
+come arbitrarily close to zero.}
+
+\begin{marginfigure}
+  \centering
+  \input{figures/function-sequences/shrinking-inputs}
+  \caption[A fixed tolerance and shrinking input intervals.]{%
+    \pendingreviewtext{For $f_n(x)=nx$ on $[0,1]$, staying below the
+    top of the strip requires $x<1/n$. No interval $[0,\delta)$ of
+    positive length works for every $n$.}}
+  \label{fig:functions:shrinking-inputs}
+\end{marginfigure}
 
 \begin{proposition}[Uniform convergence gives equicontinuity]
   \label{thm:analysis-i:uniform-convergence-equicontinuity}
@@ -220,4 +242,4 @@ equicontinuous with any $\delta>0$, but do not even converge pointwise.
   contradicts their separation by at least $\varepsilon_0$.
 \end{proof}
 
-\input{problems/hw06/08-equicontinuous-boundedness/problem}
+\input{problems/ps06/08-equicontinuous-boundedness/problem}

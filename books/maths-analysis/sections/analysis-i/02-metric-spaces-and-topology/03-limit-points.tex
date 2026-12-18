@@ -2,7 +2,49 @@
 \section{Limit points}
 \label{sec:analysis-i:limit-points}
 
-% Editorial pass removed unrelated heading specimens. Mathematics reserved.
-The metric-space treatment of limit points remains
-to be developed. For subsets and sequences of real numbers, the
-definitions and arguments are given in \autoref{sec:analysis-i:denseness}.
+% The real-line definitions in Section 1.9 are recalled here using
+% the metric neighbourhood notation supplied by LEC12/IMG_9673.
+% No new general limit-point theorem is claimed from that photograph.
+
+The closure and accumulation-point definitions in
+\autoref{sec:analysis-i:denseness} use only neighbourhoods. They
+can therefore be expressed for any metric space $(X,\rho)$.
+
+\begin{pendingreview}
+\begin{definition}[Closure and limit points in a metric space]
+  \label{thm:analysis-i:metric-limit-points}
+  For $E\subseteq X$, its closure in $X$ is the set of points $x\in X$
+  satisfying
+  \[
+    N_\delta(x)\cap E\ne\varnothing
+    \qquad\text{for every }\delta>0.
+  \]
+  A point $x\in X$ is a \emph{limit point}, or accumulation point,
+  of $E$ if every ball $N_\delta(x)$ contains a point of $E$
+  different from $x$.
+\end{definition}
+
+Take $E=\{1,1/2,1/4,1/8,\ldots\}$ in $\R$. Every ball about $0$
+contains infinitely many points of $E$, since $2^{-n}\to0$.
+At $1/2$, a ball of radius $1/5$ meets $E$ only at
+its centre. Thus $0$ and $1/2$ both belong to the closure, but only
+$0$ is a limit point of $E$ (\autoref{fig:topology:limit-and-isolated}).
+
+\begin{marginfigure}
+  \centering
+  \input{figures/topology/limit-and-isolated}
+  \caption[An accumulation point and an isolated point.]{%
+    \pendingreviewtext{The same set of powers of $1/2$ with two open
+    intervals of radius $1/5$. The dots continue towards zero,
+    which lies outside the set.}}
+  \label{fig:topology:limit-and-isolated}
+\end{marginfigure}
+
+If every ball centred at $x$ meets $E$, we can choose points
+$x_n\in N_{1/n}(x)\cap E$ and obtain a sequence converging to $x$.
+Conversely, any limit of a sequence in $E$ belongs to its closure.
+The complement $X\setminus E$ is open exactly when every point
+outside $E$ admits a ball disjoint from $E$. Thus a closed set contains
+its closure and contains the limits in $X$ of all its convergent
+sequences.
+\end{pendingreview}

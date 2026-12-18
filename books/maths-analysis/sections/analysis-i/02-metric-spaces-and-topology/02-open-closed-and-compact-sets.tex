@@ -2,8 +2,208 @@
 \section{Open, closed, and compact sets}
 \label{sec:analysis-i:open-closed-and-compact-sets}
 
-% Editorial pass removed unrelated typeface specimens. Mathematics reserved.
-The general metric-space definitions and their
-properties remain to be developed. The real-line arguments elsewhere in
-the book use explicit interval neighbourhoods and the completeness
-results in \autoref{sec:analysis-i:completeness-equivalences}.
+% Sources: images/LEC9-13/LEC12/IMG_9673--IMG_9674 and
+% LEC13/IMG_9675--IMG_9677, IMG_9678 (bottom), IMG_9679 (top).
+
+\subsection{Neighbourhoods and interior points}
+
+\begin{definition}[Open ball and interior point]
+  \label{thm:analysis-i:open-ball}
+  Let $(X,\rho)$ be a metric space. For $x\in X$ and $\delta>0$,
+  its open ball of radius $\delta$, or $\delta$-neighbourhood, is
+  \[
+    N_\delta(x)=\{y\in X\mid \rho(y,x)<\delta\}.
+  \]
+  A point $x\in E\subseteq X$ is an \emph{interior point} of $E$
+  if $N_\delta(x)\subseteq E$ for some $\delta>0$.
+\end{definition}
+
+An interior point leaves enough room for a whole neighbourhood
+within the set. \autoref{fig:topology:interior-neighbourhood}
+illustrates the distinction between the point, its neighbourhood,
+and the ambient space.
+\marginnote{\pendingreviewtext{Imagine steering a circular robot
+  through a room. The centre can lie inside the room while the rim
+  scrapes a wall. If a whole open ball about the centre fits and its
+  radius exceeds the robot's, the robot has room to move a little in
+  every direction.}}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/topology/interior-neighbourhood}
+  \caption[Interior points and nested open balls.]{\pendingreviewtext{%
+    At left a ball fits inside $E$. At right, moving the centre from
+    $x$ to $y$ leaves radius $r=\delta-\rho(x,y)$. The two dashed
+    boundaries touch in this Euclidean example. Both balls exclude
+    the point of contact.}}
+  \label{fig:topology:interior-neighbourhood}
+\end{figure}
+
+\begin{definition}[Open and closed sets]
+  \label{thm:analysis-i:metric-open-closed}
+  A subset $O\subseteq X$ is \emph{open} if each point of $O$ is
+  an interior point. A subset $K\subseteq X$ is \emph{closed}
+  if its complement $X\setminus K$ is open.
+\end{definition}
+
+On the real line the balls are just open intervals
+$N_\delta(x)=(x-\delta,x+\delta)$. In this way the
+metric-space definitions recover the neighbourhoods from
+\autoref{sec:analysis-i:denseness}.
+
+\begin{pendingreview}
+  Every open ball in a metric space is open. Indeed, if
+  $y\in N_\delta(x)$, then $r=\delta-\rho(x,y)>0$. For
+  $z\in N_r(y)$ the triangle inequality gives
+  \[
+    \rho(x,z)\le\rho(x,y)+\rho(y,z)
+      <\rho(x,y)+r=\delta.
+  \]
+  Thus $N_r(y)\subseteq N_\delta(x)$, as in the right panel of
+  \autoref{fig:topology:interior-neighbourhood}.
+\end{pendingreview}
+
+\subsection{Topological spaces and relative openness}
+
+The collection of open sets describes which points possess whole
+neighbourhoods inside a set. We can retain this structure even in
+the absence of a distance function.
+
+% IMG_9674 gives the finite-intersection and arbitrary-union axioms
+% but does not explicitly list the empty set and whole-space axiom.
+\begin{definition}[Topological space]
+  \label{thm:analysis-i:topological-space}
+  Let $X$ be a nonempty set. A \emph{topology} on $X$ is a
+  collection $\mathcal O$ of subsets of $X$ satisfying
+  the following three conditions.
+  \begin{enumerate}
+    \item \pendingreviewtext{$\varnothing,X\in\mathcal O$.}
+    \item If $O_1,\ldots,O_k\in\mathcal O$, then
+      $\bigcap_{i=1}^k O_i\in\mathcal O$.
+    \item If $O_\alpha\in\mathcal O$ for all $\alpha\in A$,
+      where $A$ is any index set, then
+      $\bigcup_{\alpha\in A}O_\alpha\in\mathcal O$.
+  \end{enumerate}
+  The pair $(X,\mathcal O)$ is a \emph{topological space}.
+  Its open sets are the members of $\mathcal O$.
+\end{definition}
+
+\begin{pendingreview}
+Every metric space determines a topology through its open sets.
+For a point of a finite intersection of open sets, choose one
+permitted radius in each set and take their minimum. The resulting
+ball is contained in the intersection. For a point of any union,
+choose a ball in just one member containing that point.
+\end{pendingreview}
+
+The finiteness requirement for intersections is essential.
+\begin{pendingreview}
+  For example, each interval $(-1/n,1/n)$ is open in $\R$,
+  whereas
+  \[
+    \bigcap_{n=1}^\infty(-1/n,1/n)=\{0\}
+  \]
+  is not open in $\R$.
+\end{pendingreview}
+
+\begin{definition}[Relative topology]
+  \label{thm:analysis-i:relative-topology}
+  Let $(X,\mathcal O)$ be a topological space and let
+  $E\subseteq X$ be nonempty. A set $G\subseteq E$ is
+  \emph{relatively open} in $E$ if $G=E\cap O$ for some
+  $O\in\mathcal O$. The collection of these relatively open sets
+  is the relative topology on $E$.
+\end{definition}
+
+For example, the sets relatively open in $[a,b]$ are the intersections
+of $[a,b]$ with open sets of $\R$. Near either endpoint a relative
+neighbourhood can thus reach the endpoint even though it contains
+no points outside $[a,b]$.
+\pendingreviewtext{In \autoref{fig:topology:relative-interval}, intersecting
+with $[a,b]$ keeps $a$ and discards everything to its left.}
+
+\begin{marginfigure}
+  \centering
+  \input{figures/topology/relative-interval}
+  \caption[Relative openness at an endpoint.]{%
+    \pendingreviewtext{For $u<a<c<b$, the interval $[a,c)$ is open
+    relative to $E=[a,b]$. The open set $(u,c)$ supplies its
+    neighbourhood at $a$.}}
+  \label{fig:topology:relative-interval}
+\end{marginfigure}
+
+\input{problems/ps13/03-equivalent-metrics/problem}
+
+\subsection{Connectedness}
+
+\begin{definition}[Connected space]
+  \label{thm:analysis-i:connected-space}
+  A topological space $X$ is \emph{connected} if for any
+  nonempty open sets $O_1,O_2$ satisfying $X=O_1\cup O_2$,
+  one has $O_1\cap O_2\ne\varnothing$.
+  Equivalently, $X$ cannot be partitioned into two nonempty
+  open sets. A nonempty subset is connected if it is connected
+  with its relative topology.
+\end{definition}
+
+% IMG_9676--IMG_9677: supremum proof. The first case contradicts the
+% choice of supremum, not the openness of O_1 itself. At c=b it
+% contradicts the nonemptiness of O_2.
+\begin{example}[Connectedness of a closed real interval]
+  \label{ex:analysis-i:connected-interval}
+  Every interval $[a,b]$ with $a<b$ is connected in the
+  relative topology inherited from $\R$.
+\end{example}
+
+\begin{proof}
+  Suppose $[a,b]=O_1\cup O_2$, where $O_1$ and $O_2$ are disjoint,
+  nonempty, relatively open sets. After interchanging their names
+  if necessary, we have $a\in O_1$. Relative openness implies
+  $[a,x]\subseteq O_1$ for $x$ sufficiently close to $a$.
+  Consider the nonempty bounded set
+  \[
+    S=\{x\in[a,b]\mid [a,x]\subseteq O_1\}
+  \]
+  and let $c=\sup S$. This is a candidate for the first boundary
+  between the two sets.
+
+  \begin{pendingreview}
+    For every $t\in[a,c)$ there is an $x\in S$ with $x>t$,
+    by the defining property of a supremum. It follows that
+    $[a,c)\subseteq O_1$.
+  \end{pendingreview}
+
+  If $c\in O_1$, relative openness gives $\varepsilon>0$ with
+  $(c-\varepsilon,c+\varepsilon)\cap[a,b]\subseteq O_1$.
+  \pendingreviewtext{If $c=b$, then $[a,c)\subseteq O_1$ and
+  $c\in O_1$ imply $O_2=\varnothing$. If $c<b$, some $x>c$
+  satisfies $[a,x]\subseteq O_1$, contradicting that $c$ is
+  an upper bound of $S$.}
+
+  If $c\in O_2$, relative openness similarly gives a neighbourhood
+  of $c$ contained in $O_2$. Here $c>a$ because $a\in O_1$ and
+  the two sets are disjoint. Choose $x\in S$ in this neighbourhood
+  on the left of $c$. Then $x\in O_1\cap O_2$, again a contradiction.
+
+  Both alternatives are impossible. Thus $[a,b]$ is connected.
+\end{proof}
+
+Continuous maps preserve connectedness, as we will see in
+\autoref{sec:analysis-i:intermediate-value-theorem}.
+
+\subsection{Compactness through sequences}
+
+% IMG_9678 (bottom) defines compactness for subsets of R.
+% The open-cover characterization is discussed separately in Section 2.4.
+\begin{definition}[Sequential compactness]
+  \label{thm:analysis-i:sequential-compactness}
+  A subset $K$ of a metric space is \emph{sequentially compact}
+  if every sequence $(x_n)$ in $K$ has a convergent subsequence
+  $(x_{n_k})$ whose limit belongs to $K$.
+\end{definition}
+
+For a subset of $\R$, this condition characterizes compactness.
+The limit must belong to the set. For example, a sequence of points
+of $(0,1)$ may tend to $0$, a point that is excluded. In
+\autoref{sec:analysis-i:heine-borel-theorem} we relate this sequence
+property on the real line to closedness, boundedness, and open covers.

@@ -13,9 +13,9 @@
   It is analytic on an open interval if this holds at every point.
 \end{definition}
 A convergent power series can be differentiated term by term at every
-point strictly inside its radius of convergence. We state this
-power-series differentiation theorem here without proof. Repeated
-application gives $b_k=f^{(k)}(a)/k!$, so an analytic function equals
+point strictly inside its radius of convergence by
+\autoref{thm:analysis-i:termwise-power-series}, after translating the
+centre to zero. Repeated application gives $b_k=f^{(k)}(a)/k!$, so an analytic function equals
 its Taylor series locally. Taylor's theorem alone does not assert this
 equality. Its remainder must tend to zero.
 
@@ -64,6 +64,8 @@ does not assign a finite multiplicity.
 \end{example}
 
 
+\input{problems/ps08/01-trigonometric-series/problem}
+
 \subsection{Uniform polynomial approximation}
 \label{sec:analysis-i:polynomial-approximation}
 
@@ -96,6 +98,12 @@ Bernstein of \autoref{thm:analysis-i:cantor-bernstein}.}
   Polynomial values at endpoints use the usual constant-power convention.
   The binomial theorem gives $w_{n,k}(x)\ge0$ and
   $\sum_{k=0}^n w_{n,k}(x)=1$ on $[0,1]$.
+  \marginnote{\pendingreviewtext{Replace the four values in $B_3f$
+    by four points in the plane and you have a cubic B\'ezier
+    curve. At $x=1/2$ the weights are $1,3,3,1$ divided by $8$.
+    Drag either inner control point up by $8$ millimetres in a
+    drawing program and the point halfway through the parameter
+    interval moves up by $3$ millimetres.}}
   The identities $k\binom nk=n\binom{n-1}{k-1}$ and
   $k(k-1)\binom nk=n(n-1)\binom{n-2}{k-2}$ give
   \[
@@ -133,6 +141,90 @@ Bernstein of \autoref{thm:analysis-i:cantor-bernstein}.}
   $t=(x-a)/(b-a)$ in an approximating polynomial gives a polynomial
   in $x$ with the same error bound on $[a,b]$.
 \end{proof}
+% LEC09, IMG_9614--IMG_9616, alternative derivations of the moments.
+\subsection{The binomial moments}
+
+The two identities used in the proof can be understood through
+probability. If a discrete random variable $X$ has possible values $x_i$
+with probabilities $p_i$ and the indicated sums converge, its first and
+second moments are
+\[
+  \mathrm E(X)=\sum_i x_i p_i,\qquad
+  \mathrm E(X^2)=\sum_i x_i^2 p_i.
+\]
+The term ``moment'' is analogous to the calculation of a moment of mass
+about a point. In a first moment, the probability plays the role of the
+mass and the value $x_i$ plays the role of its signed displacement.
+
+Write $\mu=\mathrm E(X)$. The variance measures the expected squared
+deviation from this mean. Expanding the square gives
+\begin{align*}
+  \operatorname{Var}(X)&=\mathrm E((X-\mu)^2)\\
+    &=\mathrm E(X^2)-2\mu\mathrm E(X)+\mu^2\\
+    &=\mathrm E(X^2)-\bigl(\mathrm E(X)\bigr)^2.
+\end{align*}
+
+In a Bernoulli trial, $X$ is $1$ with probability $p$ and $0$ with
+probability $1-p$, where $0\le p\le1$. The endpoints describe constant
+random variables, so the variance there is zero. In general,
+\[
+  \mathrm E(X)=p,\qquad \mathrm E(X^2)=p,
+  \qquad \operatorname{Var}(X)=p(1-p).
+\]
+Perform $n$ independent trials $X_1,\ldots,X_n$ with the same
+probability $p$ and form their sum $Y=X_1+\cdots+X_n$. Its possible
+values $k=0,\ldots,n$ have probabilities
+\[
+  p_k=\binom nk p^k(1-p)^{n-k}.
+\]
+Expectations add for any finite sum, and variances add for independent
+variables. Therefore
+\[
+  \mathrm E(Y)=np,\qquad \operatorname{Var}(Y)=np(1-p).
+\]
+In the Bernstein polynomial proof, $p=x$. The probability $p_k$
+then equals $w_{n,k}(x)$, the first moment gives $\sum k w_{n,k}(x)=nx$,
+and the variance is precisely $\sum (k-nx)^2w_{n,k}(x)=nx(1-x)$.
+Dividing by $n$ and $n^2$, respectively, gives the two identities
+previously used for the sample positions $k/n$.
+\pendingreviewtext{At $x=1/2$ the variance of $Y/n$ is $1/(4n)$.
+In \autoref{fig:functions:bernstein-weights} the tallest stem gets
+shorter, yet the samples near $1/2$ carry more of the total weight.}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/function-sequences/bernstein-weights}
+  \caption[Concentration of the Bernstein weights.]{\pendingreviewtext{Each
+    stem gives the weight of a sample at $k/n$. For $n=4$ only the
+    central sample lies strictly between $1/4$ and $3/4$. Its weight is
+    $3/8$. For $n=16$ the seven samples inside the strip carry over
+    $92\%$ of the weight.}}
+  \label{fig:functions:bernstein-weights}
+\end{figure}
+
+There is also a calculus derivation. Start with the finite binomial
+formula $(x+y)^n=\sum_{k=0}^n\binom nkx^ky^{n-k}$ and differentiate
+with respect to $x$, holding $y$ fixed. After
+\pendingreviewtext{multiplying by $x$} and then substituting $y=1-x$, we obtain
+\[
+  nx=\sum_{k=0}^n k\binom nkx^k(1-x)^{n-k}.
+\]
+Differentiating twice instead, and \pendingreviewtext{multiplying by $x^2$} before making
+the same substitution, gives
+\[
+  n(n-1)x^2=\sum_{k=0}^n k(k-1)w_{n,k}(x).
+\]
+The formula also holds when $n=1$, since both sides vanish. Adding the
+first identity yields $\sum k^2w_{n,k}(x)=n(n-1)x^2+nx$.
+Consequently, with all sums taken over $k=0,\ldots,n$,
+\begin{align*}
+  \sum (k-nx)^2w_{n,k}(x)
+    &=\sum k^2 w_{n,k}(x)-2nx\sum k w_{n,k}(x)\\
+    &\quad+n^2x^2\sum w_{n,k}(x)\\
+    &=n(n-1)x^2+nx-2n^2x^2+n^2x^2\\
+    &=nx(1-x).
+\end{align*}
+
 The two mechanisms in the proof are different. Uniform continuity
 controls the error at nearby samples. The second-moment bound controls
 the total weight of distant samples. A corner can therefore be
@@ -142,9 +234,55 @@ approximated without differentiating it, as in
 \begin{figure}[htbp]
   \centering
   \input{figures/function-sequences/bernstein-approximation}
-  \caption[Bernstein approximation of a corner.]{
-    The function $f(x)=|2x-1|$ (black) and its Bernstein polynomials
-    of degrees $2$ and $8$ (grey). The smooth polynomials approach a
-    function that is not differentiable at $x=1/2$. Only $[0,1]$ is shown.}
+  \caption[Bernstein approximation of a corner.]{\pendingreviewtext{At
+    left the smooth polynomials round off the grey corner. At right
+    the vertical gap becomes the height of the graph. At $x=1/2$ the
+    error drops from $1/2$ to $35/128$. Both polynomials agree with
+    $f$ at the endpoints.}}
   \label{fig:analysis-i:bernstein-approximation}
 \end{figure}
+
+% LEC09 IMG_9617--IMG_9618 top and LEC11 IMG_9657 bottom--IMG_9658.
+\input{problems/ps08/07-bernstein-reciprocal/problem}
+\input{problems/ps08/08-bernstein-quadratic/problem}
+
+\subsection{Algebras of continuous functions}
+\label{sec:analysis-i:algebras-of-functions}
+
+In the language of the supremum norm, \autoref{thm:analysis-i:weierstrass-approximation}
+states that for every $f\in C[a,b]$ there is a sequence of polynomials
+$(P_n)$ for which $\|f-P_n\|_\infty\to0$. The space $\mathcal P$ of all
+polynomials is therefore dense in $C[a,b]$, much as the rationals and
+the irrationals are both dense in $\R$.
+
+\begin{definition}[Algebra and separation of points]
+  \label{thm:analysis-i:function-algebra}
+  A real vector subspace $\mathcal A$ of $C[a,b]$ is an \emph{algebra}
+  if it is closed under pointwise multiplication. That is, if
+  $f,g\in\mathcal A$, then $fg\in\mathcal A$.
+  The algebra \emph{separates points} of $[a,b]$ if for every distinct
+  $s,t\in[a,b]$ there is an $f\in\mathcal A$ such that $f(s)\ne f(t)$.
+\end{definition}
+
+Every polynomial can be generated from $1$ and the identity function
+$x\mapsto x$ using sums, scalar multiples and products. The constant
+$1$ allows all real constant functions by scalar multiplication, and
+the identity function separates any two distinct points of $[a,b]$.
+These are the properties behind the following generalisation of the
+polynomial approximation theorem.
+\marginnote{\pendingreviewtext{On $[-1,1]$, every polynomial in
+  $x^2$ takes the same value at the two endpoints. Could such
+  polynomials approximate $x$? Whatever common value you choose,
+  it lies at least one unit from $-1$ or from $1$. The uniform
+  error can never fall below one.}}
+
+\begin{theorem}[Stone--Weierstrass theorem on an interval]
+  \label{thm:analysis-i:stone-weierstrass}
+  If a real algebra $\mathcal A\subseteq C[a,b]$ contains the constant
+  function $1$ and separates points, then $\mathcal A$ is dense in
+  $C[a,b]$ in the supremum norm.
+\end{theorem}
+This theorem is stated without proof. In
+\autoref{sec:analysis-i:trigonometric-polynomials}, we will consider the
+corresponding algebra generated by sine and cosine on a circle, whose
+elements are trigonometric polynomials.

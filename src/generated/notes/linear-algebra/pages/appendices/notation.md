@@ -254,7 +254,7 @@ Table A.6. Real inner products and induced norms.
 
 :::::
 
-Double bars $\lVert v\rVert$ denote a vector norm, whereas single bars $\lvert s\rvert$ denote the absolute value of a real scalar. In [Exercise 8.4.3](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#ex:hw07:minimization-and-cauchy-schwarz), the original single-bar notation $\lvert v\rvert$ instead denotes the induced vector norm, as stated in [§ 8.4](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#sec:linear-algebra-i:inner-product-norms-and-angles).
+Double bars $\lVert v\rVert$ denote a vector norm, whereas single bars $\lvert s\rvert$ denote the absolute value of a real scalar. In [Exercise 8.4.3](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#ex:ps07:minimization-and-cauchy-schwarz), the original single-bar notation $\lvert v\rvert$ instead denotes the induced vector norm, as stated in [§ 8.4](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#sec:linear-algebra-i:inner-product-norms-and-angles).
 
 ## A.8 Projections, adjoints, and singular values {id="sec:appendix:notation-adjoints"}
 

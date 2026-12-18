@@ -1,0 +1,41 @@
+% !TEX TS-program = pdflatexmk
+% !TEX program = pdflatex
+% Source: MA-GY-6213-hw6 (2).pdf, two pages, Homework No. 6.
+% Compared with MA-GY-6213-hw6 (4).pdf, both pages, on 2026-11-04.
+% All ten mathematical questions match. Existing shared identities retained.
+% Source due date: Friday, October 30, 2026.
+\documentclass[nohyper,nobib,nofonts]{tufte-handout}
+\newcommand{\analysisroot}{..}
+\IfFileExists{preamble.tex}{\renewcommand{\analysisroot}{.}}{}
+\makeatletter
+\edef\input@path{{\analysisroot/}}
+\makeatother
+\input{preamble}
+\input{macros}
+
+\problemset{6}
+
+\begin{document}
+\maketitle
+
+\input{problems/ps06/01-exponential-continuity/problem}
+\input{problems/ps06/01-exponential-continuity/solution}
+\input{problems/ps06/02-arbitrary-base-exponential/problem}
+\input{problems/ps06/02-arbitrary-base-exponential/solution}
+\input{problems/ps06/03-exponential-dominates-powers/problem}
+\input{problems/ps06/03-exponential-dominates-powers/solution}
+\input{problems/ps06/04-exponential-scaling/problem}
+\input{problems/ps06/04-exponential-scaling/solution}
+\input{problems/ps06/05-logarithm-power-law/problem}
+\input{problems/ps06/05-logarithm-power-law/solution}
+\input{problems/ps06/06-logarithmic-boundary-limit/problem}
+\input{problems/ps06/06-logarithmic-boundary-limit/solution}
+\input{problems/ps06/07-moving-peaks/problem}
+\input{problems/ps06/07-moving-peaks/solution}
+\input{problems/ps06/08-equicontinuous-boundedness/problem}
+\input{problems/ps06/08-equicontinuous-boundedness/solution}
+\input{problems/ps06/09-uniform-algebra/problem}
+\input{problems/ps06/09-uniform-algebra/solution}
+\input{problems/ps06/10-composed-power-series/problem}
+\input{problems/ps06/10-composed-power-series/solution}
+\end{document}
