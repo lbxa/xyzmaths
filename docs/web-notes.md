@@ -57,6 +57,14 @@ gh api --paginate --slurp 'repos/lbxa/xyzmaths/releases?per_page=100' |
   mv src/data/published-book-releases.json.tmp src/data/published-book-releases.json
 ```
 
+Compare the published PDF contents with the exported page numbers. If a
+chapter or appendix starts on a different page, record just those differences
+in [published-page-numbers.json](../src/data/published-page-numbers.json).
+Use the release tag and the `# outputs` digest from the corresponding book’s
+`checksums.sha256`. The production reader uses these numbers for that export
+only. Development follows the local PDF. Remove obsolete entries when
+refreshing the snapshot for the next edition.
+
 Each catalog entry and book overview links to `/books/<book>/changelog/`.
 It reads the same public GitHub Releases feed as the PDF download and lists
 editions newest first. Itemized notes link changes to their commits and

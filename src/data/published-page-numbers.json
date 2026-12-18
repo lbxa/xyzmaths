@@ -1,0 +1,13 @@
+[
+  {
+    "book": "linear-algebra",
+    "edition": "linear-algebra-v4",
+    "outputs": "a00dc3aac131aef6f7e4d3f05e4ab0862e966c3be15e2e8d50eadc13d3b88c84",
+    "pages": {
+      "appendices/assumed-knowledge": "179",
+      "appendices/exercise-solutions": "183",
+      "appendices/formula-sheet": "225",
+      "back-matter/index": "231"
+    }
+  }
+]

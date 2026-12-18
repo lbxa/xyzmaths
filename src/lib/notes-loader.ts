@@ -8,6 +8,7 @@ import { promisify } from "node:util";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import ExerciseSolution from "../components/ExerciseSolution";
+import publishedPages from "../data/published-page-numbers.json";
 import { books, type Book } from "./books";
 import { inlineSolutionMarkdown } from "./exercise-solution";
 import { readerLinkStyle } from "./reader-links";
@@ -187,9 +188,14 @@ export function notesLoader(kind: Kind): Loader {
         if (digests.get(book.slug) === snapshot.digest) return;
         const prefix = book.slug + "/";
         const records = snapshot.records()[kind];
+        // Dev serves the local PDF. Release builds can paginate differently.
+        const printPages: Record<string, string> | undefined = !watcher && kind === "pages"
+          ? publishedPages.find(entry => entry.book === book.slug && entry.outputs === snapshot.digest)?.pages
+          : undefined;
         const entries = await Promise.all(records.map(async item => {
           const id = prefix + item.id;
-          const data = { ...item.data, book: book.slug };
+          const page = printPages?.[item.id];
+          const data = { ...item.data, book: book.slug, ...(page && { printPage: page }) };
           const { html, body } = item;
           return {
             id, data: await parseData({ id, data }), digest: generateDigest({ data, html, body }), body,

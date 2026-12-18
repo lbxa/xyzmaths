@@ -42,6 +42,25 @@
     ]
   },
   {
+    "tag_name": "linear-algebra-v4",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-18T02:20:14Z",
+    "body": "## Changes\n\n- [Name the definitions and extend the Linear Algebra index and formula sheet](https://github.com/lbxa/xyzmaths/commit/80fa5dfedc38a1a876afa5265cd39288c51d27e0) by @lbxa\n- [Add Problem Set 9 with worked solutions and six additional review exercises](https://github.com/lbxa/xyzmaths/commit/084af9fc98b3ee1c108199c64ad2441f0a5fec4d) by @lbxa\n- [Use singular vectors to find the minimum-norm least-squares solution](https://github.com/lbxa/xyzmaths/commit/aec4621a241c8e19610d9bb97181666e094c91f0) by @lbxa\n- [Prove that real symmetric matrices admit an orthonormal eigenbasis](https://github.com/lbxa/xyzmaths/commit/7f357cedb02b0edfbf3c9f3039ba76fe44082e29) by @lbxa\n- [Use a camera model to connect adjoints, symmetric matrices and isometries](https://github.com/lbxa/xyzmaths/commit/88129fac58853225c8cae79a3518bb87ac5ce31b) by @lbxa\n- [Build orthogonal projections from inner products and derive finite Fourier sums](https://github.com/lbxa/xyzmaths/commit/1891f2eb32f8c79ddb9be2856c59b1bf75426364) by @lbxa\n- [Explain why determinants multiply by following the area of a square](https://github.com/lbxa/xyzmaths/commit/cc6771c87abc7daeca0ca07244e2640aa0f5eb87) by @lbxa\n- [Connect linear maps to the limits of learning from measurements](https://github.com/lbxa/xyzmaths/commit/f21d6cde46b1584be5ffc39a656406b4f2abd3da) by @lbxa\n\nBuilt from commit e4ef1450a5c0550fe80a064a82bb08b39c9e71aa on main.\n\n<!-- xyzmaths-inputs-v1: 73fb3bb0db6f1898aaa345c58728c7cc47b06064f11659b7f7c511b6b45008a2 -->\n",
+    "assets": [
+      {
+        "name": "linear-algebra-v4.pdf",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/lbxa/xyzmaths/releases/download/linear-algebra-v4/linear-algebra-v4.pdf"
+      },
+      {
+        "name": "linear-algebra-v4.png",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/lbxa/xyzmaths/releases/download/linear-algebra-v4/linear-algebra-v4.png"
+      }
+    ]
+  },
+  {
     "tag_name": "maths-analysis-v1",
     "draft": false,
     "prerelease": false,
@@ -80,6 +99,44 @@
         "name": "introduction-to-mathematical-analysis-v3.pdf",
         "state": "uploaded",
         "browser_download_url": "https://github.com/lbxa/xyzmaths/releases/download/maths-analysis-v3/introduction-to-mathematical-analysis-v3.pdf"
+      }
+    ]
+  },
+  {
+    "tag_name": "maths-analysis-v4",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-12T07:48:19Z",
+    "body": "## Changes\n\n- [Rename Introduction to Mathematical Analysis to Mathematical Analysis](https://github.com/lbxa/xyzmaths/commit/6c0d29a2e01ecda796f9ff041ac8f7f7ff7a1472) by @lbxa\n\nBuilt from commit fb95bb2ca223e6bfbd4747febb1fa9717b536fcc on main.\n\n<!-- xyzmaths-inputs-v1: baccb926b300b69377965e064b126aef0b5f0f8f919ed27f8f26c085bf9252ac -->\n",
+    "assets": [
+      {
+        "name": "mathematical-analysis-v4.pdf",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/lbxa/xyzmaths/releases/download/maths-analysis-v4/mathematical-analysis-v4.pdf"
+      },
+      {
+        "name": "mathematical-analysis-v4.png",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/lbxa/xyzmaths/releases/download/maths-analysis-v4/mathematical-analysis-v4.png"
+      }
+    ]
+  },
+  {
+    "tag_name": "maths-analysis-v5",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-18T02:19:48Z",
+    "body": "## Changes\n\n- [Name the definitions in Mathematical Analysis and organise exercises by problem set](https://github.com/lbxa/xyzmaths/commit/05e7618439b3f1e1289dfee3008268de1783dd19) by @lbxa\n\nBuilt from commit e4ef1450a5c0550fe80a064a82bb08b39c9e71aa on main.\n\n<!-- xyzmaths-inputs-v1: fab1c591c4e556fe77dbf6202d99c4da4f19be8c2f213833a641d4365ba8a653 -->\n",
+    "assets": [
+      {
+        "name": "mathematical-analysis-v5.pdf",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/lbxa/xyzmaths/releases/download/maths-analysis-v5/mathematical-analysis-v5.pdf"
+      },
+      {
+        "name": "mathematical-analysis-v5.png",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/lbxa/xyzmaths/releases/download/maths-analysis-v5/mathematical-analysis-v5.png"
       }
     ]
   }
