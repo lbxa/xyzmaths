@@ -123,21 +123,15 @@ function shadeDye(pigments: Uint8ClampedArray) {
   return new Uint32Array(rgba.buffer);
 }
 
-export function createFrameFluid(canvas: HTMLCanvasElement) {
+export function createFrameFluid(canvas: OffscreenCanvas, stops: [number, string][]) {
   const context = canvas.getContext("2d", { alpha: false });
   if (!context) return;
 
   // Let the browser resolve the design tokens once into a pigment lookup table.
   canvas.width = 256;
   canvas.height = 1;
-  const colors = getComputedStyle(canvas);
   const palette = context.createLinearGradient(0, 0, 256, 0);
-  for (const [at, color] of [
-    [0, "cobalt"], [0.15, "teal"], [0.25, "mint"], [0.33, "teal"], [0.46, "cobalt"],
-    [0.56, "violet"], [0.66, "coral"], [0.73, "amber"], [0.84, "coral"], [1, "violet"],
-  ] as const) {
-    palette.addColorStop(at, colors.getPropertyValue("--frame-" + color).trim());
-  }
+  for (const [at, color] of stops) palette.addColorStop(at, color);
   context.fillStyle = palette;
   context.fillRect(0, 0, 256, 1);
   let pigments: Uint8ClampedArray;
@@ -163,16 +157,8 @@ export function createFrameFluid(canvas: HTMLCanvasElement) {
     context.putImageData(image, 0, 0);
   };
   paint();
-  canvas.hidden = false;
-  let accumulated = 0;
-  return (elapsed: number, scroll: number) => {
-    // A slow frame can catch up three ticks without accumulating a backlog.
-    accumulated = Math.min(accumulated + elapsed, 3 * stepSeconds);
-    if (accumulated < stepSeconds) return;
-    while (accumulated >= stepSeconds) {
-      fluid.step(scroll);
-      accumulated -= stepSeconds;
-    }
+  return (scroll: number) => {
+    fluid.step(scroll);
     paint();
   };
 }

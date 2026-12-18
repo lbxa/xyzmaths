@@ -13,27 +13,66 @@
   </div>
   <div
     data-site-shell
-    class="flex min-h-0 w-full flex-col overflow-hidden bg-canvas lg:rounded-display lg:border lg:border-rule lg:shadow-display print:block print:overflow-visible print:rounded-none print:border-0 print:shadow-none"
+    class="flex min-h-0 w-full flex-col overflow-hidden bg-canvas lg:rounded-display print:block print:overflow-visible print:rounded-none"
   >
     <slot />
   </div>
 </display-frame>
 
 <script>
-  import { createFrameFluid } from "../lib/frame-fluid";
-
   const desktopMotion = matchMedia("screen and (min-width: 64rem) and (prefers-reduced-motion: no-preference)");
 
-  function followScroll(main: HTMLElement, light: HTMLElement, canvas: HTMLCanvasElement) {
-    const omega = 9.5;
-    const fluid = createFrameFluid(canvas);
+  function startDye(canvas: HTMLCanvasElement) {
+    if (!canvas.transferControlToOffscreen || typeof Worker === "undefined") return;
+    const colors = getComputedStyle(canvas);
+    const stops = ([
+      [0, "cobalt"], [0.15, "teal"], [0.25, "mint"], [0.33, "teal"], [0.46, "cobalt"],
+      [0.56, "violet"], [0.66, "coral"], [0.73, "amber"], [0.84, "coral"], [1, "violet"],
+    ] as const).map(([at, name]) => [at, colors.getPropertyValue("--frame-" + name).trim()]);
+    let worker: Worker | undefined;
+    let ready = false;
+    let lastTick = 0;
+    function stop() {
+      ready = false;
+      worker?.terminate();
+      worker = undefined;
+      canvas.hidden = true;
+    }
+    try {
+      worker = new Worker(new URL("../lib/frame-fluid.worker.ts", import.meta.url), { type: "module" });
+      worker.onerror = stop;
+      worker.onmessage = ({ data }) => {
+        if (!data) return stop();
+        ready = true;
+      };
+      const surface = canvas.transferControlToOffscreen();
+      worker.postMessage({ canvas: surface, stops }, [surface]);
+    } catch {
+      // The gradient underneath the canvas also works without workers or readback.
+      stop();
+      return;
+    }
+    return {
+      show() { canvas.hidden = !worker; },
+      step(now: number, impulse: number) {
+        // The solver uses a fixed 30 Hz step. Drop late ticks instead of queuing work.
+        if (!ready || now - lastTick < 1000 / 30 - 0.5) return;
+        lastTick = now;
+        ready = false;
+        worker?.postMessage(impulse);
+      },
+      stop,
+    };
+  }
+
+  function followScroll(main: HTMLElement, light: HTMLElement, dye: ReturnType<typeof startDye>) {
+    const omega = 18;
     let range = main.scrollHeight - main.clientHeight;
     let target = Math.max(0, Math.min(main.scrollTop, range));
     let position = target;
     let velocity = 0;
     let frame = 0;
-    let idleTimer = 0;
-    let lastTime = performance.now();
+    let lastTime = 0;
 
     function draw() {
       // Follow three quarters of the perimeter, starting down the left edge.
@@ -43,48 +82,36 @@
       light.style.transform = `scale(${stretch}, ${1 / Math.sqrt(stretch)})`;
     }
 
-    function wake() {
-      window.clearTimeout(idleTimer);
-      idleTimer = 0;
-      if (!frame && !document.hidden) frame = requestAnimationFrame(advance);
-    }
-
     function advance(now: number) {
       frame = 0;
-      const dt = Math.max(0, now - lastTime) / 1000;
-      lastTime = now;
-      if (position !== target || velocity !== 0) {
-        // Exact critically damped step with the latest scroll position held fixed.
-        const displacement = position - target;
-        const slope = velocity + omega * displacement;
-        const decay = Math.exp(-omega * dt);
-        position = target + (displacement + slope * dt) * decay;
-        velocity = (velocity - omega * slope * dt) * decay;
-        if (Math.abs(position - target) < 0.1 && Math.abs(velocity) < 1) {
-          position = target;
-          velocity = 0;
-        }
-        draw();
+      const dt = lastTime ? (now - lastTime) / 1000 : 1 / 60;
+      // Exact critically damped step with the latest scroll position held fixed.
+      const displacement = position - target;
+      const slope = velocity + omega * displacement;
+      const decay = Math.exp(-omega * dt);
+      position = target + (displacement + slope * dt) * decay;
+      velocity = (velocity - omega * slope * dt) * decay;
+      if (Math.abs(position - target) < 0.1 && Math.abs(velocity) < 1) {
+        position = target;
+        velocity = 0;
+        lastTime = 0;
+      } else {
+        lastTime = now;
+        frame = requestAnimationFrame(advance);
       }
-      fluid?.(dt, Math.tanh(velocity / 1600));
-      if (position !== target || velocity !== 0) wake();
-      else if (fluid) idleTimer = window.setTimeout(wake, 1000 / 30);
+      draw();
+      dye?.step(now, Math.tanh(velocity / 1600));
     }
 
     function track() {
-      const previousRange = range;
-      range = main.scrollHeight - main.clientHeight;
       target = Math.max(0, Math.min(main.scrollTop, range));
-      if (range !== previousRange) draw();
-      if (!frame && !idleTimer) lastTime = performance.now();
-      wake();
+      if (!frame && !document.hidden && target !== position) frame = requestAnimationFrame(advance);
     }
 
     function stopClock() {
       cancelAnimationFrame(frame);
-      window.clearTimeout(idleTimer);
       frame = 0;
-      idleTimer = 0;
+      lastTime = 0;
     }
 
     function syncVisibility() {
@@ -93,10 +120,13 @@
     }
 
     draw();
-    wake();
     main.addEventListener("scroll", track, { passive: true });
     document.addEventListener("visibilitychange", syncVisibility);
-    const resize = new ResizeObserver(track);
+    const resize = new ResizeObserver(() => {
+      range = main.scrollHeight - main.clientHeight;
+      track();
+      draw();
+    });
     resize.observe(main);
     if (main.firstElementChild) resize.observe(main.firstElementChild);
     return () => {
@@ -104,7 +134,6 @@
       document.removeEventListener("visibilitychange", syncVisibility);
       resize.disconnect();
       stopClock();
-      canvas.hidden = true;
       light.style.removeProperty("--frame-travel");
       light.style.removeProperty("transform");
     };
@@ -112,15 +141,23 @@
 
   class DisplayFrame extends HTMLElement {
     private stop?: () => void;
+    private dye?: ReturnType<typeof startDye>;
 
     private syncMotion = () => {
       this.stop?.();
       this.stop = undefined;
-      if (!desktopMotion.matches) return;
       const main = this.querySelector("main");
       const light = this.querySelector<HTMLElement>("[data-frame-light]");
       const canvas = light?.querySelector("canvas");
-      if (main && light && canvas) this.stop = followScroll(main, light, canvas);
+      if (!main || !light || !canvas) return;
+      if (!desktopMotion.matches) {
+        canvas.hidden = true;
+        return;
+      }
+      // A canvas can only be transferred once, including across breakpoint changes.
+      this.dye ??= startDye(canvas);
+      this.dye?.show();
+      this.stop = followScroll(main, light, this.dye);
     };
 
     connectedCallback() {
@@ -131,6 +168,7 @@
     disconnectedCallback() {
       desktopMotion.removeEventListener("change", this.syncMotion);
       this.stop?.();
+      this.dye?.stop();
     }
   }
 
