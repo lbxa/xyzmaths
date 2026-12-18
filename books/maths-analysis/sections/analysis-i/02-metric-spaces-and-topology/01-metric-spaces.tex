@@ -13,4 +13,171 @@ for approximation, continuity, and functional analysis. See \autoref{fig:portrai
 \historyportrait*{frechet}{Maurice Fr\'echet}{PortraitFrechet}
 
 
-% The metric axioms and course proofs await the supplied lecture material.
+% Sources: images/LEC9-13/LEC12/IMG_9672 and
+% LEC13/IMG_9681--IMG_9682.
+
+\subsection{Distance and convergence}
+
+\begin{definition}[Metric space]
+  \label{thm:analysis-i:metric-space}
+  Let $X$ be a nonempty set. A \emph{metric} on $X$ is a function
+  $\rho:X\times X\to[0,\infty)$ satisfying the following properties
+  for all $x,y,z\in X$.
+  \begin{enumerate}
+    \item $\rho(x,y)=0$ if and only if $x=y$.
+    \item $\rho(x,y)=\rho(y,x)$.
+    \item $\rho(x,y)\le\rho(x,z)+\rho(z,y)$.
+  \end{enumerate}
+  The pair $(X,\rho)$ is called a \emph{metric space}.
+\end{definition}
+
+The usual distance on $\R$ is $\rho(x,y)=|x-y|$. The three
+axioms express definiteness, symmetry, and the triangle inequality.
+The same axioms work even when the points of $X$ are functions or
+vectors instead of real numbers.
+
+\begin{definition}[Convergence and completeness in a metric space]
+  \label{thm:analysis-i:complete-metric-space}
+  A sequence $(x_n)$ in $(X,\rho)$ converges to a point $x\in X$
+  if $\rho(x_n,x)\to0$ as $n\to\infty$. It is a \emph{Cauchy
+  sequence} if for every $\varepsilon>0$ there is an $N\in\N$
+  such that
+  \[
+    \rho(x_m,x_n)<\varepsilon
+    \qquad (m,n\ge N).
+  \]
+  The metric space is \emph{complete} if every Cauchy sequence in
+  $X$ converges to a point of $X$.
+\end{definition}
+
+In particular, $\R$ with its usual distance is a complete metric
+space by the Cauchy criterion in
+\autoref{sec:analysis-i:completeness-equivalences}.
+\historynote{In 1950 Hamming measured the distance between two
+  binary words by counting the positions where they
+  differ~\cite[\S5]{Hamming1950}. Suppose the only messages are
+  $000$ and $111$. If at most one bit flipped, a receiver who reads
+  $101$ knows the sender wrote $111$. It takes two changes to reach
+  $000$.}
+
+\subsection{Normed spaces}
+
+When $X$ is a vector space, a norm measures the size of each vector
+relative to the origin. Subtracting two vectors then gives a way to
+measure their distance.
+
+\begin{definition}[Normed space]
+  \label{thm:analysis-i:normed-space}
+  Let $X$ be a vector space over $\R$ or $\C$. A \emph{norm} on $X$
+  assigns a nonnegative number $\|x\|$ to each $x\in X$ and satisfies
+  \begin{align*}
+    \|x\|=0&\quad\Longleftrightarrow\quad x=0,\\
+    \|cx\|&=|c|\|x\|,\\
+    \|x+y\|&\le\|x\|+\|y\|
+  \end{align*}
+  for all $x,y\in X$ and all scalars $c$. The pair $(X,\|\cdot\|)$
+  is a \emph{normed space}.
+\end{definition}
+
+\begin{proposition}[The metric induced by a norm]
+  \label{thm:analysis-i:norm-induced-metric}
+  Every norm on $X$ induces a metric given by
+  \[
+    \rho(x,y)=\|x-y\|.
+  \]
+\end{proposition}
+
+% The metric construction is stated without an explicit proof in
+% the source. The following direct verification uses the norm axioms.
+\begin{pendingreview}
+\begin{proof}
+  The condition $\|x-y\|=0$ is equivalent to $x=y$. Homogeneity
+  with scalar $-1$ gives $\|x-y\|=\|y-x\|$. Finally,
+  the norm triangle inequality yields
+  \[
+    \|x-y\|=\|(x-z)+(z-y)\|
+      \le\|x-z\|+\|z-y\|.
+  \]
+  Thus $\rho$ satisfies the metric axioms.
+\end{proof}
+\end{pendingreview}
+
+
+\subsection{Bounded metrics}
+
+A metric space $(X,\rho)$ is \emph{bounded} if there is a point
+$x_0\in X$ and a finite $M>0$ such that $\rho(x,x_0)\le M$ for
+every $x\in X$. In a nonzero normed space, for any $x\ne0$ the
+vectors $cx$ satisfy $\|cx\|=|c|\|x\|\to\infty$ as $c$ tends
+to infinity. The metric induced by its norm therefore makes the
+whole space unbounded.
+
+% IMG_9682 asks whether boundedness in a modified metric persists in
+% infinite dimension. The proof uses an increasing scalar function.
+\begin{example}[Constructing a bounded metric]
+  \label{ex:analysis-i:bounded-transformed-metric}
+  Given any metric space $(X,\rho)$, define
+  \[
+    d(x,y)=\frac{\rho(x,y)}{1+\rho(x,y)}.
+  \]
+  Then $d$ is a metric on $X$ and $d(x,y)<1$ for all $x,y\in X$.
+  Thus every metric space, including one whose underlying vector
+  space is infinite-dimensional, admits a bounded metric.
+  \pendingreviewtext{In \autoref{fig:topology:bounded-distance}, increasing
+  the original distance from $1$ to $3$ moves the new distance only
+  from $1/2$ to $3/4$.}
+\end{example}
+
+\begin{marginfigure}
+  \centering
+  \input{figures/topology/bounded-distance}
+  \caption[Compressing distances into a bounded interval.]{%
+    \pendingreviewtext{The rule $F(t)=t/(1+t)$ preserves the order of
+    distances. The gap to the dashed line is $1/(1+t)$.}}
+  \label{fig:topology:bounded-distance}
+\end{marginfigure}
+
+\begin{proof}
+  The quotient is nonnegative, symmetric, and zero exactly when
+  $x=y$, so only the triangle inequality requires verification.
+  Let $F(t)=t/(1+t)$ for $t\ge0$. This function is increasing, since
+  $F(t)=1-1/(1+t)$. We will show that
+  \[
+    \frac{a+b}{1+a+b}
+      \le\frac{a}{1+a}+\frac{b}{1+b}
+    \qquad (a,b\ge0).
+  \]
+  For fixed $a\ge0$, introduce
+  \[
+    g(t)=\frac{t}{1+t}-\frac{a+t}{1+a+t}
+      +\frac{a}{1+a},\qquad t\ge0.
+  \]
+  The desired inequality is $g(b)\ge0$. We have $g(0)=0$ and
+  \begin{align*}
+    g'(t)&=\frac{1}{(1+t)^2}
+      -\frac{1}{(1+a+t)^2}\ge0.
+  \end{align*}
+  The derivative sign criterion of
+  \autoref{sec:analysis-i:mean-value-theorems} therefore gives
+  $g(b)\ge g(0)=0$.
+  Applying the inequality with $a=\rho(x,z)$ and $b=\rho(z,y)$,
+  we obtain
+  \begin{align*}
+    d(x,y)&\le F(\rho(x,z)+\rho(z,y))\\
+      &\le d(x,z)+d(z,y).
+  \end{align*}
+  Finally $t/(1+t)<1$ for every finite $t\ge0$, proving the
+  claimed bound.
+\end{proof}
+
+\begin{pendingreview}
+  The derivative sign criterion is established in Chapter 6. The
+  same auxiliary function can be handled before differentiation.
+  Subtracting the last two fractions in the expression for $g$
+  gives
+  \[
+    g(t)=\frac{t}{1+t}
+      -\frac{t}{(1+a)(1+a+t)}\ge0,
+  \]
+  because $(1+a)(1+a+t)\ge1+t$.
+\end{pendingreview}

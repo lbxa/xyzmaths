@@ -1,0 +1,16 @@
+\begin{tikzpicture}[analysis diagram,x=1mm,y=1mm]
+  \fill[black!7] (0,12) rectangle (36,27);
+  \draw[->] (-1,0) -- (37,0) node[right=3pt] {$x$};
+  \draw[->] (0,-1) -- (0,37) node[above=3pt] {$f(x)$};
+  \draw[analysis guide] (15,0) -- (15,27);
+  \draw (1,4) .. controls (7,5) and (12,9) .. (15,12);
+  \draw (15,27) .. controls (21,28) and (29,34) .. (35,35);
+  \foreach \y in {12,27} {
+    \draw[analysis guide] (15,\y) -- (26,\y);
+    \node[interval open] at (15,\y) {};
+  }
+  \node[interval closed] at (15,19.5) {};
+  \node[left=4pt] at (15,19.5) {$f(x_0)$};
+  \node[below=4pt] at (15,0) {$x_0$};
+  \draw[<->] (25,12) -- (25,27) node[midway,right=3pt] {$J(x_0)$};
+\end{tikzpicture}

@@ -1,0 +1,14 @@
+% Horizontal coordinates in thirtieths. Consecutive selected centres
+% are 10/30 apart and each open interval reaches 6/30 in both directions.
+\begin{tikzpicture}[interval diagram,x=1mm,y=1mm]
+  \foreach \x in {5,15,25}
+    \fill[black!12] (\x-1,0) rectangle (\x+1,34);
+  \foreach \x/\y in {0/32,10/24,20/16,30/8} {
+    \draw[black!50,densely dotted] (\x,0) -- (\x,\y);
+    \draw (\x-6,\y) node[interval open] {} -- (\x+6,\y) node[interval open] {};
+    \draw (\x,\y-1) -- (\x,\y+1);
+  }
+  \draw (0,0) node[interval closed] {} -- (30,0) node[interval closed] {};
+  \foreach \x/\name in {0/0,10/{\frac13},20/{\frac23},30/1}
+    \node[below=4pt] at (\x,0) {$\name$};
+\end{tikzpicture}
