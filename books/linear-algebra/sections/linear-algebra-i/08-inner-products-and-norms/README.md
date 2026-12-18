@@ -2,14 +2,17 @@
 
 Chapter 8 uses pages 4--6 of the six-page handwritten PDF
 `Eigenmodes contd, inner products_261022_195503 copy.pdf`, imported October 28,
-2026. Its first three pages extend Chapter 7. See the root
-[page coverage and source issues](../../../README.md#october-22-eigenvalue-continuation-and-inner-products).
+2026. Its first three pages extend Chapter 7. See the
+[page coverage and source issues](../../../README.md#october-22-eigenvalue-continuation-and-inner-products)
+and the overlapping [Lecture 8](../../../README.md#lecture-8-photo-coverage)
+and [Lecture 9](../../../README.md#lecture-9-photo-coverage) notebooks.
 
 - [Real and Hermitian inner products](01-real-inner-products.tex) includes
   the dot product, the real axioms, the complex-bilinearity obstruction,
   and the Hermitian axioms with linearity in the first argument.
-- [Examples](02-examples-of-inner-products.tex) preserves both integral
-  pairings, the trace definition, and the real matrix pairing.
+- [Examples](02-examples-of-inner-products.tex) gives real integral and
+  trace pairings, the rectangular Hermitian pairing, complex polynomials
+  and finite Fourier sums.
 - [Nondegeneracy](03-nondegeneracy.tex) contains the two supplied vector proofs
   and the now-proved consequence for maps.
 - [Norms and angles](04-norms-and-angles.tex) treats inner-product-induced
@@ -24,6 +27,23 @@ Question 3 belongs to section 7.6. All four solutions were supplied by Lucas
 on October 30 and are shared by the appendix and handout.
 
 ## Changelog
+
+### 2026-12-17
+
+- Pair [review Problems 1 and 2](../../../README.md#review-exercise-placement-map)
+  after nondegeneracy in §8.3. The first pairing detects every nonzero
+  vector but can have a negative square. Conjugating the second argument
+  gives the sum of squares in the next exercise. Lucas approved both
+  scalar codomains in review blue.
+
+### 2026-12-16
+
+- Use the squared length in 2*n* real coordinates to explain why the
+  standard pairing on complex columns conjugates the second input.
+  This fixes the signs in polarization and the Fourier coefficients.
+- Keep the proof by real minimization and the angle formula over the
+  reals. IMG_9577 states the complex inequalities without proof. Use
+  first-argument linearity for nondegeneracy in either field.
 
 ### 2026-12-03
 

@@ -3,7 +3,7 @@
 \label{sec:linear-algebra-i:inner-product-norms-and-angles}
 
 % Sources: October 22 handwritten PDF, p. 4 and top of p. 6.
-\begin{definition}
+\begin{definition}[Induced norm]
   The norm induced by a real inner product is the nonnegative number
   \[
     \lVert v\rVert=\sqrt{(v,v)}.
@@ -69,8 +69,19 @@ in \autoref{thm:linear-algebra-i:normed-vector-space}.
 \end{proof}
 \end{pendingreview}
 
+% IMG_9577 states the complex inequalities without proofs.
+The same norm \(\lVert v\rVert=\sqrt{(v,v)}\) makes sense for a
+Hermitian inner product because \((v,v)\) is real and nonnegative.
+The Cauchy--Schwarz inequality holds here too, with \(\lvert(v,w)\rvert\)
+the complex modulus. Equality requires \(v=cw\) or \(w=cv\) for some
+\(c\in\C\). In both fields the induced norm satisfies the triangle
+inequality
+\[
+  \lVert v+w\rVert\le\lVert v\rVert+\lVert w\rVert.
+\]
+
 % Keep the complete three-part question with its minimization setup.
-\newpage
+\Needspace{24\baselineskip}
 \subsection{A minimization problem}
 
 Minimizing a squared norm leads to the Cauchy--Schwarz inequality in
@@ -80,7 +91,8 @@ single bars denote the induced norm.
 
 \subsection{Angles}
 
-For nonzero \(v,w\), the angle \(\theta\in[0,\pi]\) is described by
+For nonzero \(v,w\) in a real inner-product space, the angle
+\(\theta\in[0,\pi]\) is described by
 \[
   (v,w)=\lVert v\rVert\lVert w\rVert\cos\theta,
   \qquad

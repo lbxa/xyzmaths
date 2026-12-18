@@ -1,15 +1,18 @@
 ---
-title: "Orthogonal projections, adjoints, and isometries"
-group: "Linear Algebra I"
+title: "Orthogonal projections"
+group: "Part I"
 order: 15
-part: "Part I · Linear Algebra I"
-page: "115"
-outline: [{"id": "sec:linear-algebra-i:distances-and-polarization", "title": "9.1 Distances and polarization", "level": 2}, {"id": "recovering-a-real-inner-product", "title": "Recovering a real inner product", "level": 3}, {"id": "recovering-a-complex-inner-product", "title": "Recovering a complex inner product", "level": 3}, {"id": "sec:linear-algebra-i:orthogonal-complements-and-projections", "title": "9.2 Orthogonal complements and projections", "level": 2}, {"id": "the-shadow-on-a-line", "title": "The shadow on a line", "level": 3}, {"id": "extending-an-orthonormal-basis", "title": "Extending an orthonormal basis", "level": 3}, {"id": "projecting-onto-a-subspace", "title": "Projecting onto a subspace", "level": 3}, {"id": "sec:linear-algebra-i:orthogonal-polynomials", "title": "Orthogonal polynomials on an interval", "level": 3}, {"id": "sec:linear-algebra-i:adjoints", "title": "9.3 The adjoint of a linear map", "level": 2}, {"id": "the-matrix-in-orthonormal-bases", "title": "The matrix in orthonormal bases", "level": 3}, {"id": "operations-on-adjoints", "title": "Operations on adjoints", "level": 3}, {"id": "sec:linear-algebra-i:kernels-and-images-of-adjoints", "title": "9.4 Kernels and images of adjoints", "level": 2}, {"id": "sec:linear-algebra-i:isometries-and-translations", "title": "9.5 Isometries and translations", "level": 2}, {"id": "sec:linear-algebra-i:unitary-maps", "title": "9.6 Unitary maps and transformations", "level": 2}]
+part: "Part I"
+chapter: 9
+page: "127"
+outline: [{"id": "sec:linear-algebra-i:distances-and-polarization", "title": "9.1 Distances and polarization", "level": 2}, {"id": "recovering-a-real-inner-product", "title": "Recovering a real inner product", "level": 3}, {"id": "recovering-a-complex-inner-product", "title": "Recovering a complex inner product", "level": 3}, {"id": "sec:linear-algebra-i:orthogonal-complements-and-projections", "title": "9.2 Orthogonal complements and projections", "level": 2}, {"id": "the-shadow-on-a-line", "title": "The shadow on a line", "level": 3}, {"id": "extending-an-orthonormal-basis", "title": "Extending an orthonormal basis", "level": 3}, {"id": "projecting-onto-a-subspace", "title": "Projecting onto a subspace", "level": 3}, {"id": "sec:linear-algebra-i:orthogonal-polynomials", "title": "Orthogonal polynomials on an interval", "level": 3}, {"id": "sec:linear-algebra-i:finite-fourier-sums", "title": "9.3 Finite Fourier sums", "level": 2}]
 ---
 
-# Chapter 9. Orthogonal projections, adjoints, and isometries {id="ch:linear-algebra-i:orthogonal-projections-adjoints-and-isometries"}
+# Chapter 9. Orthogonal projections {id="ch:linear-algebra-i:orthogonal-projections-adjoints-and-isometries"}
 
-An inner product determines lengths. Conversely, the lengths of sums and differences reveal how two vectors pair. This connection lets us recognize the linear part of a map from the distances it preserves. Orthogonal projection uses the same pairing to find the component of a vector along a subspace. Subtracting that component gives a way to build orthonormal bases, even when the vectors are polynomials.
+How much of a vector lies along a given line? Its inner product with a unit vector on the line gives the signed component in the real case. Even if we know only lengths, we can recover this pairing by measuring sums and differences.
+
+With several mutually perpendicular directions we can recover one component at a time. Subtracting the components already accounted for gives a way to build an orthonormal basis. We will use this construction for polynomials and see how to read off the coefficients of a Fourier sum.
 
 ## 9.1 Distances and polarization {id="sec:linear-algebra-i:distances-and-polarization"}
 
@@ -37,7 +40,7 @@ $$
 
 This distance function, or *metric*, makes a normed vector space a metric space.
 
-:::div{id="web:sections/linear-algebra-i/09-orthogonal-projections-adjoints-and-isometries/01-distances-and-polarization:1250" class="result definition"}
+:::div{id="web:sections/linear-algebra-i/09-orthogonal-projections/01-distances-and-polarization:1250" class="result definition"}
 
 **Definition 9.1.2 (Metric space).** A *metric space* is a set $V$ together with a function $d:V\times V\to[0,\infty)$, called a *metric*, such that for all $x,y,z\in V$,
 
@@ -78,7 +81,7 @@ Figure 9.1. The taxi travels three blocks east and two north, for a total of $3+
 
 :::::
 
-For $p=\infty$, the infinity norm or maximum norm is[^11]
+For $p=\infty$, the infinity norm or maximum norm is[^31]
 
 $$
 \lVert v\rVert_\infty=\max_{1\le j\le n}|v^j|.
@@ -86,9 +89,9 @@ $$
 
 For a fixed coordinate vector, this is the limit of $\lVert v\rVert_p$ as $p\to\infty$.
 
-:::notes{id="footnotes-10"}
+:::notes{id="footnotes-29"}
 
-[^11]: A computed solution meets a tolerance $\varepsilon$ in every coordinate exactly when its error vector $e$ satisfies $\lVert e\rVert_\infty\le\varepsilon$. For a sampled signal, the same norm gives the largest absolute amplitude recorded.
+[^31]: A computed solution meets a tolerance $\varepsilon$ in every coordinate exactly when its error vector $e$ satisfies $\lVert e\rVert_\infty\le\varepsilon$. For a sampled signal, the same norm gives the largest absolute amplitude recorded.
 
 :::
 
@@ -181,7 +184,7 @@ $$
 E^\perp=\{v\in V\mid (v,w)=0\text{ for every }w\in E\}.
 $$
 
-The intersection is $E\cap E^\perp=\{0\}$. [Figure 9.3](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#fig:linear-algebra-i:plane-orthogonal-complement) shows this intersection for a plane and its normal line.
+If $v$ belongs to both subspaces, it is orthogonal to itself. Then $(v,v)=0$, so $v=0$. Thus $E\cap E^\perp=\{0\}$, and the two subspaces are transversal in the sense of [§ 7.6](/notes/linear-algebra/linear-algebra-i/eigenvalues-and-diagonalization/#sec:linear-algebra-i:direct-sums). [Figure 9.3](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#fig:linear-algebra-i:plane-orthogonal-complement) shows this intersection for a plane and its normal line.
 
 ::::figure{id="fig:linear-algebra-i:plane-orthogonal-complement"}
 
@@ -220,9 +223,13 @@ Figure 9.4. The thick arrow on the line is the shadow of $w$. Adding the dashed 
 
 Writing $u=v/\lVert v\rVert$ gives the perpendicular component as $w-\Pi_v(w)=w-(w,u)u$. Since $\Pi_v(w)$ is perpendicular to this component, $(\Pi_v(w),w)=\lVert\Pi_v(w)\rVert^2$. If $v,w$ are independent and $(w,v)\ne0$, the projection is a nonzero multiple of $v$, so $\Pi_v(w),w$ span the same plane as $v,w$. If $w$ is already perpendicular to $v$, its shadow is zero.
 
+::statement{key="review:unit-vector-decomposition"}
+
 ### Extending an orthonormal basis {id="extending-an-orthonormal-basis"}
 
-A family of mutually orthogonal nonzero vectors $v_1,\ldots,v_k$ is linearly independent. Indeed, suppose $\sum_{j=1}^k a^jv_j=0$. Taking the inner product with $v_i$ gives $a^i(v_i,v_i)=0$. Since $(v_i,v_i)>0$, each coefficient vanishes. Dividing each $v_i$ by its norm makes the family orthonormal and preserves its span. A *unitary basis* is an orthonormal basis. Its vectors satisfy $(e_j,e_k)=\delta_{jk}$, as in [§ 8.5](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#sec:linear-algebra-i:orthogonality-and-coordinate-products).
+A family of mutually orthogonal nonzero vectors $v_1,\ldots,v_k$ is linearly independent. Indeed, suppose $\sum_{j=1}^k a^jv_j=0$. Taking the inner product with $v_i$ gives $a^i(v_i,v_i)=0$. Since $(v_i,v_i)>0$, each coefficient vanishes. Dividing each $v_i$ by its norm makes the family orthonormal and preserves its span. An *orthonormal basis*:span[]{id="index:orthonormal-basis:2"}:span[]{id="index:basis-orthonormal:1"} $e_1,\ldots,e_n$, sometimes called a *unitary basis*,:span[]{id="index:unitary-basis-see-orthonormal-basis:1"} satisfies $(e_j,e_k)=\delta_{jk}$, as in [§ 8.5](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#sec:linear-algebra-i:orthogonality-and-coordinate-products).
+
+::statement{key="hw09:prescribed-unitary-basis"}
 
 Suppose $e_1,\ldots,e_k$ form an orthonormal basis of a proper subspace $E_k$. Choose $v$ outside $E_k$, as in [Figure 9.5](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#fig:linear-algebra-i:extending-a-plane). To find a new basis vector perpendicular to $E_k$, subtract from $v$ its component along each of the known basis vectors. The remainder is
 
@@ -251,24 +258,36 @@ Figure 9.5. The unit vectors $e_1$ and $e_2$ follow the two grid directions in $
 
 ::::
 
-This is the *Gram–Schmidt process*. Starting with the first vector of an ordered basis and normalizing it, take the remaining vectors in order as the successive choices of $v$. At each step the span of the vectors used so far is preserved. In $n=\dim V$ steps this constructs an orthonormal basis of $V$. Starting instead with an orthonormal basis of a subspace $E$ extends that basis to one of $V$. The added vectors then form an orthonormal basis of $E^\perp$.
+This is the *Gram–Schmidt process*.:span[]{id="index:gram-schmidt-process:1"}:span[]{id="index:orthonormal-basis-extension:1"} Starting with the first vector of an ordered basis and normalizing it, take the remaining vectors in order as the successive choices of $v$. At each step the span of the vectors used so far is preserved. In $n=\dim V$ steps this constructs an orthonormal basis of $V$. Starting instead with an orthonormal basis of a subspace $E$ extends that basis to one of $V$. The added vectors then form an orthonormal basis of $E^\perp$.
 
 ### Projecting onto a subspace {id="projecting-onto-a-subspace"}
 
-In the extended basis the expansion of $v$ is
+In the extended basis, write $v=\sum_{i=1}^n a^i e_i$.:span[]{id="index:orthonormal-basis-coordinates:1"} Pairing with just one basis vector selects a single coefficient,
+
+$$
+(v,e_j)=\sum_{i=1}^n a^i(e_i,e_j)=a^j.
+$$
+
+Since we use the first argument for $v$, this calculation also recovers complex coefficients without conjugating them. Thus
 
 $$
 v=(v,e_1)e_1+\cdots+(v,e_n)e_n.
 $$
 
-Its *orthogonal projection* onto $E$ keeps the first $k$ terms,
+Its *orthogonal projection*:span[]{id="index:projection-onto-a-subspace:1"} onto $E$ keeps the first $k$ terms,
 
 $$
 \Pi_E(v)=\sum_{j=1}^k(v,e_j)e_j
           =v-\sum_{j=k+1}^n(v,e_j)e_j.
 $$
 
-For $k+1\le j\le n$, we have $(\Pi_E(v),e_j)=0$. The discarded terms form $\Pi_{E^\perp}(v)$, the component of $v$ in $E^\perp$. The two projections appear in [Figure 9.6](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#fig:linear-algebra-i:orthogonal-projection-components).
+For $k+1\le j\le n$, we have $(\Pi_E(v),e_j)=0$. The discarded terms form $\Pi_{E^\perp}(v)$, the component of $v$ in $E^\perp$. Every $v$ therefore has the unique decomposition
+
+$$
+v=\Pi_E(v)+\Pi_{E^\perp}(v),\qquad V=E\oplus E^\perp.
+$$
+
+The two projections appear in [Figure 9.6](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#fig:linear-algebra-i:orthogonal-projection-components).
 
 :::::div{class="margin-figure"}
 
@@ -327,268 +346,59 @@ $$
 
 These orthogonal functions occur in problems with symmetry in electrostatics and fluid flow.
 
-## 9.3 The adjoint of a linear map {id="sec:linear-algebra-i:adjoints"}
+## 9.3 Finite Fourier sums {id="sec:linear-algebra-i:finite-fourier-sums"}
 
-Let $V,W$ be finite-dimensional inner-product spaces over the same field, $\mathbb{R}$ or $\mathbb{C}$. The subscripts on their pairings specify the space in which the inner product is taken.
+For the Legendre polynomials we subtracted projections to obtain orthogonal functions. On $[0,2\pi]$ the complex exponentials of integer frequency are already orthogonal. This lets us isolate a single frequency in a sum by taking one inner product.
 
-:::div{id="web:sections/linear-algebra-i/09-orthogonal-projections-adjoints-and-isometries/03-adjoints:260" class="result definition"}
-
-**Definition 9.3.1 (Adjoint).** The *adjoint* of a linear map $L:V\to W$ is the linear map $L^*:W\to V$ characterized by
+Fix a nonnegative integer $N$. For each integer $k$ from $-N$ to $N$, let $v_k(x)=e^{ikx}$. On the complex vector space
 
 $$
-(L(v),w)_W=(v,L^*(w))_V
-    \qquad(v\in V,\ w\in W).
+V_N=\operatorname{span}\{v_{-N},\ldots,v_N\}
 $$
+
+use the pairing $(f,g)=\int_0^{2\pi}f(x)\overline{g(x)}\,dx$ from [§ 8.2](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#sec:linear-algebra-i:examples-of-inner-products). Conjugation reverses the sign of the second frequency, so
+
+$$
+(v_j,v_k)=\int_0^{2\pi}e^{ijx}e^{-ikx}\,dx
+            =\int_0^{2\pi}e^{i(j-k)x}\,dx.
+$$
+
+If $j=k$, the integrand is $1$ and the integral is $2\pi$. If $j\ne k$, then $j-k$ is a nonzero integer, and we obtain
+
+$$
+\left.\frac{e^{i(j-k)x}}{i(j-k)}\right|_0^{2\pi}
+  =\frac{e^{2\pi i(j-k)}-1}{i(j-k)}=0.
+$$
+
+[^32] Each $v_k$ has norm $\sqrt{2\pi}$. Thus the functions
+
+$$
+u_k(x)=\frac{e^{ikx}}{\sqrt{2\pi}},\qquad -N\le k\le N,
+$$
+
+form an orthonormal basis of $V_N$.
+
+:::notes{id="footnotes-30"}
+
+[^32]: Euler’s formula $e^{ix}=\cos x+i\sin x$ gives $e^{2\pi i m}=1$ for every integer $m$.
 
 :::
 
-### The matrix in orthonormal bases {id="the-matrix-in-orthonormal-bases"}
-
-Choose orthonormal bases $E=[e_1,\ldots,e_m]$ of $V$ and $F=[f_1,\ldots,f_n]$ of $W$. The matrix $M$ of $L$ has as its $k$th column the coordinates of $L(e_k)$, so orthonormality gives
+For $f\in V_N$ the coordinate expansion is
 
 $$
-L(e_k)=\sum_{j=1}^n M^j_k f_j,\qquad M^j_k=(L(e_k),f_j)_W.
+f(x)=\sum_{k=-N}^N(f,u_k)u_k(x).
 $$
-
-By linearity, $L(Ea)=\sum_{k=1}^m a^kL(e_k)=FMa$. Thus $M$ determines $L$, and any $n$-by-$m$ matrix defines a map in these bases.
-
-Let $N$ represent $L^*$ in the reverse direction. Pairing $L^*(f_j)$ with $e_k$ reads off its $k$th coordinate. By the defining identity and conjugate symmetry,
-
-$$
-N^k_j=(L^*(f_j),e_k)_V
-       =\overline{(e_k,L^*(f_j))_V}
-       =\overline{(L(e_k),f_j)_W}
-       =\overline{M^j_k}.
-$$
-
-These entries determine the adjoint. Its matrix is the *conjugate transpose* $M^*=\overline M^{\,T}$.[^12] In basis-row notation,
-
-$$
-L(E)=FM,\qquad L^*(F)=EM^*.
-$$
-
-For a real matrix, $M^*=M^T$.
-
-:::notes{id="footnotes-11"}
-
-[^12]: In quantum mechanics, $M^\dagger$, read “$M$ dagger,” denotes the Hermitian conjugate $M^*$. In an orthonormal basis, taking the conjugate transpose of the ket $\lvert\psi\rangle=(a,b)^T$ gives the bra $\langle\psi\rvert=(\overline a,\overline b)$.
-
-:::
-
-### Operations on adjoints {id="operations-on-adjoints"}
-
-For maps $L_1,L_2:V\to W$ and a scalar $s$, taking adjoints gives
-
-:::div{id="eq:linear-algebra-i:adjoint-sum-and-scalar" class="equation"}
-
-$$
-(L_1+L_2)^*=L_1^*+L_2^*,\qquad (sL_1)^*=\overline s\,L_1^*.\tag{9.1}
-$$
-
-:::
-
-If $L_1:V\to W$ and $L_2:W\to X$, the order reverses,
-
-$$
-(L_2\circ L_1)^*=L_1^*\circ L_2^*.
-$$
-
-:::div{id="thm:linear-algebra-i:double-adjoint" class="result proposition"}
-
-**Proposition 9.3.2 (The double adjoint).** For $L:V\to W$, one has $(L^*)^*=L$.
-
-:::
-
-:::div{class="proof"}
-
-*Proof.* The second adjoint maps $V$ to $W$. For $v\in V$ and $w\in W$, applying the defining identity to $L^*$ gives
-
-$$
-\begin{aligned}
-      (w,(L^*)^*(v))_W &=(L^*(w),v)_V=\overline{(v,L^*(w))_V}\\
-                        &=\overline{(L(v),w)_W}=(w,L(v))_W.
-    \end{aligned}
-$$
-
-Since the pairings agree for every $w$, nondegeneracy gives $(L^*)^*(v)=L(v)$ for every $v$. ◻
-
-:::
-
-::statement{key="hw08:skew-adjoint-quadratic-form"}
-
-::statement{key="hw08:self-adjoint-idempotent"}
-
-For the trace pairing in [Exercise 9.3.5](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#ex:hw08:hermitian-trace-product), use the axioms in [Definition 8.1.2](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#thm:linear-algebra-i:hermitian-inner-product).
-
-::statement{key="hw08:hermitian-trace-product"}
-
-For [Exercise 9.3.6](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#ex:hw08:self-adjoint-complex-matrices), recall the subspace criterion in [Definition 1.2.8](/notes/linear-algebra/linear-algebra-i/vector-spaces-and-bases/#thm:linear-algebra-i:subspace) and the rule for the adjoint of a scalar multiple in [Equation 9.1](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#eq:linear-algebra-i:adjoint-sum-and-scalar).
-
-::statement{key="hw08:self-adjoint-complex-matrices"}
-
-::statement{key="hw08:real-spaces-of-complex-matrices"}
-
-## 9.4 Kernels and images of adjoints {id="sec:linear-algebra-i:kernels-and-images-of-adjoints"}
-
-The adjoint relates two subspaces of $V$, namely $\ker L$ and $\operatorname{im}L^*$. If $v\in\ker L$, then for every $w\in W$,
-
-$$
-0=(L(v),w)_W=(v,L^*(w))_V.
-$$
-
-Thus $v$ is orthogonal to every vector in $\operatorname{im}L^*$. Similarly, if $w\in\ker L^*$, then for every $v\in V$,
-
-$$
-0=(v,L^*(w))_V=(L(v),w)_W.
-$$
-
-Here it is $w$ that is orthogonal to the image of $L$. The kernel and image identities in the two spaces are
-
-$$
-\ker L=(\operatorname{im}L^*)^\perp,\qquad
-  \ker L^*=(\operatorname{im}L)^\perp.
-$$
-
-For any subspace $E$ of a finite-dimensional inner-product space, $(E^\perp)^\perp=E$. Taking orthogonal complements therefore gives
-
-$$
-(\ker L)^\perp=\operatorname{im}L^*,\qquad
-  (\ker L^*)^\perp=\operatorname{im}L.
-$$
-
-In [Figure 9.7](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#fig:linear-algebra-i:adjoint-subspaces), the horizontal directions represent the two images. Each stands perpendicular to the kernel in its own space.
-
-::::figure{id="fig:linear-algebra-i:adjoint-subspaces"}
-
-[![The kernel of each map is orthogonal to the image of the other. The arrows show how L maps \\operatorname\{im\}L^\* onto \\operatorname\{im\}L and L^\* maps \\operatorname\{im\}L onto \\operatorname\{im\}L^\*.](/notes/linear-algebra/figures/adjoint-subspaces.svg){.tikz-diagram}](/notes/linear-algebra/figures/adjoint-subspaces.svg "Open original SVG"){.diagram-link data-astro-reload=""}
-
-:::figcaption
-
-Figure 9.7. The kernel of each map is orthogonal to the image of the other. The arrows show how $L$ maps $\operatorname{im}L^*$ onto $\operatorname{im}L$ and $L^*$ maps $\operatorname{im}L$ onto $\operatorname{im}L^*$.
-
-:::
-
-::::
-
-For $E\subseteq V$, the dimensions satisfy $\dim E+\dim E^\perp=\dim V$. In particular,
-
-$$
-\dim\ker L+\dim(\ker L)^\perp=\dim V.
-$$
-
-The ranks of $L$ and $L^*$ agree. Indeed, $\dim\operatorname{im}L=\dim(\ker L^*)^\perp$. In $W$ the latter dimension is $\dim W-\dim\ker L^*$, which equals $\dim\operatorname{im}L^*$ by [Theorem 4.3.10](/notes/linear-algebra/linear-algebra-i/kernel-image-and-rank/#thm:linear-algebra-i:rank-nullity). Thus $\operatorname{rank}L=\operatorname{rank}L^*$.
-
-::statement{key="hw08:kernel-complement-restriction"}
-
-::statement{key="hw08:kernel-of-adjoint-composition"}
-
-## 9.5 Isometries and translations {id="sec:linear-algebra-i:isometries-and-translations"}
-
-Let $V,W$ be metric spaces with distance functions $d_V,d_W$. Distances take values in $[0,\infty)$. In particular, a metric satisfies $d(x,y)=0$ exactly when $x=y$, and the triangle inequality
-
-$$
-d(x,z)\le d(x,y)+d(y,z).
-$$
-
-:::div{id="web:sections/linear-algebra-i/09-orthogonal-projections-adjoints-and-isometries/05-isometries:333" class="result definition"}
-
-**Definition 9.5.1 (Isometry).** A map $F:V\to W$ is an *isometry* if it preserves the distance between every pair of points, meaning that
-
-$$
-d_W(F(x),F(y))=d_V(x,y)\qquad(x,y\in V).
-$$
-
-:::
-
-In inner-product spaces the two distances are
-
-$$
-\begin{aligned}
-    d_V(x,y)&=\lVert x-y\rVert_V=\sqrt{(x-y,x-y)_V},\\
-    d_W(u,w)&=\lVert u-w\rVert_W=\sqrt{(u-w,u-w)_W}.
-  \end{aligned}
-$$
-
-Translating both points by the same vector preserves their distance, because the translation cancels in the difference. A translation can therefore move the origin while preserving distances.
-
-:::div{id="thm:linear-algebra-i:real-affine-isometry" class="result theorem"}
-
-**Theorem 9.5.2 (Isometries of real inner-product spaces).** Let $V,W$ be finite-dimensional real inner-product spaces. Every isometry $F:V\to W$ has the form
-
-$$
-F(v)=R(v)+w_0,
-$$
-
-where $w_0=F(0)$ and $R:V\to W$ is linear and preserves inner products.
-
-:::
-
-::::div{class="proof"}
-
-*Proof.* Set $w_0=F(0)$ and $R(v)=F(v)-w_0$. Then $R(0)=0$, and
-
-$$
-\begin{aligned}
-      d_W(R(x),R(y))
-        &=\lVert (F(x)-w_0)-(F(y)-w_0)\rVert_W\\
-        &=\lVert F(x)-F(y)\rVert_W=d_V(x,y).
-    \end{aligned}
-$$
-
-Thus $R$ is also an isometry.
 
 :::div{class="pending-review"}
 
-Taking $y=0$ gives $\lVert R(x)\rVert_W=\lVert x\rVert_V$. Over $\mathbb{R}$, expanding the squared distance gives
+One factor of $1/\sqrt{2\pi}$ occurs inside the inner product and another in $u_k(x)$. Writing the sum in terms of the original exponentials therefore gives
 
 $$
-2(x,y)_V=\lVert x\rVert_V^2+\lVert y\rVert_V^2-d_V(x,y)^2.
+f(x)=\sum_{k=-N}^N a_k e^{ikx},\qquad
+  a_k=\frac{1}{2\pi}\int_0^{2\pi}f(t)e^{-ikt}\,dt.
 $$
-
-All three terms are preserved by $R$. Applying the same identity in $W$ therefore gives $(R(x),R(y))_W=(x,y)_V$.
-
-Now choose an orthonormal basis $e_1,\ldots,e_m$ of $V$ and put $f_j=R(e_j)$. The $f_j$ are orthonormal since $(f_j,f_k)_W=(e_j,e_k)_V=\delta_{jk}$. For $v=\sum_j a^je_j$, the coefficient $(R(v),f_j)_W=(v,e_j)_V=a^j$ gives the projection $u=\sum_j a^jf_j$ of $R(v)$ onto the span of the $f_j$. The orthogonal remainder has squared norm
-
-$$
-\lVert R(v)-u\rVert_W^2
-      =\lVert R(v)\rVert_W^2-\lVert u\rVert_W^2
-      =\lVert v\rVert_V^2-\sum_j(a^j)^2=0.
-$$
-
-Consequently $R(v)=\sum_j a^jf_j$ for every $v$. This coordinate formula makes $R$ linear and proves the asserted decomposition.
 
 :::
 
- ◻
-
-::::
-
-## 9.6 Unitary maps and transformations {id="sec:linear-algebra-i:unitary-maps"}
-
-In this chapter a linear map $R:V\to W$ that preserves inner products is called a *unitary map*. Over $\mathbb{R}$ it is also called an *orthogonal map*. The spaces may have different dimensions.
-
-:::div{id="thm:linear-algebra-i:unitary-adjoint-criterion" class="result proposition"}
-
-**Proposition 9.6.1 (Adjoint criterion for preserving inner products).** A linear map $R:V\to W$ between finite-dimensional inner-product spaces is unitary exactly when $R^*\circ R=I_V$.
-
-:::
-
-:::div{class="proof"}
-
-*Proof.* For all $w,v\in V$, the defining identity of the adjoint gives
-
-$$
-(R(w),R(v))_W=(w,R^*(R(v)))_V.
-$$
-
-The left side equals $(w,v)_V$ for every $w,v$ exactly when $R^*(R(v))=v$ for every $v$, by nondegeneracy. ◻
-
-:::
-
-If $R$ is unitary and $v\in\ker R$, then $v=R^*(R(v))=R^*(0)=0$. Hence $R$ is injective and $\dim V\le\dim W$. The images of an orthonormal basis of $V$ form an orthonormal family in $W$, by preservation of the pairings of basis vectors. If $L_1:V\to W$ and $L_2:W\to X$ are unitary, then $L_2\circ L_1:V\to X$ is unitary as well.
-
-When $W=V$, a unitary map $L:V\to V$ is called a *unitary transformation*. Its adjoint $L^*$ is also unitary. Both maps are bijective, and each is the inverse of the other, so
-
-$$
-L^*\circ L=L\circ L^*=I_V.
-$$
+The coefficient integrals still make sense for an integrable $2\pi$-periodic function $f$. How well does the finite sum approximate such a function? In what sense, and for which functions, does the sum converge to $f$ as $N$ tends to infinity? These questions lead from finite-dimensional projections to harmonic analysis.

@@ -3,14 +3,14 @@
 \label{sec:linear-algebra-i:orthogonality-and-coordinate-products}
 
 % Source: October 22 handwritten PDF, p. 6; exercise request on p. 4.
-\begin{definition}
-  Vectors \(v,w\) are orthogonal if \((v,w)=0\). A family
+\begin{definition}[Orthogonality and orthonormality]
+  Vectors \(v,w\) are orthogonal if \((v,w)=0\).\index{orthogonality} A family
   \(\{v_j\}\) is mutually orthogonal if
   \[
     (v_i,v_j)=0\qquad\text{whenever }i\ne j.
   \]
   It is orthonormal if it is mutually orthogonal and
-  \((v_j,v_j)=1\) for every \(j\).
+  \((v_j,v_j)=1\) for every \(j\).\index{orthonormality}
 \end{definition}
 
 The Pythagorean identity can be expressed using only the properties of
@@ -29,17 +29,19 @@ and \(w\) are orthogonal, this vector is the hypotenuse of a right triangle.
 
 \subsection{An inner product chosen from a basis}
 
-A vector space does not come with a specified inner product. Fix an
-ordered basis \(E=[e_1,\ldots,e_n]\). If \(v=Ea\) and \(w=Eb\),
-define
+How can we give a real vector space \(V\) an inner product if none
+has been specified? Fix an ordered basis \(E=[e_1,\ldots,e_n]\)
+of \(V\). For \(v=Ea\) and \(w=Eb\), define
 \[
   (v,w)_E=a\cdot b=\sum_{j=1}^n a^jb^j.
 \]
-This makes \(E\) an orthonormal basis for the chosen inner product because
+This makes \(E\) an orthonormal basis\index{orthonormal basis} for
+the chosen inner product because
 \[
   (e_i,e_j)_E=\delta_{ij}.
 \]
-Here \(\delta_{ij}\) is the \emph{Kronecker delta}, defined by
+Here \(\delta_{ij}\) is the \emph{Kronecker delta},\index{Kronecker delta}
+defined by
 \[
   \delta_{ij}=
   \begin{cases}

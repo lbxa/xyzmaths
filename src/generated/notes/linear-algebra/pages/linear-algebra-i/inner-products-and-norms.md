@@ -1,17 +1,18 @@
 ---
 title: "Inner products and norms"
-group: "Linear Algebra I"
+group: "Part I"
 order: 14
-part: "Part I · Linear Algebra I"
-page: "107"
-outline: [{"id": "sec:linear-algebra-i:real-inner-products", "title": "8.1 Real and Hermitian inner products", "level": 2}, {"id": "the-dot-product", "title": "The dot product", "level": 3}, {"id": "the-real-inner-product-axioms", "title": "The real inner-product axioms", "level": 3}, {"id": "why-the-real-field-matters", "title": "Why the real field matters", "level": 3}, {"id": "testing-real-inner-products", "title": "Testing real inner products", "level": 3}, {"id": "sec:linear-algebra-i:examples-of-inner-products", "title": "8.2 Examples of inner products", "level": 2}, {"id": "polynomials", "title": "Polynomials", "level": 3}, {"id": "trigonometric-polynomials", "title": "Trigonometric polynomials", "level": 3}, {"id": "matrices", "title": "Matrices", "level": 3}, {"id": "sec:linear-algebra-i:inner-product-nondegeneracy", "title": "8.3 Nondegeneracy", "level": 2}, {"id": "sec:linear-algebra-i:inner-product-norms-and-angles", "title": "8.4 Norms and angles", "level": 2}, {"id": "a-minimization-problem", "title": "A minimization problem", "level": 3}, {"id": "angles", "title": "Angles", "level": 3}, {"id": "sec:linear-algebra-i:orthogonality-and-coordinate-products", "title": "8.5 Orthogonality and coordinate inner products", "level": 2}, {"id": "an-inner-product-chosen-from-a-basis", "title": "An inner product chosen from a basis", "level": 3}]
+part: "Part I"
+chapter: 8
+page: "117"
+outline: [{"id": "sec:linear-algebra-i:real-inner-products", "title": "8.1 Real and Hermitian inner products", "level": 2}, {"id": "the-dot-product", "title": "The dot product", "level": 3}, {"id": "the-real-inner-product-axioms", "title": "The real inner-product axioms", "level": 3}, {"id": "why-the-real-field-matters", "title": "Why the real field matters", "level": 3}, {"id": "testing-real-inner-products", "title": "Testing real inner products", "level": 3}, {"id": "sec:linear-algebra-i:examples-of-inner-products", "title": "8.2 Examples of inner products", "level": 2}, {"id": "polynomials", "title": "Polynomials", "level": 3}, {"id": "trigonometric-polynomials", "title": "Trigonometric polynomials", "level": 3}, {"id": "matrices", "title": "Matrices", "level": 3}, {"id": "complex-functions", "title": "Complex functions", "level": 3}, {"id": "sec:linear-algebra-i:inner-product-nondegeneracy", "title": "8.3 Nondegeneracy", "level": 2}, {"id": "nondegeneracy-and-positivity", "title": "Nondegeneracy and positivity", "level": 3}, {"id": "sec:linear-algebra-i:inner-product-norms-and-angles", "title": "8.4 Norms and angles", "level": 2}, {"id": "a-minimization-problem", "title": "A minimization problem", "level": 3}, {"id": "angles", "title": "Angles", "level": 3}, {"id": "sec:linear-algebra-i:orthogonality-and-coordinate-products", "title": "8.5 Orthogonality and coordinate inner products", "level": 2}, {"id": "an-inner-product-chosen-from-a-basis", "title": "An inner product chosen from a basis", "level": 3}]
 ---
 
 # Chapter 8. Inner products and norms {id="ch:linear-algebra-i:inner-products-and-norms"}
 
 An inner product gives a vector space additional structure. It allows us to measure lengths and angles and to speak of orthogonal vectors. The ordinary dot product is the prototype, but the same properties apply to spaces of polynomials, trigonometric polynomials, and matrices.
 
-We begin with the real inner-product axioms and explain how conjugation adapts them to a complex vector space. The subsequent examples and angle calculations in this chapter use real scalars.
+What happens to the length of a vector when we multiply it by $i$? The answer explains why the complex inner product needs a conjugate. We will see the same conjugation in products of matrices and functions.
 
 ## 8.1 Real and Hermitian inner products {id="sec:linear-algebra-i:real-inner-products"}
 
@@ -27,11 +28,11 @@ The dot product is positive definite, symmetric, and linear in each input. These
 
 ### The real inner-product axioms {id="the-real-inner-product-axioms"}
 
-[^9]
+[^29]
 
-:::notes{id="footnotes-8"}
+:::notes{id="footnotes-27"}
 
-[^9]: Checking the properties in this order often makes proofs easier. Positive definiteness can rule out a candidate quickly. Once symmetry is established, linearity in the second argument implies linearity in the first. For real $a,b,c,d$ and $v_1,v_2\in V$, put $w=cv_1+dv_2$. Then
+[^29]: Checking the properties in this order often makes proofs easier. Positive definiteness can rule out a candidate quickly. Once symmetry is established, linearity in the second argument implies linearity in the first. For real $a,b,c,d$ and $v_1,v_2\in V$, put $w=cv_1+dv_2$. Then
     
     $$
     \begin{aligned}
@@ -46,7 +47,7 @@ The dot product is positive definite, symmetric, and linear in each input. These
 
 :::div{id="thm:linear-algebra-i:real-inner-product" class="result definition"}
 
-**Definition 8.1.1.** An inner product on a real vector space $V$ is a function
+**Definition 8.1.1 (Real inner product).** An inner product on a real vector space $V$ is a function
 
 $$
 B:V\times V\longrightarrow\mathbb{R}
@@ -77,13 +78,40 @@ We also write $(v,w)$ for the scalar $B(v,w)$. The context distinguishes the inn
 
 ### Why the real field matters {id="why-the-real-field-matters"}
 
-For a nonzero vector, complex bilinearity conflicts with positive definiteness. If a complex bilinear function satisfied $(v,v)>0$ for a nonzero $v$, then
+For $z=(i,0,\ldots,0)^T$ the real dot product formula gives $z^Tz=i^2=-1$. The problem persists for any complex bilinear pairing. If $(v,v)>0$ for a nonzero $v$, then bilinearity gives
 
 $$
 (iv,iv)=i^2(v,v)=-(v,v)<0.
 $$
 
-Conjugating the scalar in the second argument resolves the sign problem.
+Conjugating the second factor resolves the sign problem. For a complex number $z=x+iy$ we have $z\overline z=x^2+y^2$, which is positive unless $z=0$. The *standard Hermitian product* on $\mathbb{C}^n$ uses this observation in each coordinate. It is given by
+
+$$
+(v,w)=\sum_{k=1}^n v^k\overline{w^k}.
+$$
+
+Writing $v^k=a^k+ib^k$ with real $a^k,b^k$, we obtain
+
+$$
+(v,v)=\sum_{k=1}^n\bigl((a^k)^2+(b^k)^2\bigr).
+$$
+
+This is the squared Euclidean length of the column of $2n$ real coordinates $a^1,b^1,\ldots,a^n,b^n$.
+
+The sum is additive in each argument. A scalar $c$ comes out of the first argument unchanged, giving $(cv,w)=c(v,w)$. In the second argument it lies under the conjugation sign, so
+
+$$
+(v,cw)=\sum_{k=1}^n v^k\overline{cw^k}
+         =\overline c\,(v,w).
+$$
+
+Interchanging the vectors also introduces a conjugate, since
+
+$$
+(w,v)=\sum_{k=1}^n w^k\overline{v^k}
+       =\overline{\sum_{k=1}^n v^k\overline{w^k}}
+       =\overline{(v,w)}.
+$$
 
 :::div{id="thm:linear-algebra-i:hermitian-inner-product" class="result definition"}
 
@@ -104,7 +132,7 @@ Conjugating the scalar in the second argument resolves the sign problem.
 
 :::
 
-Thus $(iv,iv)=i\overline{i}\,(v,v)=(v,v)$.
+Thus $(iv,iv)=i\overline{i}\,(v,v)=(v,v)$, so multiplication by $i$ preserves length. Since conjugation fixes every real number, the same rules over $\mathbb{R}$ give the real inner-product axioms. We use *inner product* for either pairing, according to the scalar field.
 
 ### Testing real inner products {id="testing-real-inner-products"}
 
@@ -114,11 +142,11 @@ Thus $(iv,iv)=i\overline{i}\,(v,v)=(v,v)$.
 
 ## 8.2 Examples of inner products {id="sec:linear-algebra-i:examples-of-inner-products"}
 
-The dot product pairs coordinate columns by multiplying corresponding entries and adding the results. The following pairings use the same bilinear structure for functions and matrices.
+The real dot product adds products of corresponding entries. For functions we can integrate the product instead. In both settings we conjugate the second factor when we pass to complex scalars.
 
 ### Polynomials {id="polynomials"}
 
-:::div{id="web:sections/linear-algebra-i/08-inner-products-and-norms/02-examples-of-inner-products:306" class="result example"}
+:::div{id="web:sections/linear-algebra-i/08-inner-products-and-norms/02-examples-of-inner-products:315" class="result example"}
 
 **Example 8.2.1.** Let $\mathcal P_n(\mathbb{R})$ be the real polynomials of degree at most $n$, including the zero polynomial. An inner product on this space is
 
@@ -137,7 +165,7 @@ $$
 
 ### Trigonometric polynomials {id="trigonometric-polynomials"}
 
-:::div{id="web:sections/linear-algebra-i/08-inner-products-and-norms/02-examples-of-inner-products:684" class="result example"}
+:::div{id="web:sections/linear-algebra-i/08-inner-products-and-norms/02-examples-of-inner-products:693" class="result example"}
 
 **Example 8.2.2.** Let $\mathcal T_n$ be the real trigonometric polynomials
 
@@ -158,9 +186,9 @@ Polynomial and trigonometric families are useful for approximating more general 
 
 ### Matrices {id="matrices"}
 
-:::div{id="web:sections/linear-algebra-i/08-inner-products-and-norms/02-examples-of-inner-products:1208" class="result definition"}
+:::div{id="web:sections/linear-algebra-i/08-inner-products-and-norms/02-examples-of-inner-products:1217" class="result definition"}
 
-**Definition 8.2.3.** Summing the diagonal entries of a matrix $A\in\mathrm M_{n\times n}(\mathbb{R})$ gives its trace
+**Definition 8.2.3 (Trace of a matrix).** Summing the diagonal entries of a matrix $A\in\mathrm M_{n\times n}(\mathbb{R})$ gives its trace
 
 $$
 \operatorname{tr}A=\sum_{i=1}^n A^i_i.
@@ -168,7 +196,7 @@ $$
 
 :::
 
-:::div{id="web:sections/linear-algebra-i/08-inner-products-and-norms/02-examples-of-inner-products:1393" class="result example"}
+:::div{id="web:sections/linear-algebra-i/08-inner-products-and-norms/02-examples-of-inner-products:1421" class="result example"}
 
 **Example 8.2.4.** On the vector space $\mathrm M_{n\times n}(\mathbb{R})$, an inner product is
 
@@ -180,6 +208,38 @@ $$
 Thus matrices are paired by summing the products of their corresponding entries.
 
 :::
+
+For complex $m$-by-$n$ matrices the same construction pairs each entry with the conjugate of its counterpart. Put $B^*=\overline B^{\,T}$, the *conjugate transpose* of $B$. The product $B^*A$ is square even when $A$ and $B$ are rectangular, and the pairing is
+
+$$
+(A,B)=\sum_{j=1}^m\sum_{k=1}^n A^j_k\overline{B^j_k}
+       =\operatorname{tr}(B^*A).
+$$
+
+### Complex functions {id="complex-functions"}
+
+For polynomials $f,g$ of degree at most $n$ with complex coefficients, the corresponding integral on $[0,1]$ is
+
+$$
+(f,g)=\int_0^1 f(x)\overline{g(x)}\,dx.
+$$
+
+The integrand for $(f,f)$ is $\lvert f(x)\rvert^2$.
+
+On an interval of length $2\pi$, consider the finite Fourier sums
+
+$$
+f(x)=\sum_{k=0}^N a_k e^{ikx},\qquad
+  g(x)=\sum_{k=0}^N b_k e^{ikx}
+$$
+
+with complex coefficients. Use the inner product
+
+$$
+(f,g)=\int_0^{2\pi} f(x)\overline{g(x)}\,dx.
+$$
+
+In [§ 9.3](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#sec:linear-algebra-i:finite-fourier-sums) we will include negative frequencies and recover the coefficients from this integral.
 
 ## 8.3 Nondegeneracy {id="sec:linear-algebra-i:inner-product-nondegeneracy"}
 
@@ -198,7 +258,7 @@ $$
 
 :::div{class="proof"}
 
-*Proof.* If every pairing is zero, take $w=v$. Then $(v,v)=0$, so positive definiteness gives $v=0$. Conversely, bilinearity gives $(0,w)=0$ for every $w$. ◻
+*Proof.* If every pairing is zero, take $w=v$. Then $(v,v)=0$, so positive definiteness gives $v=0$. Conversely, linearity in the first argument gives $(0,w)=0$ for every $w$. ◻
 
 :::
 
@@ -216,7 +276,7 @@ then $v_1=v_2$.
 
 :::div{class="proof"}
 
-*Proof.* Bilinearity gives $(v_1-v_2,w)=0$ for every $w\in V$. By [Proposition 8.3.1](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#thm:linear-algebra-i:inner-product-nondegeneracy), $v_1-v_2=0$, hence $v_1=v_2$. ◻
+*Proof.* Linearity in the first argument gives $(v_1-v_2,w)=0$ for every $w\in V$. By [Proposition 8.3.1](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#thm:linear-algebra-i:inner-product-nondegeneracy), $v_1-v_2=0$, hence $v_1=v_2$. ◻
 
 :::
 
@@ -245,11 +305,19 @@ then $L_1=L_2$.
 
 Such comparisons are useful in the calculus of variations, where an identity can be tested by pairing with arbitrary vectors or functions.
 
+### Nondegeneracy and positivity {id="nondegeneracy-and-positivity"}
+
+In the proof of [Proposition 8.3.1](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#thm:linear-algebra-i:inner-product-nondegeneracy) we used positivity to deduce nondegeneracy. Can a pairing distinguish every vector from zero even if it fails the positivity test? Compare the two pairings below. Only the second argument changes.
+
+::statement{key="review:complex-bilinear-pairing"}
+
+::statement{key="review:hermitian-positivity"}
+
 ## 8.4 Norms and angles {id="sec:linear-algebra-i:inner-product-norms-and-angles"}
 
 :::div{id="web:sections/linear-algebra-i/08-inner-products-and-norms/04-norms-and-angles:88" class="result definition"}
 
-**Definition 8.4.1.** The norm induced by a real inner product is the nonnegative number
+**Definition 8.4.1 (Induced norm).** The norm induced by a real inner product is the nonnegative number
 
 $$
 \lVert v\rVert=\sqrt{(v,v)}.
@@ -306,6 +374,12 @@ To identify the equality condition, suppose the pair is dependent. Choose real $
 
 ::::
 
+The same norm $\lVert v\rVert=\sqrt{(v,v)}$ makes sense for a Hermitian inner product because $(v,v)$ is real and nonnegative. The Cauchy–Schwarz inequality holds here too, with $\lvert(v,w)\rvert$ the complex modulus. Equality requires $v=cw$ or $w=cv$ for some $c\in\mathbb{C}$. In both fields the induced norm satisfies the triangle inequality
+
+$$
+\lVert v+w\rVert\le\lVert v\rVert+\lVert w\rVert.
+$$
+
 ### A minimization problem {id="a-minimization-problem"}
 
 Minimizing a squared norm leads to the Cauchy–Schwarz inequality in [Exercise 8.4.3](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#ex:hw07:minimization-and-cauchy-schwarz). In this exercise, single bars denote the induced norm.
@@ -314,7 +388,7 @@ Minimizing a squared norm leads to the Cauchy–Schwarz inequality in [Exercise 
 
 ### Angles {id="angles"}
 
-For nonzero $v,w$, the angle $\theta\in[0,\pi]$ is described by
+For nonzero $v,w$ in a real inner-product space, the angle $\theta\in[0,\pi]$ is described by
 
 $$
 (v,w)=\lVert v\rVert\lVert w\rVert\cos\theta,
@@ -344,13 +418,13 @@ Figure 8.1. A real-plane schematic with the ordinary dot product. The vectors ha
 
 :::div{id="web:sections/linear-algebra-i/08-inner-products-and-norms/05-orthogonality-and-coordinate-products:122" class="result definition"}
 
-**Definition 8.5.1.** Vectors $v,w$ are orthogonal if $(v,w)=0$. A family $\{v_j\}$ is mutually orthogonal if
+**Definition 8.5.1 (Orthogonality and orthonormality).** Vectors $v,w$ are orthogonal if $(v,w)=0$.:span[]{id="index:orthogonality:1"} A family $\{v_j\}$ is mutually orthogonal if
 
 $$
 (v_i,v_j)=0\qquad\text{whenever }i\ne j.
 $$
 
-It is orthonormal if it is mutually orthogonal and $(v_j,v_j)=1$ for every $j$.
+It is orthonormal if it is mutually orthogonal and $(v_j,v_j)=1$ for every $j$.:span[]{id="index:orthonormality:1"}
 
 :::
 
@@ -376,19 +450,19 @@ Figure 8.2. The side $w-v$ runs from the tip of $v$ to the tip of $w$. The left 
 
 ### An inner product chosen from a basis {id="an-inner-product-chosen-from-a-basis"}
 
-A vector space does not come with a specified inner product. Fix an ordered basis $E=[e_1,\ldots,e_n]$. If $v=Ea$ and $w=Eb$, define
+How can we give a real vector space $V$ an inner product if none has been specified? Fix an ordered basis $E=[e_1,\ldots,e_n]$ of $V$. For $v=Ea$ and $w=Eb$, define
 
 $$
 (v,w)_E=a\cdot b=\sum_{j=1}^n a^jb^j.
 $$
 
-This makes $E$ an orthonormal basis for the chosen inner product because
+This makes $E$ an orthonormal basis:span[]{id="index:orthonormal-basis:1"} for the chosen inner product because
 
 $$
 (e_i,e_j)_E=\delta_{ij}.
 $$
 
-Here $\delta_{ij}$ is the *Kronecker delta*, defined by
+Here $\delta_{ij}$ is the *Kronecker delta*,:span[]{id="index:kronecker-delta:1"} defined by
 
 $$
 \delta_{ij}=
@@ -400,11 +474,11 @@ $$
 
 The diagonal values $(e_i,e_i)_E=1$ say that the basis vectors have unit norm, while the off-diagonal values $(e_i,e_j)_E=0$ say that distinct basis vectors are orthogonal. Thus the single formula $(e_i,e_j)_E=\delta_{ij}$ records both parts of orthonormality. The matrix of these pairings is the identity matrix $I_n$, with the same $0$–$1$ pattern denoted by $\delta^i_j$ in [§ 7.2](/notes/linear-algebra/linear-algebra-i/eigenvalues-and-diagonalization/#sec:linear-algebra-i:characteristic-polynomials-and-similarity).
 
-[^10]
+[^30]
 
-:::notes{id="footnotes-9"}
+:::notes{id="footnotes-28"}
 
-[^10]: Leopold Kronecker’s paper on bilinear forms was read to the Berlin Academy on 15 October 1866. He describes discussions with Weierstrass about theta functions as the motivation for his algebraic investigation. In the paper, the delta expresses that a linear substitution followed by its inverse gives the identity. The same identity pattern appears here in orthonormal coordinates. ([Kronecker \[1866\] 1895, 145, 150](/notes/linear-algebra/references/#ref-Kronecker1895BilinearForms))
+[^30]: Leopold Kronecker’s paper on bilinear forms was read to the Berlin Academy on 15 October 1866. He describes discussions with Weierstrass about theta functions as the motivation for his algebraic investigation. In the paper, the delta expresses that a linear substitution followed by its inverse gives the identity. The same identity pattern appears here in orthonormal coordinates. ([Kronecker \[1866\] 1895, 145, 150](/notes/linear-algebra/references/#ref-Kronecker1895BilinearForms))
 
 :::
 
