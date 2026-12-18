@@ -123,13 +123,15 @@ Thus $\rho$ satisfies the metric axioms. ◻
 
 ::::
 
+::statement{key="ps12:discrete-metric"}
+
 ### Bounded metrics {id="bounded-metrics"}
 
 A metric space $(X,\rho)$ is *bounded* if there is a point $x_0\in X$ and a finite $M>0$ such that $\rho(x,x_0)\le M$ for every $x\in X$. In a nonzero normed space, for any $x\ne0$ the vectors $cx$ satisfy $\|cx\|=|c|\|x\|\to\infty$ as $c$ tends to infinity. The metric induced by its norm therefore makes the whole space unbounded.
 
 :::div{id="ex:analysis-i:bounded-transformed-metric" class="result example"}
 
-**Example 2.1.5 (Constructing a bounded metric).** Given any metric space $(X,\rho)$, define
+**Example 2.1.6 (Constructing a bounded metric).** Given any metric space $(X,\rho)$, define
 
 $$
 d(x,y)=\frac{\rho(x,y)}{1+\rho(x,y)}.
@@ -208,6 +210,8 @@ $$
 because $(1+a)(1+a+t)\ge1+t$.
 
 :::
+
+::statement{key="ps13:bounded-metric"}
 
 ## 2.2 Open, closed, and compact sets {id="sec:analysis-i:open-closed-and-compact-sets"}
 
@@ -328,17 +332,19 @@ Figure 2.4. :span[For $u<a<c<b$, the interval $[a,c)$ is open relative to $E=[a,
 
 :::::
 
+::statement{key="ps13:equivalent-metrics"}
+
 ### Connectedness {id="connectedness"}
 
 :::div{id="thm:analysis-i:connected-space" class="result definition"}
 
-**Definition 2.2.5 (Connected space).** A topological space $X$ is *connected* if for any nonempty open sets $O_1,O_2$ satisfying $X=O_1\cup O_2$, one has $O_1\cap O_2\ne\varnothing$. Equivalently, $X$ cannot be partitioned into two nonempty open sets. A nonempty subset is connected if it is connected with its relative topology.
+**Definition 2.2.6 (Connected space).** A topological space $X$ is *connected* if for any nonempty open sets $O_1,O_2$ satisfying $X=O_1\cup O_2$, one has $O_1\cap O_2\ne\varnothing$. Equivalently, $X$ cannot be partitioned into two nonempty open sets. A nonempty subset is connected if it is connected with its relative topology.
 
 :::
 
 :::div{id="ex:analysis-i:connected-interval" class="result example"}
 
-**Example 2.2.6 (Connectedness of a closed real interval).** Every interval $[a,b]$ with $a<b$ is connected in the relative topology inherited from $\mathbb{R}$.
+**Example 2.2.7 (Connectedness of a closed real interval).** Every interval $[a,b]$ with $a<b$ is connected in the relative topology inherited from $\mathbb{R}$.
 
 :::
 
@@ -372,7 +378,7 @@ Continuous maps preserve connectedness, as we will see in [§ 5.3](/notes/maths-
 
 :::div{id="thm:analysis-i:sequential-compactness" class="result definition"}
 
-**Definition 2.2.7 (Sequential compactness).** A subset $K$ of a metric space is *sequentially compact* if every sequence $(x_n)$ in $K$ has a convergent subsequence $(x_{n_k})$ whose limit belongs to $K$.
+**Definition 2.2.8 (Sequential compactness).** A subset $K$ of a metric space is *sequentially compact* if every sequence $(x_n)$ in $K$ has a convergent subsequence $(x_{n_k})$ whose limit belongs to $K$.
 
 :::
 

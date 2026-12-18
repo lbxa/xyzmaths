@@ -1,0 +1,53 @@
+% !TEX TS-program = pdflatexmk
+% !TEX program = pdflatex
+% Typeset in TeXShop, or run make problems from the book directory.
+\documentclass[nohyper,nobib,nofonts]{tufte-handout}
+% Resolve shared inputs from either the book directory or problems/.
+\newcommand{\analysisroot}{..}
+\IfFileExists{preamble.tex}{\renewcommand{\analysisroot}{.}}{}
+\makeatletter
+\edef\input@path{{\analysisroot/}}
+\makeatother
+\input{preamble}
+\input{macros}
+
+\problemset{1}
+
+\begin{document}
+\maketitle
+
+\section{Sets and foundations}
+\label{sec:ps01:sets-and-foundations}
+
+We use $\N=\{1,2,3,\ldots\}$. A set is countable if it is finite
+or countably infinite.
+
+\input{problems/ps01/01-de-morgan/problem}
+\input{problems/ps01/01-de-morgan/solution}
+
+\input{problems/ps01/02-power-set/problem}
+\input{problems/ps01/02-power-set/solution}
+\input{problems/ps01/03-prime-roots/problem}
+\input{problems/ps01/03-prime-roots/solution}
+
+\input{problems/ps01/04-interval-to-reals/problem}
+\input{problems/ps01/04-interval-to-reals/solution}
+
+\input{problems/ps01/05-open-to-closed-interval/problem}
+\input{problems/ps01/05-open-to-closed-interval/solution}
+
+\input{problems/ps01/06-transcendental-cardinality/problem}
+\input{problems/ps01/06-transcendental-cardinality/solution}
+
+\input{problems/ps01/07-linear-independence/problem}
+\input{problems/ps01/07-linear-independence/solution}
+
+\input{problems/ps01/08-square-cardinality/problem}
+\input{problems/ps01/08-square-cardinality/solution}
+\input{problems/ps01/09-irrational-roots/problem}
+\input{problems/ps01/09-irrational-roots/solution}
+
+\input{problems/ps01/10-countable-union/problem}
+\input{problems/ps01/10-countable-union/solution}
+
+\end{document}

@@ -1,0 +1,22 @@
+% !TEX root = ../../ps09.tex
+% Source: MA-GY-6213-hw9 (2).pdf, page 2, Q8.
+\begin{exercise}[Integrating a power series term by term]
+  \label{ex:ps09:integrating-power-series}
+  Consider the power series
+  \[
+    \sum_{n=1}^{\infty}a_nx^n,
+  \]
+  with $R>0$ its radius of convergence. Use
+  \autoref{ex:ps09:uniform-limit-integral} to show that for any interval
+  $[a,b]$ satisfying $-R<a<b<R$, we have
+  \[
+    \int_a^b\left(\sum_{n=1}^{\infty}a_nx^n\right)dx
+      =\sum_{n=1}^{\infty}\int_a^b a_nx^n\,dx.
+  \]
+
+  \emph{Hint.} Over $[a,b]$ the power series is uniformly convergent and
+  the limit is continuous such that it is integrable.
+  This property establishes the interchange of integration and infinite
+  summation.
+  \solutionlink{ps09:integrating-power-series}
+\end{exercise}

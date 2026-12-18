@@ -1,0 +1,19 @@
+% !TEX root = ../../ps12.tex
+% Source: MA-GY-6213-hw12 (1).pdf, page 1, Q1.
+\begin{exercise}[The Riemann--Lebesgue lemma]
+  \label{ex:ps12:riemann-lebesgue-lemma}
+  Let $f(t)$ be a $2\pi$-periodic function which is Riemann integrable.
+  Prove that
+  \[
+    \lim_{n\to\infty}\int_{-\pi}^{\pi} f(t)\cos(nt)\,dt=0,\qquad
+    \lim_{n\to\infty}\int_{-\pi}^{\pi} f(t)\sin(nt)\,dt=0.
+  \]
+  This statement is the Riemann--Lebesgue lemma. It is a fundamental
+  result in Fourier analysis and is often used as a building block
+  for proving pointwise convergence theorems for Fourier series. The
+  intuition is that as $n$ becomes very large, the cosine and sine waves
+  oscillate very rapidly, causing the positive and negative parts of
+  the products $f(t)\cos(nt)$ and $f(t)\sin(nt)$ to cancel each other out
+  almost completely in the integral.
+  \solutionlink{ps12:riemann-lebesgue-lemma}
+\end{exercise}

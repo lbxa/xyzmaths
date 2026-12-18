@@ -4,7 +4,7 @@ group: "Part I"
 order: 11
 part: "Part I"
 chapter: 6
-page: "107"
+page: "111"
 outline: [{"id": "sec:analysis-i:differentiation", "title": "6.1 Differentiation", "level": 2}, {"id": "difference-quotients-and-local-approximation", "title": "Difference quotients and local approximation", "level": 3}, {"id": "left-and-right-derivatives", "title": "Left and right derivatives", "level": 3}, {"id": "basic-differentiation-rules", "title": "Basic differentiation rules", "level": 3}, {"id": "exponential-logarithmic-and-real-power-derivatives", "title": "Exponential, logarithmic, and real-power derivatives", "level": 3}, {"id": "trigonometric-derivatives", "title": "Trigonometric derivatives", "level": 3}, {"id": "stationary-points-and-local-extrema", "title": "Stationary points and local extrema", "level": 3}, {"id": "sec:analysis-i:mean-value-theorems", "title": "6.2 Mean value theorems", "level": 2}, {"id": "an-average-slope-interpretation", "title": "An average-slope interpretation", "level": 3}, {"id": "derivative-signs-and-monotonicity", "title": "Derivative signs and monotonicity", "level": 3}, {"id": "why-logarithms-preserve-monotonicity", "title": "Why logarithms preserve monotonicity", "level": 3}, {"id": "the-extended-mean-value-theorem", "title": "The extended mean value theorem", "level": 3}, {"id": "sec:analysis-i:taylor-theorem", "title": "6.3 Taylor’s theorem", "level": 2}, {"id": "higher-derivatives", "title": "Higher derivatives", "level": 3}, {"id": "taylor-expansion-and-remainder", "title": "Taylor expansion and remainder", "level": 3}, {"id": "a-polynomial-approximation-with-an-error-bound", "title": "A polynomial approximation with an error bound", "level": 3}, {"id": "the-factorial-series-and-the-exponential-function", "title": "The factorial series and the exponential function", "level": 3}, {"id": "sec:analysis-i:convex-functions", "title": "6.4 Convex functions", "level": 2}, {"id": "curvature-chords-and-tangent-lines", "title": "Curvature, chords, and tangent lines", "level": 3}, {"id": "a-second-derivative-test-for-extrema", "title": "A second-derivative test for extrema", "level": 3}, {"id": "arithmeticgeometric-means-and-youngs-inequality", "title": "Arithmetic–geometric means and Young’s inequality", "level": 3}, {"id": "convexity-and-integral-averages", "title": "Convexity and integral averages", "level": 3}, {"id": "sec:analysis-i:lhopital-rules", "title": "6.5 L’Hôpital’s rules", "level": 2}, {"id": "logarithms-and-limits-of-variable-powers", "title": "Logarithms and limits of variable powers", "level": 3}, {"id": "exercises-on-difference-quotients-and-indeterminate-forms", "title": "Exercises on difference quotients and indeterminate forms", "level": 3}, {"id": "sec:analysis-i:inverse-function-theorem", "title": "6.6 Inverse function theorem", "level": 2}]
 ---
 
@@ -169,7 +169,7 @@ These unequal one-sided limits show that $f'(0)$ does not exist, although $f$ is
 
 :::
 
-[^61] The next exercise combines the one-sided quotient definitions with the endpoint behaviour of the exponential. We use its positivity and limits from [Theorem 8.6.7](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:exponential-properties).
+[^61] The next exercise combines the one-sided quotient definitions with the endpoint behaviour of the exponential. We use its positivity and limits from [Theorem 8.6.9](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:exponential-properties).
 
 :::notes{id="footnotes-59"}
 
@@ -177,7 +177,7 @@ These unequal one-sided limits show that $f'(0)$ does not exist, although $f$ is
 
 :::
 
-::statement{key="hw07:one-sided-derivatives"}
+::statement{key="ps07:one-sided-derivatives"}
 
 ### Basic differentiation rules {id="basic-differentiation-rules"}
 
@@ -234,7 +234,7 @@ Negative integer powers use the reciprocal rule. The case $m=0$ is the constant 
 
 ### Exponential, logarithmic, and real-power derivatives {id="exponential-logarithmic-and-real-power-derivatives"}
 
-These calculations use the exponential series from [§ 8.6](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#sec:analysis-i:power-series), the addition law in [Theorem 8.6.7](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:exponential-properties), and its continuous inverse $\ln$ on $(0,\infty)$. The required series-and-inverse construction is developed in [§ 8.6](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#sec:analysis-i:power-series). We use those properties here.
+These calculations use the exponential series from [§ 8.6](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#sec:analysis-i:power-series), the addition law in [Theorem 8.6.9](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:exponential-properties), and its continuous inverse $\ln$ on $(0,\infty)$. The required series-and-inverse construction is developed in [§ 8.6](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#sec:analysis-i:power-series). We use those properties here.
 
 :::div{id="web:sections/analysis-i/06-differentiation-and-applications/01-differentiation:7557" class="result example"}
 
@@ -280,7 +280,7 @@ This supplies a direct justification for real powers. Approximation of $r$ by ra
 
 When both base and exponent vary, first express the positive function through its logarithm and use the chain rule.
 
-::statement{key="hw07:self-power-derivative"}
+::statement{key="ps07:self-power-derivative"}
 
 ### Trigonometric derivatives {id="trigonometric-derivatives"}
 
@@ -358,7 +358,7 @@ Figure 6.3. Schematic differentiable local minimum and maximum. Each horizontal 
 
 The following polynomial question can be approached by constructing a polynomial whose derivative is $P$ and comparing its endpoint values. No integration theorem is required.
 
-::statement{key="hw07:polynomial-rolle"}
+::statement{key="ps07:polynomial-rolle"}
 
 :::div{id="thm:analysis-i:mean-value" class="result theorem"}
 
@@ -448,15 +448,15 @@ Figure 6.5. :span[At left the light areas above the mean height $\overline\phi$ 
 
 The next exercise links the mean value theorem to Lipschitz continuity from [§ 5.4](/notes/maths-analysis/analysis-i/continuity/#sec:analysis-i:uniform-continuity). Its iteration also uses geometric-series tail bounds and the completeness of $\mathbb{R}$ from [Figure 3.5](/notes/maths-analysis/analysis-i/sequences-of-real-numbers/#sec:analysis-i:cauchy-sequences).
 
-::statement{key="hw07:contractive-fixed-point"}
+::statement{key="ps07:contractive-fixed-point"}
 
 Derivative signs can also identify a sharp global bound on a half-line. The next question asks for both the bound and the equality case.
 
-::statement{key="hw07:rational-maximum"}
+::statement{key="ps07:rational-maximum"}
 
 ### Why logarithms preserve monotonicity {id="why-logarithms-preserve-monotonicity"}
 
-For a positive function, taking a logarithm changes the heights of its graph while preserving the order of those heights. This is why its logarithm can serve as a proxy for studying increase and decrease. The essential property is that $\ln$ is strictly increasing on $(0,\infty)$. The exponential and logarithm used here are constructed in [Theorem 8.6.7](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:exponential-properties) and [Definition 8.6.8](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:logarithm-real-powers). [^64]
+For a positive function, taking a logarithm changes the heights of its graph while preserving the order of those heights. This is why its logarithm can serve as a proxy for studying increase and decrease. The essential property is that $\ln$ is strictly increasing on $(0,\infty)$. The exponential and logarithm used here are constructed in [Theorem 8.6.9](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:exponential-properties) and [Definition 8.6.10](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:logarithm-real-powers). [^64]
 
 :::notes{id="footnotes-62"}
 
@@ -590,7 +590,7 @@ $$
 
 The next question changes the exponent by one. The corresponding limit can be studied after [Example 6.5.3](/notes/maths-analysis/analysis-i/differentiation-and-applications/#ex:analysis-i:euler-approximant-limit), where the logarithmic quotient is evaluated. Its monotonicity can already be studied here.
 
-::statement{key="hw07:decreasing-euler-approximants"}
+::statement{key="ps07:decreasing-euler-approximants"}
 
 ### The extended mean value theorem {id="the-extended-mean-value-theorem"}
 
@@ -748,6 +748,10 @@ The definition of $H(a)$ is exactly the required Taylor error. ◻
 
 :::
 
+::statement{key="ps08:vanishing-derivatives"}
+
+::statement{key="ps08:logarithmic-series"}
+
 ### A polynomial approximation with an error bound {id="a-polynomial-approximation-with-an-error-bound"}
 
 [^67] If $|f^{(n+1)}(t)|\le M$ on the segment from $a$ to $x$, then [Theorem 6.3.1](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:taylor-lagrange) gives
@@ -778,7 +782,7 @@ Figure 6.9. The exponential and its quadratic Taylor polynomial about zero. The 
 
 ### The factorial series and the exponential function {id="the-factorial-series-and-the-exponential-function"}
 
-[Exercise 1.9.10](/notes/maths-analysis/analysis-i/sets-and-foundations/#ex:hw02:factorial-sequence) identified the supremum of the factorial partial sums using their series definition of $e$. Once the exponential function is available, [Theorem 6.3.1](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:taylor-lagrange) gives another identification of the same limit.
+[Exercise 1.9.10](/notes/maths-analysis/analysis-i/sets-and-foundations/#ex:ps02:factorial-sequence) identified the supremum of the factorial partial sums using their series definition of $e$. Once the exponential function is available, [Theorem 6.3.1](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:taylor-lagrange) gives another identification of the same limit.
 
 The exponential function has value $1$ at zero, and each derivative equals the same continuous function. Apply [Theorem 6.3.1](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:taylor-lagrange) about $0$ and evaluate at $1$ to obtain
 
@@ -922,13 +926,19 @@ If either variable is zero, the left side is zero and the right side is nonnegat
 
 :::
 
+::statement{key="ps08:jensen"}
+
+::statement{key="ps08:young"}
+
+::statement{key="ps08:am-gm"}
+
 ### Convexity and integral averages {id="convexity-and-integral-averages"}
 
 The next application uses the order and linearity properties of the Riemann integral, developed in [§ 7.1](/notes/maths-analysis/analysis-i/riemann-integration/#sec:analysis-i:integration). We assume these properties for this application. Its geometric content is that a convex function of an average is at most the average of the convex function.
 
 :::div{id="thm:analysis-i:jensen-integral" class="result theorem"}
 
-**Theorem 6.4.5 (Jensen’s inequality for integral averages).** Let $a<b$, let $f$ be continuous on $[a,b]$, and let $\phi\in C^2(I)$ on an open interval containing the range of $f$. Suppose $\phi''\ge0$ on $I$. Put
+**Theorem 6.4.8 (Jensen’s inequality for integral averages).** Let $a<b$, let $f$ be continuous on $[a,b]$, and let $\phi\in C^2(I)$ on an open interval containing the range of $f$. Suppose $\phi''\ge0$ on $I$. Put
 
 $$
 \overline f=\frac1{b-a}\int_a^b f(x)\,dx.
@@ -1041,7 +1051,7 @@ does turn the expression into $0/0$, but it does not by itself prove the rule, s
 
 ### Logarithms and limits of variable powers {id="logarithms-and-limits-of-variable-powers"}
 
-Taking a logarithm turns a power into a product. To recover the original limit, we use continuity of the exponential. The required continuity and positive-base power identities are developed in [Theorem 8.6.7](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:exponential-properties) and [Definition 8.6.8](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:logarithm-real-powers).
+Taking a logarithm turns a power into a product. To recover the original limit, we use continuity of the exponential. The required continuity and positive-base power identities are developed in [Theorem 8.6.9](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:exponential-properties) and [Definition 8.6.10](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:logarithm-real-powers).
 
 First distinguish the two directions of this argument. If $u(x)>0$ near $a$ and $u(x)\to A>0$, continuity of $\ln$ on $(0,\infty)$ gives
 
@@ -1126,17 +1136,17 @@ The monotonicity of these approximants was established in [Example 6.2.8](/notes
 
 Symmetric differences use values on both sides of the input. The following question can be approached using the zero-quotient rule, with differentiation performed with respect to $h$ while $x$ is fixed. Taylor’s theorem supplies another route.
 
-::statement{key="hw07:symmetric-differences"}
+::statement{key="ps07:symmetric-differences"}
 
 The elementary derivative formulas in [§ 6.1](/notes/maths-analysis/analysis-i/differentiation-and-applications/#sec:analysis-i:differentiation) provide the trigonometric and logarithmic tools needed for the next limits.
 
-::statement{key="hw07:trigonometric-logarithmic-limits"}
+::statement{key="ps07:trigonometric-logarithmic-limits"}
 
-::statement{key="hw07:power-sequence-limits"}
+::statement{key="ps07:power-sequence-limits"}
 
-<span class="smallcaps">Check your understanding.</span> Fix $x\in\mathbb{R}$ and denote the first sequence in [Exercise 6.5.6](/notes/maths-analysis/analysis-i/differentiation-and-applications/#ex:hw07:power-sequence-limits) by $(y_n)$. For all sufficiently large $n$, what product do you obtain for $\ln y_n$? Rewrite it as a quotient suitable for a real-variable limit. Which continuity property will recover the limit of $y_n$ from the limit of $\ln y_n$?
+<span class="smallcaps">Check your understanding.</span> Fix $x\in\mathbb{R}$ and denote the first sequence in [Exercise 6.5.6](/notes/maths-analysis/analysis-i/differentiation-and-applications/#ex:ps07:power-sequence-limits) by $(y_n)$. For all sufficiently large $n$, what product do you obtain for $\ln y_n$? Rewrite it as a quotient suitable for a real-variable limit. Which continuity property will recover the limit of $y_n$ from the limit of $\ln y_n$?
 
-::statement{key="hw07:self-power-limit"}
+::statement{key="ps07:self-power-limit"}
 
 ## 6.6 Inverse function theorem {id="sec:analysis-i:inverse-function-theorem"}
 

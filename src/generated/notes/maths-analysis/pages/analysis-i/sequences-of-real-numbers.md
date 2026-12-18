@@ -4,7 +4,7 @@ group: "Part I"
 order: 8
 part: "Part I"
 chapter: 3
-page: "71"
+page: "73"
 outline: [{"id": "sec:analysis-i:convergent-sequences", "title": "3.1 Convergent sequences", "level": 2}, {"id": "rules-for-limits", "title": "Rules for limits", "level": 3}, {"id": "divergence-to-infinity", "title": "Divergence to infinity", "level": 3}, {"id": "geometric-sequences", "title": "Geometric sequences", "level": 3}, {"id": "taking-increasingly-high-roots", "title": "Taking increasingly high roots", "level": 3}, {"id": "exercises-on-root-limits", "title": "Exercises on root limits", "level": 3}, {"id": "sec:analysis-i:monotone-bounded-sequence-theorem", "title": "3.2 Monotone bounded sequence theorem", "level": 2}, {"id": "the-sequence-11nn", "title": "The sequence (1+1/n)^n", "level": 3}, {"id": "sec:analysis-i:bolzano-weierstrass-theorem", "title": "3.3 Bolzano–Weierstrass theorem", "level": 2}, {"id": "sec:analysis-i:upper-and-lower-limits", "title": "3.4 Upper and lower limits (lim sup and lim inf)", "level": 2}, {"id": "allowing-infinite-tail-bounds", "title": "Allowing infinite tail bounds", "level": 3}, {"id": "cauchy-sequences", "title": "Cauchy sequences", "level": 2}]
 ---
 
@@ -231,9 +231,9 @@ $$
 
 The following exercises combine root limits with geometric growth and the squeeze principle.
 
-::statement{key="hw04:polynomial-root-limit"}
+::statement{key="ps04:polynomial-root-limit"}
 
-::statement{key="hw04:exponential-root-limit"}
+::statement{key="ps04:exponential-root-limit"}
 
 ::::figure{id="fig:root-sequences"}
 
@@ -433,7 +433,7 @@ so it tends to $1$ by the squeeze principle.
 
 The two-variable case of AM–GM admits a direct proof that also allows zero inputs and determines when equality holds.
 
-::statement{key="hw04:two-variable-am-gm"}
+::statement{key="ps04:two-variable-am-gm"}
 
 ## 3.3 Bolzano–Weierstrass theorem {id="sec:analysis-i:bolzano-weierstrass-theorem"}
 

@@ -4,7 +4,7 @@ group: "Part I"
 order: 12
 part: "Part I"
 chapter: 7
-page: "129"
+page: "133"
 outline: [{"id": "sec:analysis-i:integration", "title": "7.1 Integration", "level": 2}, {"id": "sec:analysis-i:upper-and-lower-sums", "title": "7.2 Upper and lower sums", "level": 2}, {"id": "sec:analysis-i:riemann-criterion", "title": "7.3 Riemann criterion", "level": 2}, {"id": "two-functions-discontinuous-at-every-rational-point", "title": "Two functions discontinuous at every rational point", "level": 3}, {"id": "continuous-and-monotone-functions", "title": "Continuous and monotone functions", "level": 3}, {"id": "sec:analysis-i:riemann-sums", "title": "7.4 Riemann sums", "level": 2}, {"id": "linearity-order-and-interval-addition", "title": "Linearity, order, and interval addition", "level": 3}, {"id": "continuous-functions-of-an-integrable-function", "title": "Continuous functions of an integrable function", "level": 3}, {"id": "mean-values-and-positive-integrals", "title": "Mean values and positive integrals", "level": 3}, {"id": "sec:analysis-i:fundamental-theorem-of-calculus", "title": "7.5 Fundamental theorem of calculus", "level": 2}, {"id": "differentiating-an-integral", "title": "Differentiating an integral", "level": 3}, {"id": "integration-by-parts", "title": "Integration by parts", "level": 3}, {"id": "change-of-variables", "title": "Change of variables", "level": 3}, {"id": "sec:analysis-i:improper-integrals", "title": "Improper integrals", "level": 3}, {"id": "comparing-improper-integrals", "title": "Comparing improper integrals", "level": 3}, {"id": "oscillatory-integrals", "title": "Oscillatory integrals", "level": 3}, {"id": "special-functions-and-integrals", "title": "Special functions and integrals", "level": 3}, {"id": "sec:analysis-i:euler-mascheroni", "title": "The Euler–Mascheroni constant", "level": 3}]
 ---
 
@@ -364,7 +364,7 @@ Since $\varepsilon>0$ is arbitrary, the lower and upper integrals must be equal.
 
 :::div{id="web:sections/analysis-i/07-riemann-integration/03-riemann-criterion:3414" class="result example"}
 
-**Example 7.3.2 (Nonintegrability of the Dirichlet function).** The function $D$ from [Example 5.1.10](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:dirichlet-function) has $D(x)=1$ for rational $x$ and $D(x)=0$ for irrational $x$. Every subinterval of positive length contains both kinds of numbers by their density in $\mathbb{R}$. Thus every subinterval has $m_i=0$ and $M_i=1$. In particular, on $[0,1]$ every partition satisfies $L(D,\Gamma)=0$ and $U(D,\Gamma)=1$, so
+**Example 7.3.2 (Nonintegrability of the Dirichlet function).** The function $D$ from [Example 5.1.12](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:dirichlet-function) has $D(x)=1$ for rational $x$ and $D(x)=0$ for irrational $x$. Every subinterval of positive length contains both kinds of numbers by their density in $\mathbb{R}$. Thus every subinterval has $m_i=0$ and $M_i=1$. In particular, on $[0,1]$ every partition satisfies $L(D,\Gamma)=0$ and $U(D,\Gamma)=1$, so
 
 $$
 \underline{\int_0^1} D(x)\,dx=0,
@@ -377,7 +377,7 @@ The unequal integrals show that $D$ is not Riemann integrable.
 
 ::::div{id="thm:analysis-i:thomae-integrability" class="result example"}
 
-**Example 7.3.3 (Integrability of Thomae’s function).** Recall from [Example 5.1.11](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:thomae-function) that, if $x=m/n$ is in lowest terms with $n>0$, then $T(x)=1/n$. At an irrational point $x$, we have $T(x)=0$. Although discontinuous at every rational point, Thomae’s function is Riemann integrable on every bounded closed interval and its integral is zero.
+**Example 7.3.3 (Integrability of Thomae’s function).** Recall from [Example 5.1.13](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:thomae-function) that, if $x=m/n$ is in lowest terms with $n>0$, then $T(x)=1/n$. At an irrational point $x$, we have $T(x)=0$. Although discontinuous at every rational point, Thomae’s function is Riemann integrable on every bounded closed interval and its integral is zero.
 
 :::div{class="pending-review"}
 
@@ -526,11 +526,17 @@ Figure 7.6. :span[ The right-endpoint sum exceeds the trapezoid’s area by four
 
 :::::
 
+::statement{key="ps09:quadratic-riemann-sum"}
+
+::statement{key="ps09:quadratic-average"}
+
+::statement{key="ps09:sampled-integral-limit"}
+
 ### Linearity, order, and interval addition {id="linearity-order-and-interval-addition"}
 
 :::div{id="thm:analysis-i:riemann-integral-linearity" class="result property"}
 
-**Property 7.4.2 (Linearity of integration).** If $f$ and $g$ are Riemann integrable on $[a,b]$ and $\alpha,\beta\in\mathbb{R}$, then $\alpha f+\beta g$ is Riemann integrable and
+**Property 7.4.5 (Linearity of integration).** If $f$ and $g$ are Riemann integrable on $[a,b]$ and $\alpha,\beta\in\mathbb{R}$, then $\alpha f+\beta g$ is Riemann integrable and
 
 $$
 \int_a^b(\alpha f+\beta g)(x)\,dx
@@ -543,7 +549,7 @@ For each fixed partition and set of sample points, the analogous identity holds 
 
 :::div{id="thm:analysis-i:riemann-integral-order" class="result property"}
 
-**Property 7.4.3 (Order preservation).** If $f,g$ are Riemann integrable on $[a,b]$ with $f(x)\le g(x)$ for every $x\in[a,b]$, then
+**Property 7.4.6 (Order preservation).** If $f,g$ are Riemann integrable on $[a,b]$ with $f(x)\le g(x)$ for every $x\in[a,b]$, then
 
 $$
 \int_a^b f(x)\,dx\le\int_a^b g(x)\,dx.
@@ -557,7 +563,7 @@ Indeed, the sample-point inequalities imply an inequality of the two Riemann sum
 
 :::div{id="thm:analysis-i:riemann-integral-additivity" class="result property"}
 
-**Property 7.4.4 (Additivity over adjacent intervals).** If $f$ is Riemann integrable on $[a,b]$ and $a<c<b$, then it is Riemann integrable on $[a,c]$ and on $[c,b]$, and
+**Property 7.4.7 (Additivity over adjacent intervals).** If $f$ is Riemann integrable on $[a,b]$ and $a<c<b$, then it is Riemann integrable on $[a,c]$ and on $[c,b]$, and
 
 $$
 \int_a^b f(x)\,dx=\int_a^c f(x)\,dx+\int_c^b f(x)\,dx.
@@ -584,13 +590,15 @@ $$
 
 Reversing the orientation of a partition reverses the sign of each increment, which explains the sign in the first definition. The sum of an interval integral and its reversal is zero, consistently with the integral on an interval of length zero.
 
+::statement{key="ps09:integral-order"}
+
 ### Continuous functions of an integrable function {id="continuous-functions-of-an-integrable-function"}
 
 If $f$ is integrable, the functions $|f(x)|$, $f(x)^2$, and $\cos(f(x))$ are also integrable. These are special cases of a property of continuous composition.
 
 :::div{id="thm:analysis-i:riemann-continuous-composition" class="result theorem"}
 
-**Theorem 7.4.5 (Integrability under continuous composition).** Let $f$ be Riemann integrable on $[a,b]$ and let
+**Theorem 7.4.9 (Integrability under continuous composition).** Let $f$ be Riemann integrable on $[a,b]$ and let
 
 $$
 m=\inf_{x\in[a,b]} f(x),\qquad
@@ -671,9 +679,9 @@ $$
 
 :::
 
-:::div{id="web:sections/analysis-i/07-riemann-integration/04-riemann-sums:7444" class="result example"}
+:::div{id="web:sections/analysis-i/07-riemann-integration/04-riemann-sums:7654" class="result example"}
 
-**Example 7.4.6 (An integrable absolute value).** The converse need not hold. Let
+**Example 7.4.10 (An integrable absolute value).** The converse need not hold. Let
 
 $$
 f(x)=\begin{cases}
@@ -688,7 +696,7 @@ On any interval of positive length the lower and upper sums are $-(b-a)$ and $b-
 
 :::div{id="thm:analysis-i:riemann-integral-product" class="result theorem"}
 
-**Theorem 7.4.7 (Integrability of products).** If $f$ and $g$ are Riemann integrable on $[a,b]$, then their product $fg$ is Riemann integrable.
+**Theorem 7.4.11 (Integrability of products).** If $f$ and $g$ are Riemann integrable on $[a,b]$, then their product $fg$ is Riemann integrable.
 
 :::
 
@@ -706,7 +714,7 @@ expresses the product in terms of sums and squares. Both $f+g$ and $f-g$ are int
 
 :::div{id="thm:analysis-i:integral-cauchy-schwarz" class="result theorem"}
 
-**Theorem 7.4.8 (Integral Cauchy–Schwarz inequality).** If $f$ and $g$ are Riemann integrable on $[a,b]$, then
+**Theorem 7.4.12 (Integral Cauchy–Schwarz inequality).** If $f$ and $g$ are Riemann integrable on $[a,b]$, then
 
 $$
 \left(\int_a^b f(x)g(x)\,dx\right)^2
@@ -727,7 +735,7 @@ We state this inequality without proof. It relates the integral of a product to 
 
 :::div{id="thm:analysis-i:weighted-integral-mean-value" class="result theorem"}
 
-**Theorem 7.4.9 (Weighted mean value theorem for integrals).** Let $f$ be continuous on $[a,b]$ and let $g$ be nonnegative and Riemann integrable there. There is a point $\xi\in(a,b)$ such that
+**Theorem 7.4.13 (Weighted mean value theorem for integrals).** Let $f$ be continuous on $[a,b]$ and let $g$ be nonnegative and Riemann integrable there. There is a point $\xi\in(a,b)$ such that
 
 $$
 \int_a^b f(x)g(x)\,dx=f(\xi)\int_a^b g(x)\,dx.
@@ -799,7 +807,7 @@ Figure 7.7. :span[Each graph shows $g(x)(x-\xi)$. The mean $\xi$ puts equal area
 
 :::div{id="thm:analysis-i:nonnegative-zero-integral" class="result example"}
 
-**Example 7.4.10 (When a zero integral forces zero values).** Suppose $g\ge0$ is Riemann integrable on $[a,b]$ and $\int_a^b g(x)\,dx=0$. Let $x_0\in[a,b]$ be a point of continuity. If $g(x_0)>0$, choose a positive $\delta$ such that $|g(x)-g(x_0)|<g(x_0)/2$ whenever $x\in[a,b]$ and $|x-x_0|<\delta$. This gives
+**Example 7.4.14 (When a zero integral forces zero values).** Suppose $g\ge0$ is Riemann integrable on $[a,b]$ and $\int_a^b g(x)\,dx=0$. Let $x_0\in[a,b]$ be a point of continuity. If $g(x_0)>0$, choose a positive $\delta$ such that $|g(x)-g(x_0)|<g(x_0)/2$ whenever $x\in[a,b]$ and $|x-x_0|<\delta$. This gives
 
 $$
 g(x)>\frac{g(x_0)}2>0.
@@ -815,6 +823,8 @@ $$
 a contradiction. Thus $g(x_0)=0$. If $g$ is continuous throughout $[a,b]$, this argument applies to every point, proving that $g$ is identically zero.
 
 :::
+
+::statement{key="ps09:positive-integrals"}
 
 ## 7.5 Fundamental theorem of calculus {id="sec:analysis-i:fundamental-theorem-of-calculus"}
 
@@ -953,11 +963,21 @@ $$
 \end{aligned}
 $$
 
+::statement{key="ps09:variable-endpoint-limits"}
+
+::statement{key="ps10:discontinuous-antiderivative"}
+
+::statement{key="ps10:integrated-step-function"}
+
+::statement{key="ps10:variable-limit-differentiation"}
+
+::statement{key="ps10:integral-equations"}
+
 ### Integration by parts {id="integration-by-parts"}
 
 :::div{id="thm:analysis-i:integration-by-parts" class="result property"}
 
-**Property 7.5.3 (Integration by parts).** Let $f,g$ be integrable on $[a,b]$ with antiderivatives $F,G$ that are continuous on $[a,b]$ and differentiable on $(a,b)$. Then
+**Property 7.5.8 (Integration by parts).** Let $f,g$ be integrable on $[a,b]$ with antiderivatives $F,G$ that are continuous on $[a,b]$ and differentiable on $(a,b)$. Then
 
 $$
 \begin{aligned}
@@ -1001,11 +1021,13 @@ Rearranging gives the identity. ◻
 
 :::
 
+::statement{key="ps10:boundary-integration-by-parts"}
+
 ### Change of variables {id="change-of-variables"}
 
 :::div{id="thm:analysis-i:integral-substitution" class="result property"}
 
-**Property 7.5.4 (Substitution).** Suppose $f$ is continuous on $[a,b]$ and $\phi:[\alpha,\beta]\to[a,b]$ is continuously differentiable with $\phi(\alpha)=a$ and $\phi(\beta)=b$. Under the substitution $x=\phi(t)$,
+**Property 7.5.10 (Substitution).** Suppose $f$ is continuous on $[a,b]$ and $\phi:[\alpha,\beta]\to[a,b]$ is continuously differentiable with $\phi(\alpha)=a$ and $\phi(\beta)=b$. Under the substitution $x=\phi(t)$,
 
 $$
 \int_a^b f(x)\,dx=\int_\alpha^\beta f(\phi(t))\phi'(t)\,dt.
@@ -1047,13 +1069,17 @@ Comparing with the endpoint values proves the substitution formula. ◻
 
 :::
 
+::statement{key="ps10:trigonometric-substitution"}
+
+::statement{key="ps10:sine-substitution"}
+
 ### Improper integrals {id="sec:analysis-i:improper-integrals"}
 
 The Riemann integral so far has been defined for finite closed intervals. An improper integral extends the construction through a second limit, in which an endpoint of the interval approaches infinity or a singularity of the integrand.
 
 :::div{id="thm:analysis-i:improper-integral" class="result definition"}
 
-**Definition 7.5.5 (Improper integral).** Suppose $f$ is Riemann integrable on $[a,A]$ for every $A>a$. If the finite limit exists, define
+**Definition 7.5.13 (Improper integral).** Suppose $f$ is Riemann integrable on $[a,A]$ for every $A>a$. If the finite limit exists, define
 
 $$
 \int_a^\infty f(x)\,dx=\lim_{A\to\infty}\int_a^A f(x)\,dx.
@@ -1090,7 +1116,7 @@ called the Cauchy principal value (when it exists). Requiring the endpoints to m
 
 :::div{id="web:sections/analysis-i/07-riemann-integration/05-improper-integrals:1689" class="result example"}
 
-**Example 7.5.6 (Symmetric cancellation).** The improper integral of $x$ over $\mathbb{R}$ does not converge. For any fixed $a\in\mathbb{R}$,
+**Example 7.5.14 (Symmetric cancellation).** The improper integral of $x$ over $\mathbb{R}$ does not converge. For any fixed $a\in\mathbb{R}$,
 
 $$
 \begin{aligned}
@@ -1120,7 +1146,7 @@ Figure 7.9. :span[Both intervals eventually contain any fixed real number as $A\
 
 :::div{id="web:sections/analysis-i/07-riemann-integration/05-improper-integrals:2735" class="result example"}
 
-**Example 7.5.7 (A power singularity).** Take $p>0$ in $\int_0^1 x^{-p}\,dx$. On a truncated interval $[\varepsilon,1]$ with $0<\varepsilon<1$, the fundamental theorem gives
+**Example 7.5.15 (A power singularity).** Take $p>0$ in $\int_0^1 x^{-p}\,dx$. On a truncated interval $[\varepsilon,1]$ with $0<\varepsilon<1$, the fundamental theorem gives
 
 $$
 \int_\varepsilon^1\frac1{x^p}\,dx
@@ -1144,7 +1170,7 @@ Even in this range, the function remains unbounded near zero, unlike a Riemann i
 
 :::div{id="web:sections/analysis-i/07-riemann-integration/05-improper-integrals:3494" class="result example"}
 
-**Example 7.5.8 (A logarithmic singularity).** The logarithm is unbounded at zero, but integration by parts evaluates its improper integral on $(0,1]$. For $0<\varepsilon<1$,
+**Example 7.5.16 (A logarithmic singularity).** The logarithm is unbounded at zero, but integration by parts evaluates its improper integral on $(0,1]$. For $0<\varepsilon<1$,
 
 $$
 \begin{aligned}
@@ -1163,7 +1189,7 @@ The limit of $\varepsilon\ln\varepsilon$ is zero as $\varepsilon\to0^+$ by L’H
 
 :::div{id="web:sections/analysis-i/07-riemann-integration/05-improper-integrals:4054" class="result example"}
 
-**Example 7.5.9 (Integrating the exponential tail).** Another example is
+**Example 7.5.17 (Integrating the exponential tail).** Another example is
 
 $$
 \begin{aligned}
@@ -1180,7 +1206,7 @@ $$
 
 :::div{id="thm:analysis-i:improper-integral-comparison" class="result theorem"}
 
-**Theorem 7.5.10 (Comparison test for improper integrals).** Suppose $f$ and $g$ are Riemann integrable on every finite subinterval $[a,A]\subseteq[a,\infty)$ and $|f(x)|\le g(x)$ throughout this domain. If $\int_a^\infty g(x)\,dx$ is finite, then $\int_a^\infty f(x)\,dx$ converges.
+**Theorem 7.5.18 (Comparison test for improper integrals).** Suppose $f$ and $g$ are Riemann integrable on every finite subinterval $[a,A]\subseteq[a,\infty)$ and $|f(x)|\le g(x)$ throughout this domain. If $\int_a^\infty g(x)\,dx$ is finite, then $\int_a^\infty f(x)\,dx$ converges.
 
 :::
 
@@ -1210,11 +1236,15 @@ In particular, convergence of the integral of $|f|$ at infinity implies converge
 
 :::
 
+::statement{key="ps11:reciprocal-substitution"}
+
+::statement{key="ps11:improper-power-integral"}
+
 ### Oscillatory integrals {id="oscillatory-integrals"}
 
 :::div{id="thm:analysis-i:dirichlet-integral-test" class="result theorem"}
 
-**Theorem 7.5.11 (Dirichlet’s test for improper integrals).** Let $f,g$ be continuously differentiable on $[a,\infty)$. Suppose $F(x)=\int_a^x f(t)\,dt$ is bounded and that
+**Theorem 7.5.21 (Dirichlet’s test for improper integrals).** Let $f,g$ be continuously differentiable on $[a,\infty)$. Suppose $F(x)=\int_a^x f(t)\,dt$ is bounded and that
 
 $$
 \int_a^\infty |g'(x)|\,dx<\infty,
@@ -1250,7 +1280,7 @@ The right-hand integral converges as $R\to\infty$ by assumption. The comparison 
 
 :::div{id="thm:analysis-i:decreasing-oscillatory-integrals" class="result corollary"}
 
-**Corollary 7.5.12 (Sine and cosine with a decreasing amplitude).** If $g$ is nonnegative, continuously differentiable, nonincreasing on $[a,\infty)$, and $g(x)\to0$ as $x\to\infty$, then both
+**Corollary 7.5.22 (Sine and cosine with a decreasing amplitude).** If $g$ is nonnegative, continuously differentiable, nonincreasing on $[a,\infty)$, and $g(x)\to0$ as $x\to\infty$, then both
 
 $$
 \int_a^\infty g(x)\sin x\,dx,
@@ -1274,15 +1304,15 @@ $$
 \end{aligned}
 $$
 
-All the hypotheses of [Theorem 7.5.11](/notes/maths-analysis/analysis-i/riemann-integration/#thm:analysis-i:dirichlet-integral-test) hold for $f(x)=\sin x$ and for $f(x)=\cos x$. ◻
+All the hypotheses of [Theorem 7.5.21](/notes/maths-analysis/analysis-i/riemann-integration/#thm:analysis-i:dirichlet-integral-test) hold for $f(x)=\sin x$ and for $f(x)=\cos x$. ◻
 
 :::
 
 The same convergence assertion holds for a finite-valued nonnegative nonincreasing amplitude tending to zero without the differentiability assumption. We state this more general version without proof.
 
-:::div{id="web:sections/analysis-i/07-riemann-integration/05-improper-integrals:7959" class="result example"}
+:::div{id="web:sections/analysis-i/07-riemann-integration/05-improper-integrals:8073" class="result example"}
 
-**Example 7.5.13 (The Dirichlet integral).** Take $f(t)=\sin t$ and $g(t)=1/t$ on $[1,\infty)$. The integral $F(x)=\int_1^x\sin t\,dt=\cos1-\cos x$ is bounded. Moreover, $g(t)\to0$ and
+**Example 7.5.23 (The Dirichlet integral).** Take $f(t)=\sin t$ and $g(t)=1/t$ on $[1,\infty)$. The integral $F(x)=\int_1^x\sin t\,dt=\cos1-\cos x$ is bounded. Moreover, $g(t)\to0$ and
 
 $$
 \int_1^\infty|g'(t)|\,dt=\int_1^\infty\frac1{t^2}\,dt=1.
@@ -1316,15 +1346,15 @@ Figure 7.10. :span[The two tails start at $\pi$. On successive intervals of leng
 
 ::::
 
-:::div{id="web:sections/analysis-i/07-riemann-integration/05-improper-integrals:9623" class="result example"}
+:::div{id="web:sections/analysis-i/07-riemann-integration/05-improper-integrals:9737" class="result example"}
 
-**Example 7.5.14 (A Fresnel integral).** For $R>1$, let $I(R)=\int_1^R\cos(u^2)\,du$. The substitution $x=u^2$ gives $dx=2u\,du$ and $du=dx/(2\sqrt{x})$, so
+**Example 7.5.24 (A Fresnel integral).** For $R>1$, let $I(R)=\int_1^R\cos(u^2)\,du$. The substitution $x=u^2$ gives $dx=2u\,du$ and $du=dx/(2\sqrt{x})$, so
 
 $$
 I(R)=\int_1^{R^2}\frac{\cos x}{2\sqrt{x}}\,dx.
 $$
 
-The amplitude $g(x)=1/(2\sqrt{x})$ is positive, continuously differentiable and decreasing to zero on $[1,\infty)$. By [Corollary 7.5.12](/notes/maths-analysis/analysis-i/riemann-integration/#thm:analysis-i:decreasing-oscillatory-integrals), the right-hand integral has a limit as $R^2\to\infty$. Hence $\int_1^\infty\cos(u^2)\,du$ converges.
+The amplitude $g(x)=1/(2\sqrt{x})$ is positive, continuously differentiable and decreasing to zero on $[1,\infty)$. By [Corollary 7.5.22](/notes/maths-analysis/analysis-i/riemann-integration/#thm:analysis-i:decreasing-oscillatory-integrals), the right-hand integral has a limit as $R^2\to\infty$. Hence $\int_1^\infty\cos(u^2)\,du$ converges.
 
 :::
 
@@ -1335,6 +1365,10 @@ The amplitude $g(x)=1/(2\sqrt{x})$ is positive, continuously differentiable and 
 [^85]: :span[The peaks of $\cos(u^2)$ keep reaching one. What shrinks is the distance between them. Two successive peaks at $u$ and $v$ satisfy $v^2-u^2=2\pi$, so $v-u=2\pi/(v+u)$. The substitution makes these peaks equally spaced and transfers the shrinking widths to the amplitude.]{class="pending-review"}
 
 :::
+
+::statement{key="ps10:exponential-oscillatory-integral"}
+
+::statement{key="ps11:cubic-oscillatory-integral"}
 
 ### Special functions and integrals {id="special-functions-and-integrals"}
 
@@ -1364,6 +1398,8 @@ $$
 
 :::
 
+::statement{key="ps11:gaussian-tail"}
+
 ### The Euler–Mascheroni constant {id="sec:analysis-i:euler-mascheroni"}
 
 The harmonic series diverges, as established in [§ 4.1](/notes/maths-analysis/analysis-i/infinite-series-of-numbers/#sec:analysis-i:number-series). Its partial sums grow slowly. We can compare this growth with that of the logarithm by setting
@@ -1382,7 +1418,7 @@ The difference, unlike either of its two terms, converges. [^87]
 
 :::div{id="thm:analysis-i:euler-mascheroni" class="result theorem"}
 
-**Theorem 7.5.15 (Convergence to the Euler–Mascheroni constant).** The sequence $(\gamma_n)$ is positive and strictly decreasing, so its limit exists. We denote this limit by
+**Theorem 7.5.28 (Convergence to the Euler–Mascheroni constant).** The sequence $(\gamma_n)$ is positive and strictly decreasing, so its limit exists. We denote this limit by
 
 $$
 \gamma=\lim_{n\to\infty}(H_n-\ln n)=0.577\ldots.
@@ -1477,3 +1513,5 @@ $$
 $$
 
 These are truncations of asymptotic expansions. We do not derive them or give bounds for their omitted terms here.
+
+::statement{key="ps11:euler-constant-estimate"}

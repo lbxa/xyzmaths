@@ -4,7 +4,7 @@ group: "Part I"
 order: 10
 part: "Part I"
 chapter: 5
-page: "91"
+page: "93"
 outline: [{"id": "sec:analysis-i:continuity", "title": "5.1 Continuity", "level": 2}, {"id": "limits-and-continuity-at-a-point", "title": "Limits and continuity at a point", "level": 3}, {"id": "continuity-and-open-sets", "title": "Continuity and open sets", "level": 3}, {"id": "algebra-of-limits", "title": "Algebra of limits", "level": 3}, {"id": "testing-continuity-with-sequences", "title": "Testing continuity with sequences", "level": 3}, {"id": "examples-of-discontinuity", "title": "Examples of discontinuity", "level": 3}, {"id": "composition", "title": "Composition", "level": 3}, {"id": "sec:analysis-i:extreme-value-theorem", "title": "5.2 Maximum (extreme value theorem)", "level": 2}, {"id": "intermediate-value-theorem", "title": "Intermediate value theorem", "level": 2}, {"id": "continuous-images-of-connected-sets", "title": "Continuous images of connected sets", "level": 3}, {"id": "roots-as-an-application", "title": "Roots as an application", "level": 3}, {"id": "continuity-of-an-inverse", "title": "Continuity of an inverse", "level": 3}, {"id": "sec:analysis-i:monotone-discontinuities", "title": "Discontinuities of monotone functions", "level": 3}, {"id": "sec:analysis-i:uniform-continuity", "title": "5.4 Uniform continuity", "level": 2}, {"id": "exercises-on-uniform-continuity", "title": "Exercises on uniform continuity", "level": 3}, {"id": "piecewise-linear-approximation", "title": "Piecewise linear approximation", "level": 3}]
 ---
 
@@ -137,11 +137,15 @@ Conversely, suppose inverse images of open sets are open. For $x\in X$ and any $
 
 :::
 
+::statement{key="ps12:open-preimages"}
+
+::statement{key="ps13:discrete-topology"}
+
 ### Algebra of limits {id="algebra-of-limits"}
 
 :::div{id="thm:analysis-i:function-limit-laws" class="result proposition"}
 
-**Proposition 5.1.4 (Limit laws).** Suppose that
+**Proposition 5.1.6 (Limit laws).** Suppose that
 
 $$
 \lim_{x\to c}f(x)=F,
@@ -214,7 +218,7 @@ Shrinking the neighbourhood to also require $|g(x)-G|<\varepsilon|G|^2/2$ makes 
 
 The last condition ensures that $g(x)$ is nonzero sufficiently near $c$. These laws show that sums, scalar multiples, and products of continuous functions are continuous. A quotient is continuous wherever its denominator is nonzero. In particular, constant functions and $x\mapsto x$ are continuous, so every polynomial is continuous.
 
-::statement{key="hw05:absolute-value-continuity"}
+::statement{key="ps05:absolute-value-continuity"}
 
 ### Testing continuity with sequences {id="testing-continuity-with-sequences"}
 
@@ -228,7 +232,7 @@ The following characterization connects the definition above with the sequence m
 
 :::div{id="thm:analysis-i:sequential-continuity" class="result theorem"}
 
-**Theorem 5.1.6 (Sequential characterization of continuity).** Let $f:I\to\mathbb{R}$ and $c\in I$. Then $f$ is continuous at $c$ if and only if every sequence $(x_n)$ in $I$ satisfies
+**Theorem 5.1.8 (Sequential characterization of continuity).** Let $f:I\to\mathbb{R}$ and $c\in I$. Then $f$ is continuous at $c$ if and only if every sequence $(x_n)$ in $I$ satisfies
 
 $$
 x_n\to c\quad\Longrightarrow\quad f(x_n)\to f(c).
@@ -251,13 +255,13 @@ Thus $x_n\to c$, while $f(x_n)$ does not tend to $f(c)$. This contradicts the st
 
 :::
 
-::statement{key="hw05:continuous-additive-function"}
+::statement{key="ps05:continuous-additive-function"}
 
 ### Examples of discontinuity {id="examples-of-discontinuity"}
 
 :::div{id="thm:analysis-i:indicator-function" class="result definition"}
 
-**Definition 5.1.8 (Indicator function).** For a set $S\subseteq\mathbb{R}$, its *indicator function* is
+**Definition 5.1.10 (Indicator function).** For a set $S\subseteq\mathbb{R}$, its *indicator function* is
 
 $$
 \mathbf{1}_S(x)=
@@ -271,7 +275,7 @@ $$
 
 :::div{id="thm:analysis-i:step-discontinuity" class="result example"}
 
-**Example 5.1.9 (A jump at one point).** Fix $a\in\mathbb{R}$ and define
+**Example 5.1.11 (A jump at one point).** Fix $a\in\mathbb{R}$ and define
 
 $$
 H(x)=
@@ -294,7 +298,7 @@ Consequently $H$ is discontinuous at $a$, although it is constant near every oth
 
 ::::div{id="thm:analysis-i:dirichlet-function" class="result example"}
 
-**Example 5.1.10 (The Dirichlet function).** [^51] The *Dirichlet function* is
+**Example 5.1.12 (The Dirichlet function).** [^51] The *Dirichlet function* is
 
 $$
 D(x)=\mathbf{1}_{\mathbb{Q}}(x)=
@@ -318,7 +322,7 @@ Every neighbourhood of a real number contains both rational and irrational numbe
 
 ::::::div{id="thm:analysis-i:thomae-function" class="result example"}
 
-**Example 5.1.11 (Thomae’s function).** [^52]
+**Example 5.1.13 (Thomae’s function).** [^52]
 
 :::notes{id="footnotes-50"}
 
@@ -364,7 +368,7 @@ $$
 
 To justify the assertion about denominators, fix $M\in\mathbb{N}$. The convergent sequence $(r_k)$ eventually lies in $[c-1,c+1]$. Only finitely many reduced fractions in this interval have denominator at most $M$, since their numerators are also bounded. None equals the irrational number $c$, so a sufficiently small neighbourhood of $c$ avoids all of them. Eventually $q_k>M$, proving that $q_k\to\infty$.
 
-Now take any sequence $x_n\to c$. Its irrational terms have $T(x_n)=0$, while the argument above makes the values at its rational terms arbitrarily small as well. Hence $T(x_n)\to0=T(c)$, and [Theorem 5.1.6](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:sequential-continuity) proves continuity at $c$. [Figure 5.4](/notes/maths-analysis/analysis-i/continuity/#fig:analysis-i:continuity-basic-thomae) illustrates why only finitely many large values need to be avoided near $c$.
+Now take any sequence $x_n\to c$. Its irrational terms have $T(x_n)=0$, while the argument above makes the values at its rational terms arbitrarily small as well. Hence $T(x_n)\to0=T(c)$, and [Theorem 5.1.8](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:sequential-continuity) proves continuity at $c$. [Figure 5.4](/notes/maths-analysis/analysis-i/continuity/#fig:analysis-i:continuity-basic-thomae) illustrates why only finitely many large values need to be avoided near $c$.
 
 ::::::
 
@@ -388,7 +392,7 @@ Figure 5.4. Selected values of $T$ on $[0,1]$. Dots show all reduced fractions w
 
 :::div{id="thm:analysis-i:continuous-composition" class="result theorem"}
 
-**Theorem 5.1.12 (Composition of continuous functions).** Let $f:I\to\mathbb{R}$ and $g:J\to\mathbb{R}$, where $f(I)\subseteq J$. If $f$ is continuous at $c$ and $g$ is continuous at $f(c)$, then $g\circ f$ is continuous at $c$, where
+**Theorem 5.1.14 (Composition of continuous functions).** Let $f:I\to\mathbb{R}$ and $g:J\to\mathbb{R}$, where $f(I)\subseteq J$. If $f$ is continuous at $c$ and $g$ is continuous at $f(c)$, then $g\circ f$ is continuous at $c$, where
 
 $$
 (g\circ f)(x)=g(f(x)).
@@ -398,11 +402,11 @@ $$
 
 :::div{class="proof"}
 
-*Proof.* If $x_n\to c$ with $x_n\in I$, continuity of $f$ gives $f(x_n)\to f(c)$. These values lie in $J$, so continuity of $g$ gives $g(f(x_n))\to g(f(c))$. Apply [Theorem 5.1.6](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:sequential-continuity) to $g\circ f$. ◻
+*Proof.* If $x_n\to c$ with $x_n\in I$, continuity of $f$ gives $f(x_n)\to f(c)$. These values lie in $J$, so continuity of $g$ gives $g(f(x_n))\to g(f(c))$. Apply [Theorem 5.1.8](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:sequential-continuity) to $g\circ f$. ◻
 
 :::
 
-::statement{key="hw05:composition-continuity"}
+::statement{key="ps05:composition-continuity"}
 
 ## 5.2 Maximum (extreme value theorem) {id="sec:analysis-i:extreme-value-theorem"}
 
@@ -437,7 +441,7 @@ Figure 5.5. Schematic graph on a closed interval. The maximum $M$ and minimum $m
 
 :::div{class="proof"}
 
-*Proof.* Suppose first that $f$ is unbounded above. For each $n\in\mathbb{N}$, choose $x_n\in[a,b]$ such that $f(x_n)>n$. By [Theorem 3.3.1](/notes/maths-analysis/analysis-i/sequences-of-real-numbers/#thm:analysis-i:bolzano-weierstrass), the bounded sequence $(x_n)$ has a convergent subsequence $(x_{n_k})$ with $x_{n_k}\to x_0\in[a,b]$. Continuity and [Theorem 5.1.6](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:sequential-continuity) give
+*Proof.* Suppose first that $f$ is unbounded above. For each $n\in\mathbb{N}$, choose $x_n\in[a,b]$ such that $f(x_n)>n$. By [Theorem 3.3.1](/notes/maths-analysis/analysis-i/sequences-of-real-numbers/#thm:analysis-i:bolzano-weierstrass), the bounded sequence $(x_n)$ has a convergent subsequence $(x_{n_k})$ with $x_{n_k}\to x_0\in[a,b]$. Continuity and [Theorem 5.1.8](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:sequential-continuity) give
 
 $$
 f(x_{n_k})\longrightarrow f(x_0).
@@ -473,7 +477,7 @@ Apply the maximum argument to $-f$. There is $x_{\min}\in[a,b]$ such that $-f(x)
 
 :::
 
-::statement{key="hw05:coercive-minimum"}
+::statement{key="ps05:coercive-minimum"}
 
 ## Intermediate value theorem {id="intermediate-value-theorem"}
 
@@ -552,7 +556,7 @@ If $b_1<a_1$, apply the same argument to $-g$ on $[b_1,a_1]$. Its left endpoint 
 
 ### Continuous images of connected sets {id="continuous-images-of-connected-sets"}
 
-The intermediate value property has a topological formulation through [Definition 2.2.5](/notes/maths-analysis/analysis-i/metric-spaces-and-topology/#thm:analysis-i:connected-space). Every closed real interval is connected by [Example 2.2.6](/notes/maths-analysis/analysis-i/metric-spaces-and-topology/#ex:analysis-i:connected-interval).
+The intermediate value property has a topological formulation through [Definition 2.2.6](/notes/maths-analysis/analysis-i/metric-spaces-and-topology/#thm:analysis-i:connected-space). Every closed real interval is connected by [Example 2.2.7](/notes/maths-analysis/analysis-i/metric-spaces-and-topology/#ex:analysis-i:connected-interval).
 
 :::div{id="thm:analysis-i:continuous-image-connected" class="result theorem"}
 
@@ -593,9 +597,9 @@ Apply this result to a continuous $f:[a,b]\to\mathbb{R}$ with its image $f([a,b]
 
 :::
 
-::statement{key="hw05:interval-fixed-point"}
+::statement{key="ps05:interval-fixed-point"}
 
-::statement{key="hw05:odd-polynomial-root"}
+::statement{key="ps05:odd-polynomial-root"}
 
 ### Continuity of an inverse {id="continuity-of-an-inverse"}
 
@@ -853,7 +857,7 @@ $$
     <\frac1{n_{k_i}}\longrightarrow0,
 $$
 
-so $x_0=y_0$. By continuity and [Theorem 5.1.6](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:sequential-continuity),
+so $x_0=y_0$. By continuity and [Theorem 5.1.8](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:sequential-continuity),
 
 $$
 |f(x_{n_{k_i}})-f(y_{n_{k_i}})|
@@ -892,9 +896,9 @@ The indices in the proof matter. We first select a convergent subsequence of the
 
 ### Exercises on uniform continuity {id="exercises-on-uniform-continuity"}
 
-::statement{key="hw05:uniform-continuity-boundedness"}
+::statement{key="ps05:uniform-continuity-boundedness"}
 
-::statement{key="hw05:square-not-uniformly-continuous"}
+::statement{key="ps05:square-not-uniformly-continuous"}
 
 [^57]
 
@@ -920,7 +924,7 @@ Figure 5.13. Rudolf Lipschitz. ([MacTutor History of Mathematics n.d.z](/notes/
 
 :::::
 
-::statement{key="hw05:lipschitz-continuity"}
+::statement{key="ps05:lipschitz-continuity"}
 
 ### Piecewise linear approximation {id="piecewise-linear-approximation"}
 

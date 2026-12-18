@@ -4,7 +4,7 @@ group: "Part I"
 order: 9
 part: "Part I"
 chapter: 4
-page: "81"
+page: "83"
 outline: [{"id": "sec:analysis-i:number-series", "title": "4.1 Number series", "level": 2}, {"id": "the-harmonic-series", "title": "The harmonic series", "level": 3}, {"id": "the-geometric-series", "title": "The geometric series", "level": 3}, {"id": "sec:analysis-i:comparison-tests", "title": "4.2 Comparison tests", "level": 2}, {"id": "the-p-series", "title": "The p-series", "level": 3}, {"id": "sec:analysis-i:riemann-zeta", "title": "The Riemann zeta function", "level": 3}, {"id": "exercises-on-comparison", "title": "Exercises on comparison", "level": 3}, {"id": "the-ratio-test", "title": "The ratio test", "level": 3}, {"id": "the-root-test", "title": "The root test", "level": 3}, {"id": "sec:analysis-i:dirichlet-test", "title": "4.3 Dirichlet test", "level": 2}, {"id": "conditional-convergence", "title": "Conditional convergence", "level": 2}, {"id": "the-cauchy-product", "title": "The Cauchy product", "level": 3}]
 ---
 
@@ -129,7 +129,7 @@ If $|x|\ge1$, the terms $x^k$ do not tend to zero, so the series diverges by [Pr
 
 The Cauchy criterion can also establish convergence when the terms alternate in sign.
 
-::statement{key="hw04:alternating-series"}
+::statement{key="ps04:alternating-series"}
 
 ## 4.2 Comparison tests {id="sec:analysis-i:comparison-tests"}
 
@@ -165,7 +165,7 @@ In particular, absolute convergence implies convergence by taking $M_n=|a_n|$. A
 
 For a real exponent $s>1$, consider $\sum_{n=1}^{\infty}1/n^s$. We use real powers with their usual exponent and order laws. Their construction extends the rational powers developed earlier.
 
-The construction in [§ 1.11](/notes/maths-analysis/analysis-i/sets-and-foundations/#sec:analysis-i:roots-and-powers) defines rational powers. For irrational $s$, the arguments here assume that $n^s$ exists and obeys those order and exponent laws. They do not construct it. The definition and its exponent laws are established in [Definition 8.6.8](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:logarithm-real-powers).
+The construction in [§ 1.11](/notes/maths-analysis/analysis-i/sets-and-foundations/#sec:analysis-i:roots-and-powers) defines rational powers. For irrational $s$, the arguments here assume that $n^s$ exists and obeys those order and exponent laws. They do not construct it. The definition and its exponent laws are established in [Definition 8.6.10](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:logarithm-real-powers).
 
 Group its terms into blocks between consecutive powers of $2$. The block $2^j<n\le2^{j+1}$ has $2^j$ terms, and
 
@@ -235,9 +235,9 @@ Figure 4.2. :span[The series converges absolutely for $\operatorname{Re}s>1$. Th
 
 These exercises use estimates of positive terms and partial sums. For the second, recall the eventual bounds supplied by the lower and upper limits in [§ 3.4](/notes/maths-analysis/analysis-i/sequences-of-real-numbers/#sec:analysis-i:upper-and-lower-limits).
 
-::statement{key="hw04:shifted-root-series"}
+::statement{key="ps04:shifted-root-series"}
 
-::statement{key="hw04:lower-upper-comparison"}
+::statement{key="ps04:lower-upper-comparison"}
 
 ### The ratio test {id="the-ratio-test"}
 
@@ -308,7 +308,7 @@ A limiting value of $1$ does not decide convergence. For example, both $1/n$ and
 
 The next exercise focuses on the divergence implications, using a lower limit to bound the late terms away from zero.
 
-::statement{key="hw04:divergence-tests"}
+::statement{key="ps04:divergence-tests"}
 
 ## 4.3 Dirichlet test {id="sec:analysis-i:dirichlet-test"}
 

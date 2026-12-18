@@ -1,0 +1,30 @@
+% !TEX root = ../../ps12.tex
+% Source: MA-GY-6213-hw12 (1).pdf, pages 1--2, Q3(a)--(d).
+\begin{exercise}[Fourier series of a half-wave rectified sine]
+  \label{ex:ps12:rectified-sine}
+  The half-wave rectified sine wave is defined over $[-\pi,\pi]$ by
+  \[
+    f(t)=
+    \begin{cases}
+      \sin t,&0\le t\le\pi,\\
+      0,&-\pi<t<0.
+    \end{cases}
+  \]
+  Extend it $2\pi$-periodically.
+  \begin{enumerate}[(i)]
+    \item Obtain the Fourier series expansion for $f(t)$.
+    \item Plot $f(t)$ and the truncated (finite) Fourier series with
+      $N$ oscillating modes for $N=4$ and $N=10$ in the same coordinate
+      system for $-3\pi\le t\le3\pi$.
+    \item Find the Parseval identity.
+    \item Use the fact that the Fourier series of $f(t)$ converges
+      everywhere to $f(t)$ to establish the approximation formula
+      for $\pi$,
+      \[
+        \pi=2+\sum_{n=1}^\infty\frac{4(-1)^{n+1}}{4n^2-1}.
+      \]
+      \emph{Hint.} Compare the values of $f(t)$ and its Fourier series
+      at $t=\pi/2$.
+  \end{enumerate}
+  \solutionlink{ps12:rectified-sine}
+\end{exercise}

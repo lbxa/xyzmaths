@@ -226,68 +226,68 @@ order: 1
 
 - [Figure B.4](/notes/maths-analysis/appendices/assumed-knowledge/#fig:recall:coordinate-swap) Swapping two coordinates.
 
-- [Figure C.1](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw01:de-morgan) De Morgan’s laws.
+- [Figure C.1](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps01:de-morgan) De Morgan’s laws.
 
-- [Figure C.2](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw01:diagonal-enumeration) Enumerating a countable union.
+- [Figure C.2](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps01:diagonal-enumeration) Enumerating a countable union.
 
-- [Figure C.3](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw01:bijections) Examples of bijections.
+- [Figure C.3](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps01:bijections) Examples of bijections.
 
-- [Figure C.4](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw01:tangent-overview) Mapping an interval onto the real line.
+- [Figure C.4](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps01:tangent-overview) Mapping an interval onto the real line.
 
-- [Figure C.5](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw01:identity-map) The identity misses the endpoints.
+- [Figure C.5](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps01:identity-map) The identity misses the endpoints.
 
-- [Figure C.6](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw01:reciprocal-shift) Shifting a reciprocal sequence.
+- [Figure C.6](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps01:reciprocal-shift) Shifting a reciprocal sequence.
 
-- [Figure C.7](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw01:decimal-interleaving) Interleaving decimal digits.
+- [Figure C.7](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps01:decimal-interleaving) Interleaving decimal digits.
 
-- [Figure C.8](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw01:continuum-gap) The continuum hypothesis.
+- [Figure C.8](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps01:continuum-gap) The continuum hypothesis.
 
-- [Figure C.9](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw02:open-intervals) Nested open intervals.
+- [Figure C.9](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps02:open-intervals) Nested open intervals.
 
-- [Figure C.10](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw02:unbounded-intervals) Nested unbounded intervals.
+- [Figure C.10](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps02:unbounded-intervals) Nested unbounded intervals.
 
-- [Figure C.11](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw03:oscillating-sequence) Three subsequence limits.
+- [Figure C.11](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps03:oscillating-sequence) Three subsequence limits.
 
-- [Figure C.12](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw02:rational-nested-intervals) Nested rational intervals.
+- [Figure C.12](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps02:rational-nested-intervals) Nested rational intervals.
 
-- [Figure C.13](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw03:reverse-triangle-distance) Folding the number line at zero.
+- [Figure C.13](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps03:reverse-triangle-distance) Folding the number line at zero.
 
-- [Figure C.14](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw03:cubic-partition) A cubic Dedekind partition.
+- [Figure C.14](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps03:cubic-partition) A cubic Dedekind partition.
 
-- [Figure C.15](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw03:dedekind-cut-uniqueness) Uniqueness of a Dedekind cut.
+- [Figure C.15](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps03:dedekind-cut-uniqueness) Uniqueness of a Dedekind cut.
 
-- [Figure C.16](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw03:odd-root-inverse) The cubic and its inverse.
+- [Figure C.16](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps03:odd-root-inverse) The cubic and its inverse.
 
-- [Figure C.17](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw02:nonnegative-parabola) A nonnegative quadratic.
+- [Figure C.17](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps02:nonnegative-parabola) A nonnegative quadratic.
 
-- [Figure C.18](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw02:concave-parabola) A quadratic positive between its roots.
+- [Figure C.18](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps02:concave-parabola) A quadratic positive between its roots.
 
-- [Figure C.19](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw03:golden-ratio-fixed-point) The golden ratio as a fixed point.
+- [Figure C.19](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps03:golden-ratio-fixed-point) The golden ratio as a fixed point.
 
-- [Figure C.20](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw03:golden-rectangle-spiral) The golden rectangle and golden spiral.
+- [Figure C.20](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps03:golden-rectangle-spiral) The golden rectangle and golden spiral.
 
-- [Figure C.21](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw04:divergence-convergence-band) The tail condition for convergence.
+- [Figure C.21](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps04:divergence-convergence-band) The tail condition for convergence.
 
-- [Figure C.22](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw05:absolute-value-fold) Absolute value as a fold of the real line.
+- [Figure C.22](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps05:absolute-value-fold) Absolute value as a fold of the real line.
 
-- [Figure C.23](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw05:composition-neighbourhoods) Neighbourhoods for a composition.
+- [Figure C.23](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps05:composition-neighbourhoods) Neighbourhoods for a composition.
 
-- [Figure C.24](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw05:coercive-minimum) A coercive bound traps a minimising sequence.
+- [Figure C.24](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps05:coercive-minimum) A coercive bound traps a minimising sequence.
 
-- [Figure C.25](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw05:interval-fixed-point) A fixed point as a graph intersection.
+- [Figure C.25](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps05:interval-fixed-point) A fixed point as a graph intersection.
 
-- [Figure C.26](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw05:uniform-continuity-chain) Chaining small steps across a bounded interval.
+- [Figure C.26](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps05:uniform-continuity-chain) Chaining small steps across a bounded interval.
 
-- [Figure C.27](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw05:unbounded-reciprocal) An unbounded continuous function on an open interval.
+- [Figure C.27](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps05:unbounded-reciprocal) An unbounded continuous function on an open interval.
 
-- [Figure C.28](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw05:square-output-gap) Small input gaps with large output gaps.
+- [Figure C.28](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps05:square-output-gap) Small input gaps with large output gaps.
 
-- [Figure C.29](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw07:one-sided-slopes) Continuity with unequal one-sided slopes.
+- [Figure C.29](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps07:one-sided-slopes) Continuity with unequal one-sided slopes.
 
-- [Figure C.30](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw07:contractive-steps) Shrinking steps in a contraction iteration.
+- [Figure C.30](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps07:contractive-steps) Shrinking steps in a contraction iteration.
 
-- [Figure C.31](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw07:rational-maximum) A unique maximum from a derivative sign change.
+- [Figure C.31](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps07:rational-maximum) A unique maximum from a derivative sign change.
 
-- [Figure C.32](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw07:decreasing-approximants) Decreasing exponential approximants.
+- [Figure C.32](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps07:decreasing-approximants) Decreasing exponential approximants.
 
-- [Figure C.33](/notes/maths-analysis/appendices/exercise-solutions/#fig:hw05:moving-peaks) Moving peaks prevent uniform convergence.
+- [Figure C.33](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps05:moving-peaks) Moving peaks prevent uniform convergence.

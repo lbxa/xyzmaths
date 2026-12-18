@@ -1,0 +1,34 @@
+% !TEX TS-program = pdflatexmk
+% !TEX program = pdflatex
+% Source: MA-GY-6213-hw8 (2).pdf, two pages, Homework No. 8.
+% Source due date: Friday, November 13, 2026.
+\documentclass[nohyper,nobib,nofonts]{tufte-handout}
+\newcommand{\analysisroot}{..}
+\IfFileExists{preamble.tex}{\renewcommand{\analysisroot}{.}}{}
+\makeatletter
+\edef\input@path{{\analysisroot/}}
+\makeatother
+\input{preamble}
+\input{macros}
+
+\problemset{8}
+
+\begin{document}
+\maketitle
+\input{problems/ps08/01-trigonometric-series/problem}
+\input{problems/ps08/01-trigonometric-series/solution}
+\input{problems/ps08/02-logarithmic-series/problem}
+\input{problems/ps08/02-logarithmic-series/solution}
+\input{problems/ps08/03-vanishing-derivatives/problem}
+\input{problems/ps08/03-vanishing-derivatives/solution}
+\input{problems/ps08/04-jensen/problem}
+\input{problems/ps08/04-jensen/solution}
+\input{problems/ps08/05-young/problem}
+\input{problems/ps08/05-young/solution}
+\input{problems/ps08/06-am-gm/problem}
+\input{problems/ps08/06-am-gm/solution}
+\input{problems/ps08/07-bernstein-reciprocal/problem}
+\input{problems/ps08/07-bernstein-reciprocal/solution}
+\input{problems/ps08/08-bernstein-quadratic/problem}
+\input{problems/ps08/08-bernstein-quadratic/solution}
+\end{document}

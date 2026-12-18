@@ -1,0 +1,50 @@
+% !TEX TS-program = pdflatexmk
+% !TEX program = pdflatex
+% Typeset in TeXShop, or run make problem SET=ps03 from the book directory.
+% Source: HW3 Intro to Math Analysis I (1).pdf, pages 1--2.
+% MA-GY-6213, Homework No. 3, due Friday 10/2/2026.
+% Eight questions; no solutions were supplied with the assignment.
+% The source's Week 3 topic summary is metadata, not additional exercises.
+\documentclass[nohyper,nobib,nofonts]{tufte-handout}
+% Resolve shared inputs from either the book directory or problems/.
+\newcommand{\analysisroot}{..}
+\IfFileExists{preamble.tex}{\renewcommand{\analysisroot}{.}}{}
+\makeatletter
+\edef\input@path{{\analysisroot/}}
+\makeatother
+\input{preamble}
+\input{macros}
+\input{figures/interval-styles}
+
+\problemset{3}
+
+\begin{document}
+\maketitle
+
+\input{problems/ps03/01-dedekind-infimum/problem}
+\input{problems/ps03/01-dedekind-infimum/solution}
+
+\input{problems/ps03/02-cubic-dedekind-cut/problem}
+\input{problems/ps03/02-cubic-dedekind-cut/solution}
+
+\input{problems/ps03/03-oscillating-sequence/problem}
+\input{problems/ps03/03-oscillating-sequence/solution}
+
+\input{problems/ps03/04-fibonacci-ratios/problem}
+\input{problems/ps03/04-fibonacci-ratios/solution}
+
+\input{problems/ps03/05-rational-interval-cover/problem}
+\input{problems/ps03/05-rational-interval-cover/solution}
+
+\input{problems/ps03/06-rational-exponent-laws/problem}
+\input{problems/ps03/06-rational-exponent-laws/solution}
+
+\input{problems/ps03/07-reverse-triangle-inequality/problem}
+\input{problems/ps03/07-reverse-triangle-inequality/solution}
+
+\input{problems/ps03/08-odd-roots/problem}
+\input{problems/ps03/08-odd-roots/solution}
+
+\printbibliography
+
+\end{document}

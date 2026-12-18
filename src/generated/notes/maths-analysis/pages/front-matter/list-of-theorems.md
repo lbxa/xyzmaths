@@ -44,9 +44,9 @@ order: 2
 
 - [Theorem 4.4.4](/notes/maths-analysis/analysis-i/infinite-series-of-numbers/#thm:analysis-i:absolute-cauchy-product) Product of absolutely convergent series
 
-- [Theorem 5.1.6](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:sequential-continuity) Sequential characterization of continuity
+- [Theorem 5.1.8](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:sequential-continuity) Sequential characterization of continuity
 
-- [Theorem 5.1.12](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:continuous-composition) Composition of continuous functions
+- [Theorem 5.1.14](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:continuous-composition) Composition of continuous functions
 
 - [Theorem 5.2.1](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:extreme-value) Extreme value theorem
 
@@ -68,7 +68,7 @@ order: 2
 
 - [Theorem 6.3.1](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:taylor-lagrange) Taylor’s theorem with Lagrange remainder
 
-- [Theorem 6.4.5](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:jensen-integral) Jensen’s inequality for integral averages
+- [Theorem 6.4.8](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:jensen-integral) Jensen’s inequality for integral averages
 
 - [Theorem 6.5.1](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:lhopital-zero) L’Hôpital’s rule for $0/0$
 
@@ -82,23 +82,23 @@ order: 2
 
 - [Theorem 7.3.6](/notes/maths-analysis/analysis-i/riemann-integration/#thm:analysis-i:finite-discontinuities-integrability) Integrability with finitely many discontinuities
 
-- [Theorem 7.4.5](/notes/maths-analysis/analysis-i/riemann-integration/#thm:analysis-i:riemann-continuous-composition) Integrability under continuous composition
+- [Theorem 7.4.9](/notes/maths-analysis/analysis-i/riemann-integration/#thm:analysis-i:riemann-continuous-composition) Integrability under continuous composition
 
-- [Theorem 7.4.7](/notes/maths-analysis/analysis-i/riemann-integration/#thm:analysis-i:riemann-integral-product) Integrability of products
+- [Theorem 7.4.11](/notes/maths-analysis/analysis-i/riemann-integration/#thm:analysis-i:riemann-integral-product) Integrability of products
 
-- [Theorem 7.4.8](/notes/maths-analysis/analysis-i/riemann-integration/#thm:analysis-i:integral-cauchy-schwarz) Integral Cauchy–Schwarz inequality
+- [Theorem 7.4.12](/notes/maths-analysis/analysis-i/riemann-integration/#thm:analysis-i:integral-cauchy-schwarz) Integral Cauchy–Schwarz inequality
 
-- [Theorem 7.4.9](/notes/maths-analysis/analysis-i/riemann-integration/#thm:analysis-i:weighted-integral-mean-value) Weighted mean value theorem for integrals
+- [Theorem 7.4.13](/notes/maths-analysis/analysis-i/riemann-integration/#thm:analysis-i:weighted-integral-mean-value) Weighted mean value theorem for integrals
 
 - [Theorem 7.5.1](/notes/maths-analysis/analysis-i/riemann-integration/#thm:analysis-i:fundamental-theorem-of-calculus) Fundamental theorem of calculus
 
 - [Theorem 7.5.2](/notes/maths-analysis/analysis-i/riemann-integration/#thm:analysis-i:integral-as-antiderivative) The integral as an antiderivative
 
-- [Theorem 7.5.10](/notes/maths-analysis/analysis-i/riemann-integration/#thm:analysis-i:improper-integral-comparison) Comparison test for improper integrals
+- [Theorem 7.5.18](/notes/maths-analysis/analysis-i/riemann-integration/#thm:analysis-i:improper-integral-comparison) Comparison test for improper integrals
 
-- [Theorem 7.5.11](/notes/maths-analysis/analysis-i/riemann-integration/#thm:analysis-i:dirichlet-integral-test) Dirichlet’s test for improper integrals
+- [Theorem 7.5.21](/notes/maths-analysis/analysis-i/riemann-integration/#thm:analysis-i:dirichlet-integral-test) Dirichlet’s test for improper integrals
 
-- [Theorem 7.5.15](/notes/maths-analysis/analysis-i/riemann-integration/#thm:analysis-i:euler-mascheroni) Convergence to the Euler–Mascheroni constant
+- [Theorem 7.5.28](/notes/maths-analysis/analysis-i/riemann-integration/#thm:analysis-i:euler-mascheroni) Convergence to the Euler–Mascheroni constant
 
 - [Theorem 8.3.2](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:uniform-limit-continuity) Uniform limits preserve continuity
 
@@ -118,11 +118,11 @@ order: 2
 
 - [Theorem 8.6.4](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:termwise-power-series) Term-by-term operations on a power series
 
-- [Theorem 8.6.7](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:exponential-properties) The exponential function
+- [Theorem 8.6.9](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:exponential-properties) The exponential function
 
-- [Theorem 8.6.21](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:weierstrass-approximation) Weierstrass approximation theorem
+- [Theorem 8.6.24](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:weierstrass-approximation) Weierstrass approximation theorem
 
-- [Theorem 8.6.23](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:stone-weierstrass) Stone–Weierstrass theorem on an interval
+- [Theorem 8.6.28](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:stone-weierstrass) Stone–Weierstrass theorem on an interval
 
 - [Theorem 9.1.6](/notes/maths-analysis/analysis-i/fourier-analysis/#thm:analysis-i:finite-orthogonal-completeness) Completeness of finite orthogonal systems
 

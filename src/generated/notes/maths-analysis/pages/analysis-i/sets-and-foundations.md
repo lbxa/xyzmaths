@@ -115,7 +115,7 @@ Figure 1.4. Augustus De Morgan. ([MacTutor History of Mathematics n.d.b](/notes
 
 The next exercise extends De Morgan’s laws to an arbitrary family.
 
-::statement{key="hw01:de-morgan"}
+::statement{key="ps01:de-morgan"}
 
 The *Cartesian product* is the set of ordered pairs
 
@@ -273,7 +273,7 @@ The encoding is a map into pairs of integers. It does not assert that rational n
 
 The following exercise makes the diagonal enumeration of a countable union explicit.
 
-::statement{key="hw01:countable-union"}
+::statement{key="ps01:countable-union"}
 
 ## 1.2 Rational gaps and irrational numbers {id="sec:analysis-i:rational-gaps"}
 
@@ -424,7 +424,7 @@ $$
 
 The smallest case distinguishes the empty set from the set containing it.
 
-::statement{key="hw01:power-set"}
+::statement{key="ps01:power-set"}
 
 Cantor’s theorem extends the strict increase in size to every set. [^8]
 
@@ -782,7 +782,7 @@ Since $0<y<1$, the number $1/y-1$ is positive, so this is a real preimage of $y$
 
 The next exercise asks for a bijection in the opposite direction. Inverting $\sigma$ gives one construction. Another uses the elementary fact that $\tan$ maps $(-\pi/2,\pi/2)$ bijectively onto $\mathbb{R}$, with inverse $\arctan$.
 
-::statement{key="hw01:interval-to-reals"}
+::statement{key="ps01:interval-to-reals"}
 
 ::::::div{id="ex:analysis-i:endpoint-shift" class="result example"}
 
@@ -824,7 +824,7 @@ Thus $h$ is bijective and $|[0,1]|=|(0,1)|$.
 
 Reversing the construction in [Example 1.3.8](/notes/maths-analysis/analysis-i/sets-and-foundations/#ex:analysis-i:endpoint-shift) gives the bijection requested next.
 
-::statement{key="hw01:open-to-closed-interval"}
+::statement{key="ps01:open-to-closed-interval"}
 
 Combining $|\mathbb{R}|=|(0,1)|$ and $|(0,1)|=|[0,1]|$ with [Proposition 1.3.5](/notes/maths-analysis/analysis-i/sets-and-foundations/#thm:analysis-i:binary-interval-cardinality) gives
 
@@ -846,7 +846,7 @@ The next exercise extends the digit-encoding idea to a pair of points.
 
 Here $\aleph$ denotes $|\mathbb{R}|=\mathfrak c$. For the square, use the unique decimal expansions from [Theorem 1.3.4](/notes/maths-analysis/analysis-i/sets-and-foundations/#thm:analysis-i:positional-representation) and injections in both directions. None of these exercises requires a continuity proof.
 
-::statement{key="hw01:square-cardinality"}
+::statement{key="ps01:square-cardinality"}
 
 ### Algebraic and transcendental numbers {id="sec:analysis-i:algebraic-transcendental"}
 
@@ -894,9 +894,9 @@ Their transcendence is stated here without proof. Including the $n=0$ term gives
 
 The first exercise asks for the cardinality conclusion under CH, although the argument above establishes it without that additional hypothesis. The second applies the definition of transcendence to linear independence.
 
-::statement{key="hw01:transcendental-cardinality"}
+::statement{key="ps01:transcendental-cardinality"}
 
-::statement{key="hw01:linear-independence"}
+::statement{key="ps01:linear-independence"}
 
 One further algebraic fact will be useful for the recurrences that follow. By [Lemma 1.2.2](/notes/maths-analysis/analysis-i/sets-and-foundations/#thm:analysis-i:euclid-prime-divisors), a prime dividing a product of integers divides at least one factor. In particular, coprime integers have coprime powers. If a rational number $u/v$ in lowest terms is a root of a monic integer polynomial, multiplying its equation by $v^m$ shows that $v$ divides $u^m$. Since $u$ and $v$ are coprime, $v=1$. Thus such a rational root is an integer, and its equation shows that it divides the constant term. This is the monic case of the rational root theorem.
 
@@ -1471,15 +1471,15 @@ This midpoint cannot belong to $A$, since it exceeds $c$, and cannot belong to $
 
 The corresponding lower-bound argument can be made directly from DC, without passing through the least upper bound property.
 
-::statement{key="hw03:dedekind-infimum"}
+::statement{key="ps03:dedekind-infimum"}
 
 ### Exercises on the nested interval hypotheses {id="exercises-on-the-nested-interval-hypotheses"}
 
 Closedness and boundedness each do work in the nested interval property. The following examples isolate these hypotheses. The Archimedean property from [Theorem 1.6.3](/notes/maths-analysis/analysis-i/sets-and-foundations/#thm:analysis-i:archimedean) supplies the indices needed to exclude any fixed point from the intersection.
 
-::statement{key="hw02:nested-bounded-intervals"}
+::statement{key="ps02:nested-bounded-intervals"}
 
-::statement{key="hw02:nested-closed-intervals"}
+::statement{key="ps02:nested-closed-intervals"}
 
 ## 1.8 Induction and the Archimedean property {id="sec:analysis-i:mathematical-induction"}
 
@@ -1519,7 +1519,7 @@ We use $\lfloor x\rfloor$ for the integer part to distinguish it from interval n
 
 An explicit sequence connects the definitions of Cauchy convergence, infimum, and supremum. The Archimedean property supplies the indices needed in its estimates.
 
-::statement{key="hw02:decreasing-sequence"}
+::statement{key="ps02:decreasing-sequence"}
 
 ## 1.9 Denseness, closure, and completion {id="sec:analysis-i:denseness"}
 
@@ -1610,7 +1610,7 @@ $$
 
 together with $\sin(t+2\pi k)=\sin t$ for integers $k$.
 
-::statement{key="hw03:oscillating-sequence"}
+::statement{key="ps03:oscillating-sequence"}
 
 ### Which points can a set approach? {id="which-points-can-a-set-approach"}
 
@@ -1751,7 +1751,7 @@ More generally, $\overline E\subseteq\mathbb{R}$ is a completion of $E$ with its
 
 The floor function and rational density let us build nested rational intervals around a point missing from $\mathbb{Q}$. This complements the real interval examples in [§ 1.7](/notes/maths-analysis/analysis-i/sets-and-foundations/#sec:analysis-i:completeness-equivalences).
 
-::statement{key="hw02:nested-rational-intervals"}
+::statement{key="ps02:nested-rational-intervals"}
 
 ### Geometric sums and factorial limits {id="geometric-sums-and-factorial-limits"}
 
@@ -1861,13 +1861,13 @@ The comparison is strict because the terms with $j\geq2$ are strictly smaller. T
 
 The factorial partial sums therefore give a bounded set of rationals with an irrational real supremum. The next exercise asks for its bounds and for the distinction between taking the supremum in $\mathbb{R}$ and in $\mathbb{Q}$.
 
-::statement{key="hw02:factorial-sequence"}
+::statement{key="ps02:factorial-sequence"}
 
 ### Exercise on small interval covers {id="exercise-on-small-interval-covers"}
 
 The next question combines countable enumeration, rational density, and [Equation 1.2](/notes/maths-analysis/analysis-i/sets-and-foundations/#eq:analysis-i:geometric-sum) to construct interval covers of small total length. Small covering length and metric incompleteness describe different properties. Completeness must be checked using Cauchy sequences and their limits.
 
-::statement{key="hw03:rational-interval-cover"}
+::statement{key="ps03:rational-interval-cover"}
 
 ## 1.10 Polynomial functions and absolute value {id="sec:analysis-i:elementary-functions"}
 
@@ -1896,7 +1896,7 @@ It satisfies $|x|\geq0$, with equality exactly when $x=0$, and $-|x|\leq x\leq|x
 
 The following exercise asks for this argument and its equality case.
 
-::statement{key="hw03:reverse-triangle-inequality"}
+::statement{key="ps03:reverse-triangle-inequality"}
 
 ### Positive and negative parts {id="positive-and-negative-parts"}
 
@@ -2050,13 +2050,13 @@ The cases $n=2$ and $n=3$ have familiar geometric interpretations. In $\mathbb{R
 
 The existence of these roots lets us ask when they can be rational. For the prime-root exercise, recall [Lemma 1.2.2](/notes/maths-analysis/analysis-i/sets-and-foundations/#thm:analysis-i:euclid-prime-divisors). If a prime divides a product of integers, it divides at least one factor. Repeated application gives $p\mid a^k\Longrightarrow p\mid a$.
 
-::statement{key="hw01:prime-roots"}
+::statement{key="ps01:prime-roots"}
 
-::statement{key="hw01:irrational-roots"}
+::statement{key="ps01:irrational-roots"}
 
 The root theorem also lets us identify a Dedekind boundary by a cubic equation. For the negative side of the cubic, $x<0$ implies $x^3<0$. On the nonnegative side, use the strict monotonicity just established. In the next exercise, $A$ is the upper part of the partition. The letters are reversed from the lower-then-upper convention used in the proof chain.
 
-::statement{key="hw03:cubic-dedekind-cut"}
+::statement{key="ps03:cubic-dedekind-cut"}
 
 ### A rational exponent must be well defined {id="a-rational-exponent-must-be-well-defined"}
 
@@ -2086,7 +2086,7 @@ because $mq=pn$. Both $u$ and $v$ are nonnegative, and the $(nq)$th power map is
 
 :::
 
-Thus positive rational powers have a consistent meaning. At zero they equal zero. For $x>0$, negative rational powers can subsequently be defined by reciprocals. Real exponents require a further limiting construction. The exponential series supplies this extension in [Definition 8.6.8](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:logarithm-real-powers). [^25]
+Thus positive rational powers have a consistent meaning. At zero they equal zero. For $x>0$, negative rational powers can subsequently be defined by reciprocals. Real exponents require a further limiting construction. The exponential series supplies this extension in [Definition 8.6.10](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:logarithm-real-powers). [^25]
 
 :::notes{id="footnotes-23"}
 
@@ -2096,13 +2096,13 @@ Thus positive rational powers have a consistent meaning. At zero they equal zero
 
 For the next exercise, $\mathbb{Q}_+$ denotes the positive rational numbers, and $\mathbb{R}_+=[0,\infty)$ as above. Its second part revisits the equivalent definitions of rational powers before establishing their algebraic laws.
 
-::statement{key="hw03:rational-exponent-laws"}
+::statement{key="ps03:rational-exponent-laws"}
 
 ### Exercise on odd roots of real numbers {id="exercise-on-odd-roots-of-real-numbers"}
 
 The preceding root construction was restricted to nonnegative inputs. The next exercise asks for its extension to the whole real line for odd powers.
 
-::statement{key="hw03:odd-roots"}
+::statement{key="ps03:odd-roots"}
 
 ### Returning to iteration {id="returning-to-iteration"}
 
@@ -2112,11 +2112,11 @@ $$
 x_{n+1}-r=\frac{(x_n-r)^2}{2x_n}\geq0.
 $$
 
-Thus $x_n\geq r$ for $n\geq1$, and then $x_{n+1}-x_n=(a-x_n^2)/(2x_n)\leq0$. The monotone convergence theorem gives a limit $L\geq r>0$. The limit laws from [Proposition 1.4.3](/notes/maths-analysis/analysis-i/sets-and-foundations/#thm:analysis-i:limit-laws), applied to $2x_nx_{n+1}=x_n^2+a$, give $L^2=a$. Root uniqueness therefore gives $L=r$. If $a$ and $x_0$ are rational, every iterate is rational. For prime $a$, [Exercise 1.11.2](/notes/maths-analysis/analysis-i/sets-and-foundations/#ex:hw01:prime-roots) shows that the limit is irrational.
+Thus $x_n\geq r$ for $n\geq1$, and then $x_{n+1}-x_n=(a-x_n^2)/(2x_n)\leq0$. The monotone convergence theorem gives a limit $L\geq r>0$. The limit laws from [Proposition 1.4.3](/notes/maths-analysis/analysis-i/sets-and-foundations/#thm:analysis-i:limit-laws), applied to $2x_nx_{n+1}=x_n^2+a$, give $L^2=a$. Root uniqueness therefore gives $L=r$. If $a$ and $x_0$ are rational, every iterate is rational. For prime $a$, [Exercise 1.11.2](/notes/maths-analysis/analysis-i/sets-and-foundations/#ex:ps01:prime-roots) shows that the limit is irrational.
 
 The next exercise applies the tangent slopes from [§ 1.4](/notes/maths-analysis/analysis-i/sets-and-foundations/#sec:analysis-i:convergence-preview) to $F(x)=x-a-1/x$. The root theorem, limit laws, and monotone convergence are now available for its fixed-point and convergence arguments. Its continued fraction denotes the positive solution of $b=a+1/b$.
 
-::statement{key="hw02:newton-iteration"}
+::statement{key="ps02:newton-iteration"}
 
 ### Exercise on Fibonacci ratios {id="exercise-on-fibonacci-ratios"}
 
@@ -2128,7 +2128,7 @@ The next exercise applies the tangent slopes from [§ 1.4](/notes/maths-analysis
 
 :::
 
-::statement{key="hw03:fibonacci-ratios"}
+::statement{key="ps03:fibonacci-ratios"}
 
 ## 1.12 Number systems and cardinalities {id="sec:analysis-i:number-systems"}
 
@@ -2176,7 +2176,7 @@ $$
 
 Here $\aleph_0$, read “aleph zero,” is the smallest infinite cardinality, and the continuum $\mathfrak c$ is strictly larger. Thus the step from $\mathbb{Q}$ to all real algebraic numbers adds numbers such as $\sqrt2$ without increasing cardinality. The transcendental reals alone already have the cardinality of the whole real line.
 
-Since $a+bi$ corresponds to the pair $(a,b)$, the square-cardinality result in [Exercise 1.3.10](/notes/maths-analysis/analysis-i/sets-and-foundations/#ex:hw01:square-cardinality) and a bijection $(0,1)\to\mathbb{R}$ give $|\mathbb{C}|=|\mathbb{R}^2|=\mathfrak c$. A proper subset can therefore have the same cardinality as its containing set.
+Since $a+bi$ corresponds to the pair $(a,b)$, the square-cardinality result in [Exercise 1.3.10](/notes/maths-analysis/analysis-i/sets-and-foundations/#ex:ps01:square-cardinality) and a bijection $(0,1)\to\mathbb{R}$ give $|\mathbb{C}|=|\mathbb{R}^2|=\mathfrak c$. A proper subset can therefore have the same cardinality as its containing set.
 
 ### Aleph one and beyond {id="aleph-one-and-beyond"}
 

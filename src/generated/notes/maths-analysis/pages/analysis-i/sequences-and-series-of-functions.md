@@ -4,7 +4,7 @@ group: "Part I"
 order: 13
 part: "Part I"
 chapter: 8
-page: "151"
+page: "161"
 outline: [{"id": "sec:analysis-i:sequences-of-functions", "title": "8.1 Sequences of functions", "level": 2}, {"id": "sec:analysis-i:series-of-functions", "title": "8.2 Series of functions", "level": 2}, {"id": "sec:analysis-i:uniform-convergence", "title": "8.3 Uniform convergence", "level": 2}, {"id": "the-normed-space-cab", "title": "The normed space C[a,b]", "level": 3}, {"id": "uniform-convergence-and-arithmetic-operations", "title": "Uniform convergence and arithmetic operations", "level": 3}, {"id": "a-further-moving-input-example", "title": "A further moving-input example", "level": 3}, {"id": "equicontinuity", "title": "Equicontinuity", "level": 3}, {"id": "norms-on-finite-dimensional-spaces", "title": "Norms on finite-dimensional spaces", "level": 3}, {"id": "integral-norms-of-continuous-functions", "title": "Integral norms of continuous functions", "level": 3}, {"id": "comparison-of-norms", "title": "Comparison of norms", "level": 3}, {"id": "sec:analysis-i:cauchy-criterion-for-uniform-convergence", "title": "8.4 Cauchy criterion for uniform convergence", "level": 2}, {"id": "the-criterion-for-a-series", "title": "The criterion for a series", "level": 3}, {"id": "the-weierstrass-majorant-test", "title": "The Weierstrass majorant test", "level": 3}, {"id": "sec:analysis-i:uniform-convergence-and-integration", "title": "8.5 Uniform convergence and integration", "level": 2}, {"id": "sec:analysis-i:power-series", "title": "8.6 Power series", "level": 2}, {"id": "computing-the-radius-and-controlling-interior-intervals", "title": "Computing the radius and controlling interior intervals", "level": 3}, {"id": "the-geometric-power-series", "title": "The geometric power series", "level": 3}, {"id": "sec:analysis-i:termwise-power-series", "title": "Differentiating and integrating a power series", "level": 3}, {"id": "algebraic-and-transcendental-functions", "title": "Algebraic and transcendental functions", "level": 3}, {"id": "the-exponential-series", "title": "The exponential series", "level": 3}, {"id": "exponential-and-logarithmic-properties", "title": "Exponential and logarithmic properties", "level": 3}, {"id": "exponential-and-logarithmic-limits", "title": "Exponential and logarithmic limits", "level": 3}, {"id": "a-family-with-different-endpoints", "title": "A family with different endpoints", "level": 3}, {"id": "sec:analysis-i:analytic-functions", "title": "Analytic functions and the multiplicity of a zero", "level": 3}, {"id": "sec:analysis-i:polynomial-approximation", "title": "Uniform polynomial approximation", "level": 3}, {"id": "the-binomial-moments", "title": "The binomial moments", "level": 3}, {"id": "sec:analysis-i:algebras-of-functions", "title": "Algebras of continuous functions", "level": 3}]
 ---
 
@@ -270,7 +270,7 @@ Thus $f$ is continuous at $t$. Since $t$ was arbitrary, $f$ is continuous on $[a
 
 :::
 
-::statement{key="hw05:pointwise-not-uniform"}
+::statement{key="ps05:pointwise-not-uniform"}
 
 ### The normed space $C[a,b]$ {id="the-normed-space-cab"}
 
@@ -322,13 +322,13 @@ For example, $f_n(x)=x/n$ on $[0,1]$ has distance $1/n$ from the zero function. 
 
 In the next question, membership in $C[a,b]$ is essential in part (i). On the entire real line a continuous function need not be bounded.
 
-::statement{key="hw06:uniform-algebra"}
+::statement{key="ps06:uniform-algebra"}
 
 ### A further moving-input example {id="a-further-moving-input-example"}
 
-The following question belongs to the pointwise/uniform distinction. Its prescribed hint deliberately refers forward to [Exercise 8.6.11](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#ex:hw06:arbitrary-base-exponential) and [Exercise 8.6.14](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#ex:hw06:exponential-dominates-powers) in [§ 8.6](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#sec:analysis-i:power-series). Return to that hint after the exponential exercises. The alternative maximum calculation uses [§ 6.1](/notes/maths-analysis/analysis-i/differentiation-and-applications/#sec:analysis-i:differentiation).
+The following question belongs to the pointwise/uniform distinction. Its prescribed hint deliberately refers forward to [Exercise 8.6.13](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#ex:ps06:arbitrary-base-exponential) and [Exercise 8.6.16](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#ex:ps06:exponential-dominates-powers) in [§ 8.6](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#sec:analysis-i:power-series). Return to that hint after the exponential exercises. The alternative maximum calculation uses [§ 6.1](/notes/maths-analysis/analysis-i/differentiation-and-applications/#sec:analysis-i:differentiation).
 
-::statement{key="hw06:moving-peaks"}
+::statement{key="ps06:moving-peaks"}
 
 ### Equicontinuity {id="equicontinuity"}
 
@@ -406,11 +406,11 @@ Here $\delta$ is independent of both $n$ and the base point $t$.
 
 :::
 
-::statement{key="hw06:equicontinuous-boundedness"}
+::statement{key="ps06:equicontinuous-boundedness"}
 
 ### Norms on finite-dimensional spaces {id="norms-on-finite-dimensional-spaces"}
 
-We can measure the size of a vector by combining its coordinates in several ways. Fix a real exponent $1\le p<\infty$. The real-power notation and its properties are given in [Definition 8.6.8](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:logarithm-real-powers).
+We can measure the size of a vector by combining its coordinates in several ways. Fix a real exponent $1\le p<\infty$. The real-power notation and its properties are given in [Definition 8.6.10](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:logarithm-real-powers).
 
 :::div{id="thm:analysis-i:finite-dimensional-p-norm" class="result definition"}
 
@@ -706,6 +706,10 @@ for each fixed $p\ge1$. At $p=1$ the norm is exactly the shaded area in [Figure 
 
 :::
 
+::statement{key="ps13:equivalent-p-norms"}
+
+::statement{key="ps13:minkowski-sums"}
+
 ## 8.4 Cauchy criterion for uniform convergence {id="sec:analysis-i:cauchy-criterion-for-uniform-convergence"}
 
 The Cauchy criterion tests convergence without first identifying the limit. For functions, the comparisons must hold at every input with the same index threshold.
@@ -883,6 +887,8 @@ We will use this term-by-term rule for power series on closed intervals strictly
 
 ::::::
 
+::statement{key="ps09:uniform-limit-integral"}
+
 ## 8.6 Power series {id="sec:analysis-i:power-series"}
 
 A power series uses a variable as the base of each term. For each fixed value of that variable, it is an ordinary number series, so the tests from [§ 4.2](/notes/maths-analysis/analysis-i/infinite-series-of-numbers/#sec:analysis-i:comparison-tests) apply.
@@ -1045,11 +1051,15 @@ Both operations preserve radius one, although the integrated series also converg
 
 :::
 
+::statement{key="ps09:integrating-power-series"}
+
+::statement{key="ps12:power-series-operations"}
+
 ### Algebraic and transcendental functions {id="algebraic-and-transcendental-functions"}
 
 :::div{id="thm:analysis-i:algebraic-function" class="result definition"}
 
-**Definition 8.6.6 (Algebraic and transcendental functions).** A real-valued function $f$ on a nonempty open interval $I$ is *algebraic* if there is a nonzero polynomial $P(X,Y)$ with real coefficients such that
+**Definition 8.6.8 (Algebraic and transcendental functions).** A real-valued function $f$ on a nonempty open interval $I$ is *algebraic* if there is a nonzero polynomial $P(X,Y)$ with real coefficients such that
 
 $$
 \forall x\in I\quad P(x,f(x))=0.
@@ -1085,7 +1095,7 @@ The ratio test proves absolute convergence for every such $x$. At $x=0$, only th
 
 :::div{id="thm:analysis-i:exponential-properties" class="result theorem"}
 
-**Theorem 8.6.7 (The exponential function).** The series $E(x)=\sum_{n=0}^{\infty}x^n/n!$ defines a continuous, strictly increasing bijection from $\mathbb{R}$ onto $(0,\infty)$. It satisfies
+**Theorem 8.6.9 (The exponential function).** The series $E(x)=\sum_{n=0}^{\infty}x^n/n!$ defines a continuous, strictly increasing bijection from $\mathbb{R}$ onto $(0,\infty)$. It satisfies
 
 $$
 E(0)=1,\qquad E(1)=e,\qquad E(x+y)=E(x)E(y),
@@ -1121,7 +1131,7 @@ If $h>0$, the series gives $E(h)\ge1+h>1$. Hence $E(x+h)=E(x)E(h)>E(x)$, proving
 
 :::div{id="thm:analysis-i:logarithm-real-powers" class="result definition"}
 
-**Definition 8.6.8 (Natural logarithm and positive-base powers).** The *natural logarithm* is the inverse function $\ln:(0,\infty)\to\mathbb{R}$ of $E$. We write $e^x=E(x)$, and for a positive base $a$ and real exponent $r$ define
+**Definition 8.6.10 (Natural logarithm and positive-base powers).** The *natural logarithm* is the inverse function $\ln:(0,\infty)\to\mathbb{R}$ of $E$. We write $e^x=E(x)$, and for a positive base $a$ and real exponent $r$ define
 
 $$
 a^r=E(r\ln a).
@@ -1163,7 +1173,7 @@ For rational $r=m/n$, the positive number $E(r\ln a)$ has $n$th power $a^m$, so 
 
 :::div{id="web:sections/analysis-i/08-sequences-and-series-of-functions/06-power-series:9954" class="result example"}
 
-**Example 8.6.9 (Why the exponential and logarithm are transcendental).** Suppose a nonzero polynomial relation held for $E$ on $\mathbb{R}$. Write it as $\sum_{k=0}^{m}p_k(x)E(x)^k=0$, with $p_m$ a nonzero polynomial. A relation with $m=0$ would already make a nonzero polynomial vanish everywhere, which is impossible. For $m\ge1$, division by $E(x)^m$ gives
+**Example 8.6.11 (Why the exponential and logarithm are transcendental).** Suppose a nonzero polynomial relation held for $E$ on $\mathbb{R}$. Write it as $\sum_{k=0}^{m}p_k(x)E(x)^k=0$, with $p_m$ a nonzero polynomial. A relation with $m=0$ would already make a nonzero polynomial vanish everywhere, which is impossible. For $m\ge1$, division by $E(x)^m$ gives
 
 $$
 p_m(x)=-\sum_{k=0}^{m-1}p_k(x)E(-(m-k)x).
@@ -1184,19 +1194,19 @@ If a nonzero polynomial $P$ satisfied $P(t,\ln t)=0$ for all $t>0$, substituting
 
 These properties supply the exponential and logarithmic background for the following exercises and for the derivative calculations in [§ 6.1](/notes/maths-analysis/analysis-i/differentiation-and-applications/#sec:analysis-i:differentiation).
 
-::statement{key="hw06:exponential-continuity"}
+::statement{key="ps06:exponential-continuity"}
 
-::statement{key="hw06:arbitrary-base-exponential"}
+::statement{key="ps06:arbitrary-base-exponential"}
 
-::statement{key="hw06:exponential-scaling"}
+::statement{key="ps06:exponential-scaling"}
 
-::statement{key="hw06:logarithm-power-law"}
+::statement{key="ps06:logarithm-power-law"}
 
 ### Exponential and logarithmic limits {id="exponential-and-logarithmic-limits"}
 
-::statement{key="hw06:exponential-dominates-powers"}
+::statement{key="ps06:exponential-dominates-powers"}
 
-::statement{key="hw06:logarithmic-boundary-limit"}
+::statement{key="ps06:logarithmic-boundary-limit"}
 
 ### A family with different endpoints {id="a-family-with-different-endpoints"}
 
@@ -1263,17 +1273,17 @@ Figure 8.9. All three cases have radius $1$. Open or filled endpoint markers rec
 
 The following exercise introduces a scale factor in the coefficients. Use the series tests for the interior and exterior, then examine absolute convergence at each endpoint separately.
 
-::statement{key="hw04:scaled-power-series"}
+::statement{key="ps04:scaled-power-series"}
 
 The next question composes a power series with a rational function. Check the domain of that rational function as well as the convergence interval of the series in its own variable.
 
-::statement{key="hw06:composed-power-series"}
+::statement{key="ps06:composed-power-series"}
 
 ### Analytic functions and the multiplicity of a zero {id="sec:analysis-i:analytic-functions"}
 
 :::div{id="thm:analysis-i:analytic-function" class="result definition"}
 
-**Definition 8.6.18 (Real analytic function).** A function is *analytic at $a$* if, on some neighbourhood of $a$, it equals a convergent power series
+**Definition 8.6.20 (Real analytic function).** A function is *analytic at $a$* if, on some neighbourhood of $a$, it equals a convergent power series
 
 $$
 f(x)=\sum_{k=0}^{\infty}b_k(x-a)^k.
@@ -1296,7 +1306,7 @@ The shifted series converges on the same neighbourhood. Continuity makes $g$ non
 
 :::div{id="web:sections/analysis-i/08-sequences-and-series-of-functions/06-analytic-and-approximation:1354" class="result example"}
 
-**Example 8.6.19 (A simple zero of an exponential difference).** The function $e^x$ never vanishes, but
+**Example 8.6.21 (A simple zero of an exponential difference).** The function $e^x$ never vanishes, but
 
 $$
 e^x-1=x\left(1+\frac{x}{2!}+\frac{x^2}{3!}+\cdots\right).
@@ -1308,7 +1318,7 @@ The factor in parentheses is continuous and has value $1$ at zero. Thus zero is 
 
 :::div{id="web:sections/analysis-i/08-sequences-and-series-of-functions/06-analytic-and-approximation:1665" class="result example"}
 
-**Example 8.6.20 (Trigonometric series and Euler’s identity).** Taylor’s theorem gives
+**Example 8.6.22 (Trigonometric series and Euler’s identity).** Taylor’s theorem gives
 
 $$
 \cos x=\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n}}{(2n)!},\qquad
@@ -1327,13 +1337,15 @@ In particular $e^{i\pi}+1=0$. No complex differentiation is used.
 
 :::
 
+::statement{key="ps08:trigonometric-series"}
+
 ### Uniform polynomial approximation {id="sec:analysis-i:polynomial-approximation"}
 
 Taylor polynomials use derivatives at one point. Uniform polynomial approximation asks for small error on an entire interval and requires only continuity, even for a function with corners.
 
 :::div{id="thm:analysis-i:weierstrass-approximation" class="result theorem"}
 
-**Theorem 8.6.21 (Weierstrass approximation theorem).** If $f\in C[a,b]$ with $a<b$, then for every $\varepsilon>0$ there exists a polynomial $P$ such that
+**Theorem 8.6.24 (Weierstrass approximation theorem).** If $f\in C[a,b]$ with $a<b$, then for every $\varepsilon>0$ there exists a polynomial $P$ such that
 
 $$
 \forall x\in[a,b]\quad |f(x)-P(x)|<\varepsilon.
@@ -1487,13 +1499,17 @@ Figure 8.11. :span[At left the smooth polynomials round off the grey corner. At 
 
 ::::
 
+::statement{key="ps08:bernstein-reciprocal"}
+
+::statement{key="ps08:bernstein-quadratic"}
+
 ### Algebras of continuous functions {id="sec:analysis-i:algebras-of-functions"}
 
-In the language of the supremum norm, [Theorem 8.6.21](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:weierstrass-approximation) states that for every $f\in C[a,b]$ there is a sequence of polynomials $(P_n)$ for which $\|f-P_n\|_\infty\to0$. The space $\mathcal P$ of all polynomials is therefore dense in $C[a,b]$, much as the rationals and the irrationals are both dense in $\mathbb{R}$.
+In the language of the supremum norm, [Theorem 8.6.24](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:weierstrass-approximation) states that for every $f\in C[a,b]$ there is a sequence of polynomials $(P_n)$ for which $\|f-P_n\|_\infty\to0$. The space $\mathcal P$ of all polynomials is therefore dense in $C[a,b]$, much as the rationals and the irrationals are both dense in $\mathbb{R}$.
 
 :::div{id="thm:analysis-i:function-algebra" class="result definition"}
 
-**Definition 8.6.22 (Algebra and separation of points).** A real vector subspace $\mathcal A$ of $C[a,b]$ is an *algebra* if it is closed under pointwise multiplication. That is, if $f,g\in\mathcal A$, then $fg\in\mathcal A$. The algebra *separates points* of $[a,b]$ if for every distinct $s,t\in[a,b]$ there is an $f\in\mathcal A$ such that $f(s)\ne f(t)$.
+**Definition 8.6.27 (Algebra and separation of points).** A real vector subspace $\mathcal A$ of $C[a,b]$ is an *algebra* if it is closed under pointwise multiplication. That is, if $f,g\in\mathcal A$, then $fg\in\mathcal A$. The algebra *separates points* of $[a,b]$ if for every distinct $s,t\in[a,b]$ there is an $f\in\mathcal A$ such that $f(s)\ne f(t)$.
 
 :::
 
@@ -1507,7 +1523,7 @@ Every polynomial can be generated from $1$ and the identity function $x\mapsto x
 
 :::div{id="thm:analysis-i:stone-weierstrass" class="result theorem"}
 
-**Theorem 8.6.23 (Stone–Weierstrass theorem on an interval).** If a real algebra $\mathcal A\subseteq C[a,b]$ contains the constant function $1$ and separates points, then $\mathcal A$ is dense in $C[a,b]$ in the supremum norm.
+**Theorem 8.6.28 (Stone–Weierstrass theorem on an interval).** If a real algebra $\mathcal A\subseteq C[a,b]$ contains the constant function $1$ and separates points, then $\mathcal A$ is dense in $C[a,b]$ in the supremum norm.
 
 :::
 

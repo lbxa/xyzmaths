@@ -1,0 +1,34 @@
+% !TEX TS-program = pdflatexmk
+% !TEX program = pdflatex
+% Source: MA-GY-6213-hw10 (2).pdf, two pages, Homework No. 10.
+% Source due date: Monday, November 30, 2026.
+\documentclass[nohyper,nobib,nofonts]{tufte-handout}
+\newcommand{\analysisroot}{..}
+\IfFileExists{preamble.tex}{\renewcommand{\analysisroot}{.}}{}
+\makeatletter
+\edef\input@path{{\analysisroot/}}
+\makeatother
+\input{preamble}
+\input{macros}
+
+\problemset{10}
+
+\begin{document}
+\maketitle
+\input{problems/ps10/01-discontinuous-antiderivative/problem}
+\input{problems/ps10/01-discontinuous-antiderivative/solution}
+\input{problems/ps10/02-integrated-step-function/problem}
+\input{problems/ps10/02-integrated-step-function/solution}
+\input{problems/ps10/03-trigonometric-substitution/problem}
+\input{problems/ps10/03-trigonometric-substitution/solution}
+\input{problems/ps10/04-variable-limit-differentiation/problem}
+\input{problems/ps10/04-variable-limit-differentiation/solution}
+\input{problems/ps10/05-integral-equations/problem}
+\input{problems/ps10/05-integral-equations/solution}
+\input{problems/ps10/06-sine-substitution/problem}
+\input{problems/ps10/06-sine-substitution/solution}
+\input{problems/ps10/07-boundary-integration-by-parts/problem}
+\input{problems/ps10/07-boundary-integration-by-parts/solution}
+\input{problems/ps10/08-exponential-oscillatory-integral/problem}
+\input{problems/ps10/08-exponential-oscillatory-integral/solution}
+\end{document}
