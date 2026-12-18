@@ -8,6 +8,8 @@
   const frame = document.querySelector("iframe");
   const find = selector => frame.contentDocument.querySelector(selector);
   const handle = () => find("[data-contents-divider]");
+  const toggle = () => find("[data-drawer-toggle]");
+  const close = () => find("[data-drawer-close]");
   const width = () => Math.round(find("#left-aside").getBoundingClientRect().width);
   const visible = node => node && node.getClientRects().length > 0;
   const key = "xyzmaths:contents-width";
@@ -21,11 +23,12 @@
     const gridWidth = find("main")?.parentElement.getBoundingClientRect().width;
     throw new Error(`${message} (viewport ${frame.contentWindow.innerWidth}, layout ${gridWidth}, sidebar ${width()}, separator ${handle()?.getAttribute("aria-valuenow")}/${handle()?.getAttribute("aria-valuemax")})`);
   }
-  async function open(path) {
+  async function open(path, collapsed = false) {
     const load = new Promise(resolve => frame.addEventListener("load", resolve, { once: true }));
     frame.src = path;
     await load;
-    await until(() => handle()?.hasAttribute("data-ready"), "Missing docked divider");
+    await until(() => collapsed ? visible(toggle()) && find("#left-aside").inert : handle()?.hasAttribute("data-ready"),
+      "The sidebar did not restore its saved state");
   }
   function press(key) {
     handle().focus();
@@ -34,20 +37,32 @@
   async function checkContentsScroll() {
     const tree = find('#left-aside [data-slot="file-tree"]');
     const scroller = tree.parentElement;
-    const rule = find('#left-aside [data-slot="separator"]');
+    const tools = close().parentElement;
+    const style = node => frame.contentWindow.getComputedStyle(node);
+    const fade = edge => parseFloat(style(scroller).getPropertyValue("--scroll-fade-" + edge));
     const height = frame.height;
     frame.height = "420";
     await until(() => scroller.scrollHeight > scroller.clientHeight, "Expected a scrollable contents list");
     const viewport = scroller.getBoundingClientRect();
-    if (Math.abs(viewport.top - rule.getBoundingClientRect().bottom) >= 1 ||
-        Math.abs(viewport.bottom - find("#left-aside").getBoundingClientRect().bottom) >= 1) {
-      throw new Error("The contents must scroll from the header rule to the bottom edge");
+    const sidebar = find("#left-aside").getBoundingClientRect();
+    const position = tools.getBoundingClientRect();
+    await until(() => tools.querySelector('button[aria-label="Sidebar menu"]'), "Missing view menu above the contents");
+    if (find("#left-aside h2") || position.bottom > viewport.top || Math.abs(viewport.bottom - sidebar.bottom) >= 1) {
+      throw new Error("The contents should scroll below their controls without a heading");
+    }
+    if (style(scroller).maskImage === "none") {
+      throw new Error("The scrollable contents list is missing its edge fade");
     }
     scroller.scrollTop = 0;
-    if (tree.firstElementChild.getBoundingClientRect().top <= viewport.top) {
-      throw new Error("Missing space before the first contents entry");
+    if (tree.firstElementChild.getBoundingClientRect().top <= position.bottom) {
+      throw new Error("The floating controls overlap the first contents entry");
     }
+    await until(() => fade("t") === 0 && fade("b") > 0, "Only the bottom should fade at the start");
+    scroller.scrollTop = (scroller.scrollHeight - scroller.clientHeight) / 2;
+    await until(() => fade("t") > 0 && fade("b") > 0, "Both edges should fade partway down the list");
     scroller.scrollTop = scroller.scrollHeight;
+    await until(() => fade("t") > 0 && fade("b") === 0, "Only the top should fade at the end");
+    if (tools.getBoundingClientRect().top !== position.top) throw new Error("Sidebar controls moved during scrolling");
     if (tree.lastElementChild.getBoundingClientRect().bottom >= viewport.bottom ||
         tree.firstElementChild.getBoundingClientRect().top >= viewport.top) {
       throw new Error("The top space must scroll away and leave space after the last entry");
@@ -67,16 +82,37 @@
     const min = Number(handle().getAttribute("aria-valuemin"));
     const max = Number(handle().getAttribute("aria-valuemax"));
     await until(() => width() > min && width() < max && !find("#right-aside").hidden, "Invalid stored width broke automatic layout");
+    const grid = handle().parentElement;
+    grid.style.setProperty("--contents-drag-width", min + "px");
+    await until(() => width() === min, "Drag preview did not resize the sidebar");
+    if (frame.contentWindow.getComputedStyle(find("article")).getPropertyValue("--contents-drag-width")) {
+      throw new Error("Drag updates should stay on the grid");
+    }
+    grid.style.removeProperty("--contents-drag-width");
+    await until(() => width() === automatic, "Cancelling a drag should restore the original width");
     press("ArrowRight");
     await until(() => width() === automatic + 16, "Arrow size should be independent of manuscript size");
+    toggle().click();
+    await until(() => !visible(handle()) && !width() && !find("main").inert && find("#left-aside").inert &&
+      find("main").clientWidth === find("main").parentElement.clientWidth && frame.contentDocument.activeElement === toggle() &&
+      toggle().getAttribute("aria-expanded") === "false", "Closing the sidebar should give its width to the reader and keep focus");
+    await open(chapter, true);
+    frame.width = "390";
+    await until(() => find("#left-aside").getAttribute("role") === "dialog", "Missing phone drawer");
+    toggle().click();
+    await until(() => find("main").inert && find("[data-reading-bar]").closest("[inert]") && !find("#left-aside").inert &&
+      frame.contentDocument.activeElement === close(), "Hidden desktop sidebar blocked the phone drawer");
+    frame.width = "1100";
+    await until(() => !find("main").inert && !width() && visible(toggle()), "Phone drawer changed the desktop preference");
+    toggle().click();
+    await until(() => visible(handle()) && width() === automatic + 16 && !find("#left-aside").inert &&
+      frame.contentDocument.activeElement === toggle() && toggle().getAttribute("aria-expanded") === "true",
+      "Reopening the sidebar lost its width or keyboard focus");
     press("End");
     await until(() => width() === max && find("#right-aside").hidden && find(".footnotes [data-margin-note]"), "Maximum failed to bring notes inline");
     press("Home");
     await until(() => width() === min && !find("#right-aside").hidden, "Minimum failed to restore the margin");
-    const heading = find("#left-aside h2");
-    if (heading.clientHeight > parseFloat(frame.contentWindow.getComputedStyle(heading).lineHeight) + 1) {
-      throw new Error("The contents heading wrapped at the narrowest sidebar width");
-    }
+    await checkContentsScroll();
     press("End");
     await open("/notes/maths-analysis/");
     await until(() => width() === max, "The other book lost the chosen width");
@@ -88,7 +124,7 @@
     }
     frame.width = "390";
     await until(() => !visible(handle()) && find("#left-aside").inert, "Mobile divider or drawer remained active");
-    find("[data-drawer-toggle]").click();
+    toggle().click();
     await until(() => find("#left-aside").getAttribute("aria-modal") === "true" && find("main").inert,
       "Mobile contents did not open as a modal drawer");
     await checkContentsScroll();

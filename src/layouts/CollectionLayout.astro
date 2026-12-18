@@ -13,7 +13,7 @@ const { wide, ...page } = Astro.props;
 ---
 
 <SiteLayout {...page}>
-  <div class:list={["mx-auto w-full min-w-0 font-serif", wide ? "max-w-directory" : "max-w-reading"]}>
+  <div class:list={["mx-auto w-full min-w-0", wide ? "max-w-directory" : "max-w-reading"]}>
     <slot />
   </div>
 </SiteLayout>

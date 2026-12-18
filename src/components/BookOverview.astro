@@ -12,7 +12,7 @@ const { book } = Astro.props;
 const { groups: overviewGroups, firstChapter } = await getBookOverview(book);
 ---
 <BookNotes book={book} title={book.title}>
-  <header class="@container border-b border-rule/50 pb-phi-3">
+  <header class="@container">
     <div class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-phi-2 @lg:gap-x-phi-3">
       <BookCover book={book} preview class="w-phi-5 @sm:w-phi-6 @lg:row-span-2 @lg:w-phi-7" />
       <div class="@lg:self-end">
@@ -21,7 +21,7 @@ const { groups: overviewGroups, firstChapter } = await getBookOverview(book);
       </div>
       <p class="col-span-full @lg:col-span-1 @lg:self-start">{book.description}</p>
     </div>
-    <nav aria-label="Start reading" class="grid items-center justify-items-start gap-x-phi-2 gap-y-phi-0 text-base @2xs:grid-cols-2 @lg:mt-phi-2 @lg:flex @xl:gap-x-phi-3 [&_a]:px-phi-tight [&_a]:py-phi-fine">
+    <nav aria-label="Start reading" class="grid max-w-xl items-center justify-items-start gap-phi-1 text-sm font-medium @2xs:grid-cols-2 @lg:mt-phi-2 @lg:flex @lg:justify-between @xl:text-base [&_a]:px-phi-tight [&_a]:py-phi-fine">
       {firstChapter && <a href={book.href + firstChapter.data.path + "/"} data-astro-prefetch="load" class:list={[bookActionStyle, "font-bold"]}>
         <BookContentsIcon /> Start reading
       </a>}

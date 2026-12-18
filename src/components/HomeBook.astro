@@ -33,7 +33,7 @@ const [chapters, exercises] = await Promise.all([
   </a>}
   <div class:list={["self-center", !Diagram && "col-span-full"]}>
     <h3 class="text-lede leading-tight font-bold"><a href={book.href} class={readerLinkStyle}>{book.title}</a></h3>
-    <p class="mt-phi-0 font-mono text-meta">{chapters.length} chapters · {exercises.length} exercises</p>
+    <p class="mt-phi-0 text-sidenote text-ink/70">{chapters.length} chapters · {exercises.length} exercises</p>
   </div>
   <div class:list={["col-span-full mt-phi-1 flex flex-col", Diagram && "sm:col-span-1"]}>
     <p class="text-pretty leading-copy">{summary}</p>

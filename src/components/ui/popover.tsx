@@ -41,7 +41,7 @@ function PopoverContent({
         <PopoverPrimitive.Popup
           data-slot="popover-content"
           className={cn(
-            "max-h-(--available-height) w-settings max-w-(--available-width) overflow-y-auto overscroll-contain rounded-panel border border-rule bg-canvas p-phi-2 font-serif text-base text-ink shadow-settings outline-hidden print:hidden",
+            "flex max-h-(--available-height) w-settings max-w-(--available-width) flex-col overflow-hidden rounded-panel bg-canvas font-interface text-sm text-ink shadow-settings outline-hidden print:hidden",
             mobileSheet && "max-sm:max-h-[calc(100dvh-2*var(--spacing-phi-2))] max-sm:max-w-[calc(100vw-2*var(--spacing-phi-1))]",
             className
           )}
@@ -56,7 +56,7 @@ function PopoverHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="popover-header"
-      className={cn("flex items-center justify-between gap-phi-1 pb-phi-1", className)}
+      className={cn("relative flex min-h-touch-target shrink-0 items-center justify-center px-phi-4 pt-phi-tight", className)}
       {...props}
     />
   )
@@ -66,7 +66,7 @@ function PopoverTitle({ className, ...props }: PopoverPrimitive.Title.Props) {
   return (
     <PopoverPrimitive.Title
       data-slot="popover-title"
-      className={cn("text-lede leading-tight font-bold", className)}
+      className={cn("text-center text-base leading-tight font-semibold tracking-tight text-ink/80", className)}
       {...props}
     />
   )

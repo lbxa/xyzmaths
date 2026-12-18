@@ -4,7 +4,7 @@ import { cn } from "cn"
 import { useId, useState, type ReactElement } from "react"
 
 function TooltipProvider({
-  delay = 400,
+  delay = 250,
   ...props
 }: TooltipPrimitive.Provider.Props) {
   return (
@@ -49,7 +49,7 @@ function TooltipContent({
         <TooltipPrimitive.Popup
           data-slot="tooltip-content"
           className={cn(
-            "max-w-phi-8 rounded-control bg-ink px-phi-1 py-phi-0 font-mono text-xs leading-snug text-canvas shadow-sm print:hidden",
+            "max-w-phi-8 rounded-control bg-ink px-phi-1 py-phi-0 font-interface text-(length:--text-meta) leading-snug text-canvas shadow-sm print:hidden",
             className
           )}
           {...props}
@@ -61,11 +61,15 @@ function TooltipContent({
   )
 }
 
-function ControlTooltip({ tip, children }: { tip: string; children: ReactElement }) {
+function ControlTooltip({ tip, children, disableHoverablePopup }: {
+  tip: string
+  children: ReactElement
+  disableHoverablePopup?: boolean
+}) {
   const id = useId();
   const [open, setOpen] = useState(false);
   return (
-    <Tooltip onOpenChange={setOpen}>
+    <Tooltip onOpenChange={setOpen} disableHoverablePopup={disableHoverablePopup}>
       <TooltipTrigger aria-description={tip} aria-describedby={open ? id : undefined} render={children} />
       <TooltipContent id={id} role="tooltip"><BrandText text={tip} /></TooltipContent>
     </Tooltip>

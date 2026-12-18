@@ -2,6 +2,7 @@ import { prefetch } from "astro:prefetch";
 import { navigate } from "astro:transitions/client";
 import { ControlTooltip, TooltipProvider } from "@/components/ui/tooltip";
 import type { Book } from "@/lib/books";
+import { readerTitleType } from "@/lib/brand";
 import {
   Select,
   SelectContent,
@@ -35,10 +36,12 @@ export default function BookSelector({ books, currentBook }: Props) {
 
   return (
     <TooltipProvider><Select items={items} value={currentBook ?? null} onValueChange={openBook} onOpenChange={prefetchOtherBooks}>
-      <ControlTooltip tip="Choose a book to read"><SelectTrigger aria-label="Book" className="max-w-full">
-        <SelectValue placeholder="Choose a title" />
-      </SelectTrigger></ControlTooltip>
-      <SelectContent align="start">
+      <ControlTooltip tip="Switch books">
+        <SelectTrigger aria-label="Book" className="max-w-full font-normal aria-expanded:[&_svg]:rotate-180">
+          <SelectValue className={`${readerTitleType} py-phi-fine max-[27rem]:pointer-coarse:text-sm`} placeholder="Choose a title" />
+        </SelectTrigger>
+      </ControlTooltip>
+      <SelectContent align="start" sideOffset={4}>
         <SelectGroup>
           {items.map((item) => (
             <SelectItem key={item.value} value={item.value}>

@@ -18,7 +18,7 @@ const previous = older.slice(0, 3);
 
 // The two columns share tracks for headings, featured entries and the remaining lists.
 const column = "min-w-0 min-[56rem]:row-span-3 min-[56rem]:grid min-[56rem]:grid-rows-subgrid";
-const sectionHeading = "border-b border-ink pb-phi-1 text-heading font-bold";
+const sectionHeading = "pb-phi-1 text-heading font-bold";
 const sectionLink = `${readerLinkStyle} ${touchTarget} flex w-fit items-center gap-phi-1 [&_svg]:size-phi-2`;
 ---
 
@@ -31,7 +31,7 @@ const sectionLink = `${readerLinkStyle} ${touchTarget} flex w-fit items-center g
         <h2 id="books" class={sectionHeading}><a href="/books/" class={sectionLink}>Books <ArrowRightIcon /></a></h2>
         <HomeBook book={firstBook} />
         {/* Align the last pair of links without stretching a book across several problems. */}
-        {otherBooks.length > 0 && <div class:list={["divide-y divide-rule/50 border-t border-rule/50", previous.length === 1 && "grid"]}>
+        {otherBooks.length > 0 && <div class:list={[previous.length === 1 && "grid"]}>
           {otherBooks.map(book => <HomeBook book={book} />)}
         </div>}
       </section>
@@ -40,14 +40,14 @@ const sectionLink = `${readerLinkStyle} ${touchTarget} flex w-fit items-center g
         {latest && <article class="flex flex-col py-phi-3">
           <WeeklyProblemPreview problem={latest} placement="featured" />
         </article>}
-        {previous.length > 0 && <section aria-labelledby="previous-problems" class="flex flex-col border-t border-rule/50 pt-phi-3">
+        {previous.length > 0 && <section aria-labelledby="previous-problems" class="flex flex-col pt-phi-3">
           <div class="flex flex-wrap items-baseline justify-between gap-phi-1">
             <h3 id="previous-problems" class="text-lede leading-tight font-bold">Previous problems</h3>
-            <a href="/pow/" class:list={[readerLinkStyle, touchTarget, "inline-flex items-center gap-phi-0 font-mono text-meta [&_svg]:size-phi-2"]}>
+            <a href="/pow/" class:list={[readerLinkStyle, touchTarget, "inline-flex items-center gap-phi-0 [&_svg]:size-phi-2"]}>
               Archive <ArrowRightIcon />
             </a>
           </div>
-          <ol class="mt-phi-2 flex grow flex-col divide-y divide-rule/50">
+          <ol class="mt-phi-2 flex grow flex-col">
             {previous.map(problem => <li class="flex flex-col not-first:pt-phi-2 not-last:pb-phi-2 only:grow">
               <WeeklyProblemPreview problem={problem} placement="previous" />
             </li>)}

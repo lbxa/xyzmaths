@@ -6,17 +6,16 @@ import BookSelector from "../components/BookSelector";
 import BrandText from "../components/BrandText";
 import DisplayFrame from "../components/DisplayFrame.astro";
 import ReadingSettings from "../components/ReadingSettings";
+import SidebarToggle from "../components/SidebarToggle";
 import SiteMenu from "../components/SiteMenu";
 import SeoHead from "../components/SeoHead.astro";
 import SectionPreview from "../components/SectionPreview.astro";
-import { TooltipButton } from "../components/TooltipControls";
-import { BookContentsIcon } from "@/components/ui/icons";
 import { touchTarget } from "@/components/ui/touch-target";
 import { books } from "../lib/books";
-import { brandType } from "../lib/brand";
+import { brandType, readerTitleType, siteTitleType } from "../lib/brand";
 import { readerLinkStyle } from "../lib/reader-links";
 import { siteSections } from "../lib/site-navigation";
-import { contentsWidthProperty, contentsWidthStorageKey } from "../lib/contents-width";
+import { contentsHiddenStorageKey, contentsWidthProperty, contentsWidthStorageKey } from "../lib/contents-width";
 import { readingWidthStorageKey } from "../lib/reading-width";
 import { preferencePrefix, readerDefaults, readerOptions } from "../lib/reader-preferences";
 
@@ -58,16 +57,22 @@ const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${tit
 ---
 
 <!doctype html>
-<html lang="en" class="overflow-clip print:overflow-visible" transition:name="root" transition:animate="none">
+<html
+  lang="en"
+  class="overflow-clip print:overflow-visible [&::view-transition-group(page-content)]:[animation-duration:var(--default-transition-duration)]"
+  transition:name="root"
+  transition:animate="none"
+>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script define:vars={{ readingWidthStorageKey, contentsWidthProperty, contentsWidthStorageKey, preferencePrefix, readerDefaults, readerOptions }}>
+    <script define:vars={{ readingWidthStorageKey, contentsWidthProperty, contentsWidthStorageKey, contentsHiddenStorageKey, preferencePrefix, readerDefaults, readerOptions }}>
       // Apply saved preferences before the browser paints or React hydrates.
       const root = document.documentElement;
       try {
         const width = Number(localStorage.getItem(contentsWidthStorageKey));
         if (Number.isFinite(width) && width > 0) root.style.setProperty(contentsWidthProperty, width + "px");
+        if (localStorage.getItem(contentsHiddenStorageKey) === "true") root.setAttribute("data-contents-hidden", "");
       } catch {}
       for (const [key, choices] of Object.entries(readerOptions)) {
         if (root.dataset[key]) continue;
@@ -99,14 +104,14 @@ const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${tit
     />
     <ClientRouter />
   </head>
-  <body class="flex h-dvh overflow-clip bg-canvas text-ink lg:bg-frame lg:p-phi-1 print:block print:h-auto print:overflow-visible print:bg-canvas print:p-0">
+  <body class="flex h-dvh overflow-clip bg-canvas font-serif text-ink lg:bg-frame lg:p-phi-1 print:block print:h-auto print:overflow-visible print:bg-canvas print:p-0 [&_nav]:font-interface">
     <div
       data-brand-intro
       aria-hidden="true"
       hidden
-      class="pointer-events-none fixed inset-0 z-50 flex items-center justify-center bg-frame p-phi-3 transition-opacity duration-150 ease-out motion-reduce:hidden print:hidden"
+      class="pointer-events-none fixed inset-0 z-50 flex items-center justify-center bg-frame p-phi-3 transition-opacity motion-reduce:hidden print:hidden"
     >
-      <span class:list={[brandType, "select-none text-title text-on-frame sm:[--type-unit:var(--spacing-phi-3)]"]}>X<span class="transition-opacity delay-75 duration-75 starting:opacity-0">Y</span><span class="transition-opacity delay-150 duration-75 starting:opacity-0">Z</span></span>
+      <span class:list={[brandType, "select-none text-title text-on-frame sm:[--type-unit:var(--spacing-phi-3)]"]}>X<span class="transition-opacity delay-50 duration-75 starting:opacity-0">Y</span><span class="transition-opacity delay-100 duration-75 starting:opacity-0">Z</span></span>
     </div>
     <script is:inline>
       {
@@ -123,58 +128,54 @@ const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${tit
         }
       }
     </script>
-    <a href="#main-content" class:list={[readerLinkStyle, "sr-only focus:fixed focus:start-phi-2 focus:top-phi-2 focus:z-50 focus:not-sr-only focus:bg-canvas focus:px-phi-tight focus:py-phi-fine"]}>Skip to content</a>
+    <a href="#main-content" class:list={[readerLinkStyle, "sr-only font-interface focus:fixed focus:start-phi-2 focus:top-phi-2 focus:z-50 focus:not-sr-only focus:bg-canvas focus:px-phi-tight focus:py-phi-fine"]}>Skip to content</a>
     <DisplayFrame>
-      <header data-site-header class="grid shrink-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-phi-2 gap-y-phi-1 border-b border-ink px-phi-2 py-phi-0 pointer-coarse:py-phi-1 sm:px-phi-3 md:flex md:min-h-phi-4 print:hidden">
-        <a href="/" aria-label={activeSection ? `${siteTitle}, XYZ Maths home` : "XYZ Maths home"} class={readerLinkStyle + " inline-flex w-fit items-center gap-phi-1 whitespace-nowrap font-serif text-lede font-bold leading-none tracking-tight sm:text-heading"}>
-          <HeaderLogo aria-hidden="true" focusable="false" class="size-phi-3 shrink-0 fill-current max-[24rem]:hidden" />
-          <BrandText text={siteTitle} />
-        </a>
-        {currentBook && <div class="min-w-0 max-w-full justify-self-start">
-          <BookSelector client:load books={bookOptions} currentBook={currentBook} />
-        </div>}
+      <header data-site-header class:list={[
+        "flex min-h-phi-4 shrink-0 items-center px-phi-2 font-interface sm:px-phi-3 print:hidden",
+        hasContents && "max-[27rem]:px-phi-1",
+      ]}>
         <div class:list={[
-          "flex min-w-0 flex-wrap items-center gap-x-phi-2 md:ms-auto",
-          hasContents ? "col-span-full justify-between border-t border-rule/40 pt-phi-0 max-sm:gap-x-phi-tight md:flex-1 md:border-0 md:pt-0" : "justify-end max-sm:contents",
+          "me-phi-1 flex min-w-0 flex-1 items-center gap-phi-1 py-phi-0 pointer-coarse:py-phi-1",
+          hasContents ? "min-[27rem]:pointer-coarse:me-phi-2" : "pointer-coarse:me-phi-2",
         ]}>
-          {hasContents && <div class="flex md:hidden">
-            <TooltipButton client:load tip="Open the book contents" variant="outline" size="header"
-              type="button" data-drawer-toggle="left" aria-controls="left-aside" aria-expanded="false"
-            >
-              <BookContentsIcon data-icon="inline-start" />
-              <span class="max-[27rem]:sr-only">{contentsLabel}</span>
-            </TooltipButton>
-          </div>}
-          <nav aria-label="Primary" data-reading-bar={hasContents || undefined} class:list={[
-            "flex items-center justify-end font-mono text-meta",
-            hasContents
-              ? "group/bar relative min-h-phi-3 min-w-0 flex-1 gap-phi-2 pointer-coarse:min-h-touch-target"
-              : "max-sm:col-span-full max-sm:row-start-2 max-sm:justify-start",
+          {hasContents && <SidebarToggle client:load />}
+          <a href="/" aria-label={activeSection ? `${siteTitle}, XYZ Maths home` : "XYZ Maths home"} class:list={[
+            readerLinkStyle, currentBook ? readerTitleType : siteTitleType,
+            "inline-flex shrink-0 items-center gap-phi-1 whitespace-nowrap font-bold",
+            hasContents && "max-[32rem]:[@media(scripting:enabled)]:hidden",
           ]}>
-            <div data-site-links class:list={[
-              "flex flex-wrap items-center justify-end gap-x-phi-tight sm:gap-x-phi-2",
-              hasContents && "group-data-[docked]/bar:min-w-max group-data-[compact]/bar:absolute group-data-[compact]/bar:invisible",
-              hasContents && "-translate-x-[var(--reading-space,0px)] motion-safe:transition-transform motion-safe:duration-150",
-              !hasContents && "max-sm:justify-start",
-            ]}>
-              {siteSections.map(item => <a
-                href={item.href}
-                data-astro-prefetch="viewport"
-                aria-current={item.href === currentPath ? "page" : activeSection === item ? "location" : undefined}
-                class={sectionLinkStyle}
-              ><item.icon />{item.label}</a>)}
-            </div>
-            {hasContents && <div class="hidden -translate-x-[var(--reading-space,0px)] group-data-[compact]/bar:block">
-              <SiteMenu client:load current={section} />
-            </div>}
-          </nav>
-          {!currentBook && <div class="justify-self-end max-sm:col-start-2 max-sm:row-start-1 [@media(scripting:none)]:hidden"><ReadingSettings client:load /></div>}
+            {!hasContents && <HeaderLogo aria-hidden="true" focusable="false" class="size-phi-3 shrink-0 fill-current max-[24rem]:hidden" />}
+            <BrandText text={siteTitle} />
+          </a>
+          {currentBook && <div class="flex min-w-0 max-[22rem]:[@media(scripting:enabled)]:hidden">
+            <BookSelector client:load books={bookOptions} currentBook={currentBook} />
+          </div>}
         </div>
+        <nav aria-label="Primary" class="contents text-sm font-medium">
+          <div data-site-links class:list={[
+            "me-phi-2 flex items-center gap-phi-tight sm:gap-phi-2 [@media(scripting:none)]:overflow-x-auto",
+            hasContents ? "max-lg:[@media(scripting:enabled)]:hidden" : "max-[30rem]:[@media(scripting:enabled)]:hidden",
+          ]}>
+            {siteSections.map(item => <a
+              href={item.href}
+              data-astro-prefetch={hasContents && item.id === "books" ? "load" : "viewport"}
+              aria-current={item.href === currentPath ? "page" : activeSection === item ? "location" : undefined}
+              class={sectionLinkStyle}
+            ><item.icon />{item.label}</a>)}
+          </div>
+          <div data-site-menu class:list={[
+            "order-last ms-phi-1 flex shrink-0 pointer-coarse:ms-(--toolbar-touch-gap) [@media(scripting:none)]:hidden",
+            hasContents ? "lg:hidden" : "min-[30rem]:hidden",
+          ]}>
+            <SiteMenu client:load current={section} books={hasContents ? bookOptions : undefined} />
+          </div>
+        </nav>
+        {hasContents ? <slot name="reader-controls" /> : <div class="flex shrink-0 [@media(scripting:none)]:hidden"><ReadingSettings client:load /></div>}
       </header>
 
       <div class:list={[
         "grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] print:block",
-        hasContents && "md:grid-cols-[clamp(var(--spacing-phi-7),var(--reader-contents-width,var(--layout-contents)),50%)_minmax(0,1fr)]",
+        hasContents && "md:grid-cols-[clamp(var(--spacing-phi-7),var(--contents-drag-width,var(--reader-contents-width,var(--layout-contents))),50%)_minmax(0,1fr)] md:in-data-[contents-hidden]:grid-cols-[0_minmax(0,1fr)]",
       ]}>
         {hasContents && <>
           <button
@@ -192,7 +193,7 @@ const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${tit
             data-open="false"
             aria-label={contentsLabel}
             tabindex="-1"
-            class="@container invisible fixed inset-y-0 start-0 z-40 flex min-h-0 w-[min(90vw,var(--spacing-phi-8))] flex-col overflow-hidden rounded-e-panel border-e border-rule/50 bg-canvas data-[open=true]:visible md:visible md:static md:z-auto md:col-start-1 md:row-start-1 md:w-auto md:min-w-phi-7 md:rounded-none print:hidden"
+            class="@container invisible fixed inset-y-0 start-0 z-40 flex min-h-0 w-[min(90vw,var(--spacing-phi-8))] flex-col overflow-hidden rounded-e-panel bg-canvas data-[open=true]:visible md:visible md:static md:z-auto md:col-start-1 md:row-start-1 md:w-auto md:min-w-phi-7 md:rounded-none md:in-data-[contents-hidden]:hidden print:hidden"
           >
             <slot name="left-aside" />
           </aside>
@@ -200,7 +201,7 @@ const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${tit
             role="separator" aria-label="Book contents width" aria-controls="left-aside" aria-orientation="vertical"
             aria-valuenow="0" tabindex="0" data-contents-divider
             title="Drag or use the arrow keys to resize. Double-click or press Enter to reset."
-            class="relative z-10 col-start-2 row-start-1 hidden w-phi-2 touch-none cursor-col-resize select-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink after:absolute after:start-0 after:top-1/2 after:h-phi-4 after:w-phi-tight after:-translate-y-1/2 after:rounded-control after:bg-rule hover:after:bg-ink focus-visible:after:bg-ink data-[dragging]:after:bg-ink pointer-coarse:w-phi-3 md:data-[ready]:block print:hidden!"
+            class="relative z-10 col-start-2 row-start-1 hidden w-phi-2 touch-none cursor-col-resize select-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink after:absolute after:start-0 after:top-1/2 after:h-phi-4 after:w-phi-tight after:-translate-y-1/2 after:rounded-control after:bg-rule hover:after:bg-ink focus-visible:after:bg-ink data-[dragging]:after:bg-ink pointer-coarse:w-phi-3 md:data-[ready]:block md:in-data-[contents-hidden]:hidden! print:hidden!"
           ></div>
           <div id="pdf-preview" class="peer/preview col-start-1 row-start-1 min-h-0 min-w-0 empty:hidden md:col-start-2 print:hidden"></div>
         </>}
@@ -209,17 +210,17 @@ const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${tit
           id="main-content"
           tabindex="-1"
           transition:name="page-content"
-          transition:animate={fade({ duration: "160ms" })}
+          transition:animate={fade({ duration: "var(--default-transition-duration)" })}
           class:list={[
-            "relative min-h-0 min-w-0 scroll-pt-phi-2 overflow-y-auto overscroll-contain bg-canvas px-phi-2 py-phi-3 print:overflow-visible print:p-0 [&_figure_img]:bg-diagram-paper",
-            currentPath === "/" ? "sm:px-phi-3 lg:py-phi-4" : "sm:py-phi-4 md:px-phi-3 xl:py-phi-5",
-            hasContents && "col-start-1 row-start-1 md:col-start-2 [@media_screen]:peer-[:not(:empty)]/preview:invisible",
+            "relative min-h-0 min-w-0 scroll-fade scroll-py-phi-2 overflow-y-auto overscroll-contain bg-canvas px-phi-2 py-phi-3 [--scroll-fade-size:var(--spacing-phi-2)] print:scroll-fade-none print:overflow-visible print:p-0 [&_figure_img]:bg-diagram-paper",
+            !hasContents && (currentPath === "/" ? "sm:px-phi-3 lg:py-phi-4" : "sm:py-phi-4 md:px-phi-3 xl:py-phi-5"),
+            hasContents && "col-start-1 row-start-1 sm:px-phi-3 md:col-start-2 [@media_screen]:peer-[:not(:empty)]/preview:invisible",
           ]}
         >
           <div class="min-h-full print:min-h-0">
             <slot />
           </div>
-          {!currentBook && <footer class="mx-auto mt-phi-5 max-w-directory border-t border-rule/50 pt-phi-3 text-center font-mono text-meta print:hidden">
+          {!currentBook && <footer class="mx-auto mt-phi-5 max-w-directory pt-phi-3 text-center text-sm print:hidden">
             <nav aria-label="Footer" class="flex flex-wrap items-center justify-center gap-x-phi-1 gap-y-phi-0 sm:gap-x-phi-2">
               {siteSections.map(item => <a
                 href={item.href}
@@ -227,7 +228,7 @@ const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${tit
                 class={sectionLinkStyle}
               ><item.icon />{item.label}</a>)}
             </nav>
-            <p class="mt-phi-2">
+            <p class="mt-phi-2 text-meta">
               <a href="/" class={readerLinkStyle}><BrandText text="XYZ Maths" /></a> by Lucas Barbosa
             </p>
           </footer>}
@@ -239,110 +240,11 @@ const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${tit
     <script>
       import { followMovedBookmark } from "../lib/book-bookmarks";
       import { currentFragment, watchPageFragment } from "../lib/contents-location";
-      import { contentsWidthProperty, contentsWidthStorageKey, mountContentsDivider } from "../lib/contents-width";
+      import { contentsWidthProperty, contentsWidthStorageKey } from "../lib/contents-width";
       import { getReadingWidth } from "../lib/reading-width";
-      import { getReaderPreferences, preferenceEvent, syncStoredPreference } from "../lib/reader-preferences";
+      import { getReaderPreferences, syncStoredPreference } from "../lib/reader-preferences";
 
       watchPageFragment(followMovedBookmark);
-      const tabletQuery = window.matchMedia("(min-width: 48rem)");
-      let drawerController: AbortController | undefined;
-
-      const setupContentsDrawer = () => {
-        drawerController?.abort();
-        drawerController = new AbortController();
-        const { signal } = drawerController;
-        const shell = document.querySelector<HTMLElement>("[data-site-shell]");
-        if (!shell) return;
-
-        const drawer = shell.querySelector<HTMLElement>("#left-aside");
-        const trigger = shell.querySelector<HTMLButtonElement>("[data-drawer-toggle]");
-        const closeButton = drawer?.querySelector<HTMLButtonElement>("[data-drawer-close]");
-        const backdrop = shell.querySelector<HTMLButtonElement>("[data-drawer-backdrop]");
-        const header = shell.querySelector<HTMLElement>("[data-site-header]");
-        const main = shell.querySelector<HTMLElement>("main");
-        const preview = shell.querySelector<HTMLElement>("#pdf-preview");
-        if (!drawer || !trigger || !closeButton || !backdrop || !header || !main) return;
-        const divider = shell.querySelector<HTMLElement>("[data-contents-divider]");
-        if (divider) mountContentsDivider(drawer, divider, tabletQuery, signal);
-
-        const setOpen = (open: boolean) => {
-          const docked = tabletQuery.matches;
-          drawer.dataset.open = String(open);
-          drawer.inert = !docked && !open;
-          drawer.setAttribute("aria-hidden", String(drawer.inert));
-          if (docked) {
-            drawer.removeAttribute("role");
-            drawer.removeAttribute("aria-modal");
-          } else {
-            drawer.setAttribute("role", "dialog");
-            drawer.setAttribute("aria-modal", "true");
-          }
-          trigger.setAttribute("aria-expanded", String(open));
-          backdrop.dataset.open = String(open);
-          header.inert = open;
-          main.inert = open;
-          if (preview) preview.inert = open;
-        };
-        const dismiss = () => {
-          setOpen(false);
-          trigger.focus();
-        };
-
-        trigger.addEventListener("click", () => {
-          if (tabletQuery.matches) return;
-          setOpen(true);
-          closeButton.focus();
-        }, { signal });
-        closeButton.addEventListener("click", dismiss, { signal });
-        backdrop.addEventListener("click", dismiss, { signal });
-        drawer.addEventListener("click", (event) => {
-          if (drawer.dataset.open === "true" && event.target instanceof Element && event.target.closest("a[href], [data-pdf-page]")) {
-            setOpen(false);
-          }
-        }, { signal });
-
-        document.addEventListener(
-          "keydown",
-          (event) => {
-            if (drawer.dataset.open !== "true") return;
-
-            if (event.key === "Escape") {
-              if (event.defaultPrevented || document.querySelector('[role="tooltip"]:not([hidden], [data-ending-style])')) return;
-              event.preventDefault();
-              dismiss();
-              return;
-            }
-
-            if (event.key !== "Tab") return;
-            const focusable = Array.from(
-              drawer.querySelectorAll<HTMLElement>(
-                'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
-              ),
-            ).filter((element) => element.getClientRects().length > 0);
-            if (focusable.length === 0) {
-              event.preventDefault();
-              drawer.focus();
-              return;
-            }
-
-            const first = focusable[0];
-            const last = focusable[focusable.length - 1];
-            if (event.shiftKey && document.activeElement === first) {
-              event.preventDefault();
-              last.focus();
-            } else if (!event.shiftKey && document.activeElement === last) {
-              event.preventDefault();
-              first.focus();
-            }
-          },
-          { signal },
-        );
-
-        tabletQuery.addEventListener("change", () => setOpen(false), { signal });
-        setOpen(false);
-      };
-
-      document.addEventListener("astro:page-load", setupContentsDrawer);
       window.addEventListener("storage", syncStoredPreference);
       window.addEventListener("storage", event => {
         if (event.key !== contentsWidthStorageKey && event.key !== null) return;
@@ -357,13 +259,17 @@ const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${tit
         if (meta) meta.content = getComputedStyle(document.body).backgroundColor;
       };
       document.addEventListener("astro:page-load", syncBrowserChrome);
-      window.addEventListener(preferenceEvent, syncBrowserChrome);
+      // A colour read during a font change would force layout of the whole chapter.
+      new MutationObserver(syncBrowserChrome).observe(document.documentElement, {
+        attributes: true, attributeFilter: ["data-color-mode", "data-reader-theme"],
+      });
       window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncBrowserChrome);
       window.matchMedia("(min-width: 64rem)").addEventListener("change", syncBrowserChrome);
       document.addEventListener("astro:before-swap", (event) => {
-        drawerController?.abort();
         event.newDocument.documentElement.style.setProperty(contentsWidthProperty,
           document.documentElement.style.getPropertyValue(contentsWidthProperty));
+        event.newDocument.documentElement.toggleAttribute("data-contents-hidden",
+          document.documentElement.hasAttribute("data-contents-hidden"));
         Object.assign(event.newDocument.documentElement.dataset, getReaderPreferences());
         event.newDocument.documentElement.dataset.readingWidth = getReadingWidth();
       });
@@ -378,6 +284,10 @@ const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${tit
       document.addEventListener("click", (event) => {
         if (event.target instanceof Element && event.target.closest("a[href]")) saveReadingPosition();
       }, { capture: true });
+      // Keyboard navigation to the book overview has no link click.
+      document.addEventListener("astro:before-preparation", (event) => {
+        if (event.navigationType === "push" && !event.sourceElement) saveReadingPosition();
+      });
       window.addEventListener("pagehide", saveReadingPosition);
 
       const restoreReadingPosition = () => {

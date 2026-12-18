@@ -14,7 +14,7 @@ function ToggleGroup<Value extends string>({
     <ToggleGroupPrimitive
       data-slot="toggle-group"
       className={state => cn(
-        "group/toggle-group inline-flex w-fit shrink-0 items-stretch gap-phi-2 font-mono text-meta pointer-fine:gap-0 data-[orientation=vertical]:flex-col",
+        "inline-flex w-fit shrink-0 items-stretch gap-phi-tight font-interface pointer-coarse:gap-(--toolbar-touch-gap) data-[orientation=vertical]:flex-col",
         typeof className === "function" ? className(state) : className,
       )}
       {...props}
@@ -31,12 +31,10 @@ function ToggleGroupItem<Value extends string>({
       data-slot="toggle-group-item"
       className={state => cn(
         touchTarget,
-        "inline-flex shrink-0 cursor-pointer items-center justify-center gap-phi-tight rounded-control border border-rule bg-canvas px-phi-tight py-phi-fine text-ink select-none",
-        "pointer-fine:group-data-[orientation=horizontal]/toggle-group:not-first:rounded-s-none pointer-fine:group-data-[orientation=horizontal]/toggle-group:not-last:rounded-e-none pointer-fine:group-data-[orientation=horizontal]/toggle-group:not-first:border-s-0",
-        "pointer-fine:group-data-[orientation=vertical]/toggle-group:not-first:rounded-t-none pointer-fine:group-data-[orientation=vertical]/toggle-group:not-last:rounded-b-none pointer-fine:group-data-[orientation=vertical]/toggle-group:not-first:border-t-0",
-        "hover:not-aria-pressed:bg-ink/10 aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-canvas disabled:pointer-events-none disabled:opacity-50",
+        "inline-flex min-h-phi-3 shrink-0 cursor-pointer items-center justify-center gap-phi-tight rounded-control px-phi-tight py-phi-fine text-ink select-none",
+        "hover:not-aria-pressed:bg-ink/5 aria-pressed:bg-settings-control disabled:pointer-events-none disabled:opacity-50 forced-colors:aria-pressed:outline-2",
         "focus-visible:z-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
-        "[&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "[&_svg]:pointer-events-none [&_svg]:size-toolbar-icon [&_svg]:shrink-0",
         typeof className === "function" ? className(state) : className,
       )}
       {...props}

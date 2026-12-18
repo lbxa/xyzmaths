@@ -8,12 +8,32 @@
   unicode-range: U+0058-005A;
 }
 
+/* The shadcn masks change on scroll. Only the scrolling element needs their
+   computed gradients. Inheriting them restyles every formula in a chapter. */
+@property --scroll-fade-block {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --scroll-fade-inline {
+  syntax: "*";
+  inherits: false;
+}
+
+/* Live drag positions affect the grid tracks alone. The saved width still
+   inherits from the root so the first paint uses the reader's preference. */
+@property --contents-drag-width {
+  syntax: "*";
+  inherits: false;
+}
+
 @theme {
   /* Delegate unstyled text to the browser's configured default serif face. */
   --font-sans: serif;
   --font-serif: "Times New Roman", Times, serif;
   --font-blackboard: "XYZ Blackboard", serif;
-  --font-interface: system-ui, sans-serif;
+  --font-interface: "Inter Variable", system-ui, sans-serif;
+  --font-book-sans: system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 
   /*
@@ -31,6 +51,7 @@
   --spacing-phi-6: 6.875rem;
   --spacing-phi-7: 11.125rem;
   --spacing-phi-8: 18rem;
+  --spacing-toolbar-icon: 1.5rem;
   --spacing-touch-target: 2.75rem;
 
   --leading-copy: 1.618;
@@ -39,15 +60,15 @@
   --container-directory: 60rem;
 
   --color-on-frame: #ffffff;
-  --container-settings: 20rem;
+  --container-settings: 19rem;
 
   /* Controls, floating panels, and the outer display. */
   --radius-control: var(--spacing-phi-0);
   --radius-panel: var(--spacing-phi-1);
   --radius-display: var(--spacing-phi-3);
-  --radius-swatch: var(--spacing-phi-2);
-  --shadow-display: 0 0 0 1px rgb(255 255 255 / 0.12);
   --shadow-settings: 0 var(--spacing-phi-tight) var(--spacing-phi-3) rgb(0 0 0 / 0.18);
+  --default-transition-duration: 100ms;
+  --default-transition-timing-function: var(--ease-out);
 
   --animate-frame-breathe: frame-breathe 14s cubic-bezier(0.37, 0, 0.63, 1) infinite;
   @keyframes frame-breathe {
@@ -69,6 +90,7 @@
   --color-rule: var(--rule);
   --color-pending-review: var(--pending);
   --color-settings-control: color-mix(in srgb, var(--paper) 88%, var(--ink));
+  --color-theme-preview: color-mix(in srgb, var(--paper) 96%, var(--ink));
   --font-theme: var(--theme-face);
   --spacing-phi-flow: var(--reader-flow, var(--type-unit, var(--spacing-phi-2)));
   --color-diagram-paper: light-dark(transparent, #f5f3ed);
@@ -96,6 +118,8 @@
   --frame-amber: #ffd18c;
   --layout-contents: clamp(var(--spacing-phi-7), 25vw, var(--spacing-phi-8));
   --layout-margin: min(100% / 3, var(--spacing-phi-8));
+  --toolbar-touch-gap: calc(var(--spacing-touch-target) - var(--spacing-toolbar-icon) - 2 * var(--spacing-phi-tight));
+  --reader-unit: 1rem;
 }
 
 :root[data-color-mode="light"] { color-scheme: light; }
@@ -150,7 +174,7 @@
 [data-reader-theme="bold"] {
   --paper: light-dark(#ffffff, #000000);
   --ink: light-dark(#000000, #ffffff);
-  --theme-face: var(--font-interface);
+  --theme-face: var(--font-book-sans);
   --theme-scale: 1.5;
   --link: light-dark(#002a8e, #b2dbff);
   --visited: light-dark(#591075, #f1c2ff);
@@ -174,7 +198,7 @@
 [data-reader-theme="focus"] {
   --paper: light-dark(#eef0df, #26291e);
   --ink: light-dark(#2d371c, #e8edda);
-  --theme-face: var(--font-interface);
+  --theme-face: var(--font-book-sans);
   --link: light-dark(#345722, #badb91);
   --visited: light-dark(#634572, #d8b9e3);
   --frame: light-dark(#2b3022, #161910);
@@ -193,7 +217,7 @@
 }
 
 @media screen {
-  :root[data-reader-face="sans"] { --reader-face: var(--font-interface); }
+  :root[data-reader-face="sans"] { --reader-face: var(--font-book-sans); }
   :root[data-reader-face="serif"] { --reader-face: var(--font-serif); }
   :root[data-reader-face="mono"] { --reader-face: var(--font-mono); }
   :root[data-reader-leading="tight"] { --reader-leading: 1.4; }

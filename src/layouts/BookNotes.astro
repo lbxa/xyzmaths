@@ -1,7 +1,7 @@
 ---
 import BookContents from "../components/BookContents";
 import BookMargin from "../components/BookMargin.astro";
-import ReadingControls from "../components/ReadingControls.astro";
+import ReaderControlBar from "../components/ReaderControlBar.astro";
 import { ArrowLeftIcon, ArrowRightIcon } from "../components/ui/icons";
 import { getBookContents } from "../lib/book-contents";
 import type { Book } from "../lib/books";
@@ -32,11 +32,11 @@ const readingOrderLink = `${readerLinkStyle} inline-flex w-full min-w-0 max-w-fu
   markdownHref={markdownHref}
   contentsLabel="Book contents"
 >
+  <ReaderControlBar slot="reader-controls" markdownHref={markdownHref} />
   <BookContents client:load slot="left-aside" entries={entries} currentPath={currentPath}
     bookHref={book.href} pdfHref={book.manuscript.href} />
   <BookMargin>
     <div data-reading-body class="min-w-0">
-      <ReadingControls markdownHref={markdownHref} />
       <div id="reading-column" class="mx-auto w-full min-w-0 max-w-reading font-serif [@media_screen]:in-data-[reading-width=wide]:max-w-none">
         <article id="reader-manuscript" class:list={[
           "reader-prose min-w-0 [overflow-wrap:break-word]",
@@ -47,17 +47,19 @@ const readingOrderLink = `${readerLinkStyle} inline-flex w-full min-w-0 max-w-fu
           "[&_figure>p:has(>img+img)]:mx-auto [&_figure>p:has(>img+img)]:grid [&_figure>p:has(>img+img)]:w-fit [&_figure>p:has(>img+img)]:grid-cols-2 [&_figure>p:has(>img+img)]:items-center [&_figure>p:has(>img+img)]:gap-phi-1",
           "[&_.tikz-diagram]:[zoom:1.5] print:[&_.tikz-diagram]:[zoom:1] [&_.diagram-link]:mx-auto [&_.diagram-link]:block [&_.diagram-link]:w-fit [&_.diagram-link]:max-w-full",
           "[&_figcaption]:mt-phi-1 [&_figcaption]:text-meta [&_figure:target_figcaption]:bg-ink/5 [&_table]:block [&_table]:max-w-full [&_table]:overflow-x-auto",
-          "[&_td]:border-b [&_td]:border-rule [&_td]:p-phi-1 [&_th]:p-phi-1",
+          "supports-[animation-timeline:scroll()]:[&_table]:scroll-fade-x [&_:is(td,th)]:p-phi-1",
           "[&_.katex]:[font-size:inherit]! [&_.katex-display]:overflow-x-auto [&_.katex-display]:overflow-y-hidden [&_.katex-display>.katex]:min-w-max",
+          // The clipped MathML has a fixed box. Defer larger offscreen expressions without estimating visible text heights.
+          "[@media_screen]:[&_.katex-display_.katex-mathml]:[content-visibility:auto]",
           "[@media_screen]:[&_:is(p,figcaption,h1,h2,h3,h4,dt,dd):has(.katex)]:overflow-x-auto",
           "[&_.equation_.katex-html]:flex! [&_.equation_.katex-html]:items-baseline [&_.equation_.katex-html>.katex-base:first-child]:ms-auto",
           "[&_.equation_.katex-tag]:static! [&_.equation_.katex-tag]:ms-auto [&_.equation_.katex-tag]:ps-phi-1",
-          "[&_.exercise]:my-phi-3 [&_.exercise]:border-t [&_.exercise]:border-rule [&_.result]:my-phi-3",
-          "[&_.pending-review]:text-pending-review [&_.footnotes]:my-phi-2 [&_.footnotes]:border-s [&_.footnotes]:border-rule/50 [&_.footnotes]:ps-phi-2 [&_.footnotes]:text-sidenote [&_.footnotes_p]:my-phi-0",
+          "[&_.exercise]:my-phi-3 [&_.result]:my-phi-3",
+          "[&_.pending-review]:text-pending-review [&_.footnotes]:my-phi-2 [&_.footnotes]:ps-phi-2 [&_.footnotes]:text-sidenote [&_.footnotes_p]:my-phi-0",
         ]}>
           <slot />
         </article>
-        {(previous || next) && <nav aria-label="Reading order" class="mt-phi-5 grid grid-cols-2 border-t border-rule/50 pt-phi-2 sm:gap-x-phi-2 print:hidden">
+        {(previous || next) && <nav aria-label="Reading order" class="mt-phi-5 grid grid-cols-2 pt-phi-2 sm:gap-x-phi-2 print:hidden">
           {previous && <a aria-description="Read the previous page" href={previous.href} rel="prev" class={`${readingOrderLink} max-sm:pe-phi-0 sm:justify-self-start`}>
             <ArrowLeftIcon />
             <span><span class="sr-only">Previous page, </span>{previous.title}</span>

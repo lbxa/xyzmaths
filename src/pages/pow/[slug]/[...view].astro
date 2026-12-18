@@ -27,13 +27,13 @@ const { Content } = await render(entry);
 
 <CollectionLayout section="pow" type="article" title={data.title} description={description} markdownHref={problemMarkdownHref(entry.id, view.segment)}>
   <article>
-    <header class="border-b border-rule/50 pb-phi-2">
-      <a href="/pow/" class:list={[readerLinkStyle, "font-mono text-meta"]}>Problem of the Week</a>
+    <header class="pb-phi-2">
+      <a href="/pow/" class={readerLinkStyle}>Problem of the Week</a>
       <h1 class="mt-phi-2 text-title font-bold">{data.title}</h1>
-      <p class="mt-phi-2 font-mono text-meta leading-copy">
+      <p class="mt-phi-2 text-sidenote leading-copy text-ink/70">
         <time datetime={data.date.toISOString().slice(0, 10)}>{formatProblemDate(data.date)}</time> · {data.sourceLabel}
       </p>
-      {isProblem && <p class="mt-phi-0 font-mono text-meta leading-copy">{data.topic} · Difficulty {data.difficulty}/10 · {data.estimatedTime} min</p>}
+      {isProblem && <p class="mt-phi-0 text-sidenote leading-copy text-ink/70">{data.topic} · Difficulty {data.difficulty}/10 · {data.estimatedTime} min</p>}
       <ProblemNavigation id={entry.id} title={data.title} current={view.segment} />
     </header>
     <div class:list={[
@@ -41,7 +41,8 @@ const { Content } = await render(entry);
       "[&_h2]:mb-phi-1 [&_h2]:mt-phi-4 [&_h2]:text-heading [&_h2]:font-bold [&_h2:first-child]:mt-0",
       "[&_h3]:mt-phi-3 [&_h3]:text-lede [&_h3]:font-bold [&_p]:my-phi-2",
       "[&_ol]:list-decimal [&_ul]:list-disc [&_:is(ol,ul)]:ps-phi-3",
-      "[&_table]:block [&_table]:max-w-full [&_table]:overflow-x-auto [&_:is(th,td)]:border-b [&_:is(th,td)]:border-rule/50 [&_:is(th,td)]:p-phi-1",
+      "[&_table]:block [&_table]:max-w-full [&_table]:overflow-x-auto [&_:is(th,td)]:p-phi-1",
+      "supports-[animation-timeline:scroll()]:[&_:is(table,pre)]:scroll-fade-x",
       "[&_code]:font-mono [&_pre]:overflow-x-auto [&_pre]:rounded-control [&_pre]:bg-ink/5 [&_pre]:p-phi-2 [&_pre]:text-meta [&_pre]:leading-copy",
       "[&_.katex]:[font-size:inherit]! [&_.katex-display]:overflow-x-auto [&_.katex-display]:overflow-y-hidden [&_.katex-display>.katex]:min-w-max",
     ]}>
@@ -51,7 +52,7 @@ const { Content } = await render(entry);
         <pre><code class="language-cpp">{data.referenceCode}</code></pre>
       </>}
     </div>
-    <footer class="mt-phi-4 border-t border-rule/50 pt-phi-2">
+    <footer class="mt-phi-4 pt-phi-2">
       <a href={next.href} data-astro-prefetch="load" class:list={[readerLinkStyle, "inline-flex items-center font-bold pointer-coarse:min-h-touch-target"]}>
         {next.label}
       </a>

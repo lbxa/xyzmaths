@@ -16,7 +16,7 @@ const Heading = placement === "previous" ? "h4" : "h3";
   <Heading class:list={["font-bold", placement !== "previous" && "text-lede", placement === "featured" && "leading-tight"]}>
     <a href={problemHref(id)} class={readerLinkStyle}>{data.title}</a>
   </Heading>
-  <p class:list={["font-mono text-meta", !onHome && "order-first"]}>
+  <p class:list={["text-sidenote text-ink/70", !onHome && "order-first"]}>
     <time datetime={data.date.toISOString().slice(0, 10)}>{formatProblemDate(data.date)}</time>
     <span aria-hidden="true"> · </span>{data.sourceLabel}
   </p>
