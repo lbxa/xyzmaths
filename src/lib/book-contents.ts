@@ -52,9 +52,11 @@ export const problemSetsTitle = "Problem sets";
 
 export async function getBookProblemSets(book: Book) {
   const exercises = await getCollection("bookExercises", ({ data }) => data.book === book.slug);
-  // Keep published #hwNN and #lecture links independent of the display names.
   const sets = Map.groupBy(exercises, ({ data }) => data.assignment ?? "lecture");
-  return [...sets].sort(([a], [b]) => a.localeCompare(b)).map(([id, entries]) => ({
+  // Additional exercises follow the numbered sets in both editions.
+  const ordered = [...sets].sort(([a], [b]) =>
+    Number(a === "lecture") - Number(b === "lecture") || a.localeCompare(b));
+  return ordered.map(([id, entries]) => ({
     id,
     title: id === "lecture" ? "Additional exercises" : `Problem Set ${Number(id.slice(2))}`,
     problems: entries.sort((a, b) => id === "lecture"

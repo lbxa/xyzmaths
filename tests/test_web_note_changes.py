@@ -22,8 +22,8 @@ from fragments import MANIFEST, fragments, inventory
 from render import render
 
 
-KEY = "hw04:rank-nullity"
-SOURCE = "problems/hw04/02-rank-nullity"
+KEY = "ps04:rank-nullity"
+SOURCE = "problems/ps04/02-rank-nullity"
 RANK = "sections/linear-algebra-i/04-kernel-image-and-rank/03-rank.tex"
 OTHER_CHAPTER = "sections/linear-algebra-i/03-linear-equations-and-maps/chapter.tex"
 
@@ -247,7 +247,7 @@ class BookChanges(unittest.TestCase):
         self.assertEqual(json.loads((output / "rating.score/page.json").read_bytes())["score"], 3)
 
     def test_identical_exercise_keys_stay_in_their_books(self):
-        common_key = "hw04:polynomial-root-limit"
+        common_key = "ps04:polynomial-root-limit"
         analysis_export = self.export.with_name("maths-analysis")
         analysis_stamp = (analysis_export / MANIFEST).read_bytes()
         self.env.pop("SOURCE_DATE_EPOCH", None)
@@ -263,7 +263,7 @@ class BookChanges(unittest.TestCase):
         self.assertEqual((analysis_export / MANIFEST).read_bytes(), analysis_stamp)
 
         statements = {}
-        for slug, folder in (("linear-algebra", "hw04/02-rank-nullity"), ("maths-analysis", "hw04/01-polynomial-root-limit")):
+        for slug, folder in (("linear-algebra", "ps04/02-rank-nullity"), ("maths-analysis", "ps04/01-polynomial-root-limit")):
             metadata, body = markdown_parts((self.export.with_name(slug) / "exercises" / folder / "statement.md").read_text())
             self.assertEqual(metadata["key"], common_key)
             html, _ = inspect_markdown([body])[0]
@@ -291,9 +291,9 @@ class BookChanges(unittest.TestCase):
         appendix = self.book / "sections/appendices/exercise-solutions.tex"
         appendix.write_text(appendix.read_text().replace(SOURCE + "/", new_source + "/"))
 
-        handout = self.book / "problems/hw04.tex"
+        handout = self.book / "problems/ps04.tex"
         text = handout.read_text()
-        pairs = list(re.finditer(r"\\input\{problems/hw04/[^}]+/problem\}\s*\\input\{[^}]+/solution\}", text))
+        pairs = list(re.finditer(r"\\input\{problems/ps04/[^}]+/problem\}\s*\\input\{[^}]+/solution\}", text))
         first, second = pairs[:2]
         self.assertIn(SOURCE, second[0])
         moved = second[0].replace(SOURCE, "./" + new_source).replace("}", ".tex}")
@@ -303,7 +303,7 @@ class BookChanges(unittest.TestCase):
         new_output = old_output.with_name(old_output.name + "-moved")
         meta, _ = markdown_parts((new_output / "statement.md").read_text())
         self.assertFalse(old_output.exists())
-        self.assertEqual((meta["key"], meta["assignment"], meta["question"]), (KEY, "hw04", 1))
+        self.assertEqual((meta["key"], meta["assignment"], meta["question"]), (KEY, "ps04", 1))
         self.assertNotEqual(meta["statement-page"], original["statement-page"])
         self.assertNotEqual(meta["number"], original["number"])
         print_build = self.root / "print"
@@ -345,7 +345,7 @@ class BookChanges(unittest.TestCase):
         self.command(["bun", "run", "build"])
         artifact = self.export / "exercises" / Path(SOURCE).relative_to("problems") / "statement.md"
         meta, _ = markdown_parts(artifact.read_text())
-        other = self.export / "exercises/hw04/01-kernel-image-and-rank/statement.md"
+        other = self.export / "exercises/ps04/01-kernel-image-and-rank/statement.md"
         other_meta, _ = markdown_parts(other.read_text())
         other_url = BASE + other_meta["statement-page"] + "/#ex:" + other_meta["key"]
         for slug in (meta["statement-page"], meta["solution-page"], "problems"):
@@ -398,7 +398,7 @@ class BookChanges(unittest.TestCase):
         self.assertIn("Raster figure fixture.", raster["html"])
 
     def test_pending_solution_updates_only_its_fragment(self):
-        solution = self.book / "problems/hw01/01-axiom-consequences/solution.tex"
+        solution = self.book / "problems/ps01/01-axiom-consequences/solution.tex"
         if "Awaiting solution." not in solution.read_text():
             solution.write_text(r"\noindent\emph{Awaiting solution.}" + "\n")
             self.generate()
@@ -406,7 +406,7 @@ class BookChanges(unittest.TestCase):
         solution.write_text(r"\begin{proof}[Solution]Fixture solution with \(1+1=2\).\end{proof}" + "\n")
         self.command(["bun", "run", "build"])
         after = inventory(self.export)
-        folder = "exercises/hw01/01-axiom-consequences"
+        folder = "exercises/ps01/01-axiom-consequences"
         self.assertEqual(before.keys(), after.keys())
         self.assertEqual([name for name in before if before[name] != after[name]], [folder + "/solution.md"])
         meta, _ = markdown_parts((self.export / folder / "statement.md").read_text())

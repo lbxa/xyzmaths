@@ -16,8 +16,11 @@ The contents menu, set index, previews and Markdown share the grouping in
 [`getBookProblemSets`](../src/lib/book-contents.ts). Within Problem Set 9,
 Problem 7 links to Exercise 7.4.2 in the Linear Algebra chapter and its
 solution in the appendix. Exercises outside a set appear under **Additional
-exercises** in book order. The original `#hwNN` and `#lecture` anchors keep
-existing bookmarks working.
+exercises** in book order. Set anchors match the handout stems, such as
+`#ps06`. The same key identifies a problem in the index and its exercise
+and solution in the book. The reader redirects earlier `#hwNN` bookmarks,
+including nested figure links, to the matching destinations. Additional
+exercises retain the `#lecture` anchor.
 
 The catalog and reader link to `/books/<book>/manuscript.pdf`, which resolves
 the highest public `<book>-vN` GitHub Release with that book’s uploaded PDF.
@@ -84,6 +87,12 @@ choice and the width you set by dragging the divider or using the arrow keys.
 
 Hover or focus a figure reference to see its illustration and caption in place.
 [Figure 9.4 in the reader](reader-figure-preview.webp) · [Projection and Newton iteration in print](projection-and-newton-pages.webp)
+
+In *Mathematical Analysis*, compare the printed pages on
+[oscillatory integrals](analysis-oscillatory-integrals.webp) and
+[Fourier coefficients](analysis-fourier-projection.webp). The first places
+the two graphs in the main column. The second fits the projection diagram
+in the margin beside the proof.
 
 **Copy for LLM** copies the current page as Markdown with its exercises,
 footnotes, captions, links and original TeX equations. The first chapter’s

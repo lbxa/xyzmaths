@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<title>Bookmarks after the Chapter 9 split</title>
+<title>Bookmarks after chapter and problem set changes</title>
 <iframe width="1100" height="800" title="Book reader"></iframe>
 <script type="module">
   const frame = document.querySelector("iframe");
@@ -24,13 +24,27 @@
   }
   let result;
   try {
-    const exercise = "ex:hw08:hermitian-trace-product";
+    const exercise = "ex:ps08:hermitian-trace-product";
     frame.src = projections + "?source=test#" + encodeURIComponent(exercise);
     await check(adjoints, exercise);
     frame.src = projections + "?source=test#the-shadow-on-a-line";
     await check(projections, "the-shadow-on-a-line");
     frame.contentWindow.location.hash = "sec:linear-algebra-i:unitary-maps";
     await check(adjoints, "sec:linear-algebra-i:unitary-maps");
+    frame.src = projections + "?source=test#" + encodeURIComponent("ex:hw08:hermitian-trace-product");
+    await check(adjoints, exercise);
+
+    const analysis = "/notes/maths-analysis/";
+    for (const [page, oldId, newId] of [
+      ["problems/", "hw06", "ps06"],
+      ["problems/", "hw06:exponential-continuity", "ps06:exponential-continuity"],
+      ["problems/", "inline-hw01:de-morgan-fig:hw01:de-morgan", "inline-ps01:de-morgan-fig:ps01:de-morgan"],
+      ["analysis-i/sequences-and-series-of-functions/", "ex:hw06:exponential-continuity", "ex:ps06:exponential-continuity"],
+      ["appendices/exercise-solutions/", "sol:hw06:exponential-continuity", "sol:ps06:exponential-continuity"],
+    ]) {
+      frame.src = analysis + page + "?source=test#" + encodeURIComponent(oldId);
+      await check(analysis + page, newId);
+    }
     result = "Chapter bookmarks verified";
   } catch (error) {
     result = error.message;

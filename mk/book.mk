@@ -1,8 +1,9 @@
 LATEXMK ?= latexmk
 LATEXMK_FLAGS ?= -pdf -interaction=nonstopmode -halt-on-error -file-line-error -synctex=1
-PROBLEM_SETS := $(wildcard problems/hw*.tex)
-# Keep the previous HW selector working for existing editor tasks.
-SET ?= $(or $(HW),hw01)
+PROBLEM_SETS := $(wildcard problems/ps*.tex)
+# Accept the previous selector and file stems for existing editor tasks.
+SET ?= $(or $(HW),ps01)
+override SET := $(patsubst hw%,ps%,$(SET))
 LOCKED_MAKE = python3 -B ../../scripts/with-book-lock.py $(MAKE)
 READER_ASSETS := python3 -B ../../scripts/web-notes/cover.py build/main.pdf \
   ../../src/generated/notes/$(notdir $(CURDIR))/cover.png build/reader.pdf

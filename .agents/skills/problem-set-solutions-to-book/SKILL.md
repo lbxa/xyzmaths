@@ -29,7 +29,7 @@ questions.
 - Match every solution and subpart to its existing set, problem number and
   stable exercise key. Check the hypotheses before interpreting the argument.
   Follow the [naming convention](../../../AGENTS.md#problem-sets-and-exercises).
-  Use `\autoref{ex:hwNN:topic}` for individual references so a solution
+  Use `\autoref{ex:psNN:topic}` for individual references so a solution
   can refer to the right exercise in the book and problem in the handout.
 - Inspect every supplied page, including continuations and corrections.
   Preserve originals. Keep source-image copies in ignored images/ and
@@ -94,8 +94,8 @@ clarify a specific obstacle, without replacing the author's reasoning.
 
 ## Update the shared solution
 
-Edit the existing problems/hwNN/NN-topic/solution.tex once. Preserve its
-first-line root directive pointing to ../../hwNN.tex, shared notation,
+Edit the existing problems/psNN/NN-topic/solution.tex once. Preserve its
+first-line root directive pointing to ../../psNN.tex, shared notation,
 labels, and portable figure paths. Do not copy the proof into the chapter,
 appendix, or handout, or change the statement to match a mistaken solution.
 

@@ -26,10 +26,17 @@ const renamed = new Map([
 ]);
 
 export function followMovedBookmark(fragment: string) {
-  if (!fragment || location.pathname.replace(/\/$/, "") !== part + combined) return;
-  const id = fragment.slice(1);
-  if (document.getElementById(id)) return;
+  if (!fragment || !location.pathname.startsWith("/notes/")) return;
+  const original = fragment.slice(1);
+  if (document.getElementById(original)) return;
+  // A figure inside a shared exercise can contain the old set prefix twice.
+  const id = original.replace(/\bhw(?=\d{2}(?::|$))/g, "ps");
+  if (id !== original && document.getElementById(id)) {
+    location.replace("#" + id);
+    return;
+  }
+  if (location.pathname.replace(/\/$/, "") !== part + combined) return;
   const alias = renamed.get(id);
-  if (!alias && !moved.has(id) && !id.startsWith("ex:hw08:")) return;
+  if (!alias && !moved.has(id) && !id.startsWith("ex:ps08:")) return;
   location.replace(`${part}adjoints-and-isometries/${location.search}#${alias ?? id}`);
 }

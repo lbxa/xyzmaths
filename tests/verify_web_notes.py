@@ -490,8 +490,8 @@ class WebNotes(unittest.TestCase):
                         self.assertEqual(icon.get("focusable"), "false")
 
     def test_overview_and_part_links_use_reader_navigation_styles(self):
-        cases = [("linear-algebra", "linear-algebra-i/vector-spaces-and-bases/", "fig:linear-algebra-i:vector-addition", "hw01:axiom-consequences"),
-                 ("maths-analysis", "analysis-i/sets-and-foundations/", "fig:number-systems", "hw01:de-morgan")]
+        cases = [("linear-algebra", "linear-algebra-i/vector-spaces-and-bases/", "fig:linear-algebra-i:vector-addition", "ps01:axiom-consequences"),
+                 ("maths-analysis", "analysis-i/sets-and-foundations/", "fig:number-systems", "ps01:de-morgan")]
         for slug, path, label, exercise in cases:
             base = f"/notes/{slug}/"
             overview = self.docs[base]
@@ -635,7 +635,7 @@ class ReadingEditionChecks:
         self.assertIn("Problem sets", index.document_title)
         self.assertIn("Problem sets", [text.strip() for text in self.docs[self.base].main_text])
         self.assertTrue(markdown.startswith("# Problem sets\n"))
-        sets = sorted((self.book / "problems").glob("hw[0-9][0-9].tex"))
+        sets = sorted((self.book / "problems").glob("ps[0-9][0-9].tex"))
         titles = []
         for handout in sets:
             number = int(handout.stem[2:])
@@ -658,13 +658,16 @@ class ReadingEditionChecks:
 
     def test_handout_order_and_solution_text(self):
         index = self.docs[self.base + "problems/"]
-        for handout in sorted((self.book / "problems").glob("hw[0-9][0-9].tex")):
+        for handout in sorted((self.book / "problems").glob("ps[0-9][0-9].tex")):
+            assignment = handout.stem
             inputs = map(Path, INPUT.findall(source(handout.relative_to(self.book), self.book)))
             paths = [p.with_suffix("").as_posix() for p in inputs if p.stem == "problem"]
-            exercises = sorted((e for e in self.exercises.values() if e.get("assignment") == handout.stem),
+            exercises = sorted((e for e in self.exercises.values() if e.get("assignment") == assignment),
                                key=lambda ex: int(ex["question"]))
             self.assertEqual([ex["source"] for ex in exercises], paths)
-            self.assertEqual([key for key in index.section_text if key.startswith(handout.stem + ":")],
+            for ex in exercises:
+                self.assertTrue(ex["key"].startswith(assignment + ":"), ex["key"])
+            self.assertEqual([key for key in index.section_text if key.startswith(assignment + ":")],
                              [ex["key"] for ex in exercises])
         for key, ex in self.exercises.items():
             with self.subTest(exercise=key):
@@ -992,7 +995,7 @@ class ReaderBrowser(unittest.TestCase):
         touch = "--blink-settings=primaryPointerType=2,availablePointerTypes=2"
         self.assertEqual(self.run_animated_fixture("/reading-controls.html#touch", touch), "Reading controls verified")
 
-    def test_bookmarks_after_the_adjoint_chapter_split(self):
+    def test_bookmarks_after_chapter_and_problem_set_changes(self):
         self.assertEqual(self.run_animated_fixture("/bookmarks.html"), "Chapter bookmarks verified")
 
     def test_page_transitions_and_reduced_motion(self):
@@ -1086,7 +1089,7 @@ class FragmentPublication(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             files = {"pages/chapter.md": b"one", "pages/retired/topic.md": b"old",
-                     "exercises/hw04/statement.md": b"two", "figures/test.svg": b"svg"}
+                     "exercises/ps04/statement.md": b"two", "figures/test.svg": b"svg"}
             meta = {"inputs": "first"}
             self.assertEqual(publish(root, files, meta), (4, 0))
             for name in (*files, MANIFEST):
@@ -1098,12 +1101,12 @@ class FragmentPublication(unittest.TestCase):
             del files["pages/retired/topic.md"]
             del files["figures/test.svg"]
             self.assertEqual(publish(root, files, {"inputs": "second"}), (1, 2))
-            self.assertEqual((root / "exercises/hw04/statement.md").stat().st_mtime, 1000)
+            self.assertEqual((root / "exercises/ps04/statement.md").stat().st_mtime, 1000)
             self.assertFalse((root / "figures/test.svg").exists())
             self.assertFalse((root / "pages/retired").exists())
 
             (root / "pages/chapter.md").unlink()
-            (root / "exercises/hw04/statement.md").write_bytes(b"damaged")
+            (root / "exercises/ps04/statement.md").write_bytes(b"damaged")
             stamp = (root / MANIFEST).read_bytes()
             self.assertNotEqual(manifest({"inputs": "second"}, inventory(root)), stamp)
             self.assertEqual(publish(root, files, {"inputs": "second"}), (2, 0))
