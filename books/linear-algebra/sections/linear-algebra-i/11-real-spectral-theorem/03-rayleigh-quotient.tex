@@ -1,0 +1,44 @@
+% !TEX root = ../../../main.tex
+% IMG_9600--9601. Keep the earlier unrestricted energy question separate.
+\Needspace{14\baselineskip}
+\section{The Rayleigh quotient}
+\label{sec:linear-algebra-i:rayleigh-quotient}
+
+Let \(L:V\to V\) be self-adjoint and \(V\ne\{0\}\). For \(v\ne0\),
+compare the squared-length ratio \(Q(v)\) with the \emph{Rayleigh
+quotient} \(q(v)\), defined by
+\[
+  Q(v)=\frac{\lVert L(v)\rVert^2}{\lVert v\rVert^2}
+      =\frac{(L(v),L(v))}{(v,v)},\qquad
+  q(v)=\frac{(L(v),v)}{(v,v)}.
+\]
+If \(L(v)=\lambda v\), then \(Q(v)=\lambda^2\). Pairing \(L(v)\)
+with \(v\) gives \(q(v)=\lambda\), recovering the sign as well.
+For any nonzero real \(a\), we have \(q(av)=q(v)\) since both
+numerator and denominator acquire a factor \(a^2\).
+\marginnote{In orthonormal coordinates \(q(v)\) is the quotient from
+  \autoref{sec:linear-algebra-i:eigenvalues-and-eigenspaces}.
+  Here the matrix is symmetric.}
+
+\subsection{What the maximum would tell us}
+
+Suppose for a moment that we already had an orthonormal eigenbasis
+\(e_1,\ldots,e_n\). Order the eigenvalues so that
+\(\lambda_1\le\cdots\le\lambda_n\). For \(v=\sum_k a^k e_k\),
+the cross terms in both inner products vanish, giving
+\[
+  q(v)=\frac{\sum_{k=1}^n\lambda_k(a^k)^2}
+             {\sum_{j=1}^n(a^j)^2}
+      =\sum_{k=1}^n b^k\lambda_k,\qquad
+  b^k=\frac{(a^k)^2}{\sum_{j=1}^n(a^j)^2}.
+\]
+The weights \(b^k\) are nonnegative and sum to one. Thus
+\(\lambda_1\le q(v)\le\lambda_n\). To attain the upper bound,
+every coefficient belonging to an eigenvalue below \(\lambda_n\)
+must vanish. This leaves exactly the nonzero vectors satisfying
+\(L(v)=\lambda_n v\), even if several basis vectors share that
+eigenvalue.
+
+This suggests maximizing \(q\) to find one eigenvector, then repeating
+on its orthogonal complement. We must show that a maximizer is an
+eigenvector without assuming an eigenbasis exists.

@@ -1,0 +1,107 @@
+% !TEX root = ../../../main.tex
+% IMG_9595--9599. Real splitting and the induction repair were authorized
+% on December 16, 2026. The eigenvector occupies the LAST column.
+\section{Schur decomposition}
+\label{sec:linear-algebra-i:schur-decomposition}
+
+A lower triangular matrix has a useful last column. In dimension
+three, for example, the equation
+\[
+  L([e_1,e_2,e_3])=[e_1,e_2,e_3]
+  \begin{bmatrix}
+    t^1_1&0&0\\
+    t^2_1&t^2_2&0\\
+    t^3_1&t^3_2&t^3_3
+  \end{bmatrix}
+\]
+says that \(L(e_1)\) may have all three components, \(L(e_2)\)
+lies in the span of \(e_2,e_3\), and \(L(e_3)=t^3_3e_3\).
+This suggests starting with a single unit eigenvector and making
+it the last basis vector.
+
+\begin{pendingreview}
+Over \(\R\) even this first step can fail, as the rotation in
+\autoref{ex:linear-algebra-i:rotation-no-real-eigenvalue} shows.
+We will assume that the characteristic polynomial \emph{splits over
+\(\R\)}, meaning that all its roots are real. The point of the
+determinant calculation below is to check that this hypothesis
+survives each reduction in dimension.
+\end{pendingreview}
+
+\begin{theorem}[Schur decomposition with real eigenvalues]
+  \label{thm:linear-algebra-i:schur-real-spectrum}
+  Let \(L:V\to V\) be linear.
+  \pendingreviewtext{Suppose \(p_L\) splits over \(\R\).}
+  There is an orthonormal basis \(E=[e_1,\ldots,e_n]\) in which
+  \(L(E)=ET\) for a lower triangular matrix \(T\).
+\end{theorem}
+\begin{proof}
+  We induct on \(n=\dim V\). In dimension zero the basis is empty,
+  and in dimension one any unit vector gives the required basis.
+  Let \(n\ge2\) and assume the result in dimension \(n-1\).
+
+  Choose a real eigenvalue \(\lambda_n\) and a corresponding unit
+  eigenvector \(e_n\). Put \(\widehat V=e_n^\perp\). Choose a basis
+  \(v_1,\ldots,v_{n-1}\) of \(\widehat V\) and append \(e_n\) to
+  obtain a basis \(B\) of \(V\). Write \(L(B)=BM\). For \(k<n\),
+  \[
+    L(v_k)=\sum_{j=1}^{n-1}M^j_k v_j+M^n_k e_n.
+  \]
+  Since \(L(e_n)=\lambda_n e_n\), the matrix has block form
+  \[
+    M=\begin{bmatrix}\widehat M&0\\ b&\lambda_n\end{bmatrix},
+    \qquad b=[M^n_1,\ldots,M^n_{n-1}].
+  \]
+  Expanding the determinant along the last column gives
+  \[
+    \det(M-xI_n)=(\lambda_n-x)\det(\widehat M-xI_{n-1}).
+  \]
+
+  To apply induction we need a transformation of \(\widehat V\)
+  into itself. The term \(M^n_k e_n\) shows why simply applying
+  \(L\) to a vector of \(\widehat V\) may take us out of that space.
+  Project back by setting
+  \[
+    \widehat\Pi(v)=v-(v,e_n)e_n,\qquad
+    \widehat L(u)=\widehat\Pi(L(u))\quad(u\in\widehat V).
+  \]
+  Indeed, \((\widehat\Pi(v),e_n)=(v,e_n)-(v,e_n)=0\).
+  The projection keeps each \(v_j\) and kills \(e_n\), so
+  \[
+    \widehat L(v_k)=\sum_{j=1}^{n-1}M^j_k v_j.
+  \]
+  Thus \(\widehat M\) represents \(\widehat L\).
+  \begin{pendingreview}
+  The determinant identity gives
+  \(p_L(x)=(\lambda_n-x)p_{\widehat L}(x)\).
+  Removing one real linear factor leaves a polynomial that still
+  splits over \(\R\), even when \(\lambda_n\) is a repeated root.
+  \end{pendingreview}
+  By induction there is an orthonormal basis
+  \(e_1,\ldots,e_{n-1}\) of \(\widehat V\) in which
+  \(\widehat L\) has lower triangular matrix \(\widehat T\).
+  Appending \(e_n\) gives an orthonormal basis \(E\) of \(V\).
+  \begin{pendingreview}
+  For each \(k<n\) the only component to restore is
+  \(c_k e_n\), where \(c_k=(L(e_k),e_n)\). These coefficients refer
+  to the new basis. With \(c=[c_1,\ldots,c_{n-1}]\), we have
+  \[
+    L(E)=ET,\qquad
+    T=\begin{bmatrix}\widehat T&0\\c&\lambda_n\end{bmatrix}.
+  \]
+  This last row leaves every entry above the diagonal zero.
+  \end{pendingreview}
+\end{proof}
+
+For a real matrix \(A\) with this splitting property, let \(R\) have
+the orthonormal basis vectors as columns. Then \(AR=RT\), so
+\[
+  R^TAR=T,\qquad A=RTR^T.
+\]
+If \(L\) is self-adjoint, its matrix in this orthonormal basis
+satisfies \(T=T^T\). Every zero above the diagonal then forces
+a zero below it. Thus \(T\) is diagonal.
+
+This proves orthogonal diagonalizability for a self-adjoint map
+whose characteristic polynomial splits over \(\R\). Can we find
+real eigenvectors using self-adjointness alone?

@@ -1,0 +1,61 @@
+% !TEX root = ../../../main.tex
+% IMG_9593--9595. The final basis pairing on IMG_9594 continues on IMG_9595.
+\section{Orthogonal diagonalization}
+\label{sec:linear-algebra-i:orthogonal-diagonalization}
+
+Recall from \autoref{thm:linear-algebra-i:similarity-invariants} that
+if \(B=MAM^{-1}\), then \(A\) and \(B\) have the same eigenvalues.
+In fact, if \(Av=\lambda v\), then \(B(Mv)=MAv=\lambda Mv\).
+When \(M\) is orthogonal, the change of coordinates also preserves
+inner products. By \autoref{thm:linear-algebra-i:orthogonal-matrix-inverse},
+we can then write \(B=MAM^T\).
+
+\begin{definition}[Orthogonal equivalence and diagonalization]
+  Real \(n\)-by-\(n\) matrices \(A,B\) are \emph{orthogonally
+  equivalent} if \(B=MAM^T\) for some \(M\in\mathrm O(n)\).
+  A matrix is \emph{orthogonally diagonalizable} if it is orthogonally
+  equivalent to a diagonal matrix. Equivalently, we can write
+  \[
+    A=MDM^T
+  \]
+  with \(M\) orthogonal and \(D\) real diagonal.
+\end{definition}
+
+Multiplying on the right by \(M\) gives \(AM=MD\). Thus the columns
+of \(M\) are eigenvectors, and by
+\autoref{sec:linear-algebra-i:orthogonal-group} they form an
+orthonormal basis. The factorization also forces a symmetry, since%
+\marginnote{In \autoref{fig:introduction:matrix-hierarchy},
+  the matrix \(\left[\begin{smallmatrix}1&2\\0&3\end{smallmatrix}\right]\)
+  is diagonalizable. Its unequal off-diagonal entries already rule
+  out an orthonormal eigenbasis. We return to the two layers in
+  \autoref{fig:linear-algebra-i:matrix-hierarchy}.}
+\[
+  A^T=(MDM^T)^T=MD^TM^T=MDM^T=A.
+\]
+
+For a linear transformation \(L:V\to V\), orthogonal diagonalizability
+means that \(V\) has an orthonormal basis of eigenvectors of \(L\).
+By \autoref{thm:linear-algebra-i:self-adjoint-symmetric-matrix},
+symmetry in an orthonormal basis means exactly that \(L^*=L\).
+We can see this directly on the eigenvectors.
+
+\Needspace{10\baselineskip}
+\begin{proposition}[An orthonormal eigenbasis implies self-adjointness]
+  \label{thm:linear-algebra-i:orthonormal-eigenbasis-implies-self-adjoint}
+  If \(L:V\to V\) is orthogonally diagonalizable, then \(L^*=L\).
+\end{proposition}
+\begin{proof}
+  Choose an orthonormal eigenbasis \(e_1,\ldots,e_n\), with
+  \(L(e_j)=\lambda_j e_j\). To find \(L^*(e_j)\), compute each
+  of its coordinates. Over \(\R\), symmetry and the adjoint identity
+  give
+  \[
+    \begin{aligned}
+      (L^*(e_j),e_i)&=(e_i,L^*(e_j))=(L(e_i),e_j)\\
+                    &=\lambda_i(e_i,e_j)=\lambda_j\delta_{ij}.
+    \end{aligned}
+  \]
+  Hence \(L^*(e_j)=\lambda_j e_j=L(e_j)\). The maps agree on the
+  whole basis, so \(L^*=L\).
+\end{proof}
