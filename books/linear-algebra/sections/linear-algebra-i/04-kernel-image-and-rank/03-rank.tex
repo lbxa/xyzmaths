@@ -4,7 +4,7 @@
 \label{sec:linear-algebra-i:rank}
 
 % Sources: supplied lecture photos and September 24 slides 3--17.
-\begin{definition}
+\begin{definition}[Rank and nullity]
   The rank of a linear map is the dimension of its image, so
   \[
     \operatorname{rank}L=\dim\operatorname{im}L.
@@ -528,5 +528,20 @@ An alternative normal form places the identity block first.
 
 The displayed block order differs from the kernel-first form in
 \autoref{eq:linear-algebra-i:kernel-first-normal-form}.
+
+% Lucas's review, Problem 18, is the column form of Set 3, Problem 6(v).
+% Preserve the extra constraint here and keep the original set intact.
+In part (v) of \autoref{ex:hw03:kernel-image-and-adapted-bases},
+construct the two bases without using the rank--nullity theorem.
+In terms of individual vectors, the question is to find bases
+\((e_1,\ldots,e_m)\) of \(V\) and \((f_1,\ldots,f_n)\) of \(W\)
+such that, for \(r=\dim V-\dim\ker L\),
+\[
+  L(e_j)=
+  \begin{cases}
+    f_j&\text{if }1\le j\le r,\\
+    0&\text{if }r<j\le m.
+  \end{cases}
+\]
 
 \input{problems/hw03/06-kernel-image-and-adapted-bases/problem}

@@ -1,9 +1,9 @@
 ---
 title: "References"
 group: "References"
-order: 16
-part: "Part I · Linear Algebra I"
-page: "127"
+order: 19
+part: "Part I"
+page: "165"
 ---
 
 # References {id="references" class="unnumbered"}
@@ -34,6 +34,12 @@ Kuksa, Pavel, and Vladimir Pavlovic. 2009. “Efficient Alignment-Free DNA Barco
 
 :::
 
+:::div{id="ref-LieEngelTransformationGroups" class="csl-entry"}
+
+Lie, Sophus, and Friedrich Engel. (1888) 2010. *Theory of Transformation Groups*. Translated by Joël Merker. Vol. 1. <https://arxiv.org/pdf/1003.3202>.
+
+:::
+
 :::div{id="ref-MargalitRabinoffSolutionSets" class="csl-entry"}
 
 Margalit, Dan, and Joseph Rabinoff. 2019a. “Solution Sets.” Interactive Linear Algebra, Georgia Institute of Technology. 2019. <https://textbooks.math.gatech.edu/ila/solution-sets.html>.
@@ -43,6 +49,12 @@ Margalit, Dan, and Joseph Rabinoff. 2019a. “Solution Sets.” Interactive Line
 :::div{id="ref-MargalitRabinoffSubspaces" class="csl-entry"}
 
 ———. 2019b. “Subspaces.” Interactive Linear Algebra, Georgia Institute of Technology. 2019. <https://textbooks.math.gatech.edu/ila/subspaces.html>.
+
+:::
+
+:::div{id="ref-OConnorRobertson2000Lie" class="csl-entry"}
+
+O’Connor, J. J., and E. F. Robertson. 2000. “Marius Sophus Lie.” MacTutor History of Mathematics Archive, University of St Andrews. February 2000. <https://mathshistory.st-andrews.ac.uk/Biographies/Lie/>.
 
 :::
 

@@ -1,9 +1,9 @@
 ---
 title: "Formula sheet"
 group: "Appendices"
-order: 20
-page: "171"
-outline: [{"id": "sec:appendix:formula-sheet-coordinates-and-maps", "title": "D.1 Coordinates and maps", "level": 2}, {"id": "sec:appendix:formula-sheet-kernel-and-image", "title": "D.2 Kernel and image", "level": 2}, {"id": "sec:appendix:formula-sheet-area-and-signs", "title": "D.3 Area and signs", "level": 2}, {"id": "sec:appendix:formula-sheet-determinants", "title": "D.4 Determinant formulas", "level": 2}, {"id": "sec:appendix:formula-sheet-determinants-of-maps", "title": "D.5 Determinants of maps", "level": 2}, {"id": "sec:appendix:formula-sheet-eigenvalues-and-bases", "title": "D.6 Eigenvalues and bases", "level": 2}, {"id": "sec:appendix:formula-sheet-real-inner-products", "title": "D.7 Real and Hermitian inner products", "level": 2}, {"id": "sec:appendix:formula-sheet-norms-and-orthogonality", "title": "D.8 Norms and orthogonality", "level": 2}, {"id": "sec:appendix:formula-sheet-distances-and-projections", "title": "D.9 Distances and projections", "level": 2}, {"id": "sec:appendix:formula-sheet-adjoints-and-isometries", "title": "D.10 Adjoints and isometries", "level": 2}]
+order: 23
+page: "223"
+outline: [{"id": "sec:appendix:formula-sheet-coordinates-and-maps", "title": "D.1 Coordinates and maps", "level": 2}, {"id": "sec:appendix:formula-sheet-kernel-and-image", "title": "D.2 Kernel and image", "level": 2}, {"id": "sec:appendix:formula-sheet-area-and-signs", "title": "D.3 Area and signs", "level": 2}, {"id": "sec:appendix:formula-sheet-determinants", "title": "D.4 Determinant formulas", "level": 2}, {"id": "sec:appendix:formula-sheet-determinants-of-maps", "title": "D.5 Determinants of maps", "level": 2}, {"id": "sec:appendix:formula-sheet-eigenvalues-and-bases", "title": "D.6 Eigenvalues and bases", "level": 2}, {"id": "sec:appendix:formula-sheet-real-inner-products", "title": "D.7 Real and Hermitian inner products", "level": 2}, {"id": "sec:appendix:formula-sheet-norms-and-orthogonality", "title": "D.8 Norms and orthogonality", "level": 2}, {"id": "sec:appendix:formula-sheet-distances-and-projections", "title": "D.9 Distances and projections", "level": 2}, {"id": "sec:appendix:formula-sheet-adjoints-and-isometries", "title": "D.10 Adjoints and isometries", "level": 2}, {"id": "sec:appendix:formula-sheet-real-spectral-theorem", "title": "D.11 The real spectral theorem", "level": 2}, {"id": "sec:appendix:formula-sheet-singular-values", "title": "D.12 Singular value decomposition", "level": 2}]
 ---
 
 # Appendix D. Formula sheet {id="ch:appendix:formula-sheet"}
@@ -242,6 +242,10 @@ $$
       \end{aligned}
 $$
 
+**Column operations** [§ 5.5](/notes/linear-algebra/linear-algebra-i/determinants/#sec:linear-algebra-i:basic-determinant-properties)
+
+Swapping two columns reverses the sign. Adding a multiple of one column to another leaves the determinant unchanged. Scaling one column by $c$ multiplies the determinant by $c$, so $\det(cM)=c^n\det M$.
+
 Here $\mathbb F=\mathbb{R}$ or $\mathbb{C}$, $\dim V=\dim W=n$, and matrices in determinant formulas are $n$-by-$n$.
 
 ## D.5 Determinants of maps {id="sec:appendix:formula-sheet-determinants-of-maps"}
@@ -384,7 +388,7 @@ It is bilinear. Also write $(v,w)=B(v,w)$.
 
 **Hermitian inner products** [Definition 8.1.2](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#thm:linear-algebra-i:hermitian-inner-product)
 
-Over $\mathbb{C}$, the pairing is positive definite and satisfies $(w,v)=\overline{(v,w)}$. It is linear in the first argument and conjugate linear in the second, so $(av,bw)=a\overline b\,(v,w)$.
+Over $\mathbb{C}$, the pairing is positive definite and satisfies $(w,v)=\overline{(v,w)}$. It is linear in the first argument and conjugate linear in the second, so $(av,bw)=a\overline b\,(v,w)$. On $\mathbb{C}^n$ the standard product is $(v,w)=\sum_k v^k\overline{w^k}$.
 
 **Coordinate and integral examples** [§ 8.2](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#sec:linear-algebra-i:examples-of-inner-products)
 
@@ -408,15 +412,14 @@ $$
 
 **Matrix inner product** [§ 8.2](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#sec:linear-algebra-i:examples-of-inner-products)
 
-For $A,B\in\mathrm M_{n\times n}(\mathbb{R})$,
+The trace is $\operatorname{tr}A=\sum_i A^i_i$ for square $A$. For $A,B\in\mathrm M_{m\times n}(\mathbb{C})$,
 
 $$
-\begin{aligned}
-        \operatorname{tr}A&=\sum_{i=1}^n A^i_i,\\
-        (A,B)&=\operatorname{tr}(B^TA)
-          =\sum_{i=1}^n\sum_{j=1}^n B^i_jA^i_j.
-      \end{aligned}
+(A,B)=\operatorname{tr}(B^*A)
+          =\sum_{i=1}^m\sum_{j=1}^n A^i_j\overline{B^i_j}.
 $$
+
+Here $B^*=\overline B^{\,T}$, which is $B^T$ for real matrices.
 
 **Nondegeneracy** [§ 8.3](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#sec:linear-algebra-i:inner-product-nondegeneracy)
 
@@ -444,17 +447,21 @@ It is nonnegative and is zero exactly for the zero vector.
 
 **Cauchy–Schwarz** [§ 8.4](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#sec:linear-algebra-i:inner-product-norms-and-angles)
 
-For every $v,w\in V$, the inner product satisfies
+For real or Hermitian inner products,
 
 $$
 \lvert(v,w)\rvert\le\lVert v\rVert\lVert w\rVert.
 $$
 
-Equality holds exactly when the pair $v,w$ is linearly dependent, including the cases with a zero vector.
+Equality holds exactly when the pair $v,w$ is linearly dependent, including the cases with a zero vector. The induced norm satisfies
+
+$$
+\lVert v+w\rVert\le\lVert v\rVert+\lVert w\rVert.
+$$
 
 **Angles** [§ 8.4](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#sec:linear-algebra-i:inner-product-norms-and-angles)
 
-For nonzero $v,w$, their angle $\theta\in[0,\pi]$ satisfies
+For nonzero real vectors, the angle $\theta\in[0,\pi]$ satisfies
 
 $$
 (v,w)=\lVert v\rVert\lVert w\rVert\cos\theta.
@@ -470,7 +477,7 @@ $$
 
 **Choosing an inner product** [§ 8.5](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#sec:linear-algebra-i:orthogonality-and-coordinate-products)
 
-For a fixed ordered basis $E$, write $v=Ea$, $w=Eb$, and set
+For a real ordered basis $E$, write $v=Ea$, $w=Eb$, and set
 
 $$
 (v,w)_E=a\cdot b.
@@ -523,9 +530,23 @@ $$
 L_k(x)=\frac{1}{2^k k!}\frac{d^k}{dx^k}(x^2-1)^k.
 $$
 
+**Fourier coefficients** [§ 9.3](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#sec:linear-algebra-i:finite-fourier-sums)
+
+On $[0,2\pi]$, the functions $e^{ikx}/\sqrt{2\pi}$ are orthonormal for the integral pairing with conjugation in the second argument.
+
+:::div{class="pending-review"}
+
+For $f(x)=\sum_{k=-N}^N a_k e^{ikx}$, the coefficients are
+
+$$
+a_k=\frac{1}{2\pi}\int_0^{2\pi} f(t)e^{-ikt}\,dt.
+$$
+
+:::
+
 ## D.10 Adjoints and isometries {id="sec:appendix:formula-sheet-adjoints-and-isometries"}
 
-**Adjoint** [§ 9.3](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#sec:linear-algebra-i:adjoints)
+**Adjoint** [§ 10.1](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#sec:linear-algebra-i:adjoints)
 
 For $L:V\to W$ between finite-dimensional inner-product spaces,
 
@@ -535,7 +556,11 @@ $$
 
 In orthonormal bases the adjoint matrix is $M^*=\overline M^{\,T}$. Also $(L^*)^*=L$ and $(L_2\circ L_1)^*=L_1^*\circ L_2^*$.
 
-**Kernels and images** [§ 9.4](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#sec:linear-algebra-i:kernels-and-images-of-adjoints)
+**Self-adjoint maps** [§ 10.2](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#sec:linear-algebra-i:self-adjoint-maps-and-symmetry)
+
+A transformation $L:V\to V$ is self-adjoint when $(L(v),w)=(v,L(w))$ for all $v,w$. In an orthonormal basis this is equivalent to $M^T=M$ over $\mathbb{R}$ and $M^*=M$ over $\mathbb{C}$.
+
+**Kernels and images** [§ 10.3](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#sec:linear-algebra-i:kernels-and-images-of-adjoints)
 
 In finite dimensions, a map and its adjoint satisfy
 
@@ -547,10 +572,107 @@ $$
       \end{aligned}
 $$
 
-**Real isometries** [§ 9.5](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#sec:linear-algebra-i:isometries-and-translations)
+**Real isometries** [§ 10.4](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#sec:linear-algebra-i:isometries-and-translations)
 
 For an isometry between finite-dimensional real inner-product spaces, $F(v)=R(v)+F(0)$ with $R$ linear and inner-product preserving.
 
-**Unitary maps** [§ 9.6](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#sec:linear-algebra-i:unitary-maps)
+**Orthonormal bases and linear isometries** [§ 10.5](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#sec:linear-algebra-i:unitary-maps)
 
-A linear map $R:V\to W$ preserves inner products exactly when $R^*R=I_V$. If $W=V$ in finite dimensions, then also $RR^*=I_V$ and $R^{-1}=R^*$.
+In finite dimensions a linear map $R:V\to W$ preserves inner products exactly when $R^*R=I_V$. It then takes an orthonormal basis of $V$ to one of $\operatorname{im}R$. If $W=V$, then $RR^*=I_V$ and $R^{-1}=R^*$.
+
+**Matrix groups** [§ 10.6](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#sec:linear-algebra-i:orthogonal-group)
+
+For a real square matrix, $M\in\mathrm O(n)$ exactly when $M^TM=I_n$, or equivalently $M^{-1}=M^T$. This means that the columns of $M$ form an orthonormal basis of $\mathbb{R}^n$. For a complex square matrix, $M\in\mathrm U(n)$ exactly when $M^*M=I_n$. The special groups $\mathrm{SO}(n)$ and $\mathrm{SU}(n)$ impose $\det M=1$.
+
+All spaces on this page are finite-dimensional real inner-product spaces. All bases used for matrices are orthonormal.
+
+## D.11 The real spectral theorem {id="sec:appendix:formula-sheet-real-spectral-theorem"}
+
+**Orthogonal equivalence** [§ 11.1](/notes/linear-algebra/linear-algebra-i/real-spectral-theorem/#sec:linear-algebra-i:orthogonal-diagonalization)
+
+Real matrices $A,B$ are orthogonally equivalent if $B=MAM^T$ for some $M\in\mathrm O(n)$.
+
+**Schur decomposition** [§ 11.2](/notes/linear-algebra/linear-algebra-i/real-spectral-theorem/#sec:linear-algebra-i:schur-decomposition)
+
+Let $A$ be a real $n$-by-$n$ matrix. :span[If its characteristic polynomial splits over $\mathbb{R}$,]{class="pending-review"} there are an orthogonal $R$ and a lower triangular $T$ with
+
+$$
+R^TAR=T,\qquad A=RTR^T.
+$$
+
+**Rayleigh quotient** [§ 11.3](/notes/linear-algebra/linear-algebra-i/real-spectral-theorem/#sec:linear-algebra-i:rayleigh-quotient)
+
+For self-adjoint $A:V\to V$ and $v\ne0$,
+
+$$
+q(v)=\frac{(A(v),v)}{(v,v)},\qquad
+      \lambda_{\min}\le q(v)\le\lambda_{\max}.
+$$
+
+The maximum is attained exactly on nonzero vectors in the eigenspace of $\lambda_{\max}$.
+
+**Spectral theorem** [Theorem 11.4.1](/notes/linear-algebra/linear-algebra-i/real-spectral-theorem/#thm:linear-algebra-i:real-spectral-theorem)
+
+A real square matrix $A$ is symmetric if and only if it is orthogonally diagonalizable. That is,
+
+$$
+A^T=A \quad\Longleftrightarrow\quad A=QDQ^T
+$$
+
+for some orthogonal $Q$ and real diagonal $D=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$. A transformation is self-adjoint exactly when it has an orthonormal eigenbasis. In that basis $v=\sum_k a^k e_k$ gives
+
+$$
+q(v)=\frac{\sum_k\lambda_k(a^k)^2}{\sum_k(a^k)^2}.
+$$
+
+## D.12 Singular value decomposition {id="sec:appendix:formula-sheet-singular-values"}
+
+**Nonnegative square root** [§ 12.1](/notes/linear-algebra/linear-algebra-i/singular-value-decomposition/#sec:linear-algebra-i:nonnegative-square-roots)
+
+If $A=A^*$ and $(A(v),v)\ge0$ for all $v$, use an orthonormal eigenbasis to define
+
+$$
+A(e_j)=\lambda_j e_j,\qquad
+      \sqrt A(e_j)=\sqrt{\lambda_j}\,e_j.
+$$
+
+**Singular values** [§ 12.2](/notes/linear-algebra/linear-algebra-i/singular-value-decomposition/#sec:linear-algebra-i:singular-values)
+
+For $L:V\to W$ of rank $r$, the $r$ positive eigenvalues of $\lvert L\rvert=\sqrt{L^*L}$, counted with multiplicity, are $s_1,\ldots,s_r$. We have
+
+$$
+(L^*L(v),v)=\lVert L(v)\rVert^2,\qquad
+      \ker(L^*L)=\ker L.
+$$
+
+**Singular vector bases** [§ 12.3](/notes/linear-algebra/linear-algebra-i/singular-value-decomposition/#sec:linear-algebra-i:singular-vectors)
+
+For $m=\dim V$ and $n=\dim W$, choose orthonormal bases with
+
+$$
+L(e_j)=
+      \begin{cases}
+        s_j f_j&1\le j\le r,\\
+        0&r<j\le m.
+      \end{cases}
+$$
+
+For an $n$-by-$m$ real matrix $L$, write $S=[e_1,\ldots,e_m]$ and $T=[f_1,\ldots,f_n]$. Then $L=TDS^T$, where $D$ is $n$-by-$m$ with $s_1,\ldots,s_r$ first on the diagonal and all other entries zero.
+
+**Least squares** [§ 12.4](/notes/linear-algebra/linear-algebra-i/singular-value-decomposition/#sec:linear-algebra-i:least-squares)
+
+The unique shortest input minimizing $\lVert L(v)-b\rVert$ is $v_0=L^\dagger b$, characterized by
+
+$$
+L(v_0)=\Pi_{\operatorname{im}L}(b),\qquad v_0\in(\ker L)^\perp.
+$$
+
+:::div{class="pending-review"}
+
+In the singular vector bases this gives
+
+$$
+L^\dagger b=\sum_{j=1}^r\frac{(b,f_j)_W}{s_j}\,e_j.
+$$
+
+:::

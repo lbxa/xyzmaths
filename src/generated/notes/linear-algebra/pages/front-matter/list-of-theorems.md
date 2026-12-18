@@ -22,7 +22,7 @@ order: 3
 
 - [Theorem 6.4.2](/notes/linear-algebra/linear-algebra-i/determinants-of-linear-maps/#thm:linear-algebra-i:determinant-transpose) Determinant of a transpose
 
-- [Theorem 7.4.2](/notes/linear-algebra/linear-algebra-i/eigenvalues-and-diagonalization/#thm:linear-algebra-i:fundamental-theorem-of-algebra) Fundamental theorem of algebra
+- [Theorem 7.4.4](/notes/linear-algebra/linear-algebra-i/eigenvalues-and-diagonalization/#thm:linear-algebra-i:fundamental-theorem-of-algebra) Fundamental theorem of algebra
 
 - [Theorem 7.5.2](/notes/linear-algebra/linear-algebra-i/eigenvalues-and-diagonalization/#thm:linear-algebra-i:diagonalization-eigenbasis) Diagonalization and eigenbases
 
@@ -32,4 +32,8 @@ order: 3
 
 - [Theorem 8.4.2](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#thm:linear-algebra-i:cauchy-schwarz) Cauchy–Schwarz inequality
 
-- [Theorem 9.5.2](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#thm:linear-algebra-i:real-affine-isometry) Isometries of real inner-product spaces
+- [Theorem 10.4.2](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#thm:linear-algebra-i:real-affine-isometry) Isometries of real inner-product spaces
+
+- [Theorem 11.2.1](/notes/linear-algebra/linear-algebra-i/real-spectral-theorem/#thm:linear-algebra-i:schur-real-spectrum) Schur decomposition with real eigenvalues
+
+- [Theorem 11.4.1](/notes/linear-algebra/linear-algebra-i/real-spectral-theorem/#thm:linear-algebra-i:real-spectral-theorem) Real spectral theorem

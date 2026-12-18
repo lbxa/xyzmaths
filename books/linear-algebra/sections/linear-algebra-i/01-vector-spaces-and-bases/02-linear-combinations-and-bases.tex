@@ -10,7 +10,7 @@ A linear combination is one result of choosing vectors and coefficients.
 The span collects every result obtainable when those coefficients and the
 finite selection of vectors are allowed to vary.
 
-\begin{definition}
+\begin{definition}[Linear combinations and span]
   A linear combination of \(v_1,\ldots,v_n\in V\) is a vector of the form
   \[
     a_1v_1+\cdots+a_nv_n,\qquad a_1,\ldots,a_n\in\mathbb F.
@@ -42,7 +42,7 @@ recalls this method.}
 
 \subsection{Linear independence}
 
-\begin{definition}
+\begin{definition}[Linear independence]
   A subset \(S\subseteq V\) is linearly independent if, for every finite
   selection of distinct vectors \(v_1,\ldots,v_n\in S\),
   \[
@@ -63,7 +63,7 @@ Thus independence answers a different question from spanning. Spanning asks
 whether a vector can be constructed from the chosen vectors. Independence
 asks whether two different coefficient choices can construct the same vector.
 
-\begin{definition}
+\begin{definition}[Linear dependence]
   A subset is linearly dependent if some finite selection of distinct
   vectors from it satisfies
   \[
@@ -88,7 +88,7 @@ An independent pair supplies two directions in the plane.
 
 \subsection{Bases and dimension}
 
-\begin{definition}
+\begin{definition}[Basis and dimension]
   A basis of \(V\) is a linearly independent subset that spans \(V\).
   The dimension of a finite-dimensional vector space is the number of
   vectors in a basis.
@@ -219,7 +219,7 @@ angles in the drawing, makes this a coordinate system.
 
 \subsection{Subspaces}
 
-\begin{definition}
+\begin{definition}[Subspace]
   \label{thm:linear-algebra-i:subspace}
   A nonempty subset \(T\subseteq V\) is a subspace if it is closed under
   linear combinations. That is, for \(v,w\in T\) and \(a,b\in\mathbb F\),

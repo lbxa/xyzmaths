@@ -6,6 +6,10 @@ order: 1
 
 # List of figures {id="list-of-figures" class="unnumbered"}
 
+- [Figure 1](/notes/linear-algebra/front-matter/introduction-to-linear-algebra/#fig:introduction:diagonal-grid-steps) Following a diagonal through a grid
+
+- [Figure 2](/notes/linear-algebra/front-matter/introduction-to-linear-algebra/#fig:introduction:matrix-hierarchy) The matrix hierarchy
+
 - [Figure 1.1](/notes/linear-algebra/linear-algebra-i/vector-spaces-and-bases/#fig:linear-algebra-i:vector-addition) Vector addition
 
 - [Figure 1.2](/notes/linear-algebra/linear-algebra-i/vector-spaces-and-bases/#fig:linear-algebra-i:span-and-dependence) Span of two vectors
@@ -56,6 +60,8 @@ order: 1
 
 - [Figure 5.7](/notes/linear-algebra/linear-algebra-i/determinants/#fig:linear-algebra-i:permutation-composition) Composing transpositions
 
+- [Figure 5.8](/notes/linear-algebra/linear-algebra-i/determinants/#fig:linear-algebra-i:determinant-product) Oriented area under two successive maps
+
 - [Figure 6.1](/notes/linear-algebra/linear-algebra-i/determinants-of-linear-maps/#fig:linear-algebra-i:pullback-composition) Pullback by composition
 
 - [Figure 6.2](/notes/linear-algebra/linear-algebra-i/determinants-of-linear-maps/#fig:linear-algebra-i:determinant-linear-map) Determinant as oriented-area scaling
@@ -94,7 +100,29 @@ order: 1
 
 - [Figure 9.6](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#fig:linear-algebra-i:orthogonal-projection-components) Components of an orthogonal projection
 
-- [Figure 9.7](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#fig:linear-algebra-i:adjoint-subspaces) The subspaces of a map and its adjoint
+- [Figure 10.1](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#fig:linear-algebra-i:camera-and-adjoint) The camera and its adjoint
+
+- [Figure 10.2](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#fig:linear-algebra-i:symmetry-in-orthonormal-coordinates) Symmetry in orthonormal coordinates
+
+- [Figure 10.3](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#fig:linear-algebra-i:projection-remainder) The image and the remainder
+
+- [Figure 10.4](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#fig:linear-algebra-i:camera-kernel-and-weights) The camera’s kernel and the image of its adjoint
+
+- [Figure 10.5](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#fig:linear-algebra-i:adjoint-subspaces) The subspaces of a map and its adjoint
+
+- [Figure 10.6](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#fig:linear-algebra-i:symmetric-stretch-and-rotation) A symmetric stretch and a quarter-turn
+
+- [Figure 10.7](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#fig:linear-algebra-i:centering-an-isometry) Centering an isometry
+
+- [Figure 10.8](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#fig:linear-algebra-i:rotation-columns) The columns of a plane rotation
+
+- [Figure 11.1](/notes/linear-algebra/linear-algebra-i/real-spectral-theorem/#fig:linear-algebra-i:matrix-hierarchy) Symmetry and orthogonal diagonalization
+
+- [Figure 12.1](/notes/linear-algebra/linear-algebra-i/singular-value-decomposition/#fig:linear-algebra-i:singular-subspaces) The singular vector bases
+
+- [Figure 12.2](/notes/linear-algebra/linear-algebra-i/singular-value-decomposition/#fig:linear-algebra-i:nearest-output) The nearest point in the image
+
+- [Figure 12.3](/notes/linear-algebra/linear-algebra-i/singular-value-decomposition/#fig:linear-algebra-i:pseudoinverse) The minimum-norm least-squares solution
 
 - [Figure B.1](/notes/linear-algebra/appendices/assumed-knowledge/#fig:linear-algebra-i:set-equality-proof-tree) Proving equality by two inclusions
 
@@ -105,3 +133,15 @@ order: 1
 - [Figure B.4](/notes/linear-algebra/appendices/assumed-knowledge/#fig:recall:coordinate-projection) Projection onto two coordinates
 
 - [Figure B.5](/notes/linear-algebra/appendices/assumed-knowledge/#fig:recall:coordinate-swap) Swapping two coordinates
+
+- [Figure C.1](/notes/linear-algebra/appendices/exercise-solutions/#fig:hw09:nilpotent-column-chains) Successive powers of a nilpotent matrix
+
+- [Figure C.2](/notes/linear-algebra/appendices/exercise-solutions/#fig:hw09:powers-of-i) Successive powers of $i$
+
+- [Figure C.3](/notes/linear-algebra/appendices/exercise-solutions/#fig:review:conjugate-product-turns) Two products starting at $i$
+
+- [Figure C.4](/notes/linear-algebra/appendices/exercise-solutions/#fig:review:unit-vector-decomposition) Decomposition along a unit vector
+
+- [Figure C.5](/notes/linear-algebra/appendices/exercise-solutions/#fig:hw09:first-column-products) The two orders of multiplication
+
+- [Figure C.6](/notes/linear-algebra/appendices/exercise-solutions/#fig:review:orthonormal-column-pair) Two columns of an orthogonal matrix

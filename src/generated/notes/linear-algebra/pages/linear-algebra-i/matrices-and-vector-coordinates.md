@@ -1,9 +1,10 @@
 ---
 title: "Matrices and vector coordinates"
-group: "Linear Algebra I"
+group: "Part I"
 order: 8
-part: "Part I · Linear Algebra I"
-page: "29"
+part: "Part I"
+chapter: 2
+page: "35"
 outline: [{"id": "sec:linear-algebra-i:matrix-multiplication", "title": "2.1 Matrix multiplication", "level": 2}, {"id": "multiplication-by-columns", "title": "Multiplication by columns", "level": 3}, {"id": "reading-a-transformation-from-its-columns", "title": "Reading a transformation from its columns", "level": 3}, {"id": "exercises-on-matrix-multiplication", "title": "Exercises on matrix multiplication", "level": 3}, {"id": "sec:linear-algebra-i:change-of-basis-for-vectors", "title": "2.2 Change of basis formula for vectors", "level": 2}]
 ---
 

@@ -120,6 +120,7 @@ checked against the adjacent formulas.
 | Changing both bases, §3.3 | [change-both-bases.tex](change-both-bases.tex) | Margin square for the new and old coordinate columns |
 | Polynomial differentiation, §4.4 | [polynomial-differentiation.tex](polynomial-differentiation.tex) | Margin map of the monomials in the supplied exercise |
 | Permutation composition, §5.2 | [permutation-composition.tex](permutation-composition.tex) | Margin paths for the supplied three-cycle |
+| Multiplicativity, §5.5 | [determinant-product.tex](determinant-product.tex) | Original drawing of the unit square after a signed horizontal stretch and the matrix from the Introduction. The dashed lines divide each image into regions of unit area. |
 | Pullback, §6.1 | [pullback-composition.tex](pullback-composition.tex) | Margin evaluation triangle and reversed function arrow |
 | Determinant of a map, §6.2 | [determinant-linear-map.tex](determinant-linear-map.tex) | Text-width oriented-area comparison |
 | Singular solution sets, §6.4 | [affine-solution-fiber.tex](affine-solution-fiber.tex) | Margin view of a kernel line and its translate |
@@ -148,3 +149,46 @@ The Lecture 8 notebook supplies three further diagrams. The
 [two triangles](vector-triangles.tex) in §8.5 follow IMG_9530. In §9.2,
 the [shadow on a line](projection-shadow.tex) follows IMG_9532 and the
 [vector outside a plane](extending-a-plane.tex) follows IMG_9534.
+
+## Adjoints and isometries
+
+Lucas approved the camera example and four full-width figure studies
+on December 17, 2026. These original TikZ drawings use the readings in
+IMG_9588–9590 and two examples from the Introduction's
+[matrix hierarchy](../README.md#matrix-hierarchy). They share the same
+coordinates and symbols as Chapter 11.
+
+- In §10.1 the [camera and its adjoint](camera-and-adjoint.tex)
+  trace readings forward and weights back through the shared pixel.
+- In §10.2 the [two pairs of columns](symmetry-in-orthonormal-coordinates.tex)
+  show the off-diagonal entries at the same scale. The margin
+  [projection](projection-remainder.tex) follows Set 8, Problem 2.
+- In §10.3 the [camera kernel and weights](camera-kernel-and-weights.tex)
+  precede the full-width [two decompositions](adjoint-subspaces.tex)
+  from IMG_9521. Each axis of the latter stands for a subspace.
+- In §10.4 the [stretch and quarter-turn](symmetric-stretch-and-rotation.tex)
+  act on identical unit circles. The margin [translation](centering-an-isometry.tex)
+  shows the centering step from IMG_9523–9524.
+- In §10.6 the [columns of a plane rotation](rotation-columns.tex)
+  illustrate the matrix in Exercise 7.4.3. This original TikZ drawing
+  shows both unit vectors perpendicular to the first column. The dashed
+  choice gives determinant minus one.
+
+## Worked review solutions
+
+These six original TikZ drawings follow Lucas's
+[review problems](../README.md#review-exercise-placement-map). The three
+Problem Set 9 solutions share their figures with the standalone handout.
+
+| Review | Placement | What to read from the drawing |
+| --- | --- | --- |
+| 1 and 2 | Additional exercise on Hermitian positivity | [Two quarter-turns](conjugate-product-turns.tex) compare the products of i with itself and with its conjugate. |
+| 3 | Additional exercise on decomposition | [The perpendicular component](unit-vector-decomposition.tex) runs from the projection to the tip of the original vector. |
+| 5 and 6 | Problem Set 9, Problem 2 | [The first columns](first-column-products.tex) give distinct images of the same basis vector. |
+| 9(ii) | Problem Set 9, Problem 5(ii) | [Three chains](nilpotent-column-chains.tex) show why the third power vanishes and how to recover the last column of the inverse. |
+| 11 | Problem Set 9, Problem 7 | [Four quarter-turns](powers-of-i.tex) track the first column through a complete cycle. |
+| 16 | Additional exercise on orthogonal matrices | [Two columns](orthonormal-column-pair.tex) illustrate the diagonal and off-diagonal conditions in the transpose test. |
+
+Review 19 points back to the [four subspaces](adjoint-subspaces.tex)
+in §10.3. Read the right angle in the target space for (i) and the
+one in the domain for (ii).

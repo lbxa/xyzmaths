@@ -8,10 +8,12 @@ and shared exercise statements and solutions.
 
 - [Book outline](#book-outline)
 - [Repository structure](#repository-structure)
-- [Homework placement map](#homework-placement-map)
+- [Problem set placement map](#problem-set-placement-map)
 - [Lecture exercise placement map](#lecture-exercise-placement-map)
+- [Review exercise placement map](#review-exercise-placement-map)
 - [Proof coverage](#proof-coverage)
 - [Supplied sources and editorial review](#supplied-sources-and-editorial-review)
+- [Calendar lecture audit](#calendar-lecture-audit)
 - [Import supplied material](#import-supplied-material)
 - [Build the notes](#build-the-notes)
 - [Published PDFs](#published-pdfs)
@@ -22,11 +24,19 @@ and shared exercise statements and solutions.
 
 ## Book outline
 
-### Part I — Linear Algebra I
+The [Introduction](sections/front-matter/introduction.tex) asks when one
+measurement is worth more than two. A three-pixel camera gives a neural
+network an impossible counting problem. The [review examples](#linear-i-review)
+explain why through a shear, a matrix and its kernel. The
+[matrix hierarchy](#matrix-hierarchy) asks how to apply a transformation
+a hundred times. A magnet, a quantum gate and a step in training show how
+the same ideas apply beyond the plane.
+
+### Part I
 
 The first four chapter headings follow completed sessions on the
 [MA-GY 7033 Fall 2026 course calendar](https://math.nyu.edu/~dy444/MA-GY7033Fall2026/MA-GY7033Fall2026Calendar.html),
-checked on September 29, 2026. Chapters 5--9 follow the later supplied photos
+checked on September 29, 2026. Chapters 5–12 follow the later supplied photos
 and PDFs. The topic files hold the supplied material, with subsections for
 its individual definitions, examples, and arguments.
 
@@ -36,11 +46,14 @@ its individual definitions, examples, and arguments.
 | September 10, 2026                                                                    | [2. Matrices and vector coordinates](sections/linear-algebra-i/02-matrices-and-vector-coordinates/chapter.tex)           | Matrix multiplication; change of basis formula for vectors                                                                                                        |
 | September 17, 2026                                                                    | [3. Linear equations and maps](sections/linear-algebra-i/03-linear-equations-and-maps/chapter.tex)                       | Systems of linear equations; linear functions and maps; change of basis formula for functions and maps                                                            |
 | September 24, 2026                                                                    | [4. Kernel, image, and rank](sections/linear-algebra-i/04-kernel-image-and-rank/chapter.tex)                             | Kernel; image; rank; differentiation as an application                                                                                                            |
-| October 1, 2026 (Week 5 supplied sources)                                             | [5. Multilinear algebra and determinants](sections/linear-algebra-i/05-multilinear-algebra-and-determinants/chapter.tex) | Oriented area and volume; permutations; antisymmetric multilinear functions; determinant                                                                          |
+| October 1, 2026 (Week 5 supplied sources)                                             | [5. Multilinear algebra and determinants](sections/linear-algebra-i/05-multilinear-algebra-and-determinants/chapter.tex) | Oriented area and volume, permutations, antisymmetric multilinear functions, determinant, multiplicativity, column operations and invertibility                     |
 | October 8, 2026 (Week 6 supplied sources)                                             | [6. Determinants of linear maps](sections/linear-algebra-i/06-determinants-of-linear-maps/chapter.tex)                   | Pullbacks and volume functions; endomorphism determinants; multiplicativity and singularity; transposes and systems; maps between different spaces                |
 | October 15, 2026 (Week 7 sources, with the LEC06 lead-in and October 22 continuation) | [7. Eigenvalues and diagonalization](sections/linear-algebra-i/07-eigenvalues-and-diagonalization/chapter.tex)           | Eigenvalues and eigenspaces; characteristic polynomials and similarity; computations; complex eigenvalues; diagonalization; direct sums and transversality proofs |
-| October 22, 2026 (date inferred from supplied filename)                               | [8. Inner products and norms](sections/linear-algebra-i/08-inner-products-and-norms/chapter.tex)                         | Real and Hermitian inner products; polynomial, trigonometric, and matrix examples; nondegeneracy; induced norms and angles; orthogonality and coordinate products |
-| Lectures 8 and 10 (undated notebooks) | [9. Orthogonal projections, adjoints, and isometries](sections/linear-algebra-i/09-orthogonal-projections-adjoints-and-isometries/chapter.tex) | Norm-induced distances and polarization, orthogonal projections, Gram–Schmidt, Legendre polynomials, adjoints and their subspaces, real isometries, and unitary maps |
+| October 22, 2026 (filename), Lectures 8–9 | [8. Inner products and norms](sections/linear-algebra-i/08-inner-products-and-norms/chapter.tex) | Real and Hermitian pairings of vectors, functions and matrices, nondegeneracy, norms, angles, orthogonality and coordinate products |
+| Lectures 8–10 | [9. Orthogonal projections](sections/linear-algebra-i/09-orthogonal-projections/chapter.tex) | Distances, polarization, orthogonal complements, Gram–Schmidt, Legendre polynomials and finite Fourier sums |
+| Lectures 9–11 and Lucas's camera example | [10. Adjoints and isometries](sections/linear-algebra-i/10-adjoints-and-isometries/chapter.tex) | Adjoint matrices, self-adjointness and symmetry, kernels and images, isometries, orthonormal bases and the orthogonal group |
+| Lectures 11–12 | [11. The real spectral theorem](sections/linear-algebra-i/11-real-spectral-theorem/chapter.tex) | Orthogonal diagonalization, real triangularization under splitting, the Rayleigh quotient and the spectral theorem |
+| Lecture 12 | [12. Singular value decomposition](sections/linear-algebra-i/12-singular-value-decomposition/chapter.tex) | Nonnegative square roots, singular values and vectors, rectangular factorization, least squares and the pseudoinverse |
 
 Chapter 5 was added at Lucas's request from the Week 5 photos and supplied October 1 PDF;
 its headings follow that material. Chapters 6--7 were imported on October 22
@@ -48,17 +61,22 @@ from the supplied LEC06/LEC07 photos and October 8/15 PDFs, without fetching
 calendar links. The six-page handwritten eigenvalue/inner-product continuation
 was imported on October 28, completing the supplied Chapter 7 arguments and
 adding Chapter 8. It has no printed lecture date; October 22 comes from its
-filename. The eleven LEC10 photographs supply Chapter 9, the next chapter
-in the active book sequence. Do not infer future
+filename. The later undated notebooks overlap. Chapter 9 ends with
+recovering Fourier coefficients by projection. Chapter 10 asks which
+linear measurements of a photograph can be recovered from two readings.
+The camera's adjoint gives the weights on the pixels. Composing the camera
+with its adjoint recovers the symmetric matrix from the Introduction.
+The spectral theorem then supplies the orthonormal basis used for the
+SVD in Chapter 12. Do not infer future
 chapters or fetch linked lectures and assignments as book content unless Lucas
 asks for their import.
 
 At Lucas's request, §4.4 groups the already supplied differentiation
-material with its polynomial homework exercise. The differentiation
+material with the exercise on polynomial differentiation. The differentiation
 linearity argument comes from the September 17 handout, page 21;
 it is not an additional September 24 calendar topic.
 
-### Part II — Linear Algebra II
+### Part II
 
 [Reserved](sections/linear-algebra-ii/part.tex), with no inferred chapters.
 Its input in `main.tex` remains commented out until course material is supplied.
@@ -76,30 +94,32 @@ begins with Set theory, including the two-inclusion set-equality template
 and proof tree, followed by a recall of injectivity, surjectivity,
 and bijectivity with finite-set TikZ diagrams
 and visual examples in real two- and three-dimensional spaces.
-The exercise appendix
-contains the complete shared lecture exercises and Homework 4 and 5 statements.
-It also restates all 28 Homework 1--3 questions with pending solution notices.
-It also contains all six Homework 6 statements with pending solution notices
-and all four Homework 7 statements with Lucas's supplied solutions.
-All seven Homework 8 statements are restated in Chapter 9 order with
-pending solution notices.
-Homework 4 statements are followed by Lucas's transcribed solutions; the
-Pythagorean lecture exercise has the proof supplied in IMG_9530. The
-inverse-map and weighted-pairing lecture exercises have pending notices.
-Homework 5 Problem 8 has
-Lucas's complete solution to parts (a)–(e), reviewed in red.
-Homework 5 Problems 1–6 have Lucas's supplied solutions; Problem 7 has the
-explicitly requested arithmetic solution, using column expansion to obtain 65.
+Appendix C repeats 79 exercises in book order, including 69 from nine
+problem sets, four lecture exercises and six [review exercises](#review-exercise-placement-map).
+Problem Sets 1–3, 6 and 8 still await solutions. All eleven problems
+in Set 9 have solutions based on Lucas's review. The new steps in his
+sketches are marked in review blue.
+Lucas supplied the solutions for Problem Sets 4 and 7 and for Problem Set 5
+Problems 1–6 and 8. The requested solution to Problem 7 uses column
+expansion to obtain 65. Problem 8 retains the red review marks on
+parts (a)–(e).
+
+The inverse-map and weighted-pairing lecture exercises have pending
+notices. IMG_9530 supplies the Pythagorean proof. The Lecture 9 adjoint
+verification and its authorized solution precede Problem Set 8 in the
+Chapter 10 group.
+
 The formula sheet summarizes the existing bases, coordinates, maps, kernel,
 image, rank, and differentiation material, with section links and hypotheses.
 Its second page summarizes the supplied oriented-area, permutation, and
 determinant formulas from Chapter 5.
 The third page summarizes the supplied determinant properties, pullbacks,
 eigenvalue criteria, similarity, diagonalization, and direct-sum formulas.
-The fourth page collects the supplied real inner products, nondegeneracy,
-induced lengths, angles, and orthogonality formulas.
-The fifth page covers polarization, projections, adjoints, real isometries,
-and the unitary criterion from Chapter 9.
+The fourth page covers real and Hermitian pairings, nondegeneracy,
+lengths, angles and orthogonality. The fifth page moves from projections
+and Fourier coefficients to adjoints, self-adjointness, isometries and matrix groups.
+The sixth pairs the real spectral theorem with its application to the
+SVD and least squares.
 The [appendix changelog](sections/appendices/README.md#changelog) records
 its scope and layout decisions.
 
@@ -133,6 +153,7 @@ sections/
       02-permutations.tex
       03-antisymmetric-multilinear-functions.tex
       04-determinant.tex
+      05-basic-properties-of-the-determinant.tex
     06-determinants-of-linear-maps/
       chapter.tex              Pullbacks, determinants, properties, and systems
       01-pullbacks-and-volume-functions.tex
@@ -149,62 +170,89 @@ sections/
       05-diagonalization.tex
       06-direct-sums.tex
     08-inner-products-and-norms/
-      chapter.tex              Real inner products and their induced geometry
+      chapter.tex              Real and Hermitian inner products
       01-real-inner-products.tex
       02-examples-of-inner-products.tex
       03-nondegeneracy.tex
       04-norms-and-angles.tex
       05-orthogonality-and-coordinate-products.tex
-    09-orthogonal-projections-adjoints-and-isometries/
-      chapter.tex              Distances, projections, adjoints, and isometries
+    09-orthogonal-projections/
+      chapter.tex              Projections and orthogonal expansions
       01-distances-and-polarization.tex
       02-orthogonal-complements-and-projections.tex
-      03-adjoints.tex
-      04-kernels-and-images-of-adjoints.tex
-      05-isometries.tex
-      06-unitary-maps.tex
+      03-finite-fourier-sums.tex
+    10-adjoints-and-isometries/
+      chapter.tex              Adjoints, symmetry and inner-product preservation
+      01-adjoints.tex
+      02-self-adjoint-maps-and-symmetry.tex
+      03-kernels-and-images-of-adjoints.tex
+      04-isometries.tex
+      05-unitary-maps.tex
+      06-orthogonal-group.tex
+    11-real-spectral-theorem/
+      chapter.tex              Orthonormal eigenbases
+      01-orthogonal-diagonalization.tex
+      02-schur-decomposition.tex
+      03-rayleigh-quotient.tex
+      04-spectral-theorem.tex
+    12-singular-value-decomposition/
+      chapter.tex              Orthogonal bases in two spaces
+      01-nonnegative-square-roots.tex
+      02-singular-values.tex
+      03-singular-vectors.tex
+      04-least-squares.tex
   linear-algebra-ii/part.tex    Reserved second course
   appendices/                  Notation, assumed knowledge, solutions, formula sheet
 problems/template.tex          Empty standalone handout template
-problems/hwNN.tex               Handout created when an assignment is supplied
+problems/hwNN.tex               Standalone problem set
 problems/hwNN/NN-topic/
   problem.tex                  Shared statement, exercise label, and inline link
   solution.tex                 Shared supplied solution
 problems/lecNN/NN-topic/        Shared lecture exercises with the same file pair
+problems/review/NN-topic/       Additional exercises from Lucas's review
 figures/                       Editable diagrams for supplied content
 styles/                        Shared AMS bibliography styles and licences
 images/                        Local supplied lecture images (ignored by Git)
 build/                         Generated output and review artifacts (ignored)
 Makefile                       Build, watch, and cleanup commands
 AGENTS.md                      Source policy and repository conventions
-CONTRIBUTING.md                 Contribution and homework workflow
+CONTRIBUTING.md                 Contribution and problem set workflow
 CUSTOMISATION.md               Portable and local editor settings
 LICENSE                        Apache License, Version 2.0
 LICENSE-CC-BY-NC-ND-4.0.txt      Licence for original text and illustrations
 THIRD_PARTY_NOTICES.md          Retained layout attribution
 ```
 
-Homework 4 is implemented as `problems/hw04.tex` and five topic directories
+Problem Set 4 uses `problems/hw04.tex` and five topic directories
 under `problems/hw04/`. Its questions-only variant is
 `problems/hw04-questions.tex`, which inputs the same statements without
-solutions. It is an export variant of the same assignment, not a new assignment
-identity. The other numbered homework paths describe the convention.
-Homework 5 uses `problems/hw05.tex` and eight adjacent statement/solution
+solutions. Both handouts share one set number.
+Problem Set 5 uses `problems/hw05.tex` and eight adjacent statement/solution
 pairs under `problems/hw05/`. Its original determinant introduction is kept
 in the handout; the column-expansion passage is shared with the book and
 appendix because Problem 7 refers to that procedure.
-Homework 6 uses `problems/hw06.tex` and six shared statement/solution pairs
+Problem Set 6 uses `problems/hw06.tex` and six shared statement/solution pairs
 under `problems/hw06/`. Its Tufte handout retains question order 1--6 and
 the complete four-part true-or-false question, labelled (i)–(iv).
-Homework 7 uses `problems/hw07.tex` and four shared statement/solution pairs
+Problem Set 7 uses `problems/hw07.tex` and four shared statement/solution pairs
 under `problems/hw07/`. The handout uses the author-corrected Linear Algebra I
 heading and retains question order 1--4 and all point values.
-Homework 8 uses [hw08.tex](problems/hw08.tex) and seven shared pairs under
+Problem Set 8 uses [hw08.tex](problems/hw08.tex) and seven shared pairs under
 `problems/hw08/`. Parts (i)–(iv) of its last question correspond to 7.1–7.4 in the PDF.
+Problem Set 9 uses [hw09.tex](problems/hw09.tex) and eleven shared pairs under
+`problems/hw09/`. Problem 7 links back to the map defined in Problem 6.
 Explicit `\input` lists determine reading order. Topic files remain small so
 transcription and revisions can be made without editing the whole book.
 
-## Homework placement map
+## Problem set placement map
+
+In the [reader](https://xyzmaths.org/notes/linear-algebra/problems/) and
+standalone sets, problems follow the supplied order. In the chapters and
+Appendix C they are exercises with section-based numbers. For instance,
+Problem Set 9, Problem 7 appears as Exercise 7.4.2. Use
+`\autoref{ex:hw09:powers-of-i}` to refer to it. The original homework
+titles, course numbers and question labels below identify the sources.
+Keep the corresponding `hwNN` keys, paths and bookmarks stable.
 
 **Homeworks 1--3 are imported from the supplied PDFs**, preserved as
 `images/supplied/homework-01.pdf`, `homework-02.pdf`, and `homework-03.pdf`.
@@ -212,7 +260,7 @@ Their 10, 12, and 6 questions all have shared statements, complete appendix
 restatements, and pending solutions. The original handouts contain no supplied
 solutions. The source records below identify Lucas's approved corrections.
 
-This is the authoritative record of homework reuse. **Homework 4, Problems 1–5,
+**Homework 4, Problems 1–5,
 is imported from the supplied two-page PDF.** All 21 subparts are preserved in
 their original order. The source's missing final punctuation in Problem 3(b)
 is corrected in the shared statement. Mathematical statements retain their
@@ -235,15 +283,20 @@ The source's Linear Algebra II header is a typo, corrected to Linear Algebra I
 at Lucas's direction; the original source PDF remains unchanged.
 **Homework 8, Problems 1–7**, is imported from the supplied two-page
 Linear Algebra I PDF. All seven solutions are pending.
+**Homework 9, Problems 1–11**, appears in Part I. Lucas's
+[December review](#review-exercise-placement-map) supplies proofs and
+sketches for all eleven problems. He requested completion of the sketches.
+The [source record](#homework-9-source-coverage) preserves the original
+course heading and identifies the four changes in review blue.
 Other assignments linked on the calendar
 are not imported; their question counts, statements, and solutions are not assumed.
 
 Keep one row for every supplied question, including unused and deferred ones.
-Record its course, original homework/question number, both shared files,
+Record its course, original set and question numbers, both shared files,
 assessed topic, chapter and section/subsection, appendix order, stable key, and
 status. Do not add guessed questions or invented source paths as data rows.
 
-| Course / original homework question          | Problem source                                                                      | Content assessed                                                                               | Book chapter and section/subsection                                                                | Appendix order | Solution source                                                                       | Stable key                                     | Status / reason                                                                                                                                                                          |
+| Course / original set and question           | Problem source                                                                      | Content assessed                                                                               | Book chapter and section/subsection                                                                | Appendix order | Solution source                                                                       | Stable key                                     | Status / reason                                                                                                                                                                          |
 | -------------------------------------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------- | ------------------------------------------------------------------------------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Linear Algebra I / HW1, Problem 1(a–d)       | [problem.tex](problems/hw01/01-axiom-consequences/problem.tex)                      | Uniqueness of zero and inverses, zero scalar products, negation, and cancellation              | 1, §1.1, Vector spaces, after the axioms                                                           | 1 (HW1 #1)     | [solution.tex](problems/hw01/01-axiom-consequences/solution.tex)                      | `hw01:axiom-consequences`                      | **Awaiting solution**; all four axiom-based proof requests and the scalar/vector zero distinction retained                                                                               |
 | Linear Algebra I / HW1, Problem 2(a–b)       | [problem.tex](problems/hw01/02-positive-real-vector-space/problem.tex)              | Nonstandard vector operations on positive reals, dimension, and bases                          | 1, §1.2, Exercises on span, bases, and subspaces                                                   | 2 (HW1 #2)     | [solution.tex](problems/hw01/02-positive-real-vector-space/solution.tex)              | `hw01:positive-real-vector-space`              | **Awaiting solution**; both parts and permission to use powers and logarithms retained                                                                                                   |
@@ -267,42 +320,53 @@ status. Do not add guessed questions or invented source paths as data rows.
 | Linear Algebra I / HW2, Problem 10           | [problem.tex](problems/hw02/10-inverse-uniqueness-and-products/problem.tex)         | Uniqueness of inverses and inversion of a product                                              | 3, §3.3, Invertible maps and inverse matrices                                                      | 26 (HW2 #10)   | [solution.tex](problems/hw02/10-inverse-uniqueness-and-products/solution.tex)         | `hw02:inverse-uniqueness-and-products`         | **Awaiting solution**; full definition and both proof requests retained                                                                                                                  |
 | Linear Algebra I / HW2, Problem 11(a–c)      | [problem.tex](problems/hw02/11-one-sided-inverses/problem.tex)                      | Independent columns, square bases, and one-sided inverses                                      | 3, §3.3, Invertible maps and inverse matrices, after HW2 Problem 10                                | 27 (HW2 #11)   | [solution.tex](problems/hw02/11-one-sided-inverses/solution.tex)                      | `hw02:one-sided-inverses`                      | **Awaiting solution**; all three parts retained after basis and inverse prerequisites                                                                                                    |
 | Linear Algebra I / HW2, Problem 12(a–c)      | [problem.tex](problems/hw02/12-inconsistent-system/problem.tex)                     | Inconsistency, matrix form, solvable right-hand sides, and uniqueness                          | 3, §3.1, Normalized systems                                                                        | 21 (HW2 #12)   | [solution.tex](problems/hw02/12-inconsistent-system/solution.tex)                     | `hw02:inconsistent-system`                     | **Awaiting solution**; same supplied system retained; Lucas approved the real/complex field restriction                                                                                  |
-| Linear Algebra I / HW3, Problem 1(a–b)       | [problem.tex](problems/hw03/01-polynomial-differentiation-powers/problem.tex)       | Matrices of differentiation and its square on cubic polynomials                                | 4, §4.4, Polynomial differentiation, before HW4 Problem 5                                          | 33 (HW3 #1)    | [solution.tex](problems/hw03/01-polynomial-differentiation-powers/solution.tex)       | `hw03:polynomial-differentiation-powers`       | **Awaiting solution**; Lucas approved specializing the source's general polynomial basis to n=3                                                                                          |
+| Linear Algebra I / HW3, Problem 1(a–b)       | [problem.tex](problems/hw03/01-polynomial-differentiation-powers/problem.tex)       | Matrices of differentiation and its square on cubic polynomials                                | 4, §4.4, Polynomial differentiation, before HW4 Problem 5                                          | 34 (HW3 #1)    | [solution.tex](problems/hw03/01-polynomial-differentiation-powers/solution.tex)       | `hw03:polynomial-differentiation-powers`       | **Awaiting solution**; Lucas approved specializing the source's general polynomial basis to n=3                                                                                          |
 | Linear Algebra I / HW3, Problem 2            | [problem.tex](problems/hw03/02-continuous-functions-infinite-dimension/problem.tex) | Infinite dimension of the space of continuous real functions                                   | 1, §1.2, Exercises on span, bases, and subspaces                                                   | 12 (HW3 #2)    | [solution.tex](problems/hw03/02-continuous-functions-infinite-dimension/solution.tex) | `hw03:continuous-functions-infinite-dimension` | **Awaiting solution**; statement included after bases beyond finite dimension                                                                                                            |
 | Linear Algebra I / HW3, Problem 3            | [problem.tex](problems/hw03/03-shift-map-powers/problem.tex)                        | Basis-prescribed shift map and powers of its matrix                                            | 3, §3.3, Composition                                                                               | 23 (HW3 #3)    | [solution.tex](problems/hw03/03-shift-map-powers/solution.tex)                        | `hw03:shift-map-powers`                        | **Awaiting solution**; basis images and nonzero/zero power conditions retained                                                                                                           |
 | Linear Algebra I / HW3, Problem 4            | [problem.tex](problems/hw03/04-prescribed-nilpotence-index/problem.tex)             | Construction of a matrix with prescribed nilpotence index                                      | 3, §3.3, Composition, after HW3 Problem 3                                                          | 24 (HW3 #4)    | [solution.tex](problems/hw03/04-prescribed-nilpotence-index/solution.tex)             | `hw03:prescribed-nilpotence-index`             | **Awaiting solution**; Lucas approved m≥2 to resolve the source's incompatible m=1 case                                                                                                  |
 | Linear Algebra I / HW3, Problem 5(a–b)       | [problem.tex](problems/hw03/05-modified-bases-and-dependence/problem.tex)           | Bases formed by vector sums and preservation of dependence                                     | 1, §1.2, Exercises on span, bases, and subspaces                                                   | 11 (HW3 #5)    | [solution.tex](problems/hw03/05-modified-bases-and-dependence/solution.tex)           | `hw03:modified-bases-and-dependence`           | **Awaiting solution**; both real-vector-space subparts preserved                                                                                                                         |
-| Linear Algebra I / HW3, Problem 6(a–e)       | [problem.tex](problems/hw03/06-kernel-image-and-adapted-bases/problem.tex)          | Kernel/image subspaces, adapted bases, rank–nullity, and block matrix                          | 4, §4.3, Using the identity L(E)=FM, after HW4 Problem 4                                           | 32 (HW3 #6)    | [solution.tex](problems/hw03/06-kernel-image-and-adapted-bases/solution.tex)          | `hw03:kernel-image-and-adapted-bases`          | **Awaiting solution**; all five parts and image-first basis order retained; Lucas approved defining k=dim K                                                                              |
-| Linear Algebra I / HW4, Problem 1(a–d)       | [problem.tex](problems/hw04/01-kernel-image-and-rank/problem.tex)                   | Kernel/image bases, nullity, rank, injectivity, surjectivity                                   | 4, §4.3, Adapted bases and rank–nullity, after the theorem                                         | 28 (HW4 #1)    | [solution.tex](problems/hw04/01-kernel-image-and-rank/solution.tex)                   | `hw04:kernel-image-and-rank`                   | **Included**; supplied solution (a–d)                                                                                                                                                    |
-| Linear Algebra I / HW4, Problem 2(a–d)       | [problem.tex](problems/hw04/02-rank-nullity/problem.tex)                            | Rank–nullity and dimension criteria                                                            | 4, §4.3, Isomorphisms                                                                              | 29 (HW4 #2)    | [solution.tex](problems/hw04/02-rank-nullity/solution.tex)                            | `hw04:rank-nullity`                            | **Included**; supplied solution (a–d)                                                                                                                                                    |
-| Linear Algebra I / HW4, Problem 3(a–d)       | [problem.tex](problems/hw04/03-prescribed-kernel-and-image/problem.tex)             | Constructing a map with prescribed kernel and image                                            | 4, §4.3, A matrix adapted to the kernel and image, after the fundamental example                   | 30 (HW4 #3)    | [solution.tex](problems/hw04/03-prescribed-kernel-and-image/solution.tex)             | `hw04:prescribed-kernel-and-image`             | **Included**; supplied solution (a–d)                                                                                                                                                    |
-| Linear Algebra I / HW4, Problem 4(a–e)       | [problem.tex](problems/hw04/04-adapted-bases/problem.tex)                           | Adapted bases and the identity L(E) = FM                                                       | 4, §4.3, Using the identity L(E) = FM, after the worked example                                    | 31 (HW4 #4)    | [solution.tex](problems/hw04/04-adapted-bases/solution.tex)                           | `hw04:adapted-bases`                           | **Included**; supplied solution (a–e)                                                                                                                                                    |
-| Linear Algebra I / HW4, Problem 5(a–d)       | [problem.tex](problems/hw04/05-polynomial-differentiation/problem.tex)              | Polynomial differentiation, kernel/image, matrices, and adapted bases                          | 4, §4.4, Differentiation as a linear map → Polynomial differentiation                              | 34 (HW4 #5)    | [solution.tex](problems/hw04/05-polynomial-differentiation/solution.tex)              | `hw04:polynomial-differentiation`              | **Included**; supplied solution (a–d)                                                                                                                                                    |
-| Linear Algebra I / HW5, Problem 1            | [problem.tex](problems/hw05/01-bilinear-antisymmetry/problem.tex)                   | Equal-input vanishing implies bilinear antisymmetry over R                                     | 5, §5.1, Oriented area and bilinearity, after the stated antisymmetry property                     | 35 (HW5 #1)    | [solution.tex](problems/hw05/01-bilinear-antisymmetry/solution.tex)                   | `hw05:bilinear-antisymmetry`                   | **Included**; Lucas's supplied solution                                                                                                                                                  |
-| Linear Algebra I / HW5, Problem 2            | [problem.tex](problems/hw05/02-two-by-two-determinant/problem.tex)                  | Two-by-two determinant from multilinearity                                                     | 5, §5.4, Computation of determinant                                                                | 36 (HW5 #2)    | [solution.tex](problems/hw05/02-two-by-two-determinant/solution.tex)                  | `hw05:two-by-two-determinant`                  | **Included**; Lucas's supplied solution with the requested geometric interpretation; related calculation appears in §5.1                                                                 |
-| Linear Algebra I / HW5, Problem 3            | [problem.tex](problems/hw05/03-negating-a-matrix/problem.tex)                       | Determinant under negation of all columns                                                      | 5, §5.4, Determinant properties                                                                    | 40 (HW5 #3)    | [solution.tex](problems/hw05/03-negating-a-matrix/solution.tex)                       | `hw05:negating-a-matrix`                       | **Included**; Lucas's supplied solution, reviewed October 7                                                                                                                              |
-| Linear Algebra I / HW5, Problem 4            | [problem.tex](problems/hw05/04-three-by-three-triangular-determinant/problem.tex)   | Three-by-three upper triangular determinant                                                    | 5, §5.4, Computation of determinant                                                                | 37 (HW5 #4)    | [solution.tex](problems/hw05/04-three-by-three-triangular-determinant/solution.tex)   | `hw05:three-by-three-triangular-determinant`   | **Included**; Lucas's supplied solution, reviewed October 7                                                                                                                              |
-| Linear Algebra I / HW5, Problem 5            | [problem.tex](problems/hw05/05-upper-triangular-determinant/problem.tex)            | General upper triangular determinant and column-expansion process                              | 5, §5.4, Computation of determinant                                                                | 38 (HW5 #5)    | [solution.tex](problems/hw05/05-upper-triangular-determinant/solution.tex)            | `hw05:upper-triangular-determinant`            | **Included**; Lucas's supplied solution with the diagonal-selection argument made explicit in the authorized review                                                                      |
-| Linear Algebra I / HW5, Problem 6            | [problem.tex](problems/hw05/06-column-addition/problem.tex)                         | Adding a multiple of another column preserves the determinant                                  | 5, §5.4, Determinant properties                                                                    | 41 (HW5 #6)    | [solution.tex](problems/hw05/06-column-addition/solution.tex)                         | `hw05:column-addition`                         | **Included**; Lucas's supplied solution, corrected to cover all j ≠ k; original field F retained                                                                                         |
-| Linear Algebra I / HW5, Problem 7            | [problem.tex](problems/hw05/07-four-by-four-determinant/problem.tex)                | Four-by-four determinant using the supplied computation procedure                              | 5, §5.4, Computation of determinant                                                                | 39 (HW5 #7)    | [solution.tex](problems/hw05/07-four-by-four-determinant/solution.tex)                | `hw05:four-by-four-determinant`                | **Included**; adapted from Lucas's two supplied photos at his request, using successive column additions and the triangular diagonal product; arithmetic corrected and value 65 verified |
-| Linear Algebra I / HW5, Problem 8(a–e)       | [problem.tex](problems/hw05/08-permutation-matrices/problem.tex)                    | Permutation matrices, column reordering, linear action, composition, and determinant sign      | 5, §5.4, Permutation matrices, after the determinant definition and §5.2 permutation prerequisites | 42 (HW5 #8)    | [solution.tex](problems/hw05/08-permutation-matrices/solution.tex)                    | `hw05:permutation-matrices`                    | **Included**; Lucas's complete supplied solution (a–e), reviewed with corrections and added justifications in red on October 8; all five question subparts remain together               |
-| Linear Algebra I / HW6, Problem 1            | [problem.tex](problems/hw06/01-triangular-matrix-eigenvectors/problem.tex)          | Eigenvectors of an upper triangular matrix with a repeated eigenvalue                          | 7, §7.3, Diagonal and triangular matrices                                                          | 44 (HW6 #1)    | [solution.tex](problems/hw06/01-triangular-matrix-eigenvectors/solution.tex)          | `hw06:triangular-matrix-eigenvectors`          | **Awaiting solution**; complete statement included                                                                                                                                       |
-| Linear Algebra I / HW6, Problem 2            | [problem.tex](problems/hw06/02-eigenvectors-in-a-basis/problem.tex)                 | Solving the eigenvector equation directly in basis coordinates                                 | 7, §7.3, Diagonal and triangular matrices, after HW6 Problem 1                                     | 45 (HW6 #2)    | [solution.tex](problems/hw06/02-eigenvectors-in-a-basis/solution.tex)                 | `hw06:eigenvectors-in-a-basis`                 | **Awaiting solution**; basis images and superscript coefficients preserved; implicit linearity flagged in the source record                                                              |
-| Linear Algebra I / HW6, Problem 3 (3.1--3.4) | [problem.tex](problems/hw06/03-eigenvalue-true-or-false/problem.tex)                | Eigenvector scaling, field-dependent eigenvalue existence, similarity, and its converse        | 7, §7.4, Roots and multiplicities, after all four prerequisites                                    | 47 (HW6 #3)    | [solution.tex](problems/hw06/03-eigenvalue-true-or-false/solution.tex)                | `hw06:eigenvalue-true-or-false`                | **Awaiting solution**; all four true-or-false subparts remain one exercise; field qualifications are not silently changed                                                                |
-| Linear Algebra I / HW6, Problem 4            | [problem.tex](problems/hw06/04-sums-of-eigenvectors/problem.tex)                    | Conditions for the sum of two eigenvectors to be an eigenvector                                | 7, §7.1, after the distinct-eigenspace intersection proof                                          | 43 (HW6 #4)    | [solution.tex](problems/hw06/04-sums-of-eigenvectors/solution.tex)                    | `hw06:sums-of-eigenvectors`                    | **Awaiting solution**; necessary and sufficient conditions and resulting eigenvalue retained                                                                                             |
-| Linear Algebra I / HW6, Problem 5            | [problem.tex](problems/hw06/05-rotation-eigenvalues/problem.tex)                    | Real rotation matrices and possibly complex eigenvalues and eigenvectors                       | 7, §7.4, Returning to the rotation example, after the quarter-turn computation                     | 46 (HW6 #5)    | [solution.tex](problems/hw06/05-rotation-eigenvalues/solution.tex)                    | `hw06:rotation-eigenvalues`                    | **Awaiting solution**; arbitrary real angle and complex option preserved                                                                                                                 |
-| Linear Algebra I / HW6, Problem 6            | [problem.tex](problems/hw06/06-nilpotent-eigenvalues/problem.tex)                   | Eigenvalues of nilpotent linear transformations                                                | 7, §7.5, Failure of diagonalization, after the supplied nilpotent examples                         | 48 (HW6 #6)    | [solution.tex](problems/hw06/06-nilpotent-eigenvalues/solution.tex)                   | `hw06:nilpotent-eigenvalues`                   | **Awaiting solution**; definition and proof request preserved, with source wording and missing nonzero-space hypothesis flagged                                                          |
-| Linear Algebra I / HW7, Problem 1 (1.1--1.2) | [problem.tex](problems/hw07/01-coordinate-inner-products/problem.tex)               | Testing bilinearity, symmetry, and positive definiteness of coordinate formulas                | 8, §8.1, Testing the defining properties                                                           | 50 (HW7 #1)    | [solution.tex](problems/hw07/01-coordinate-inner-products/solution.tex)               | `hw07:coordinate-inner-products`               | **Included** with Lucas's supplied solutions; opposite-sign observation and linearity notation clarified                                                                                 |
-| Linear Algebra I / HW7, Problem 2 (2.1--2.2) | [problem.tex](problems/hw07/02-tensor-inner-products/problem.tex)                   | Testing bilinear tensors from values on a basis                                                | 8, §8.1, Testing the defining properties                                                           | 51 (HW7 #2)    | [solution.tex](problems/hw07/02-tensor-inner-products/solution.tex)                   | `hw07:tensor-inner-products`                   | **Included** with Lucas's supplied solutions to both tensor tests                                                                                                                        |
-| Linear Algebra I / HW7, Problem 3            | [problem.tex](problems/hw07/03-disjoint-subspaces-independence/problem.tex)         | Independence of nonzero vectors from two subspaces with zero intersection                      | 7, §7.6, Transversal subspaces, after the two-subspace argument                                    | 49 (HW7 #3)    | [solution.tex](problems/hw07/03-disjoint-subspaces-independence/solution.tex)         | `hw07:disjoint-subspaces-independence`         | **Included** with Lucas's supplied zero-intersection argument; both vectors are nonzero                                                                                                  |
-| Linear Algebra I / HW7, Problem 4 (4.1--4.3) | [problem.tex](problems/hw07/04-minimization-and-cauchy-schwarz/problem.tex)         | Quadratic norm minimization and the squared Cauchy--Schwarz inequality with its equality cases | 8, §8.4, A minimization problem, before angles                                                     | 52 (HW7 #4)    | [solution.tex](problems/hw07/04-minimization-and-cauchy-schwarz/solution.tex)         | `hw07:minimization-and-cauchy-schwarz`         | **Included** with Lucas's supplied solutions to all three parts and his explicitly authorized completion for w=sv, including s=0                                                         |
-| Linear Algebra I / HW8, Problem 1 | [problem.tex](problems/hw08/01-skew-adjoint-quadratic-form/problem.tex) | Skew-adjointness and the real quadratic form | 9, §9.3, Operations on adjoints | 55 (HW8 #1) | [solution.tex](problems/hw08/01-skew-adjoint-quadratic-form/solution.tex) | `hw08:skew-adjoint-quadratic-form` | **Awaiting solution** |
-| Linear Algebra I / HW8, Problem 2 | [problem.tex](problems/hw08/02-self-adjoint-idempotent/problem.tex) | Orthogonality for a self-adjoint idempotent | 9, §9.3, Operations on adjoints | 56 (HW8 #2) | [solution.tex](problems/hw08/02-self-adjoint-idempotent/solution.tex) | `hw08:self-adjoint-idempotent` | **Awaiting solution** |
-| Linear Algebra I / HW8, Problem 3 | [problem.tex](problems/hw08/03-kernel-complement-restriction/problem.tex) | Bijection from the kernel complement onto the image | 9, §9.4, Kernels and images of adjoints | 60 (HW8 #3) | [solution.tex](problems/hw08/03-kernel-complement-restriction/solution.tex) | `hw08:kernel-complement-restriction` | **Awaiting solution** |
-| Linear Algebra I / HW8, Problem 4 | [problem.tex](problems/hw08/04-kernel-of-adjoint-composition/problem.tex) | Kernel of the composition of a map with its adjoint | 9, §9.4, Kernels and images of adjoints | 61 (HW8 #4) | [solution.tex](problems/hw08/04-kernel-of-adjoint-composition/solution.tex) | `hw08:kernel-of-adjoint-composition` | **Awaiting solution** |
-| Linear Algebra I / HW8, Problem 5 | [problem.tex](problems/hw08/05-hermitian-trace-product/problem.tex) | Hermitian trace product on rectangular complex matrices | 9, §9.3, Operations on adjoints | 57 (HW8 #5) | [solution.tex](problems/hw08/05-hermitian-trace-product/solution.tex) | `hw08:hermitian-trace-product` | **Awaiting solution** |
-| Linear Algebra I / HW8, Problem 6 | [problem.tex](problems/hw08/06-self-adjoint-complex-matrices/problem.tex) | Failure of self-adjoint matrices to form a complex vector space | 9, §9.3, Operations on adjoints | 58 (HW8 #6) | [solution.tex](problems/hw08/06-self-adjoint-complex-matrices/solution.tex) | `hw08:self-adjoint-complex-matrices` | **Awaiting solution** |
-| Linear Algebra I / HW8, Problem 7 (7.1–7.4) | [problem.tex](problems/hw08/07-real-spaces-of-complex-matrices/problem.tex) | Real bases, subspaces, dimension, and multiplication by *i* | 9, §9.3, Operations on adjoints | 59 (HW8 #7) | [solution.tex](problems/hw08/07-real-spaces-of-complex-matrices/solution.tex) | `hw08:real-spaces-of-complex-matrices` | **Awaiting solution** |
+| Linear Algebra I / HW3, Problem 6(a–e)       | [problem.tex](problems/hw03/06-kernel-image-and-adapted-bases/problem.tex)          | Kernel/image subspaces, adapted bases, rank–nullity, and block matrix                          | 4, §4.3, Using the identity L(E)=FM, after HW4 Problem 4                                           | 33 (HW3 #6)    | [solution.tex](problems/hw03/06-kernel-image-and-adapted-bases/solution.tex)          | `hw03:kernel-image-and-adapted-bases`          | **Awaiting solution**. Retain all five parts, the image-first order and Lucas's definition k=dim K. Review 18 asks for (v) without rank–nullity. |
+| Linear Algebra I / HW4, Problem 1(a–d)       | [problem.tex](problems/hw04/01-kernel-image-and-rank/problem.tex)                   | Kernel/image bases, nullity, rank, injectivity, surjectivity                                   | 4, §4.3, Adapted bases and rank–nullity, after the theorem                                         | 29 (HW4 #1)    | [solution.tex](problems/hw04/01-kernel-image-and-rank/solution.tex)                   | `hw04:kernel-image-and-rank`                   | **Included**; supplied solution (a–d)                                                                                                                                                    |
+| Linear Algebra I / HW4, Problem 2(a–d)       | [problem.tex](problems/hw04/02-rank-nullity/problem.tex)                            | Rank–nullity and dimension criteria                                                            | 4, §4.3, Isomorphisms                                                                              | 30 (HW4 #2)    | [solution.tex](problems/hw04/02-rank-nullity/solution.tex)                            | `hw04:rank-nullity`                            | **Included**; supplied solution (a–d)                                                                                                                                                    |
+| Linear Algebra I / HW4, Problem 3(a–d)       | [problem.tex](problems/hw04/03-prescribed-kernel-and-image/problem.tex)             | Constructing a map with prescribed kernel and image                                            | 4, §4.3, A matrix adapted to the kernel and image, after the fundamental example                   | 31 (HW4 #3)    | [solution.tex](problems/hw04/03-prescribed-kernel-and-image/solution.tex)             | `hw04:prescribed-kernel-and-image`             | **Included**; supplied solution (a–d)                                                                                                                                                    |
+| Linear Algebra I / HW4, Problem 4(a–e)       | [problem.tex](problems/hw04/04-adapted-bases/problem.tex)                           | Adapted bases and the identity L(E) = FM                                                       | 4, §4.3, Using the identity L(E) = FM, after the worked example                                    | 32 (HW4 #4)    | [solution.tex](problems/hw04/04-adapted-bases/solution.tex)                           | `hw04:adapted-bases`                           | **Included**; supplied solution (a–e)                                                                                                                                                    |
+| Linear Algebra I / HW4, Problem 5(a–d)       | [problem.tex](problems/hw04/05-polynomial-differentiation/problem.tex)              | Polynomial differentiation, kernel/image, matrices, and adapted bases                          | 4, §4.4, Differentiation as a linear map → Polynomial differentiation                              | 35 (HW4 #5)    | [solution.tex](problems/hw04/05-polynomial-differentiation/solution.tex)              | `hw04:polynomial-differentiation`              | **Included**; supplied solution (a–d)                                                                                                                                                    |
+| Linear Algebra I / HW5, Problem 1            | [problem.tex](problems/hw05/01-bilinear-antisymmetry/problem.tex)                   | Equal-input vanishing implies bilinear antisymmetry over R                                     | 5, §5.1, Oriented area and bilinearity, after the stated antisymmetry property                     | 36 (HW5 #1)    | [solution.tex](problems/hw05/01-bilinear-antisymmetry/solution.tex)                   | `hw05:bilinear-antisymmetry`                   | **Included**; Lucas's supplied solution                                                                                                                                                  |
+| Linear Algebra I / HW5, Problem 2            | [problem.tex](problems/hw05/02-two-by-two-determinant/problem.tex)                  | Two-by-two determinant from multilinearity                                                     | 5, §5.4, Computing a determinant                                                                   | 37 (HW5 #2)    | [solution.tex](problems/hw05/02-two-by-two-determinant/solution.tex)                  | `hw05:two-by-two-determinant`                  | **Included**; Lucas's supplied solution with the requested geometric interpretation; related calculation appears in §5.1                                                                 |
+| Linear Algebra I / HW5, Problem 3            | [problem.tex](problems/hw05/03-negating-a-matrix/problem.tex)                       | Determinant under negation of all columns                                                      | 5, §5.4, Changing the columns                                                                      | 41 (HW5 #3)    | [solution.tex](problems/hw05/03-negating-a-matrix/solution.tex)                       | `hw05:negating-a-matrix`                       | **Included**; Lucas's supplied solution, reviewed October 7                                                                                                                              |
+| Linear Algebra I / HW5, Problem 4            | [problem.tex](problems/hw05/04-three-by-three-triangular-determinant/problem.tex)   | Three-by-three upper triangular determinant                                                    | 5, §5.4, Computing a determinant                                                                   | 38 (HW5 #4)    | [solution.tex](problems/hw05/04-three-by-three-triangular-determinant/solution.tex)   | `hw05:three-by-three-triangular-determinant`   | **Included**; Lucas's supplied solution, reviewed October 7                                                                                                                              |
+| Linear Algebra I / HW5, Problem 5            | [problem.tex](problems/hw05/05-upper-triangular-determinant/problem.tex)            | General upper triangular determinant and column-expansion process                              | 5, §5.4, Computing a determinant                                                                   | 39 (HW5 #5)    | [solution.tex](problems/hw05/05-upper-triangular-determinant/solution.tex)            | `hw05:upper-triangular-determinant`            | **Included**; Lucas's supplied solution with the diagonal-selection argument made explicit in the authorized review                                                                      |
+| Linear Algebra I / HW5, Problem 6            | [problem.tex](problems/hw05/06-column-addition/problem.tex)                         | Adding a multiple of another column preserves the determinant                                  | 5, §5.4, Changing the columns                                                                      | 42 (HW5 #6)    | [solution.tex](problems/hw05/06-column-addition/solution.tex)                         | `hw05:column-addition`                         | **Included**; Lucas's supplied solution, corrected to cover all j ≠ k; original field F retained                                                                                         |
+| Linear Algebra I / HW5, Problem 7            | [problem.tex](problems/hw05/07-four-by-four-determinant/problem.tex)                | Four-by-four determinant using the supplied computation procedure                              | 5, §5.4, Computing a determinant                                                                   | 40 (HW5 #7)    | [solution.tex](problems/hw05/07-four-by-four-determinant/solution.tex)                | `hw05:four-by-four-determinant`                | **Included**; adapted from Lucas's two supplied photos at his request, using successive column additions and the triangular diagonal product; arithmetic corrected and value 65 verified |
+| Linear Algebra I / HW5, Problem 8(a–e)       | [problem.tex](problems/hw05/08-permutation-matrices/problem.tex)                    | Permutation matrices, column reordering, linear action, composition, and determinant sign      | 5, §5.4, Permutation matrices, after the determinant definition and §5.2 permutation prerequisites | 43 (HW5 #8)    | [solution.tex](problems/hw05/08-permutation-matrices/solution.tex)                    | `hw05:permutation-matrices`                    | **Included**; Lucas's complete supplied solution (a–e), reviewed with corrections and added justifications in red on October 8; all five question subparts remain together               |
+| Linear Algebra I / HW6, Problem 1            | [problem.tex](problems/hw06/01-triangular-matrix-eigenvectors/problem.tex)          | Eigenvectors of an upper triangular matrix with a repeated eigenvalue                          | 7, §7.3, Diagonal and triangular matrices                                                          | 47 (HW6 #1)    | [solution.tex](problems/hw06/01-triangular-matrix-eigenvectors/solution.tex)          | `hw06:triangular-matrix-eigenvectors`          | **Awaiting solution**; complete statement included                                                                                                                                       |
+| Linear Algebra I / HW6, Problem 2            | [problem.tex](problems/hw06/02-eigenvectors-in-a-basis/problem.tex)                 | Solving the eigenvector equation directly in basis coordinates                                 | 7, §7.3, Diagonal and triangular matrices, after HW6 Problem 1                                     | 48 (HW6 #2)    | [solution.tex](problems/hw06/02-eigenvectors-in-a-basis/solution.tex)                 | `hw06:eigenvectors-in-a-basis`                 | **Awaiting solution**; basis images and superscript coefficients preserved; implicit linearity flagged in the source record                                                              |
+| Linear Algebra I / HW6, Problem 3 (3.1--3.4) | [problem.tex](problems/hw06/03-eigenvalue-true-or-false/problem.tex)                | Eigenvector scaling, field-dependent eigenvalue existence, similarity, and its converse        | 7, §7.4, Roots and multiplicities, after all four prerequisites                                    | 52 (HW6 #3)    | [solution.tex](problems/hw06/03-eigenvalue-true-or-false/solution.tex)                | `hw06:eigenvalue-true-or-false`                | **Awaiting solution**; all four true-or-false subparts remain one exercise; field qualifications are not silently changed                                                                |
+| Linear Algebra I / HW6, Problem 4            | [problem.tex](problems/hw06/04-sums-of-eigenvectors/problem.tex)                    | Conditions for the sum of two eigenvectors to be an eigenvector                                | 7, §7.1, after the distinct-eigenspace intersection proof                                          | 46 (HW6 #4)    | [solution.tex](problems/hw06/04-sums-of-eigenvectors/solution.tex)                    | `hw06:sums-of-eigenvectors`                    | **Awaiting solution**; necessary and sufficient conditions and resulting eigenvalue retained                                                                                             |
+| Linear Algebra I / HW6, Problem 5            | [problem.tex](problems/hw06/05-rotation-eigenvalues/problem.tex)                    | Real rotation matrices and possibly complex eigenvalues and eigenvectors                       | 7, §7.4, Returning to the rotation example, after the quarter-turn computation                     | 51 (HW6 #5)    | [solution.tex](problems/hw06/05-rotation-eigenvalues/solution.tex)                    | `hw06:rotation-eigenvalues`                    | **Awaiting solution**; arbitrary real angle and complex option preserved                                                                                                                 |
+| Linear Algebra I / HW6, Problem 6            | [problem.tex](problems/hw06/06-nilpotent-eigenvalues/problem.tex)                   | Eigenvalues of nilpotent linear transformations                                                | 7, §7.5, Failure of diagonalization, after the supplied nilpotent examples                         | 54 (HW6 #6)    | [solution.tex](problems/hw06/06-nilpotent-eigenvalues/solution.tex)                   | `hw06:nilpotent-eigenvalues`                   | **Awaiting solution**; definition and proof request preserved, with source wording and missing nonzero-space hypothesis flagged                                                          |
+| Linear Algebra I / HW7, Problem 1 (1.1--1.2) | [problem.tex](problems/hw07/01-coordinate-inner-products/problem.tex)               | Testing bilinearity, symmetry, and positive definiteness of coordinate formulas                | 8, §8.1, Testing the defining properties                                                           | 56 (HW7 #1)    | [solution.tex](problems/hw07/01-coordinate-inner-products/solution.tex)               | `hw07:coordinate-inner-products`               | **Included** with Lucas's supplied solutions; opposite-sign observation and linearity notation clarified                                                                                 |
+| Linear Algebra I / HW7, Problem 2 (2.1--2.2) | [problem.tex](problems/hw07/02-tensor-inner-products/problem.tex)                   | Testing bilinear tensors from values on a basis                                                | 8, §8.1, Testing the defining properties                                                           | 57 (HW7 #2)    | [solution.tex](problems/hw07/02-tensor-inner-products/solution.tex)                   | `hw07:tensor-inner-products`                   | **Included** with Lucas's supplied solutions to both tensor tests                                                                                                                        |
+| Linear Algebra I / HW7, Problem 3            | [problem.tex](problems/hw07/03-disjoint-subspaces-independence/problem.tex)         | Independence of nonzero vectors from two subspaces with zero intersection                      | 7, §7.6, Transversal subspaces, after the two-subspace argument                                    | 55 (HW7 #3)    | [solution.tex](problems/hw07/03-disjoint-subspaces-independence/solution.tex)         | `hw07:disjoint-subspaces-independence`         | **Included** with Lucas's supplied zero-intersection argument; both vectors are nonzero                                                                                                  |
+| Linear Algebra I / HW7, Problem 4 (4.1--4.3) | [problem.tex](problems/hw07/04-minimization-and-cauchy-schwarz/problem.tex)         | Quadratic norm minimization and the squared Cauchy--Schwarz inequality with its equality cases | 8, §8.4, A minimization problem, before angles                                                     | 60 (HW7 #4)    | [solution.tex](problems/hw07/04-minimization-and-cauchy-schwarz/solution.tex)         | `hw07:minimization-and-cauchy-schwarz`         | **Included** with Lucas's supplied solutions to all three parts and his explicitly authorized completion for w=sv, including s=0                                                         |
+| Linear Algebra I / HW8, Problem 1 | [problem.tex](problems/hw08/01-skew-adjoint-quadratic-form/problem.tex) | Skew-adjointness and the real quadratic form | 10, §10.2, A change of sign, a projection and a product | 66 (HW8 #1) | [solution.tex](problems/hw08/01-skew-adjoint-quadratic-form/solution.tex) | `hw08:skew-adjoint-quadratic-form` | **Awaiting solution** |
+| Linear Algebra I / HW8, Problem 2 | [problem.tex](problems/hw08/02-self-adjoint-idempotent/problem.tex) | Orthogonality for a self-adjoint idempotent | 10, §10.2, A change of sign, a projection and a product | 67 (HW8 #2) | [solution.tex](problems/hw08/02-self-adjoint-idempotent/solution.tex) | `hw08:self-adjoint-idempotent` | **Awaiting solution** |
+| Linear Algebra I / HW8, Problem 3 | [problem.tex](problems/hw08/03-kernel-complement-restriction/problem.tex) | Bijection from the kernel complement onto the image | 10, §10.3, Kernels and images of adjoints | 74 (HW8 #3) | [solution.tex](problems/hw08/03-kernel-complement-restriction/solution.tex) | `hw08:kernel-complement-restriction` | **Awaiting solution** |
+| Linear Algebra I / HW8, Problem 4 | [problem.tex](problems/hw08/04-kernel-of-adjoint-composition/problem.tex) | Kernel of the composition of a map with its adjoint | 10, §10.3, Kernels and images of adjoints | 75 (HW8 #4) | [solution.tex](problems/hw08/04-kernel-of-adjoint-composition/solution.tex) | `hw08:kernel-of-adjoint-composition` | **Awaiting solution** |
+| Linear Algebra I / HW8, Problem 5 | [problem.tex](problems/hw08/05-hermitian-trace-product/problem.tex) | Hermitian trace product on rectangular complex matrices | 10, §10.2, The complex case | 70 (HW8 #5) | [solution.tex](problems/hw08/05-hermitian-trace-product/solution.tex) | `hw08:hermitian-trace-product` | **Awaiting solution** |
+| Linear Algebra I / HW8, Problem 6 | [problem.tex](problems/hw08/06-self-adjoint-complex-matrices/problem.tex) | Failure of self-adjoint matrices to form a complex vector space | 10, §10.2, The complex case | 71 (HW8 #6) | [solution.tex](problems/hw08/06-self-adjoint-complex-matrices/solution.tex) | `hw08:self-adjoint-complex-matrices` | **Awaiting solution** |
+| Linear Algebra I / HW8, Problem 7 (7.1–7.4) | [problem.tex](problems/hw08/07-real-spaces-of-complex-matrices/problem.tex) | Real bases, subspaces, dimension, and multiplication by *i* | 10, §10.2, The complex case | 72 (HW8 #7) | [solution.tex](problems/hw08/07-real-spaces-of-complex-matrices/solution.tex) | `hw08:real-spaces-of-complex-matrices` | **Awaiting solution** |
+| Linear Algebra I / HW9, Problem 1 | [problem.tex](problems/hw09/01-symmetric-products/problem.tex) | Products of noncommuting symmetric matrices | 6, §6.4, Transpose | 45 (HW9 #1) | [solution.tex](problems/hw09/01-symmetric-products/solution.tex) | `hw09:symmetric-products` | **Included**. Lucas's review Problems 4 and 5 supply the criterion and counterexample. |
+| Linear Algebra I / HW9, Problem 2 | [problem.tex](problems/hw09/02-self-adjoint-composition/problem.tex) | Composition of self-adjoint maps | 10, §10.2, A change of sign, a projection and a product | 68 (HW9 #2) | [solution.tex](problems/hw09/02-self-adjoint-composition/solution.tex) | `hw09:self-adjoint-composition` | **Included**. Review 6 uses the matrices from Problem 1. The calculation is in review blue. |
+| Linear Algebra I / HW9, Problem 3 | [problem.tex](problems/hw09/03-orthogonal-composition/problem.tex) | Composition of orthogonal maps | 10, §10.5, Orthonormal bases and linear isometries | 76 (HW9 #3) | [solution.tex](problems/hw09/03-orthogonal-composition/solution.tex) | `hw09:orthogonal-composition` | **Included**. Review 7 completed in blue with the adjoint calculation and a dimension-free verification. |
+| Linear Algebra I / HW9, Problem 4 | [problem.tex](problems/hw09/04-invertible-composition/problem.tex) | Invertibility of a composition and its factors | 6, §6.3, Invertibility and zero determinant | 44 (HW9 #4) | [solution.tex](problems/hw09/04-invertible-composition/solution.tex) | `hw09:invertible-composition` | **Included**. Lucas's review Problem 8 uses multiplicativity of the determinant. Finite dimension in review blue. |
+| Linear Algebra I / HW9, Problem 5 (5.1–5.2) | [problem.tex](problems/hw09/05-nilpotent-inverse/problem.tex) | Geometric sum for a nilpotent matrix and a triangular inverse | 3, §3.3, Invertible maps and inverse matrices | 28 (HW9 #5) | [solution.tex](problems/hw09/05-nilpotent-inverse/solution.tex) | `hw09:nilpotent-inverse` | **Included**. Review 9.1–9.2. The corrected claim in (i) and the two products checking the inverse in (ii) are in review blue. |
+| Linear Algebra I / HW9, Problem 6 (6.1) | [problem.tex](problems/hw09/06-complex-matrix-isomorphism/problem.tex) | Real matrix representation of complex numbers and multiplication | 7, §7.4, Complex arithmetic | 49 (HW9 #6) | [solution.tex](problems/hw09/06-complex-matrix-isomorphism/solution.tex) | `hw09:complex-matrix-isomorphism` | **Included**. Review 10.1 supplies the product. The linearity and bijection checks are in review blue. |
+| Linear Algebra I / HW9, Problem 7 | [problem.tex](problems/hw09/07-powers-of-i/problem.tex) | Powers of the imaginary unit and its matrix | 7, §7.4, Complex arithmetic, after Problem 6 | 50 (HW9 #7) | [solution.tex](problems/hw09/07-powers-of-i/solution.tex) | `hw09:powers-of-i` | **Included**. Review 11 covers the zero power and all four remainders. |
+| Linear Algebra I / HW9, Problem 8 | [problem.tex](problems/hw09/08-inverse-eigenvalues/problem.tex) | Inversion in an eigenbasis | 7, §7.5, Diagonalization | 53 (HW9 #8) | [solution.tex](problems/hw09/08-inverse-eigenvalues/solution.tex) | `hw09:inverse-eigenvalues` | **Included**. Review 12 completed in blue by testing both composites on the basis. |
+| Linear Algebra I / HW9, Problem 9 | [problem.tex](problems/hw09/09-self-adjoint-converse/problem.tex) | Self-adjointness from an orthonormal eigenbasis with real eigenvalues | 11, §11.4, What symmetry adds to diagonalization | 78 (HW9 #9) | [solution.tex](problems/hw09/09-self-adjoint-converse/solution.tex) | `hw09:self-adjoint-converse` | **Included**. Review 13. Finite dimension and the expansion of both pairings are in review blue. |
+| Linear Algebra I / HW9, Problem 10 | [problem.tex](problems/hw09/10-positive-definite-eigenvalues/problem.tex) | Positive definiteness and positive eigenvalues | 12, §12.1, Square roots of nonnegative maps | 79 (HW9 #10) | [solution.tex](problems/hw09/10-positive-definite-eigenvalues/solution.tex) | `hw09:positive-definite-eigenvalues` | **Included**. Review 14. Finite dimension and the expansion for an arbitrary vector are in review blue. |
+| Linear Algebra I / HW9, Problem 11 | [problem.tex](problems/hw09/11-prescribed-unitary-basis/problem.tex) | Choosing an inner product for a prescribed basis | 9, §9.2, Extending an orthonormal basis | 63 (HW9 #11) | [solution.tex](problems/hw09/11-prescribed-unitary-basis/solution.tex) | `hw09:prescribed-unitary-basis` | **Included**. Review 15 derives the formula from the basis. The checks of the inner-product axioms are in review blue. |
 
 Use **Included**, **Not yet included**, **Deferred**, or **Awaiting solution**.
 Record the reason and intended destination for a deferred question when known.
@@ -344,7 +408,7 @@ before `\end{exercise}`. It creates an italic inline link in the main book
 and is suppressed in handouts. Later mentions cross-reference the
 existing exercise instead of including it again.
 
-Let homework statements and solutions flow naturally in the solutions appendix
+Let exercise statements and solutions flow naturally in the solutions appendix
 and standalone handouts, including the questions-only variant. Do not force
 page breaks between questions, statements and solutions, or solution subparts.
 Keep other handout-specific layout in its entry file, or wrap a necessary local
@@ -358,17 +422,64 @@ the links before finishing a change.
 
 ## Lecture exercise placement map
 
-Lecture questions use the same shared statement, appendix restatement, and
-inline solution-link machinery as homework, without creating a fictitious homework
-assignment. Keep one row per supplied lecture exercise and verify it whenever
+The reader groups exercises outside numbered sets under **Additional exercises**.
+They use the same shared statement, appendix restatement and solution links.
+Keep one row per supplied lecture exercise and verify it whenever
 its placement or identity changes. The `lec03` source group belongs to Part I;
 use a different globally unique group for any Part II material.
 
 | Course / lecture question                                                          | Problem source                                                   | Content assessed                                                          | Book chapter and section/subsection                  | Appendix order                | Solution source                                                    | Stable key                  | Status / reason                                                                                                                  |
 | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------- | ----------------------------- | ------------------------------------------------------------------ | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
 | Linear Algebra I / September 17 handout, slide 32, “K is a linear map”             | [problem.tex](problems/lec03/01-inverse-is-linear/problem.tex)   | Linearity of the inverse of an invertible map                             | 3, §3.3, Invertible maps and inverse matrices        | 25, Linear equations and maps | [solution.tex](problems/lec03/01-inverse-is-linear/solution.tex)   | `lec03:inverse-is-linear`   | **Awaiting solution**; no authored shared solution supplied. The prerequisite fact has a local §3.3 proof authorized November 10 |
-| Linear Algebra I / October 22 handwritten notes, page 4, Pythagorean proof request | [problem.tex](problems/lec08/01-pythagorean-theorem/problem.tex) | Pythagorean identity from real inner-product properties and orthogonality | 8, §8.5, Orthogonality and coordinate inner products | 53, Inner products and norms  | [solution.tex](problems/lec08/01-pythagorean-theorem/solution.tex) | `lec08:pythagorean-theorem` | **Included**. IMG_9530 supplies the proof for the difference. Replacing one vector by its negative gives the stated sum. |
-| Linear Algebra I / Lecture 8 notebook, IMG_9536 | [problem.tex](problems/lec08/02-weighted-polynomial-pairing/problem.tex) | Bilinearity and symmetry of a weighted real polynomial pairing | 9, §9.2, Orthogonal polynomials on an interval | 54, Orthogonal projections, adjoints, and isometries | [solution.tex](problems/lec08/02-weighted-polynomial-pairing/solution.tex) | `lec08:weighted-polynomial-pairing` | **Awaiting solution**. The page asks for verification and works out positive definiteness separately. |
+| Linear Algebra I / October 22 handwritten notes, page 4, Pythagorean proof request | [problem.tex](problems/lec08/01-pythagorean-theorem/problem.tex) | Pythagorean identity from real inner-product properties and orthogonality | 8, §8.5, Orthogonality and coordinate inner products | 61, Inner products and norms  | [solution.tex](problems/lec08/01-pythagorean-theorem/solution.tex) | `lec08:pythagorean-theorem` | **Included**. IMG_9530 supplies the proof for the difference. Replacing one vector by its negative gives the stated sum. |
+| Linear Algebra I / Lecture 8 notebook, IMG_9536 | [problem.tex](problems/lec08/02-weighted-polynomial-pairing/problem.tex) | Bilinearity and symmetry of a weighted real polynomial pairing | 9, §9.2, Orthogonal polynomials on an interval | 64, Orthogonal projections | [solution.tex](problems/lec08/02-weighted-polynomial-pairing/solution.tex) | `lec08:weighted-polynomial-pairing` | **Awaiting solution**. The page asks for verification and works out positive definiteness separately. |
+| Linear Algebra I / Lecture 9 notebook, IMG_9583 | [problem.tex](problems/lec09/01-adjoint-verification/problem.tex) | Verify the adjoint identity for the conjugate transpose | 10, §10.1, The matrix in orthonormal bases | 65, Adjoints and isometries | [solution.tex](problems/lec09/01-adjoint-verification/solution.tex) | `lec09:adjoint-verification` | **Included**. Lucas authorized the solution on December 16, 2026. It remains in review blue. |
+
+## Review exercise placement map
+
+Lucas supplied nineteen review questions on December 17, 2026 and asked
+for the sketches to be completed in his style. He asked to keep Problems
+17 and 18 pending. The six questions below have no matching statement in
+Sets 1–9 and appear under **Additional exercises** in book order.
+Problem 1's parts 1.1 and 1.2
+appear as (i) and (ii). The original statements gave both scalar pairings
+the codomain ℂ². Lucas approved ℂ for each, marked in review blue. In the
+first proof, the second coordinate written as `x_2` is the same `z^2` as
+in the definition of the pairing.
+
+| Course / review question | Problem source | Content assessed | Book chapter and subsection | Appendix order | Solution source | Stable key | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Linear Algebra I / Review 1 (1.1–1.2) | [problem.tex](problems/review/01-complex-bilinear-pairing/problem.tex) | Nondegeneracy and failure of positivity | 8, §8.3, Nondegeneracy and positivity | 58, Inner products and norms | [solution.tex](problems/review/01-complex-bilinear-pairing/solution.tex) | `review:complex-bilinear-pairing` | **Included**. Corrected codomain of Q in review blue. |
+| Linear Algebra I / Review 2 | [problem.tex](problems/review/02-hermitian-positivity/problem.tex) | Positivity after conjugation | 8, §8.3, Nondegeneracy and positivity | 59, Inner products and norms | [solution.tex](problems/review/02-hermitian-positivity/solution.tex) | `review:hermitian-positivity` | **Included**. Corrected codomain of H in review blue. |
+| Linear Algebra I / Review 3 | [problem.tex](problems/review/03-unit-vector-decomposition/problem.tex) | Unique decomposition along a unit vector | 9, §9.2, The shadow on a line | 62, Orthogonal projections | [solution.tex](problems/review/03-unit-vector-decomposition/solution.tex) | `review:unit-vector-decomposition` | **Included**. Lucas derives the coefficient and verifies the remainder. |
+| Linear Algebra I / Review 17 (17.1–17.7) | [problem.tex](problems/review/17-complex-adjoint-classification/problem.tex) | Classifying seven complex matrices by their adjoints | 10, §10.2, The complex case | 69, Adjoints and isometries | [solution.tex](problems/review/17-complex-adjoint-classification/solution.tex) | `review:complex-adjoint-classification` | **Awaiting solution** at Lucas's request. The seven matrices retain their order as (i)–(vii). |
+| Linear Algebra I / Review 19 (19.1–19.2) | [problem.tex](problems/review/19-adjoint-orthogonal-complements/problem.tex) | Kernel and image of the adjoint | 10, §10.3, Two orthogonal decompositions | 73, Adjoints and isometries | [solution.tex](problems/review/19-adjoint-orthogonal-complements/solution.tex) | `review:adjoint-orthogonal-complements` | **Included**. Finite dimension and the last step of the reverse inclusion in (i) are in review blue. |
+| Linear Algebra I / Review 16 | [problem.tex](problems/review/16-orthogonal-matrix-columns/problem.tex) | Orthogonal matrices and orthonormal columns | 10, §10.6, The orthogonal group | 77, Adjoints and isometries | [solution.tex](problems/review/16-orthogonal-matrix-columns/solution.tex) | `review:orthogonal-matrix-columns` | **Included**. The diagonal check for unit lengths is in review blue. |
+
+Review Problems 4 and 5 together solve [Set 9, Problem 1](problems/hw09/01-symmetric-products/solution.tex).
+The transpose criterion explains why unequal off-diagonal entries in the
+product suffice. The symbolic family precedes the numerical choice.
+Review Problems 6–15 match Set 9, Problems 2–11 in order. Their shared
+statements, solutions and review status appear in the
+[problem set placement map](#problem-set-placement-map). In Review 6,
+putting the second matrix first in the composition gives the product
+from Review 5. Review 7 checks the adjoint identity, then verifies the
+pairing directly because the problem imposes no dimension bound.
+Review 9 checks both products without dividing by a matrix. Review 10
+uses the local definition of `so(2)` in the question. Reviews 13–15
+conjugate the second coordinates. In Review 14 positivity is tested
+on each eigenvector, and the converse expands a general vector.
+
+Review 18 is the column form of [Set 3, Problem 6(v)](problems/hw03/06-kernel-image-and-adapted-bases/problem.tex),
+key `hw03:kernel-image-and-adapted-bases`, Appendix C entry 33.
+The lead-in in §4.3 preserves the request to avoid rank–nullity
+and the image-first order of the basis. The existing
+[solution](problems/hw03/06-kernel-image-and-adapted-bases/solution.tex)
+remains pending. Review 19 asks for identities proved in §10.3.
+Set 8, Problems 3 and 4 instead ask about a restriction and a composite.
+The review's second identity needs the double orthogonal complement
+of the image to equal the image, so the statement uses the chapter's
+finite-dimensional hypothesis.
 
 ## Proof coverage
 
@@ -379,10 +490,17 @@ results initially lacking attached proofs and records their completion.
 All 36 theorems, lemmas, propositions, and corollaries in Chapters 1–8 have
 proofs, including seven supporting results formalized during this pass.
 The oriented-area and Cauchy--Schwarz arguments reuse Lucas's shared
-homework proofs through explicit local deductions and links.
-Chapter 9 adds the double-adjoint proposition, the real-isometry theorem,
-and the unitary adjoint criterion. The [LEC10 record](#lecture-10-photo-coverage)
+exercise solutions through explicit local deductions and links.
+Chapter 10 proves the double-adjoint identity, the equivalence of real
+self-adjointness and symmetry in orthonormal coordinates, the real-isometry
+theorem and the adjoint criterion for preserving inner products. The [LEC10 record](#lecture-10-photo-coverage)
 identifies the author's requested completion of the real-linearity proof.
+Chapter 11 proves the necessity of self-adjointness, Schur decomposition
+under real splitting and the real spectral theorem. Its last proof uses a
+maximum on the unit sphere independently of the splitting hypothesis.
+This brings the book to 43 formal results with attached proofs.
+Lecture 9 gives no proofs of the complex Cauchy–Schwarz inequality or
+the triangle inequality. These remain statements in §8.4.
 
 Newly authored proofs and supporting passages use the muted-blue
 `pendingreview` style for Lucas's review. Finite basis theory is proved
@@ -402,8 +520,13 @@ Downloads files remain unchanged.
 | Supplied source                                                                                                           | Coverage in the book                                                                                                                                                                                                                                                                                                                                  |
 | ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Ten LEC08 notebook photographs, `IMG_9529.HEIC`–`IMG_9538.HEIC` | [Lecture 8 photo coverage](#lecture-8-photo-coverage). The notes supply the §8.5 exercise solution and develop the projections and orthogonal polynomials in §§9.1–9.2. |
-| Eleven LEC10 notebook photographs, `IMG_9516.HEIC`–`IMG_9526.HEIC` | Chapter 9. The [photo coverage](#lecture-10-photo-coverage) records the six sections, three diagrams, and real-isometry proof completion. |
-| `ma-gy7033fall2026homework8.pdf`, two pages | [Homework 8](#homework-8-source-coverage), Problems 1–7 in §§9.3–9.4, complete appendix restatements, and the standalone handout. All solutions are pending. |
+| Ten LEC09 photographs, `IMG_9574.HEIC`–`IMG_9583.HEIC` | [Lecture 9](#lecture-9-photo-coverage) supplies Hermitian examples, projections, Fourier sums and the adjoint verification in Chapters 8–10. |
+| Eleven LEC10 photographs, `IMG_9516.HEIC`–`IMG_9526.HEIC` | [Lecture 10](#lecture-10-photo-coverage) supplies §§9.1–9.2 and §§10.1 and 10.3–10.5, including the real-isometry proof with its authorized completion. |
+| Nine LEC11 photographs, `IMG_9591.HEIC`–`IMG_9599.HEIC` | [Lecture 11](#lecture-11-photo-coverage) connects orthogonal maps to the triangularization argument in Chapters 10–11. |
+| Twelve LEC12 photographs, `IMG_9600.HEIC`–`IMG_9611.HEIC` | [Lecture 12](#lecture-12-photo-coverage) completes Chapter 11 and develops the SVD and least squares in Chapter 12. |
+| `ma-gy7033fall2026homework8.pdf`, two pages | [Homework 8](#homework-8-source-coverage), Problems 1–7 in §§10.2–10.3, complete appendix restatements and the standalone handout. All solutions are pending. |
+| `ma-gy7033fall2026homework9.pdf`, two pages | [Homework 9](#homework-9-source-coverage), Problems 1–11 in Chapters 3, 6, 7 and 9–12, Appendix C and the standalone handout. All eleven solutions use Lucas's review. |
+| Lucas's December 17, 2026 review, Problems 1–19 | The [review exercise placement map](#review-exercise-placement-map) records the matches in Sets 3 and 9 and the six additional exercises. Problems 17 and 18 remain pending. |
 | Lucas's photographed LEC02–LEC04 notes, converted with `scripts/jpeg.sh`                                                  | Chapters 1–4; existing material retained and merged with the handouts                                                                                                                                                                                                                                                                                 |
 | `MA-GY 7033 Quiz Prep.pdf`, 5 pages                                                                                       | §1.1 operations; §1.2 combinations, independence, bases, dimension, and subspaces; §3.2 linearity                                                                                                                                                                                                                                                     |
 | `ma-gy7033fall2026homework1.pdf`, 4 pages, Problems 1--10                                                                 | §§1.1--1.2; all 27 subparts and assignment-wide real/complex conventions retained; complete appendix restatements and `hw01.tex`, with solutions pending                                                                                                                                                                                              |
@@ -453,6 +576,33 @@ transcription. The same extraction prompt was used for each page.
 | IMG_9537 | Constant and linear orthonormal polynomials, endpoint normalization, degree and orthogonality, applications | §9.2 retains the calculation forcing the constant term to vanish, the positive choice of leading coefficient, and the normalization at one. The constant polynomial has index zero. |
 | IMG_9538 | Legendre differential operator, eigenvalues, Rodrigues' formula, functions used in symmetric physical problems | §9.2 gives the stated identities and mentions electrostatics and fluid flow. The notes give the formulas without proofs. The formula sheet includes the endpoint normalization and Rodrigues' formula. |
 
+### Lecture 9 photo coverage
+
+The December 16 import uses the four LEC09–LEC12 exports in the
+repository's local `scratch/` directory. Notebook headings identify
+the lectures. The timestamps identify the exports. The 31 new HEICs
+remain alongside their `scripts/jpeg.sh` reading copies under
+`images/LEC09/`, `images/LEC11/` and `images/LEC12/`. The JPEGs
+were legible directly, including the signs and limits of integration.
+The diagrams in the book use editable TikZ sources.
+
+The ten sheets in `LEC09-20261216T202345Z-1-001.zip` start with
+“Linear I” and “Lecture 9” on IMG_9574. The adjoint calculation
+continues across the last two pages.
+
+| Photograph | Material supplied | Destination and source issues |
+| --- | --- | --- |
+| IMG_9574 | Failure of the bilinear dot product on complex vectors, multiplication by *i* | §8.1 gives the coordinate example with square −1 and the general sign change. The quantum mechanics aside belongs with the notation in §10.1. Exam logistics omitted. |
+| IMG_9575 | Standard Hermitian product, modulus squared and the real coordinates of a complex vector | §8.1 gives the squared norm in 2*n* real coordinates and both scalar rules. Positivity applies to a vector paired with itself. |
+| IMG_9576 | Conjugate symmetry, axioms and the rectangular matrix pairing | §§8.1–8.2. Merge the axioms with the existing definition. The entry sum for the trace of the conjugate transpose times the first matrix starts both indices at one. |
+| IMG_9577 | Complex polynomial and trigonometric examples, Cauchy–Schwarz, equality and triangle inequality | §8.2 uses [0,1] for polynomials and [0,2π] for frequencies 0 through *N*. §8.4 states the inequalities. The notebook gives no complex proof. |
+| IMG_9578 | Field convention, orthogonality, independence, unitary bases and Euler's identity | §§8.1, 8.5 and 9.2. Independence requires nonzero vectors. The diagonal and off-diagonal pairings specify an orthonormal basis. Euler's formula accompanies §9.3. A reading reminder supplies no further mathematics. |
+| IMG_9579 | Coordinate extraction and orthogonality of the exponentials from −*N* to *N* | §§9.2–9.3. Pair with the *j*th basis vector to recover its coefficient. Conjugation gives the frequency difference. |
+| IMG_9580 | Diagonal integral, normalized exponentials, expansion and convergence questions | §9.3. Lucas authorized restoring the factor 1/(2π) from the two normalized factors. The finite identity is exact on the span. Convergence for an integrable periodic function remains a question. |
+| IMG_9581 | Orthogonal complement, intersection, transversality, projection and squared distance sketch | §9.2 gives the decomposition. [The nearest-output figure](figures/nearest-output.tex) in §12.4 uses the sketch to compare squared distances in the image. |
+| IMG_9582 | Two orthonormal bases, column expansion of a linear map and the adjoint identity | §10.1 combines the real calculation with IMG_9519. The map has *m* input coordinates and *n* output coordinates. |
+| IMG_9583 | Conjugating the entries, reverse matrix and requested verification | §10.1. The pairing determines the only candidate. The [shared exercise](problems/lec09/01-adjoint-verification/problem.tex) verifies existence with the conjugate transpose. Lucas authorized its [solution](problems/lec09/01-adjoint-verification/solution.tex) in review blue. |
+
 ### Lecture 10 photo coverage
 
 The first page identifies the course and lecture as Linear I, Lecture 10.
@@ -464,19 +614,65 @@ Each built-in ImageGen reading copy has a matching filename in
 `images/LEC10/processed/`. The photographs are authoritative for the
 mathematical transcription.
 
+All eleven originals in `LEC10-20261216T202437Z-1-001.zip` match the
+previously imported HEICs byte for byte. The December 16 check used
+the existing photographs. The projection material stays in Chapter 9,
+and the adjoint calculation now begins Chapter 10.
+
 | Image | Material supplied | Destination and source issues |
 | --- | --- | --- |
 | IMG_9516 | Norm-induced distance, Euclidean and coordinate norms, maximum norm, expansion of two real squares | §9.1 gives the exponent range valid in every dimension and derives real polarization. The unqualified converse about an individual dimension has an exception in dimension one. The check required for a candidate inner product is retained. |
-| IMG_9517 | Four complex squares, polarization, orthogonality, plane and normal line, unitary basis | §§9.1–9.2 follow the first-argument-linear convention. The final subtraction supplies the missing square on the second norm. The unitary basis condition uses the diagonal and off-diagonal cases established in §8.5. |
+| IMG_9517 | Four complex squares, polarization, orthogonality, plane and normal line, unitary basis | §§9.1–9.2 follow the first-argument-linear convention. The final subtraction supplies the missing square on the second norm. Section 9.2 uses “orthonormal basis” for the condition established in §8.5 and gives the source term as an alternative. |
 | IMG_9518 | Gram–Schmidt, extension of an orthonormal basis, complement basis, component diagram, projection and coordinate expansion | §9.2 states the finite-dimensional basis and extension results and gives both projection formulas. The surrounding lines identify the intended basis as unitary. The page gives no steps of the Gram–Schmidt algorithm. |
-| IMG_9519 | Adjoint pairing, two orthonormal bases, column entries, matrix-to-map correspondence, conjugated coefficient | §9.3 keeps the subscripts on the two pairings and uses all *n* target basis vectors in the matrix product, as specified at the start of the computation. |
-| IMG_9520 | Conjugate transpose, dagger notation, operations on adjoints, double adjoint and double complement | §§9.3–9.4 use the defining identity and the consistent derivation on IMG_9521. The extra conjugation in the first line of property 5 is erroneous. |
-| IMG_9521 | Double-adjoint proof, four-subspace sketch, kernel and image identities, equal ranks | §§9.3–9.4. The displayed subspace identities settle the misplaced image label in the sketch. The notebook calculates the forward orthogonality implications and states the equalities. The dimension step in its rank calculation uses rank–nullity for the adjoint. |
-| IMG_9522 | Complement dimensions, domain and codomain reminder, metric properties, isometry | §§9.4–9.5. The third dimension sum repeats the same complemented subspace and gives the wrong ambient space. Only the legible general formula and kernel specialization are transcribed. The two metric properties are presented as consequences of being a metric because the list omits symmetry. |
-| IMG_9523 | Inner-product distances, slide, real decomposition, centering at the image of zero | §9.5. The claim that a slide fails to preserve distance contradicts the distance calculation on this page. The translation preserves distance and can move the origin. |
-| IMG_9524 | End of the distance calculation, proposed use of an orthonormal basis, explicit stopping point | §9.5. The supplied calculation proves the centered map is an isometry. Lucas authorized completing real linearity on December 2. The continuation uses the images under the centered map *R*, since the claim for the original *F* can fail. The addition is marked for review. |
-| IMG_9525 | Adjoint criterion, pairings, trivial kernel, dimension bound, basis images, composition | §9.6. The basis-image line has no concluding predicate. Inner-product preservation gives an orthonormal family in the target, which can have larger dimension. |
-| IMG_9526 | Unitary transformation of one space, adjoint, bijectivity, two inverse identities | §9.6 retains the finite-dimensional endomorphism hypothesis for the two-sided identity. |
+| IMG_9519 | Adjoint pairing, two orthonormal bases, column entries, matrix-to-map correspondence, conjugated coefficient | §10.1 keeps the subscripts on the two pairings and uses all *n* target basis vectors in the matrix product, as specified at the start of the computation. |
+| IMG_9520 | Conjugate transpose, dagger notation, operations on adjoints, double adjoint and double complement | §§10.1 and 10.3 use the defining identity and the consistent derivation on IMG_9521. The extra conjugation in the first line of property 5 is erroneous. |
+| IMG_9521 | Double-adjoint proof, four-subspace sketch, kernel and image identities, equal ranks | §§10.1 and 10.3. The displayed subspace identities settle the misplaced image label in the sketch. The notebook calculates the forward orthogonality implications and states the equalities. Lucas approved completing the reverse implications by nondegeneracy in review blue. The dimension step in its rank calculation uses rank–nullity for the adjoint. |
+| IMG_9522 | Complement dimensions, domain and codomain reminder, metric properties, isometry | §§10.3–10.4. The third dimension sum repeats the same complemented subspace and gives the wrong ambient space. Only the legible general formula and kernel specialization are transcribed. The metric list omits symmetry, so §10.4 refers to the definition in §9.1. |
+| IMG_9523 | Inner-product distances, slide, real decomposition, centering at the image of zero | §10.4. The claim that a slide fails to preserve distance contradicts the distance calculation on this page. The translation preserves distance and can move the origin. |
+| IMG_9524 | End of the distance calculation, proposed use of an orthonormal basis, explicit stopping point | §10.4. The supplied calculation proves the centered map is an isometry. Lucas authorized completing real linearity on December 2. The continuation uses the images under the centered map *R*, since the claim for the original *F* can fail. The addition is marked for review. |
+| IMG_9525 | Adjoint criterion, pairings, trivial kernel, dimension bound, basis images, composition | §10.5. The basis-image line has no concluding predicate. Inner-product preservation gives an orthonormal family in the target, which can have larger dimension. |
+| IMG_9526 | Unitary transformation of one space, adjoint, bijectivity, two inverse identities | §10.5 retains the finite-dimensional endomorphism hypothesis for the two-sided identity. |
+
+### Lecture 11 photo coverage
+
+The nine sheets of `LEC11-20261216T202451Z-1-001.zip` start with a
+matrix notation guide and end with a lower triangular matrix in an
+orthonormal basis. The spectral theorem in §11.4 uses the next notebook
+to remove the extra hypothesis needed by the triangular argument.
+
+| Photograph | Material supplied | Destination and source issues |
+| --- | --- | --- |
+| IMG_9591 | Lecture heading and notation for general, special, orthogonal and unitary matrices | §10.6 groups the capital-letter groups and the lower-case matrix spaces. Trace zero and determinant one have different roles. The diagonalization problem is over the reals. |
+| IMG_9592 | Transpose, adjoint, orthogonal transformations and their inverses | §§10.1–10.2 and 10.5–10.6. The transpose represents the real adjoint in orthonormal bases. The two inverse identities use bijectivity in finite dimensions. |
+| IMG_9593 | Closure under composition, transformation and Lie groups, similarity and orthogonal equivalence | §§10.6–11.1. The composite satisfies the same adjoint criterion. The photograph names Lie groups. Lucas approved the [definition and plane rotation example](sections/linear-algebra-i/10-adjoints-and-isometries/README.md#2026-12-17) as main text. Orthogonal conjugation preserves the inner product of the transformed vectors. |
+| IMG_9594 | Eigenvectors carried by similarity, columns of an orthogonal matrix, symmetry of a diagonalizable matrix in an orthonormal basis | §11.1. Writing the matrix as an orthogonal conjugate of a diagonal matrix gives symmetry. The pairing computes the *i*th coordinate of the image of the *j*th basis vector. |
+| IMG_9595 | Self-adjointness, triangularization of maps and matrices, three-dimensional example | §§10.2 and 11.1–11.2. The identity with the adjoint identifies the intended term. The unrestricted real triangularization claim fails for the rotation in §7.3. |
+| IMG_9596 | Diagonalizability assumption, induction, last unit eigenvector and a basis of its complement | §11.2. With Lucas's approval, require splitting of the characteristic polynomial over the reals. This supplies an eigenvector and passes to the compression. |
+| IMG_9597 | Last-column determinant expansion and orthogonal projection by subtraction | §11.2 factors the characteristic polynomial in the convention of §7.2. The projection removes the component in the last direction. |
+| IMG_9598 | Compression to the complement, induction and adjoining the final eigenvector | §11.2. The complement has dimension *n*−1. The final row uses the components in the new orthonormal basis. The induction check and restored row are in review blue. |
+| IMG_9599 | A symmetric lower triangular matrix is diagonal | §11.2 keeps the splitting hypothesis for this deduction. §11.4 proves the general real self-adjoint result independently. |
+
+### Lecture 12 photo coverage
+
+The twelve sheets in `LEC12-20261216T202513Z-1-001.zip` begin with
+“Last Lecture” and the number 12. The first five sheets address
+self-adjoint transformations. The remaining seven treat maps between
+two spaces, ending with the least-squares construction.
+
+| Photograph | Material supplied | Destination and source issues |
+| --- | --- | --- |
+| IMG_9600 | Real spectral theorem, two quotients, scaling and a hypothetical eigenbasis | §§11.3–11.4 distinguish the squared-length ratio from the Rayleigh quotient. The eigenbasis initially serves only to motivate the maximum. |
+| IMG_9601 | Squared coefficients as weights, extrema and differentiation in a direction | §§11.3–11.4 order the eigenvalues and allow ties. The notes ask about a Fréchet derivative but calculate along an arbitrary direction. |
+| IMG_9602 | Compact unit sphere, maximizing vector and stationarity | §11.4 uses scale invariance to vary the maximizer off the sphere. Personal aside omitted. |
+| IMG_9603 | Incomplete differentiation, invariant complement, symmetric block, induction and the Laplacian | §11.4. Lucas authorized the quotient rule with the denominator term and the deduction of the eigenvector identity in review blue. The symmetric block restricts to the complement. |
+| IMG_9604 | Bounded domain, boundary values, unit energy, integration by parts and Dirichlet quotient | §11.4 treats unit energy as a normalization. This constraint does not define a vector space. The notes supply no operator domain or proof of an infinite-dimensional spectral theorem. |
+| IMG_9605 | Nonnegative self-adjoint matrix, square root and a general map between two spaces | §12.1 uses the stated non-strict inequality, which allows the zero vector and zero eigenvalues. Chapter 12 fixes the domain dimension *m* and target dimension *n*. |
+| IMG_9606 | Positivity of the adjoint composition, kernel identity and rank | §12.2 counts *m* eigenvalues on the domain. The kernel identity also appears in Homework 8 Problem 4. Its shared solution remains pending. |
+| IMG_9607 | Absolute value of a map, positive singular values, restriction to the kernel complement and image basis | §§12.2–12.3 count only the *r* positive values as singular values. The restricted isomorphism is also Homework 8 Problem 3, still awaiting its shared solution. |
+| IMG_9608 | Pairing the image vectors, normalization and coordinate expansion | §12.3 divides by the singular value only for indices 1 through *r*. The input has *m* coordinates and the output has *n*. |
+| IMG_9609 | Complementary subspaces, ranks, orthonormal bases and coordinate isometries | §12.3. [The redraw](figures/singular-subspaces.tex) follows the coordinate calculation. The kernel maps to zero and its orthogonal complement maps onto the image. |
+| IMG_9610 | Rectangular factorization, least error and adding kernel vectors | §§12.3–12.4. The matrix between the two isometries is *n* by *m*. The norm is minimized among the inputs that already minimize the residual. |
+| IMG_9611 | Projection, linear pseudoinverse and choice of a unique input | §12.4. [The diagram](figures/pseudoinverse.tex) reads from the target to the domain. The affine family is parallel to the kernel. The two minima and the expression in singular coordinates are in review blue. The dagger denotes the pseudoinverse and the star the adjoint. A closing remark mentions computation by computer without giving an algorithm. |
 
 ### Homework 8 source coverage
 
@@ -493,8 +689,37 @@ spans the domain together with the kernel.
 
 | PDF page | Contents | Placement and transcription |
 | --- | --- | --- |
-| 1 | Opening assumption, Problems 1–6, and the setup for Problem 7 | §9.3 includes Problems 1, 2, 5, 6, and 7 after the adjoint operations. §9.4 includes Problems 3–4 after the kernel and image identities. Problem 5 keeps the order of the factors in the rectangular trace pairing and the instruction to use explicit sums. |
+| 1 | Opening assumption, Problems 1–6, and the setup for Problem 7 | §10.2 includes Problems 1 and 2 after the real symmetry criterion and 5–7 after its complex counterpart. §10.3 includes Problems 3–4 after the kernel and image identities. Problem 5 keeps the order of the factors in the rectangular trace pairing and the instruction to use explicit sums. |
 | 2 | Problem 7, parts 7.1–7.4 | Kept with the definitions of *Hₙ* and *Aₙ* from page 1. The real scalar field, the dimension *n*², and multiplication by *i* are retained. In 7.4 the displayed map acts on the full matrix space and the isomorphism concerns its restriction. The grammatical “an linear” is corrected. |
+
+The second copy, `ma-gy7033fall2026homework8 (1).pdf`, matched the archived
+PDF byte for byte on December 16, 2026. It uses the same seven exercises.
+
+### Homework 9 source coverage
+
+The original `ma-gy7033fall2026homework9.pdf` is archived unchanged as
+`images/supplied/homework-09.pdf`. Both pages read “MA-GY7033 Linear
+Algebra II” and “Homework 9”. Lucas confirmed Linear Algebra I for the
+[handout](problems/hw09.tex) and its running head on December 16, 2026.
+The [placement map](#problem-set-placement-map) lists all eleven questions.
+The PDF supplies no solutions. Lucas's [review](#review-exercise-placement-map)
+supplies proofs and sketches for all eleven shared solutions.
+
+| PDF page | Original questions | Transcription and placement |
+| --- | --- | --- |
+| 1 | 1–4, 5.1–5.2 and the setup for 6 | Problems 1 and 4 follow transposition and multiplicativity in Chapter 6. Problems 2 and 3 follow the corresponding definitions in Chapter 10. Both parts of Problem 5 stay together in §3.3 as (i)–(ii), with the geometric sum hint in (i) and the ten points in (ii). |
+| 2 | 6.1 and 7–11 | Part 6.1 becomes (i) under the map from page 1. Problems 6 and 7 are consecutive in §7.4. Problem 7 keeps the remainder hint. Problem 8 follows diagonalization in §7.5. Problems 9 and 10 follow the spectral theorem and nonnegative square roots in §§11.4 and 12.1. Problem 11 follows the orthonormal basis condition in §9.2. At Lucas's request, Problems 9 and 11 use “orthonormal basis” for the source's “unitary basis”. The handout retains ten points each for 6.1 and 7–11. |
+
+Problem 6 uses `so(2)` for the real space of matrices with rows
+$(a,-b)$ and $(b,a)$. The displayed definition fixes the meaning here.
+The usual Lie algebra of real skew-symmetric matrices would leave out
+the scalar matrices with $a\ne 0$. Problem 7 refers to this same map
+by its exercise number in the book and by its problem number in the handout.
+
+Lucas approved four corrections in review blue. Problems 4, 9 and 10 now
+assume that $V$ is finite-dimensional. The source asks in 5.1 to show
+that $(I-N)^{-1}$ is invertible. The corrected claim asks for invertibility
+of $I-N$, leaving the hint about finding and checking its inverse intact.
 
 ### Set-equality proof template
 
@@ -532,6 +757,58 @@ The import merges repeated statements into their existing destinations.
 | Basis of a Vector Space                           | §1.2 retains the basis definition, dimension, and R^3 example; explains existence and uniqueness of coordinates using a basis of R^n                                                                      |
 | Vector Space / Subspaces                          | Both subspace passages are merged in §1.2. The supplied zero-coefficient argument is included, and the dimension comparison retains its existing finite-dimensional hypothesis                            |
 | Linear Functions and Maps                         | Already covered in §3.2 by the common-field linear-map and functional definitions, additivity, homogeneity, and `L(0_V)=0_W`; repeated formulas are not duplicated                                        |
+
+### Linear I review
+
+Lucas supplied `scratch/Review-20261216T202531Z-1-001.zip` on December 16,
+2026. The seven original HEICs and their full-resolution JPEGs are in
+`images/Review/`. The pages follow the same sequence as the
+[conceptual primitives notes](#conceptual-primitives-notes). The
+[Introduction](sections/front-matter/introduction.tex) uses their examples
+to motivate the questions that Chapters 1–4 answer in general. It follows
+the mathematical corrections already recorded for those pages.
+
+| Photograph | Use in the Introduction and later development |
+| --- | --- |
+| IMG_9584 | Linear combinations of two arrows, then functions and matrices as vectors. The displayed combination in the notebook describes a pair. The span of an arbitrary set uses finite combinations in §1.2. |
+| IMG_9585 | [The diagonal comparison](figures/diagonal-grid-steps.tex) tracks equal steps through the next page's shear and an uneven grid. Parallelism alone does not ensure linearity. Section 3.2 covers the possibility of collapse. |
+| IMG_9586 | Standard basis, identity, shear and matrix columns. The shear fixes the first basis vector while the first coordinate becomes x+y. Sections 2.2 and 3.3 distinguish a change of coordinates from applying a map. |
+| IMG_9587 | The second matrix called S swaps the shear's columns and sends (x,y) to (x+y,x). The margin distinguishes it from the shear and links the quarter-turn followed by the shear to the calculation in §3.3. |
+| IMG_9588 | The two measurements illustrate a linear map with three inputs and two outputs. Section 3.3 develops the general matrix representation using chosen bases. |
+| IMG_9589 | Recovery and attainable readings motivate kernel and image. The margin explains injectivity, surjectivity, bijectivity and full rank. Section 4.3 treats general dimensions. |
+| IMG_9590 | The matrix acts on the left of the input column. Its third column equals the sum of the first two, so distinct triples give the same pair. The example in §4.3 gives the full calculation. |
+
+The comparison with the missing constant uses the argument about differences of inputs
+from §4.1 and Lucas's polynomial differentiation example in §4.4
+(Homework 4, Problem 5). Both examples let the reader see what knowing
+the kernel buys us before the formal definition of a vector space.
+
+Lucas requested the applications that frame the review. The camera gives
+the two measurements in IMG_9588–9590 a purpose. Its black-and-white
+photographs are special inputs to the map on real triples. The comparison
+with a magnet uses the [Ising model and magnetization per spin](https://web.stanford.edu/~peastman/statmech/phasetransitions.html).
+The two basis arrows recur in the [action of an ideal gate on a qubit](https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information).
+The return to training uses the [first-order model in optimization](https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec12.pdf).
+These applications are editorial additions, separate from the seven photographs.
+
+### Matrix hierarchy
+
+Lucas's `IMG_9612.heic` supplies the six levels and the upward arrow in the
+[pyramid](figures/matrix-hierarchy.tex). The original and a JPEG are in
+`images/matrix-hierarchy/`. The [section](sections/front-matter/01-matrix-hierarchy.tex)
+uses real matrices so the symmetric layer lies above the diagonalizable
+layer by the real spectral theorem. Rectangular includes square at the base.
+Lucas requested a centered example in each layer. The first two reuse the
+camera and the shear. The next three share eigenvalues 1 and 3 so the
+reader can compare the bases while keeping the scale factors fixed.
+
+The [diagonalization section](sections/linear-algebra-i/07-eigenvalues-and-diagonalization/05-diagonalization.tex)
+uses the shear as the change of basis. [Self-adjoint maps and symmetry](sections/linear-algebra-i/10-adjoints-and-isometries/02-self-adjoint-maps-and-symmetry.tex)
+compares that example with the camera product. [Orthogonal diagonalization](sections/linear-algebra-i/11-real-spectral-theorem/01-orthogonal-diagonalization.tex)
+asks which of the two admits an orthonormal eigenbasis. After the [real spectral theorem](sections/linear-algebra-i/11-real-spectral-theorem/04-spectral-theorem.tex),
+the full pyramid returns with a comparison of the two changes of basis.
+The [square-root construction](sections/linear-algebra-i/12-singular-value-decomposition/01-nonnegative-square-roots.tex)
+uses the same orthonormal eigenbasis.
 
 ### Conceptual primitives notes
 
@@ -985,6 +1262,14 @@ and determinant map between different spaces. Eigenvalues introduced at the
 end of LEC06 are consolidated into Chapter 7. Repeated determinant definitions
 remain in §5.4, and the LEC07 determinant-coordinate proof is placed in §6.2.
 
+Lucas requested a separate introduction to the matrix rules on December 17.
+[Section 5.5](sections/linear-algebra-i/05-multilinear-algebra-and-determinants/05-basic-properties-of-the-determinant.tex)
+uses the normalization theorem in §5.3 and the results on pages 5–10 of
+the October 8 handout. The diagram combines the stretch and reflection
+from §5.1 with the matrix from the Introduction. The calculation for two
+arbitrary edges is new and appears in review blue. The source proofs
+remain in §§6.3–6.4.
+
 | Photo    | Supplied content                                                                                          | Book destination and status                                                                                                                        |
 | -------- | --------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | IMG_9262 | Pullback of scalar-valued functions by composition; reversed direction; pullback of multilinear functions | §6.1, Pullback by composition. General function spaces use F(X,F), distinguished from the linear dual                                              |
@@ -1274,14 +1559,85 @@ Source gaps and current treatment:
   proof authorized November 10. It remains distinguished from the
   professor's kernel-first basis order.
 
+### Calendar lecture audit
+
+On December 17, 2026, Lucas requested a comparison of the
+[calendar](https://math.nyu.edu/~dy444/MA-GY7033Fall2026/MA-GY7033Fall2026Calendar.html)
+with Part I and its exercises. The 11 linked PDFs (316 pages) are in the
+ignored directory `images/MA-GY7033Fall2026/` under their original filenames.
+The November 19 link opens the November 5 handout. The November 5 and
+December 10 rows have no lecture links. Dates below follow the calendar rows.
+
+The table groups consecutive pages with the same destination. Five PDFs
+already have individual page records linked below. Candidates are suggestions
+for review. This audit made no changes to the manuscript.
+
+| Calendar | PDF pages | Coverage and differences |
+| --- | --- | --- |
+| [Sep 3](https://math.nyu.edu/~dy444/MA-GY7033Fall2026/lectures/ma-gy7033lecture20260903.pdf) | 1–6 | Course information and motivation. |
+| Sep 3 | 7–16 | §1.1 covers the geometric operations, axioms and examples of vector spaces. |
+| Sep 3 | 17 | Optional reminder about the types of the operands. Omit. |
+| Sep 3 | 18–24 | §1.2 covers span, independence, dependence and bases, including the empty basis. |
+| Sep 3 | 25 | Set difference notation for the next argument. Omit as a separate topic. |
+| Sep 3 | 26–27 | Removing a redundant vector preserves the span. §1.2 proves basis existence by extension. Defer the alternative deletion proof. |
+| Sep 3 | 28–31 | §1.2 proves comparison, invariance of dimension and the subspace bound. |
+| [Sep 10](https://math.nyu.edu/~dy444/MA-GY7033Fall2026/lectures/ma-gy7033lecture20260910.pdf) | 1–2 | Title and outline. |
+| Sep 10 | 3–10 | §§2.1–2.2 use columns and basis rows. Defer the separate treatment of outer products and arrays of matrices. |
+| Sep 10 | 11–14 | §2.1 and its exercises cover the identity, products and order of factors. The numerical example is optional. |
+| Sep 10 | 15–18 | §2.2 derives the inverse coordinate change. |
+| Sep 10 | 19–24 | Repeated on September 17, pp. 3–5 and 18–20, in §§3.1–3.2. |
+| [Sep 17](https://math.nyu.edu/~dy444/MA-GY7033Fall2026/lectures/ma-gy7033lecture20260917.pdf) | 1–33 | [Systems and maps](#september-17-page-coverage), §§3.1–3.3 and 4.4. The title says September 10. |
+| [Sep 24](https://math.nyu.edu/~dy444/MA-GY7033Fall2026/lectures/ma-gy7033lecture20260924.pdf) | 1–20 | [Kernel, image and rank](#september-24-handout-coverage-audit), §§1.2, 3.2–3.3 and 4.1–4.3. |
+| [Oct 1](https://math.nyu.edu/~dy444/MA-GY7033Fall2026/lectures/ma-gy7033lecture20261001.pdf) | 1–30 | [Oriented volume and determinants](#october-1-week-5-source-coverage), §§5.1–5.4. The title says September 10. |
+| [Oct 8](https://math.nyu.edu/~dy444/MA-GY7033Fall2026/lectures/ma-gy7033lecture20261008.pdf) | 1–20 | [Determinants of maps](#october-8-week-6-source-coverage), §§5.3–5.5 and 6.1–6.5. |
+| [Oct 15](https://math.nyu.edu/~dy444/MA-GY7033Fall2026/lectures/ma-gy7033lecture20261015.pdf) | 1–26 | [Eigenvalues and diagonalization](#october-15-week-7-source-coverage), §§7.1–7.5. |
+| [Oct 22](https://math.nyu.edu/~dy444/MA-GY7033Fall2026/lectures/ma-gy7033lecture20261022.pdf) | 1–2 | Title and outline. This is a different source from the six handwritten pages. |
+| Oct 22 | 3–7 | Repeat of October 15, pp. 22–26, in §§7.2 and 7.5. |
+| Oct 22 | 8–14 | §7.6 proves uniqueness and the basis construction for direct sums. Page 8 mixes subspace indices. |
+| Oct 22 | 15–16 | §§7.1 and 7.6 cover intersections and diagonalization by eigenspaces. |
+| [Oct 29](https://math.nyu.edu/~dy444/MA-GY7033Fall2026/lectures/ma-gy7033lecture20261029.pdf) | 1–2 | Title and outline. |
+| Oct 29 | 3–10 | §§8.1, 8.4–8.5 cover the dot product, lengths and angles. Direction comparisons require nonzero vectors. |
+| Oct 29 | 11 | §9.2 derives projection onto a line. |
+| Oct 29 | 12–17 | §§8.1–8.2 and Exercises 8.1.3–8.1.4 cover real pairings and positivity tests. Defer extra two-dimensional examples. |
+| Oct 29 | 18–19 | Candidate for §8.5. A fixed inner product has Gram matrix G in a general real basis. Changing the basis by S gives SᵀGS. |
+| Oct 29 | 20–28 | §§8.1–8.2 and 8.4 cover induced lengths, the sign obstruction and Hermitian pairings. |
+| Oct 29 | 29 | Complex version of pp. 18–19. With linearity in the first slot, conjugate the second coordinate column. Defer. |
+| Oct 29 | 30–31 | §§8.3–8.4 and 9.1 cover nondegeneracy and norms. Convexity is an optional consequence. |
+| Oct 29 | 32–34 | Candidate for §8.4. The orthogonal remainder proves complex Cauchy–Schwarz, which gives the triangle inequality and its equality case. The solution to Exercise 8.4.3 already gives the real minimization argument. |
+| Oct 29 | 35–37 | §9.1 gives both polarization identities and coordinate norms. Defer the function norms. |
+| Oct 29 | 38 | Optional test in §9.1. The parallelogram law rules out the taxicab norm. The slide states the converse without proof. |
+| Oct 29 | 39–44 | §§8.4–8.5 and 9.2 cover angles, orthogonality, projection and coordinate recovery. The squared norm identity for coefficients is an optional corollary. |
+| Oct 29 | 45–48 | §9.2 constructs and extends orthonormal bases by Gram–Schmidt. |
+| Oct 29 | 49–51 | §9.3 covers normalized exponentials and finite Fourier projection. |
+| Oct 29 | 52–55 | §9.2 covers weights, Legendre polynomials, their differential equation and Rodrigues’ formula. Page 54 also works out degree two. |
+| Oct 29 | 56–60 | Defer Hermite polynomials. The slides use exp(−x²), while §9.2 uses exp(−x²/2) as a weight example. |
+| Oct 29 | 61–63 | Repetition of pp. 49–51. |
+| [Nov 19](https://math.nyu.edu/~dy444/MA-GY7033Fall2026/lectures/ma-gy7033lecture20261105.pdf) | 1–2 | Title dated November 5 and outline. |
+| Nov 19 | 3–4 | §10.1 gives the adjoint and its operations over both fields. |
+| Nov 19 | 5–6 | Candidate for §§10.1–10.2. In a real basis with Gram matrix G, the adjoint of an endomorphism has matrix G⁻¹MᵀG. In the book’s basis (1,0), (1,1), the diagonal matrix diag(1,3) fails the self-adjointness test MᵀG = GM. |
+| Nov 19 | 7–9 | §§10.4–10.6 cover linearity, the inverse and orthonormal columns. The row criterion follows by transposing. |
+| Nov 19 | 10–12 | §10.6 shows the two choices for the second column and selects the rotation. The general determinant sign is a short additional observation. |
+| Nov 19 | 13–14 | §10.6 verifies the group laws for orthogonal transformations. |
+| [Dec 3](https://math.nyu.edu/~dy444/MA-GY7033Fall2026/lectures/ma-gy7033lecture20261203.pdf) | 1–2 | Title and outline. |
+| Dec 3 | 3–6 | §§10.1–10.2 cover conjugate transpose, adjoint identities and Hermitian matrices. |
+| Dec 3 | 7–11 | §§10.5–10.6 cover the isometry criterion and unitary groups. The determinant modulus and unit circle example are optional. |
+| Dec 3 | 12–18 | §11.1 gives the real definitions. §7.6 uses general complex similarity. The unitary Schur theorem follows by running §11.2 over the complex numbers, where splitting is automatic. |
+| Dec 3 | 19–25 | §11.4 uses powers and Exercise 7.5.4 treats inverses. Defer matrix exponentials. Negative powers require invertibility. |
+| Dec 3 | 26–30 | §12.1 uses square roots. Defer logarithms and general matrix functions. The product rule for rational powers on p. 26 lacks hypotheses, including commutativity. |
+| Dec 3 | 31 | §10.2 uses symmetric for real matrices and Hermitian for complex self-adjoint matrices. |
+| Dec 3 | 32–33 | Candidate before §11.4. A self-adjoint map has real eigenvalues, and its eigenspaces for distinct eigenvalues are orthogonal. §7.6 gives transversality for general maps. |
+| Dec 3 | 34–36 | Complex spectral theorem via unitary Schur. §11.4 proves the real case. Exercise 11.4.2 asks for the converse. |
+| Dec 3 | 37–38 | Revisit October 29, p. 29. Defer the general Hermitian matrix characterization. |
+| Dec 3 | 39 | §12.1 and Exercise 12.1.1 treat positivity and eigenvalues. The induced inner product is an optional connection to §10.2. |
+
 ## Import supplied material
 
 XYZ Maths workflows are available as
 [lecture-notes-to-book-chapter](../../.agents/skills/lecture-notes-to-book-chapter/SKILL.md)
 for supplied lecture notes and
-[homework-to-book-exercises](../../.agents/skills/homework-to-book-exercises/SKILL.md)
-for assignment transcription, shared exercise reuse, and standalone exports.
-Use [homework-solutions-to-book](../../.agents/skills/homework-solutions-to-book/SKILL.md)
+[problem-set-to-book-exercises](../../.agents/skills/problem-set-to-book-exercises/SKILL.md)
+for problem set transcription, shared exercise reuse and standalone exports.
+Use [problem-set-solutions-to-book](../../.agents/skills/problem-set-solutions-to-book/SKILL.md)
 for supplied proofs and [editor](../../.agents/skills/editor/SKILL.md) for clear,
 coherent exposition within the supplied mathematical scope.
 
@@ -1290,9 +1646,10 @@ coherent exposition within the supplied mathematical scope.
    proofs, adding examples, or borrowing content from another course.
 2. Transcribe lecture notes into the corresponding topic file. Preserve the
    course's progression, notation, questions, and mathematical content.
-3. For homework, copy the empty template to an unused `problems/hwNN.tex` and
-   create the shared statement/solution directories. Preserve original question
-   order and numbering in the handout; update the map in the same change.
+3. For a problem set, copy the empty template to an unused `problems/hwNN.tex`.
+   Set `\problemset{N}` to the corresponding number and create the shared
+   statement and solution directories. Preserve the source order and numbering
+   in the handout and update the map in the same change.
 4. Place book exercises by the content they assess and the prerequisites in
    the supplied notes. Add the matching appendix entries in book order.
 5. Run `make check`, inspect affected PDFs and logs, and review the mathematics
@@ -1320,55 +1677,56 @@ and supplied homework provenance
 is recorded in this README and source comments, without book citations.
 The lists of figures, tables, and theorems follow the contents using Tufte's
 native entry layout. Acknowledgements precedes About this book and the author's
-reserved Introduction. The theorem list uses existing numbered theorem headings;
+Introduction. The theorem list uses existing numbered theorem headings;
 its descriptive titles add no new mathematical statements. Concise figure titles keep the list readable; full
-captions and attribution remain beside the figures. The index is reserved in
-`main.tex` until supplied content contains index entries.
+captions and attribution remain beside the figures. The subject index follows
+the formula sheet. Place `\index{term}` or `\index{term!subentry}` beside
+the passage the reader should reach in the PDF and web editions.
 
 | Command                                 | Purpose                                                                                                                        |
 | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | `make` or `make book`                   | Build the book.                                                                                                                |
 | `make formula-sheet`                    | Build `build/formula-sheet.pdf` from the shared appendix content.                                                              |
-| `make problem HW=hw01`                  | Build an existing `problems/hw01.tex` into `build/problems/hw01.pdf`.                                                          |
-| `make problem HW=hw04`                  | Build the supplied Homework 4 statements and solutions as `build/problems/hw04.pdf`.                                           |
-| `make problem HW=hw05`                  | Build all eight Homework 5 questions and complete solutions, with Problem 8 review edits in red, as `build/problems/hw05.pdf`. |
-| `make export-problem HW=hw04`           | Assemble the existing shared files into the portable single-file source `build/export/hw04.tex` using latexpand.               |
-| `make problem HW=hw04-questions`        | Build just the original questions as `build/problems/hw04-questions.pdf`.                                                      |
-| `make export-problem HW=hw04-questions` | Assemble the questions-only portable source `build/export/hw04-questions.tex`.                                                 |
+| `make problem SET=hw01` | Build Problem Set 1 at `build/problems/hw01.pdf`. |
+| `make problem SET=hw04` | Build Problem Set 4 with solutions at `build/problems/hw04.pdf`. |
+| `make problem SET=hw05` | Build Problem Set 5 with solutions and Problem 8 review edits in red at `build/problems/hw05.pdf`. |
+| `make export-problem SET=hw04` | Assemble the portable source `build/export/hw04.tex` using latexpand. |
+| `make problem SET=hw04-questions` | Build just the questions at `build/problems/hw04-questions.pdf`. |
+| `make export-problem SET=hw04-questions` | Assemble the questions-only portable source `build/export/hw04-questions.tex`. |
 | `make problems`                         | Build every imported `problems/hw*.tex`; succeed with no handouts when none exist.                                             |
 | `make check`                            | Build the book, standalone formula sheet, and all imported handouts from both supported working directories.                   |
 | `make check-texshop`                    | Build every handout from `problems/`, matching TeXShop.                                                                        |
 | `make watch`                            | Rebuild the book when included sources change.                                                                                 |
-| `make watch-problems HW=hw01`           | Watch an existing handout; `hw01` is the default.                                                                              |
+| `make watch-problems SET=hw01` | Watch an existing handout. The default is `hw01`. |
 | `make clean`                            | Remove generated PDFs and auxiliary build files through latexmk.                                                               |
 
-The individual homework commands require a supplied assignment to have been
-imported first. New handouts are discovered automatically by `make problems`.
+The `SET` selector takes a handout's file stem. The earlier `HW` selector
+still works. New handouts are discovered automatically by `make problems`.
 Watch commands do not launch a PDF viewer; stop them with Ctrl-C.
 
-For Homework 4, `problems/hw04.tex` is the editable standalone entry point
-and `build/problems/hw04.pdf` is the assignment-only PDF for submission.
+For Problem Set 4, `problems/hw04.tex` is the editable standalone entry point
+and `build/problems/hw04.pdf` is the handout with solutions.
 To export one TeX file without repository dependencies, run
-`make export-problem HW=hw04`. The resulting `build/export/hw04.tex`
-contains the existing preamble, macros, statements, and solutions in assignment
+`make export-problem SET=hw04`. The resulting `build/export/hw04.tex`
+contains the existing preamble, macros, statements, and solutions in set
 order. It compiles independently with pdfLaTeX or latexmk and needs no book
 files, bibliography database, or Biber pass. Regenerate it after editing shared sources;
 do not edit or commit this derived copy. The empty `problems/template.tex` shares
 the handouts' portable path setup and TeXShop engine directive.
 
 For questions without solutions, use `problems/hw04-questions.tex` with
-`make problem HW=hw04-questions` and
-`make export-problem HW=hw04-questions`. Its portable export compiles
+`make problem SET=hw04-questions` and
+`make export-problem SET=hw04-questions`. Its portable export compiles
 independently under the same conditions and contains no solution text.
 
-For Homework 5, `problems/hw05.tex` is the editable standalone entry point.
-Run `make problem HW=hw05` to build `build/problems/hw05.pdf`; it preserves
+For Problem Set 5, `problems/hw05.tex` is the editable standalone entry point.
+Run `make problem SET=hw05` to build `build/problems/hw05.pdf`. It preserves
 the original problem order and includes all five subparts of Problem 8.
 
 All handouts also compile directly from `problems/`. Their `bookroot` detection
 resolves the shared preamble, nested inputs, and figures without machine-specific
-paths. Nested homework fragments point to their own handout for editor previews.
-See [TeXShop homework previews](CUSTOMISATION.md#texshop-homework-previews).
+paths. Nested exercise fragments point to their own handout for editor previews.
+See [TeXShop problem set previews](CUSTOMISATION.md#texshop-problem-set-previews).
 The formula sheet shares the book's mathematical content and topic order;
 standalone output omits the appendix's links to book sections and needs no book
 auxiliary files or bibliography database.
@@ -1412,6 +1770,52 @@ source credits. The imported specimen prose and graphics remain removed.
 
 ## Changelog
 
+### 2026-12-17
+
+- Introduce the basic determinant rules in §5.5. Follow the unit square
+  through two maps, then explain why the determinants multiply. Retain
+  the exercise order in §5.4 and the proofs for linear maps in Chapter 6.
+- Use the part number alone on dividers and in the contents. Keep
+  the stable part labels for links and show the manuscript's chapter
+  numbers in the web and print contents.
+- Follow the camera's weights through the adjoint and the symmetric
+  product in [Chapter 10](sections/linear-algebra-i/10-adjoints-and-isometries/README.md).
+  Distinguish self-adjointness from preservation of the inner product
+  before using both ideas in orthogonal diagonalization.
+- Match [Lucas's nineteen review problems](#review-exercise-placement-map)
+  to Sets 3 and 9 and six additional exercises. Preserve the two pending
+  solutions and mark the requested completions in blue.
+- Add [six margin figures](figures/README.md#worked-review-solutions)
+  to the worked solutions and link the adjoint identities to the
+  diagram of the four subspaces in §10.3.
+
+### 2026-12-16
+
+- Use [problem sets and exercises](../../AGENTS.md#problem-sets-and-exercises)
+  so readers can follow a chapter independently of the course schedule.
+  Keep local problem numbers in each set and the original labels in source
+  records. Existing links and file identities remain stable.
+- Verify the second Homework 8 PDF against the archive and add
+  [Homework 9](#homework-9-source-coverage). Keep the two questions
+  about the complex matrix representation together and update both
+  placement maps to match the 73 exercises in Appendix C.
+- Integrate [Lectures 9–12](#lecture-9-photo-coverage) into Chapters 8–12.
+  Keep the projection examples together and give adjoints a chapter of
+  their own. End Part I with the real spectral theorem and its use in
+  singular value decomposition and least squares. Keep the existing
+  section labels, update both exercise maps and extend the shared sheet.
+- Mark the corrections and new reasoning authorized by Lucas in review
+  blue. These concern Fourier normalization, the adjoint verification,
+  the real Schur hypothesis and induction, the Rayleigh derivative and
+  the minimum-norm least-squares solution.
+- Frame the [Linear I review](#linear-i-review) with one learning problem.
+  The camera's kernel explains which distinctions no training can recover.
+  The derivative shows why linear algebra still guides training when the
+  network is nonlinear.
+- Place the [matrix hierarchy](#matrix-hierarchy) after the camera and shear
+  so readers recognise its lower layers. Keep the full-width pyramid opposite
+  the calculation of the hundredth powers.
+
 ### 2026-12-12
 
 - For both books, render the title image from page one of the finished PDF
@@ -1440,7 +1844,7 @@ source credits. The imported specimen prose and graphics remain removed.
 - Import Homework 8 into §§9.3–9.4, the solutions appendix, and the
   standalone handout. The [source record](#homework-8-source-coverage)
   identifies the real and complex conventions and the two-page final question.
-- Append the [LEC10 chapter](sections/linear-algebra-i/09-orthogonal-projections-adjoints-and-isometries/README.md)
+- Append the [LEC10 chapter](sections/linear-algebra-i/09-orthogonal-projections/README.md)
   to Part I and extend the shared formula sheet. The photo coverage above
   records the notebook's proof boundary and Lucas's authorization to complete
   the real-linearity argument.

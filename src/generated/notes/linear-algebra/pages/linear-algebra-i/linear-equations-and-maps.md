@@ -1,9 +1,10 @@
 ---
 title: "Linear equations and maps"
-group: "Linear Algebra I"
+group: "Part I"
 order: 9
-part: "Part I · Linear Algebra I"
-page: "35"
+part: "Part I"
+chapter: 3
+page: "41"
 outline: [{"id": "sec:linear-algebra-i:systems-of-linear-equations", "title": "3.1 Systems of linear equations", "level": 2}, {"id": "matrix-form", "title": "Matrix form", "level": 3}, {"id": "augmented-matrices-and-row-operations", "title": "Augmented matrices and row operations", "level": 3}, {"id": "triangular-systems-and-factorization", "title": "Triangular systems and factorization", "level": 3}, {"id": "normalized-systems", "title": "Normalized systems", "level": 3}, {"id": "sec:linear-algebra-i:linear-functions-and-maps", "title": "3.2 Linear functions and maps", "level": 2}, {"id": "linearity-and-linear-functionals", "title": "Linearity and linear functionals", "level": 3}, {"id": "sec:linear-algebra-i:linear-map-grids", "title": "Why a linear map preserves grid structure", "level": 3}, {"id": "prescribing-a-map-on-a-basis", "title": "Prescribing a map on a basis", "level": 3}, {"id": "differentiation", "title": "Differentiation", "level": 3}, {"id": "the-vector-space-of-linear-maps", "title": "The vector space of linear maps", "level": 3}, {"id": "sec:linear-algebra-i:change-of-basis-for-functions-and-maps", "title": "3.3 Change of basis formula for functions and maps", "level": 2}, {"id": "matrices-in-standard-bases", "title": "Matrices in standard bases", "level": 3}, {"id": "matrices-in-arbitrary-bases", "title": "Matrices in arbitrary bases", "level": 3}, {"id": "composition", "title": "Composition", "level": 3}, {"id": "invertible-maps-and-inverse-matrices", "title": "Invertible maps and inverse matrices", "level": 3}, {"id": "changing-both-bases", "title": "Changing both bases", "level": 3}]
 ---
 
@@ -263,7 +264,7 @@ The grid picture of [Subsection\* 1.2](/notes/linear-algebra/linear-algebra-i/ve
 
 :::div{id="web:sections/linear-algebra-i/03-linear-equations-and-maps/02-linear-functions-and-maps:472" class="result definition"}
 
-**Definition 3.2.1.** Let $V$ and $W$ be vector spaces over the same field $\mathbb F$. A map $L:V\to W$ is linear if the identities
+**Definition 3.2.1 (Linear maps and functionals).** Let $V$ and $W$ be vector spaces over the same field $\mathbb F$. A map $L:V\to W$ is linear if the identities
 
 $$
 L(v+w)=L(v)+L(w),\qquad L(av)=aL(v)
@@ -295,7 +296,7 @@ Figure 3.2. A real-plane schematic of $L(v+w)=L(v)+L(w)$. The image of the diago
 
 ::::
 
-:::div{id="web:sections/linear-algebra-i/03-linear-equations-and-maps/02-linear-functions-and-maps:1611" class="result example"}
+:::div{id="web:sections/linear-algebra-i/03-linear-equations-and-maps/02-linear-functions-and-maps:1640" class="result example"}
 
 **Example 3.2.2.** If $E=(e_1,e_2)$ is a basis of $V$, write $a_1=L(e_1)$, $a_2=L(e_2)$ for a linear functional $L$. For $v=c_1e_1+c_2e_2$,
 
@@ -722,7 +723,7 @@ Figure 3.6. A real-plane grid under a counterclockwise quarter-turn $R$, followe
 
 :::div{id="web:sections/linear-algebra-i/03-linear-equations-and-maps/03-change-of-basis-for-functions-and-maps:9575" class="result definition"}
 
-**Definition 3.3.5.** A linear map $L:V\to W$ is invertible if every $w\in W$ is the image of exactly one $v\in V$. Equivalently, it is both injective and surjective. Its inverse $L^{-1}:W\to V$ satisfies
+**Definition 3.3.5 (Invertible linear map).** A linear map $L:V\to W$ is invertible if every $w\in W$ is the image of exactly one $v\in V$. Equivalently, it is both injective and surjective. Its inverse $L^{-1}:W\to V$ satisfies
 
 $$
 L^{-1}\circ L=I_V,\qquad L\circ L^{-1}=I_W.
@@ -782,6 +783,8 @@ Since $E$ and $F$ are bases, $MN=NM=I$, hence $N=M^{-1}$. The inverse map is rep
 ::statement{key="hw02:inverse-uniqueness-and-products"}
 
 ::statement{key="hw02:one-sided-inverses"}
+
+::statement{key="hw09:nilpotent-inverse"}
 
 ### Changing both bases {id="changing-both-bases"}
 

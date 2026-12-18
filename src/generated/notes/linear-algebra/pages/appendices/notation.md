@@ -1,9 +1,9 @@
 ---
 title: "Notation"
 group: "Appendices"
-order: 17
-page: "131"
-outline: [{"id": "sec:appendix:notation-spaces", "title": "A.1 Scalars, spaces, and sets", "level": 2}, {"id": "sec:appendix:notation-indices", "title": "A.2 Coordinates and matrix indices", "level": 2}, {"id": "summation-conventions", "title": "Summation conventions", "level": 3}, {"id": "sec:appendix:notation-bases-and-maps", "title": "A.3 Ordered bases and maps", "level": 2}, {"id": "sec:appendix:notation-kernel-and-image", "title": "A.4 Kernel, image, and function spaces", "level": 2}, {"id": "sec:appendix:notation-permutations", "title": "A.5 Permutations and multilinear notation", "level": 2}, {"id": "symbols-whose-meaning-depends-on-context", "title": "Symbols whose meaning depends on context", "level": 3}, {"id": "sec:appendix:notation-forms-and-eigenvalues", "title": "A.6 Forms and eigenvalues", "level": 2}, {"id": "sec:appendix:notation-inner-products-and-norms", "title": "A.7 Inner products and norms", "level": 2}]
+order: 20
+page: "169"
+outline: [{"id": "sec:appendix:notation-spaces", "title": "A.1 Scalars, spaces, and sets", "level": 2}, {"id": "sec:appendix:notation-indices", "title": "A.2 Coordinates and matrix indices", "level": 2}, {"id": "summation-conventions", "title": "Summation conventions", "level": 3}, {"id": "sec:appendix:notation-bases-and-maps", "title": "A.3 Ordered bases and maps", "level": 2}, {"id": "sec:appendix:notation-kernel-and-image", "title": "A.4 Kernel, image, and function spaces", "level": 2}, {"id": "sec:appendix:notation-permutations", "title": "A.5 Permutations and multilinear notation", "level": 2}, {"id": "symbols-whose-meaning-depends-on-context", "title": "Symbols whose meaning depends on context", "level": 3}, {"id": "sec:appendix:notation-forms-and-eigenvalues", "title": "A.6 Forms and eigenvalues", "level": 2}, {"id": "sec:appendix:notation-inner-products-and-norms", "title": "A.7 Inner products and norms", "level": 2}, {"id": "sec:appendix:notation-adjoints", "title": "A.8 Projections, adjoints, and singular values", "level": 2}]
 ---
 
 # Appendix A. Notation {id="ch:appendix:notation"}
@@ -67,7 +67,7 @@ $$
 
 the lower index $j$ selects the vector, and the upper index $i$ selects its coordinate in the basis direction $e_i$.
 
-We write $M^*=\overline M^{\,T}$ for the conjugate transpose of a complex matrix $M$. In quantum mechanics the same matrix is written $M^\dagger$. See [§ 9.3](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#sec:linear-algebra-i:adjoints).
+We write $M^*=\overline M^{\,T}$ for the conjugate transpose of a complex matrix $M$. In quantum mechanics the same matrix is written $M^\dagger$. See [§ 10.1](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#sec:linear-algebra-i:adjoints).
 
 The size $r\times c$ always means $r$ rows and $c$ columns. Both $\mathrm M_{r\times c}(\mathbb F)$ and $\mathbb F^{r\times c}$ denote matrices of this size with scalar entries. The notation $\mathrm M_{r\times c}(V)$ instead allows entries in a vector space $V$. Read dimension labels $m,n$ from the stated matrix size or map domain and codomain.
 
@@ -255,3 +255,38 @@ Table A.6. Real inner products and induced norms.
 :::::
 
 Double bars $\lVert v\rVert$ denote a vector norm, whereas single bars $\lvert s\rvert$ denote the absolute value of a real scalar. In [Exercise 8.4.3](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#ex:hw07:minimization-and-cauchy-schwarz), the original single-bar notation $\lvert v\rvert$ instead denotes the induced vector norm, as stated in [§ 8.4](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#sec:linear-algebra-i:inner-product-norms-and-angles).
+
+## A.8 Projections, adjoints, and singular values {id="sec:appendix:notation-adjoints"}
+
+On a complex space, $(v,w)$ is linear in $v$ and conjugate linear in $w$. In an *orthonormal basis* the vectors satisfy $(e_j,e_k)=\delta_{jk}$, so the coefficient of $e_j$ in $v$ is $(v,e_j)$. This basis is also called a *unitary basis*.:span[]{id="index:orthonormal-basis:3"}
+
+For a linear map $L:V\to W$, the space on which a symbol acts helps distinguish its meaning. In [Table A.7](/notes/linear-algebra/appendices/notation/#tab:appendix:notation-adjoints), $V,W$ are finite-dimensional inner-product spaces. The spectral theorem and singular value decomposition here use real spaces.
+
+:::::div{id="tab:appendix:notation-adjoints"}
+
+::::tabular{widths="23,72"}
+
+:::caption
+
+Table A.7. Projections, adjoints, and singular values.
+
+:::
+
+| Symbol | Meaning |
+|:---|:---|
+| $E^\perp$ | The subspace of vectors orthogonal to every vector of $E$. |
+| $\Pi_E$ | Orthogonal projection onto the subspace $E$. The residual $v-\Pi_E(v)$ belongs to $E^\perp$. |
+| $L^*:W\to V$ | The adjoint, determined by $(L(v),w)_W=(v,L^*(w))_V$. |
+| $M^*$ | The conjugate transpose $\overline M^{\,T}$. For a real matrix this is $M^T$. |
+| $L=L^*$ | Self-adjointness. In a real orthonormal basis this means that the matrix of $L$ is symmetric. |
+| $\mathrm O(n),\mathrm U(n)$ | The orthogonal and unitary matrix groups, respectively. |
+| $q(v)$ | For a self-adjoint $A:V\to V$, the Rayleigh quotient $(A(v),v)/(v,v)$ for $v\ne0$. |
+| $\lvert L\rvert$ | The nonnegative self-adjoint square root of $L^*L$, acting on $V$. |
+| $s_1,\ldots,s_r$ | The positive eigenvalues of $\lvert L\rvert$ with repetitions, where $r=\operatorname{rank}L$. |
+| $L^\dagger:W\to V$ | The Moore–Penrose pseudoinverse. It selects the minimum-norm least-squares solution. |
+
+::::
+
+:::::
+
+The dagger has two uses. In the quantum mechanics notation mentioned in [§ 10.1](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#sec:linear-algebra-i:adjoints), $M^\dagger$ denotes the conjugate transpose. In [§ 12.4](/notes/linear-algebra/linear-algebra-i/singular-value-decomposition/#sec:linear-algebra-i:least-squares), $L^\dagger$ denotes the pseudoinverse.

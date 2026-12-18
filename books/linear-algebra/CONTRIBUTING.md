@@ -3,7 +3,7 @@
 Lucas Barbosa determines the mathematical content of this Linear Algebra book.
 Work from notes, dictation, lectures, and assignments he supplies or explicitly
 asks to import. Contributions support transcription, organization, proof review,
-LaTeX, diagrams, and the shared homework workflow. Do not add unsupplied
+LaTeX, diagrams, and the shared problem set workflow. Do not add unsupplied
 definitions, proofs, examples, exercises, or solutions, or silently finish an
 incomplete argument. Flag mathematical gaps and ambiguities for the author.
 
@@ -24,7 +24,7 @@ Add supplied topics to their chapter's explicit `\input` list and chapters to
 `part.tex`. Extend the outline only for covered topics supported by supplied
 material or an explicit author request. Keep Linear Algebra II disabled until
 its notes are available. The calendar is an organizational source; do not
-automatically import its linked lecture or homework PDFs.
+automatically import its linked lecture or problem set PDFs.
 
 Keep reusable notation in `macros.tex`, layout in `preamble.tex`, and references
 actually used in `bibliography.bib`. Use two-space indentation and lowercase
@@ -41,12 +41,15 @@ commands. Cross-reference labels with `\autoref`. Review supplied proofs for
 correctness separately from grammar and compilation; report any changes that
 require new mathematics.
 
-## Import homework once
+## Import each problem set once
 
 Copy `problems/template.tex` to an unused `problems/hwNN.tex` only when an
 assignment is supplied. Use globally unique basenames across both parts and
 record the original course/assignment identity in the
-[Homework placement map](README.md#homework-placement-map).
+[problem set placement map](README.md#problem-set-placement-map).
+Use `\problemset{N}` in the handout. In chapters and the appendix use
+[exercise numbers](../../AGENTS.md#problem-sets-and-exercises) and
+`\autoref{ex:hwNN:topic}` to refer to individual exercises.
 
 Create `problems/hwNN/NN-topic/problem.tex` and adjacent `solution.tex` for each
 question. The shared statement contains its `exercise` environment,
@@ -74,8 +77,8 @@ necessary hint inside a shared solution. Appendix-only page breaks belong in
 the appendix. Do not copy statements, solutions, or figures, and do not add an
 `exercises/` layer. Leave the empty template unchanged unless requested.
 
-For a portable one-file homework source, run
-`make export-problem HW=hw04` (replacing the assignment basename as needed).
+For a portable one-file problem set, run
+`make export-problem SET=hw04` with the desired file stem.
 This assembles existing sources with latexpand into ignored
 `build/export/hw04.tex`. Validate that export separately outside the source
 tree. Keep shared problem and solution files authoritative and regenerate the
@@ -110,8 +113,8 @@ so citations resolve. Uncited handouts and their exports remain bibliography-fre
 The shared margin scheduler keeps complete notes and figures apart; retain
 its 12pt gap and 6pt bottom reserve, and Tufte's normal handling of ordinary
 and full-width figures. New authorised passages awaiting review may use the
-slate-blue `pendingreview` wrappers. Preserve the author's explicit red Homework
-5 review marks. Leave historical additions for a separate request.
+slate-blue `pendingreview` wrappers. Preserve the author's red review marks
+in Problem Set 5. Leave historical additions for a separate request.
 
 Front matter contains the generated figure, table, and theorem lists, followed
 by Acknowledgements, About this book, and the author's reserved Introduction.
@@ -136,16 +139,16 @@ handout from both the book directory and `problems/`. The subdirectory builds
 match TeXShop and write PDFs beside their sources. The empty handout collection
 remains valid. Use `make check-texshop` for the subdirectory checks alone.
 Every entry and the empty template preserve the `bookroot` path setup and
-TeXShop engine directive; nested homework fragments point to their own handout.
+TeXShop engine directive. Nested exercise fragments point to their own handout.
 Test the template in both directories when changing it. See
-[CUSTOMISATION.md](CUSTOMISATION.md#texshop-homework-previews).
-Preview the book
-with `make watch` or an existing handout with `make watch-problems HW=hw01`;
-stop with Ctrl-C. The PDFs are `build/main.pdf` and `build/problems/hwNN.pdf`.
+[CUSTOMISATION.md](CUSTOMISATION.md#texshop-problem-set-previews).
+Preview the book with `make watch` or an existing handout with
+`make watch-problems SET=hw01`. Stop with Ctrl-C. The PDFs are
+`build/main.pdf` and `build/problems/hwNN.pdf`.
 
 Inspect affected PDFs and logs for margin collisions, equation overflow,
 unresolved references/citations, figure references, and duplicate labels or
-destinations. Verify every homework map row against actual sources and input
+destinations. Verify every problem set map row against actual sources and input
 order; check complete appendix restatements and links in both directions.
 Review mathematical correctness separately. For Markdown-only changes, verify
 links and examples; no mathematical test suite or coverage target is configured.
