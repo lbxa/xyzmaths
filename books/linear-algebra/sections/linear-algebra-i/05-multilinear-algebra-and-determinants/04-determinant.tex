@@ -6,9 +6,11 @@
 % expansion from IMG_9213 and PDF pp. 27--28 consistently with M's columns.
 % The final handwritten factor appears to repeat lower index 1. Use n,
 % as in the preceding coordinate expansion and PDF pp. 27--30.
-Let \((e_1,\ldots,e_n)\) be the standard basis of \(\R^n\).
-By \autoref{thm:linear-algebra-i:normalized-volume-function}, there
-is a unique antisymmetric multilinear function
+In the plane we measured the oriented area spanned by two columns.
+In \(\R^n\) we measure the oriented volume spanned by \(n\) columns.
+For the standard basis \((e_1,\ldots,e_n)\),
+\autoref{thm:linear-algebra-i:normalized-volume-function}
+gives a unique antisymmetric multilinear function
 \[
   D:(\R^n)^n\longrightarrow\R,\qquad D(e_1,\ldots,e_n)=1.
 \]
@@ -23,9 +25,10 @@ For columns \(v_j=(b^1_j,\ldots,b^n_j)^T\), its formula is
   \end{aligned}
 \]
 
-\begin{definition}
+\begin{definition}[Determinant of a square matrix]
+  \label{thm:linear-algebra-i:matrix-determinant}
   Let \(M\) be a real \(n\)-by-\(n\) matrix with columns \(C_1,\ldots,C_n\).
-  Its determinant is
+  Its \emph{determinant}\index{determinant} is
   \[
     \det M=D(C_1,\ldots,C_n).
   \]
@@ -52,7 +55,7 @@ two sums, and the sign is unchanged by taking inverses.
 For \(n=2\), this agrees with the oriented-area formula \(ad-bc\).
 For \(n=3\), it agrees with the normalized oriented volume.
 
-\subsection{Computation of determinant}
+\subsection{Computing a determinant}
 \label{sec:linear-algebra-i:determinant-computation}
 
 \input{problems/hw05/column-expansion}
@@ -63,11 +66,11 @@ The following exercises apply this column expansion.
 \input{problems/hw05/05-upper-triangular-determinant/problem}
 \input{problems/hw05/07-four-by-four-determinant/problem}
 
-\subsection{Determinant properties}
+\subsection{Changing the columns}
 \label{sec:linear-algebra-i:determinant-properties}
 
-The following exercises examine how the determinant changes when its
-columns are modified.
+Which inputs of \(D\) change in each exercise? We collect the rules
+in \autoref{sec:linear-algebra-i:basic-determinant-properties}.
 \input{problems/hw05/03-negating-a-matrix/problem}
 \input{problems/hw05/06-column-addition/problem}
 

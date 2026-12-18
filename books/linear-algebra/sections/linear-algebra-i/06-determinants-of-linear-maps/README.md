@@ -21,6 +21,17 @@ maps every source page, including the LEC06 eigenvalue material placed in Chapte
 
 ## Changelog
 
+### 2026-12-17
+
+- Open with the change of basis question from the matrix perspective
+  in [§5.5](../05-multilinear-algebra-and-determinants/05-basic-properties-of-the-determinant.tex).
+  The pullback construction then explains why the volume factor belongs
+  to the linear map itself.
+- Match Lucas's review Problem 8 to Problem Set 9, Problem 4 in §6.3.
+  Keep the common basis and determinant argument. His Problems 4 and 5
+  together answer Set 9, Problem 1 in §6.4. The two directions of the
+  transpose test explain why the example works.
+
 ### 2026-11-10
 
 - The all-theorems audit preserves the supplied determinant proofs and
