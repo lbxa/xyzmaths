@@ -169,6 +169,15 @@
     await goTo("/notes/linear-algebra/linear-algebra-i/determinants/");
     const main = find("main");
     check(main.scrollWidth <= main.clientWidth + 1, "A wide inline equation pushed the page sideways");
+    const paragraphs = [...main.querySelectorAll("article p:has(.katex)")];
+    for (const paragraph of paragraphs) {
+      const { overflowY } = frame.contentWindow.getComputedStyle(paragraph);
+      check(paragraph.scrollHeight <= paragraph.clientHeight || !["auto", "scroll"].includes(overflowY),
+        "Inline math made a paragraph scroll vertically");
+    }
+    const wide = paragraphs.find(p => p.scrollWidth > p.clientWidth + 1);
+    check(wide && ["auto", "scroll"].includes(frame.contentWindow.getComputedStyle(wide).overflowX),
+      "A wide inline equation must still scroll horizontally");
     await openSettings("/books/", "Appearance settings");
     check(frame.contentDocument.documentElement.dataset.readerTheme === "bold", "The catalog lost the theme");
     chooseTheme("Calm");

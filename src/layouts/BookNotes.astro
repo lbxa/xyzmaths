@@ -51,7 +51,8 @@ const readingOrderLink = `${readerLinkStyle} inline-flex w-full min-w-0 max-w-fu
           "[&_.katex]:[font-size:inherit]! [&_.katex-display]:overflow-x-auto [&_.katex-display]:overflow-y-hidden [&_.katex-display>.katex]:min-w-max",
           // The clipped MathML has a fixed box. Defer larger offscreen expressions without estimating visible text heights.
           "[@media_screen]:[&_.katex-display_.katex-mathml]:[content-visibility:auto]",
-          "[@media_screen]:[&_:is(p,figcaption,h1,h2,h3,h4,dt,dd):has(.katex)]:overflow-x-auto",
+          // Wide formulas can scroll sideways. Low subscripts must not capture vertical scroll gestures.
+          "[@media_screen]:[&_:is(p,figcaption,h1,h2,h3,h4,dt,dd):has(.katex)]:[overflow:auto_hidden]",
           "[&_.equation_.katex-html]:flex! [&_.equation_.katex-html]:items-baseline [&_.equation_.katex-html>.katex-base:first-child]:ms-auto",
           "[&_.equation_.katex-tag]:static! [&_.equation_.katex-tag]:ms-auto [&_.equation_.katex-tag]:ps-phi-1",
           "[&_.exercise]:my-phi-3 [&_.result]:my-phi-3",
