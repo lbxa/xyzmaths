@@ -1,0 +1,81 @@
+% !TEX program = pdflatex
+% Internal practice paper. Problem 1 contains original conceptual statements.
+\documentclass{courant-exam}
+\begin{document}
+\examcover{5}
+
+\begin{truefalse}
+  \statement{For $a<b$ in $\R$, the Archimedean property gives an integer $n>0$ with $n(b-a)>1$. For every such $n$, the integer part $\lfloor na\rfloor$ satisfies $na<\lfloor na\rfloor+1<nb$.}
+  \statement{The real numbers are the disjoint union of the rational numbers, the irrational algebraic numbers and the transcendental real numbers.}
+  \statement{The smallest subfield of any field of characteristic zero is isomorphic to $\Q$.}
+  \statement{A sequence in $\Q$ that is Cauchy but has no limit in $\Q$ must be unbounded.}
+  \statement{Let $f,g$ be differentiable on $\R$ with $f(0)=g(0)=0$ and $g'$ nowhere zero. If $f(x)/g(x)\to L$ as $x\to0$, then L'H\^{o}pital's rule guarantees that $f'(x)/g'(x)\to L$.}
+  \statement{Every uniformly continuous function on a bounded open interval is bounded.}
+  \statement{The Weierstrass approximation theorem guarantees a sequence of polynomials converging uniformly to $|x|$ on all of $\R$.}
+  \statement{If $f$ is differentiable on $\R$ and $f'$ has no zeros, then $f$ is one-to-one.}
+  \statement{For a bounded function on $[0,1]$, convergence of the right endpoint sums on uniform partitions implies convergence of all tagged Riemann sums to the same limit as the mesh tends to zero.}
+  \statement{If $f$ is Riemann integrable on $[0,1]$, the integral mean value theorem guarantees a point $c\in(0,1)$ with
+    \[
+      f(c)=\int_0^1 f(x)\,dx.
+    \]}
+  \statement{There is a real number $p$ such that both improper integrals
+    \[
+      \int_0^1\frac{dx}{x^p},\qquad \int_1^\infty\frac{dx}{x^p}
+    \]
+    converge.}
+  \statement{In an Archimedean ordered field, the least upper bound property, monotone convergence,
+    the nested interval property, Bolzano--Weierstrass, Cauchy convergence and the Dedekind cut
+    property are equivalent.}
+  \statement{An orthonormal sequence in a Hilbert space is complete if and only if Parseval's
+    identity holds for every vector in the space.}
+  \statement{If $f:X\to Y$ is a continuous map between topological spaces, then $f^{-1}(F)$ is
+    closed in $X$ whenever $F$ is closed in $Y$.}
+\end{truefalse}
+
+\begin{writtenproblem}{2}
+  \question{4}{\bookproblem{ps01/02-power-set}}\room{8}
+  \question{8}{\bookproblem{ps05/04-continuous-additive-function}}\room{17}
+\end{writtenproblem}
+
+\begin{writtenproblem}{3}
+  \heading{\bookstem{ps09/02-positive-integrals}}
+  \question{5}{\bookpart{1}}\room{6}
+  \question{5}{\bookpart{2}}\room{7}
+  \question{4}{\bookpart{3}}\room{10}
+\end{writtenproblem}
+
+\begin{writtenproblem}{4}
+  \heading{\bookstem{ps03/04-fibonacci-ratios}}
+  \question{4}{\bookpart{1}}\room{10}
+  \question{4}{\bookpart{2}}\room{14}
+  \continued
+  \question{4}{\bookpart{3}}\room{12}
+  \question{4}{\bookpart{4}}\room{12}
+\end{writtenproblem}
+
+\begin{writtenproblem}{5}
+  \heading{Solve the following problems.}
+  \question{5}{\bookproblem{ps04/03-alternating-series}}\room{24}
+  \continued
+  \question{5}{\bookproblem{ps09/07-uniform-limit-integral}}\room{10}
+  \question{6}{\bookproblem{ps09/08-integrating-power-series}}\room{8}
+\end{writtenproblem}
+
+\begin{writtenproblem}{6}
+  \question{7}{\bookproblem{ps08/04-jensen}}\room{23}
+  \continued
+  \question{7}{\bookproblem{ps08/05-young}}\room{22}
+\end{writtenproblem}
+
+\begin{writtenproblem}{7}
+  \heading{Solve the following problems.}
+  \question{9}{\bookstem{ps06/01-exponential-continuity}}
+  \subquestion{1}\room{9}
+  \subquestion{2}\room{6}
+  \subquestion{3}\room{7}
+  \continued
+  \question{5}{\bookstem{ps11/01-reciprocal-substitution}}
+  \subquestion{1}\room{9}
+  \subquestion{2}\room{11}
+\end{writtenproblem}
+\end{document}
