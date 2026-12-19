@@ -1,0 +1,80 @@
+% !TEX program = pdflatex
+% Internal practice paper. Problem 1 contains original conceptual statements.
+\documentclass{courant-exam}
+\begin{document}
+\examcover{2}
+
+\begin{truefalse}
+  \statement{If $\tau$ is transcendental, then $1,\tau,\tau^2$ are linearly independent over $\Q$.}
+  \statement{Every nonempty subset of $\Q$ that is bounded above has a least upper bound in $\Q$.}
+  \statement{Every differentiable function on $\R$ attains its maximum on $[0,1]$ at a critical point in $(0,1)$.}
+  \statement{Newton's iteration for $x^2=5$ is $x_{n+1}=\frac12(x_n+5/x_n)$ when $x_n>0$.}
+  \statement{Every bounded sequence of real numbers has a Cauchy subsequence.}
+  \statement{If $a_n>0$ and $a_n\to0$, then $\sum_{n=1}^\infty(-1)^na_n$ converges.}
+  \statement{If $f$ is continuous on $[0,1]$, its piecewise linear interpolants at $k/n$, $k=0,\ldots,n$, converge uniformly to $f$.}
+  \statement{Every uniformly continuous function on $[0,1]$ is Lipschitz continuous.}
+  \statement{An equicontinuous sequence in $C[0,1]$ is uniformly bounded.}
+  \statement{If $f$ is twice differentiable on $\R$ and $f''\ge0$, then the expression
+    \[
+      \frac{f(x)+2f(y)}{3}-f\left(\frac{x+2y}{3}\right)
+    \]
+    is nonnegative for all $x,y\in\R$.}
+  \statement{If $f_n\in C[0,1]$ and $f_n(x)\to0$ for every $x\in[0,1]$, then the sequence
+    \[
+      a_n=\int_0^1 f_n(x)\,dx,\qquad n=1,2,\ldots,
+    \]
+    converges to zero.}
+  \statement{If $f$ is Riemann integrable on $[a,b]$, the function $F(x)=\int_a^x f(t)\,dt$ is differentiable at every interior point of $[a,b]$.}
+  \statement{By the Stone--Weierstrass theorem, every $f\in C[0,1]$ can be approximated uniformly on $[0,1]$ by polynomials in $x^2$.}
+  \statement{For all $x,y>0$, Young's inequality gives $xy\le x^3/3+2y^{3/2}/3$, with equality if and only if $y=x^2$.}
+\end{truefalse}
+
+\begin{writtenproblem}{2}
+  \question{4}{\bookproblem{ps01/10-countable-union}}\room{10}
+  \question{8}{\bookproblem{ps01/06-transcendental-cardinality}}\room{15}
+\end{writtenproblem}
+
+\begin{writtenproblem}{3}
+  \heading{\bookstem{ps08/02-logarithmic-series}}
+  \question{5}{\bookpart{1}}\room{8}
+  \question{5}{\bookpart{2}}\room{12}
+  \question{4}{\bookpart{3}}\room{5}
+\end{writtenproblem}
+
+\begin{writtenproblem}{4}
+  \heading{Solve the following problems.}
+  \question{4}{\bookproblem{ps06/02-arbitrary-base-exponential}}\room{10}
+  \question{4}{\bookproblem{ps03/03-oscillating-sequence}}\room{11}
+  \continued
+  \question{4}{\bookproblem{ps06/03-exponential-dominates-powers}}\room{12}
+  \question{4}{\bookproblem{ps04/01-polynomial-root-limit}}\room{12}
+\end{writtenproblem}
+
+\begin{writtenproblem}{5}
+  \heading{Solve the following problems.}
+  \question{5}{\bookproblem{ps07/05-rational-maximum}}\room{10}
+  \question{5}{\bookstem{ps09/05-sampled-integral-limit}}
+  \subquestion{1}\room{7}
+  \subquestion{2}\room{5}
+  \continued
+  \question{6}{\bookproblem{ps10/08-exponential-oscillatory-integral}}\room{21}
+\end{writtenproblem}
+
+\begin{writtenproblem}{6}
+  \question{7}{\bookstem{ps07/01-contractive-fixed-point}}
+  \subquestion{1}\room{6}
+  \subquestion{2}\room{12}
+  \subquestion{3}\room{5}
+  \continued
+  \question{7}{\bookstem{ps06/07-moving-peaks}}
+  \subquestion{1}\room{9}
+  \subquestion{2}\room{12}
+\end{writtenproblem}
+
+\begin{writtenproblem}{7}
+  \heading{Solve the following problems.}
+  \question{9}{\bookproblem{ps11/06-trigonometric-completeness}}\room{20}
+  \continued
+  \question{5}{\bookproblem{ps10/03-trigonometric-substitution}}\room{21}
+\end{writtenproblem}
+\end{document}

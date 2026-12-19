@@ -1,0 +1,80 @@
+% !TEX program = pdflatex
+% Internal practice paper. Problem 1 contains original conceptual statements.
+\documentclass{courant-exam}
+\begin{document}
+\examcover{4}
+
+\begin{truefalse}
+  \statement{The Cartesian product $(0,1)\times(0,1)$ has the same cardinality as $(0,1)$.}
+  \statement{In an ordered field, $a<b$ implies $a^2<b^2$.}
+  \statement{The completion of $\Q\cap(0,1)$ with the usual distance is $[0,1]$.}
+  \statement{The Cauchy product of two convergent real series always converges.}
+  \statement{The existence of Euler's constant follows if the sequence $1+\frac12+\cdots+\frac1n-\ln n$ is decreasing and bounded below.}
+  \statement{The polynomials on $[0,1]$ form a Banach space under the supremum norm.}
+  \statement{The constant function $f(x)=\pi$ is a transcendental function over $\R$.}
+  \statement{A monotone function on $[0,1]$ has at most countably many discontinuities.}
+  \statement{Every infinitely differentiable function on $\R$ is analytic at $0$.}
+  \statement{At $x=1$ the Taylor series about $0$ given by
+    \[
+      x-\frac{x^2}{2}+\frac{x^3}{3}-\frac{x^4}{4}+\cdots
+    \]
+    converges absolutely to $\ln 2$.}
+  \statement{If $f,g$ are differentiable on $\R$ and $g'$ never vanishes, then for any $a<b$ there is a $c\in(a,b)$ such that
+    \[
+      \frac{f(b)-f(a)}{g(b)-g(a)}=\frac{f'(c)}{g'(c)}.
+    \]}
+  \statement{If $f$ is Riemann integrable on $[-1,1]$, then $F(x)=\int_0^x f(t)\,dt$ is differentiable at each point where $f$ is continuous in $(-1,1)$.}
+  \statement{If $f\in C[0,1]$ and $\int_0^1 x^nf(x)\,dx=0$ for every integer $n\ge0$, then $f$ is identically zero.}
+  \statement{The odd terms of the Basel series $\sum_{n=1}^{\infty}1/n^2$ sum to half its total.}
+\end{truefalse}
+
+\begin{writtenproblem}{2}
+  \question{4}{\bookproblem{ps03/07-reverse-triangle-inequality}}\room{6}
+  \question{8}{\bookstem{ps05/10-coercive-minimum}}
+  \subquestion{1}\room{4}
+  \subquestion{2}\room{10}
+\end{writtenproblem}
+
+\begin{writtenproblem}{3}
+  \heading{\bookstem{ps07/02-one-sided-derivatives}}
+  \question{5}{\bookpart{1}}\room{7}
+  \question{5}{\bookpart{2}}\room{9}
+  \question{4}{\bookproblem{ps05/06-absolute-value-continuity}}\room{8}
+\end{writtenproblem}
+
+\begin{writtenproblem}{4}
+  \heading{Solve the following problems.}
+  \question{4}{\bookproblem{ps01/04-interval-to-reals}}\room{10}
+  \question{4}{\bookproblem{ps04/02-exponential-root-limit}}\room{14}
+  \continued
+  \question{4}{\bookproblem{ps01/03-prime-roots}}\room{13}
+  \question{4}{\bookproblem{ps05/05-composition-continuity}}\room{11}
+\end{writtenproblem}
+
+\begin{writtenproblem}{5}
+  \heading{Solve the following problems.}
+  \question{5}{\bookproblem{ps09/03-quadratic-riemann-sum}}\room{16}
+  \question{5}{\bookproblem{ps09/04-quadratic-average}}\room{9}
+  \continued
+  \question{6}{\bookproblem{ps11/03-gaussian-tail}}\room{21}
+\end{writtenproblem}
+
+\begin{writtenproblem}{6}
+  \question{7}{\bookstem{ps11/05-euler-constant-estimate}}
+  \subquestion{1}\room{7}
+  \subquestion{2}\room{11}
+  \continued
+  \question{7}{\bookstem{ps05/08-lipschitz-continuity}}
+  \subquestion{1}\room{8}
+  \subquestion{2}\room{13}
+\end{writtenproblem}
+
+\begin{writtenproblem}{7}
+  \heading{Solve the following problems.}
+  \question{9}{\bookstem{ps12/05-fourier-series-quadratic}}
+  \subquestion{1}\room{12}
+  \subquestion{2}\room{9}
+  \continued
+  \question{5}{\bookproblem{ps06/10-composed-power-series}}\room{23}
+\end{writtenproblem}
+\end{document}

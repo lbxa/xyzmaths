@@ -43,6 +43,18 @@ moment a chapter opens. On narrow screens the site links move into the
 **Site menu**, leaving room to change the text settings and width or copy
 the page as Markdown.
 
+Open [Search](passage-search.jpg) with **⌘ K** or **Ctrl K**. Search both
+books and the weekly problems, or narrow the results to one collection.
+On wider screens the arrow keys move between results and show the matching
+passage with its equations. Press **Enter** to follow the link. Reopening
+search after a chapter change restores the query, selection and scroll
+position. A full page reload clears the last search.
+
+Astro builds the Pagefind index from the same rendered Markdown it uses
+for the reader. Each result links to a section, numbered statement or
+paragraph. The search island loads the selected passage’s typeset math
+only when the preview pane is visible.
+
 If GitHub’s API is unavailable, the site serves its last successful listing.
 A newly started Worker uses the public release metadata bundled in
 [`published-book-releases.json`](../src/data/published-book-releases.json)

@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { defineMdastPlugin, hastToHtml, markdownToHast, markdownToMdast } from "satteri";
 import { parse } from "yaml";
 import { markdownFeatures as features, renderEquation } from "../../scripts/web-notes/math.mjs";
@@ -152,7 +153,7 @@ function applyEdits(markdown, edits) {
   return out + markdown.slice(cursor);
 }
 
-export function createNoteRenderer() {
+export function createNoteRenderer({ linkParagraphs = true } = {}) {
   const equations = new Map();
   function math(node, ctx) {
     const display = node.type === "math";
@@ -162,10 +163,25 @@ export function createNoteRenderer() {
   }
   return function render(markdown, placement = missingPlacement) {
     markdown = placeInlineMarginFigures(markdown);
+    const passages = new Map();
+    // Preserve manuscript labels. Give free prose and unlabelled headings a
+    // link that survives inserting or moving other paragraphs in the chapter.
+    function anchor(node, ctx) {
+      if (!linkParagraphs || ctx.parent(node)?.type !== "root" || node.data?.hProperties?.id) return;
+      const source = markdown.slice(node.position.start.offset, node.position.end.offset);
+      const hash = createHash("sha256").update(source).digest("hex").slice(0, 12);
+      const count = (passages.get(hash) ?? 0) + 1;
+      passages.set(hash, count);
+      const prefix = node.type === "heading" ? "heading-" : "passage-";
+      const id = prefix + hash + (count > 1 ? "-" + count : "");
+      ctx.setProperty(node, "data", { ...node.data, hProperties: { ...node.data?.hProperties, id } });
+    }
     const plugin = defineMdastPlugin({
       name: "xyz-maths-book",
       options: { position: true },
       math, inlineMath: math, containerDirective: directive,
+      heading: anchor,
+      paragraph: anchor,
       textDirective(node, ctx) {
         if (node.name === "span" || node.name === "anchor") directive(node, ctx);
         else ctx.replaceNode(node, { type: "text", value: markdown.slice(node.position.start.offset, node.position.end.offset) });

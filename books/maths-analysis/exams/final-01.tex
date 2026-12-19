@@ -1,0 +1,80 @@
+% !TEX program = pdflatex
+% Internal practice paper. Problem 1 contains original conceptual statements.
+\documentclass{courant-exam}
+\begin{document}
+\examcover{1}
+
+\begin{truefalse}
+  \statement{The set of real algebraic numbers is countable.}
+  \statement{Every dense subset of $\R$ is uncountable.}
+  \statement{The least upper bound property implies that every nested sequence of nonempty closed bounded intervals in $\R$ has a common point.}
+  \statement{Every Cauchy sequence of rational numbers has a limit in $\Q$.}
+  \statement{If a bounded real sequence has only one subsequential limit, then it converges.}
+  \statement{If $a_n>0$ and $\liminf_{n\to\infty}na_n>0$, then $\sum a_n$ diverges.}
+  \statement{A continuous function on $(0,1)$ is uniformly continuous if it is bounded.}
+  \statement{If $\{f_n\}$ is uniformly Cauchy on $[0,1]$, then $\{f_n\}$ converges uniformly there.}
+  \statement{If $f$ is differentiable on $\R$ and $f'$ is bounded, then $f$ is uniformly continuous.}
+  \statement{If $P_n$ is the Taylor polynomial of order $n$ for $\sin x$ at $0$, then the remainders
+    \[
+      R_n(x)=\sin x-P_n(x),\qquad n=1,2,\ldots,
+    \]
+    converge uniformly to zero on $\R$.}
+  \statement{If $f$ is Riemann integrable on $[0,1]$ and
+    \[
+      f(x)\ge0,\qquad \int_0^1 f(x)\,dx=0,
+    \]
+    then $f(x)=0$ for all $x\in[0,1]$.}
+  \statement{Let $f$ be Riemann integrable on $[a,b]$ and let $h$ be continuous on $\R$. Then the composite function $h(f(x))$ is Riemann integrable on $[a,b]$.}
+  \statement{By the Stone--Weierstrass theorem, every $f\in C[-1,1]$ can be approximated uniformly on $[-1,1]$ by polynomials in $x^2$.}
+  \statement{Let $f(x)=-1$ on $[-1,0]$ and $f(x)=1$ on $(0,1]$. For every $\varepsilon>0$ there is a partition $\Gamma$ of $[-1,1]$ for which the Darboux sums satisfy $U(f,\Gamma)-L(f,\Gamma)<\varepsilon$.}
+\end{truefalse}
+
+\begin{writtenproblem}{2}
+  \question{4}{\bookproblem{ps02/01-nested-bounded-intervals}}\room{10}
+  \question{8}{\bookproblem{ps02/03-nested-rational-intervals}}\room{14}
+\end{writtenproblem}
+
+\begin{writtenproblem}{3}
+  \heading{\bookstem{ps05/09-pointwise-not-uniform}}
+  \question{5}{\bookpart{1}}\room{6}
+  \question{5}{\bookpart{2}}\room{9}
+  \question{4}{\bookproblem{ps05/07-square-not-uniformly-continuous}}\room{10}
+\end{writtenproblem}
+
+\begin{writtenproblem}{4}
+  \heading{Solve the following problems.}
+  \question{4}{\bookproblem{ps04/07-scaled-power-series}}\room{12}
+  \question{4}{\bookproblem{ps04/04-shifted-root-series}}\room{11}
+  \continued
+  \question{4}{\bookproblem{ps07/09-self-power-derivative}}\room{10}
+  \question{4}{\bookproblem{ps10/06-sine-substitution}}\room{13}
+\end{writtenproblem}
+
+\begin{writtenproblem}{5}
+  \heading{Solve the following problems.}
+  \question{5}{\bookproblem{ps07/07-trigonometric-logarithmic-limits}}\room{24}
+  \continued
+  \question{5}{\bookproblem{ps10/07-boundary-integration-by-parts}}\room{10}
+  \question{6}{\bookproblem{ps11/02-improper-power-integral}}\room{13}
+\end{writtenproblem}
+
+% Keep the original (i)--(v) and the reference to (i) across the two pages.
+\begin{writtenproblem}{6}
+  \question{7}{\bookstem{ps02/06-newton-iteration}}
+  \subquestion{1}\room{11}
+  \subquestion{2}\room{8}
+  \continued[7]
+  \setcounter{bookitem}{2}
+  \subquestion{3}\room{8}
+  \subquestion{4}\room{9}
+  \subquestion{5}\room{9}
+\end{writtenproblem}
+
+% PS 12.2 (i) and (iii). Omit the computer plot.
+\begin{writtenproblem}{7}
+  \heading{\bookstem{ps12/02-square-wave}}
+  \question{9}{\bookpart{1}}\room{23}
+  \continued
+  \question{5}{\bookpart{3}}\room{22}
+\end{writtenproblem}
+\end{document}

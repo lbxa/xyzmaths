@@ -86,7 +86,8 @@ function collections(files: Map<string, Buffer>, origin: string, base: string): 
   const pages: (Item & { body: string })[] = [];
   const figures: Item[] = [];
   const exercises = new Map<string, Exercise>();
-  const render = createNoteRenderer();
+  const renderExercise = createNoteRenderer({ linkParagraphs: false });
+  const renderPage = createNoteRenderer();
   for (const [path, bytes] of files) {
     if (path.startsWith("figures/")) {
       const content = bytes.toString(path.endsWith(".svg") ? "utf8" : "base64");
@@ -111,7 +112,7 @@ function collections(files: Map<string, Buffer>, origin: string, base: string): 
         key: attrs.key, source: attrs.source, title: attrs.title, number: attrs.number,
         assignment: attrs.assignment ?? null, question: attrs.question ? Number(attrs.question) : null,
         statementPage: attrs["statement-page"], solutionPage: attrs["solution-page"],
-        statement: render(markdown), solution: render(solution),
+        statement: renderExercise(markdown), solution: renderExercise(solution),
         preview: sectionExcerpts(markdown, exerciseTitle({ number: attrs.number, title: attrs.title }))[""],
         statementMarkdown: portableMarkdown(markdown, origin + base + attrs["statement-page"] + "/"),
         solutionMarkdown: portableMarkdown(solution, origin + base + attrs["solution-page"] + "/"),
@@ -125,7 +126,7 @@ function collections(files: Map<string, Buffer>, origin: string, base: string): 
       if (!exercise) throw new Error(`Missing exercise ${key} in ${page.id}`);
       return exercisePlacement(exercise, kind === "solution", origin, base);
     }
-    page.html = render(page.body, placement);
+    page.html = renderPage(page.body, placement);
     page.body = portableMarkdown(page.body, origin + base + page.id + "/", placement);
   }
   return {

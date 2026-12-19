@@ -4,6 +4,11 @@ Hugeicons supplies the Stroke Rounded artwork for the reader’s controls and na
 
 | Local asset | Gallery | Original SVG |
 | --- | --- | --- |
+| `search-01.svg` | [Search 01](https://hugeicons.com/icon/search-01) | [Source](https://cdn.jsdelivr.net/npm/@hugeicons/static@0.1.5/icons/search-01.svg) |
+| `filter-horizontal.svg` | [Filter Horizontal](https://hugeicons.com/icon/filter-horizontal) | [Source](https://cdn.jsdelivr.net/npm/@hugeicons/static@0.1.5/icons/filter-horizontal.svg) |
+| `layout-right.svg` | [Layout Right](https://hugeicons.com/icon/layout-right) | [Source](https://cdn.jsdelivr.net/npm/@hugeicons/static@0.1.5/icons/layout-right.svg) |
+| `link-01.svg` | [Link 01](https://hugeicons.com/icon/link-01) | [Source](https://cdn.jsdelivr.net/npm/@hugeicons/static@0.1.5/icons/link-01.svg) |
+| `arrow-up-right-01.svg` | [Arrow Up Right 01](https://hugeicons.com/icon/arrow-up-right-01) | [Source](https://cdn.jsdelivr.net/npm/@hugeicons/static@0.1.5/icons/arrow-up-right-01.svg) |
 | `settings-01.svg` | [Settings 01](https://hugeicons.com/icon/settings-01) | [Source](https://github.com/hugeicons/hugeicons/blob/81a4218a4e9c209285d579d97fd6da75a2cfb48f/icons/settings-01.svg) |
 | `text-align-justify-center.svg` | [Text Align Justify Center](https://hugeicons.com/icon/text-align-justify-center) | [Source](https://cdn.jsdelivr.net/npm/@hugeicons/static@0.1.5/icons/text-align-justify-center.svg) |
 | `paragraph-spacing.svg` | [Paragraph Spacing](https://hugeicons.com/icon/paragraph-spacing) | [Source](https://cdn.jsdelivr.net/npm/@hugeicons/static@0.1.5/icons/paragraph-spacing.svg) |

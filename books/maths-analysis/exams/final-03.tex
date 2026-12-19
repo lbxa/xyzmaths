@@ -1,0 +1,79 @@
+% !TEX program = pdflatex
+% Internal practice paper. Problem 1 contains original conceptual statements.
+\documentclass{courant-exam}
+\begin{document}
+\examcover{3}
+
+\begin{truefalse}
+  \statement{There is a bijection from $(0,1)$ onto $[0,1]$.}
+  \statement{In the proof of the Bernstein moment identities, differentiating $(s+t)^n$ twice with respect to $s$ and multiplying by $s^2$ gives $\sum_{k=0}^n k^2\binom nk s^kt^{n-k}$.}
+  \statement{Every bounded sequence of rational numbers has a subsequence converging in $\Q$.}
+  \statement{A bounded increasing sequence in $\R$ converges to the supremum of its terms.}
+  \statement{If $a_n\le b_n\le c_n$ for all $n$ and both $\{a_n\}$ and $\{c_n\}$ converge, the squeeze theorem guarantees that $\{b_n\}$ converges.}
+  \statement{If $a_n>0$ and $\lim_{n\to\infty}\sqrt[n]{a_n}=1$, then $\sum a_n$ diverges.}
+  \statement{A power series of radius $R>0$ converges uniformly on $(-R,R)$ if centred at $0$.}
+  \statement{The inverse of a continuous strictly increasing bijection from $[0,1]$ to $[0,1]$ is continuous.}
+  \statement{A function can be continuous from the left and from the right at $0$ without being continuous at $0$.}
+  \statement{If $f$ is continuous on $\R$ and satisfies
+    \[
+      \lim_{h\to0}\frac{f(h)-f(-h)}{2h}=0,
+    \]
+    then $f$ is differentiable at $0$.}
+  \statement{If $f$ is continuous on $(0,1]$ and the improper integral
+    \[
+      \int_0^1 f(x)\,dx
+    \]
+    converges, then $f$ is bounded on $(0,1]$.}
+  \statement{By the Stone--Weierstrass theorem, a real subalgebra of $C[a,b]$ that contains the constants and separates points can approximate every function in $C[a,b]$ uniformly.}
+  \statement{Let $f:\R\to\R$ be a continuous function. For every open subset $U$ of $\R$, the image $f(U)$ is an open subset of $\R$.}
+  \statement{Bessel's inequality implies that the Fourier series of every Riemann integrable $2\pi$-periodic function converges absolutely at every point.}
+\end{truefalse}
+
+\begin{writtenproblem}{2}
+  \question{4}{\bookproblem{ps01/01-de-morgan}}\room{9}
+  \question{8}{\bookproblem{ps03/01-dedekind-infimum}}\room{14}
+\end{writtenproblem}
+
+\begin{writtenproblem}{3}
+  \heading{\bookstem{ps03/02-cubic-dedekind-cut}}
+  \question{5}{\bookpart{1}}\room{9}
+  \question{5}{\bookpart{2}}\room{7}
+  \question{4}{\bookpart{3}}\room{9}
+\end{writtenproblem}
+
+\begin{writtenproblem}{4}
+  \heading{Solve the following problems.}
+  \question{4}{\bookproblem{ps10/04-variable-limit-differentiation}}\room{11}
+  \question{4}{\bookproblem{ps08/07-bernstein-reciprocal}}\room{12}
+  \continued
+  \question{4}{\bookproblem{ps03/08-odd-roots}}\room{14}
+  \question{4}{\bookproblem{ps06/06-logarithmic-boundary-limit}}\room{10}
+\end{writtenproblem}
+
+\begin{writtenproblem}{5}
+  \heading{Solve the following problems.}
+  \question{5}{\bookproblem{ps07/08-power-sequence-limits}}\room{12}
+  \question{5}{\bookproblem{ps07/03-polynomial-rolle}}\room{11}
+  \continued
+  \question{6}{\bookstem{ps11/04-cubic-oscillatory-integral}}
+  \subquestion{1}\room{10}
+  \subquestion{2}\room{14}
+\end{writtenproblem}
+
+\begin{writtenproblem}{6}
+  \question{7}{\bookproblem{ps08/08-bernstein-quadratic}}\room{21}
+  \continued
+  \question{7}{\bookstem{ps10/05-integral-equations}}
+  \subquestion{1}\room{8}
+  \subquestion{2}\room{13}
+\end{writtenproblem}
+
+% PS 12.3 (i), (iii) and (iv). Omit the plot.
+\begin{writtenproblem}{7}
+  \question{9}{\bookstem{ps12/03-rectified-sine}}
+  \subquestion{1}\room{15}
+  \subquestion{3}\room{8}
+  \continued
+  \question{5}{\bookpart{4}}\room{22}
+\end{writtenproblem}
+\end{document}

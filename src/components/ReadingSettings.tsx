@@ -216,7 +216,7 @@ export default function ReadingSettings({ reader = false }: { reader?: boolean }
       <ControlTooltip tip={reader ? "Adjust type, spacing and theme" : "Change site appearance and theme"}>
         <PopoverTrigger aria-label={title} render={<Button variant="ghost" size="header" />}>
           <span aria-hidden="true" className="grid size-toolbar-icon place-items-center text-lg leading-none tracking-tight">Aa</span>
-          <span className="max-sm:sr-only">{reader ? "Settings" : "Appearance"}</span>
+          <span className={reader ? "max-sm:sr-only" : "max-md:sr-only"}>{reader ? "Settings" : "Appearance"}</span>
         </PopoverTrigger>
       </ControlTooltip>
       <PopoverContent align="end" mobileSheet={reader} ref={panel} initialFocus={panel}>
