@@ -50,7 +50,8 @@ export function fragmentExcerpts(markup: string, pageTitle: string, providers: r
       if (hasClass(node, "katex") || ["script", "style", "svg"].includes(node.tagName)) continue;
       if (isHeading(node)) headingHtml = excerpt(node.children, 140) || headingHtml;
       const id = node.properties.id;
-      if (typeof id === "string" && id) {
+      // Search supplies its own matched excerpt for paragraph anchors.
+      if (typeof id === "string" && id && !id.startsWith("passage-")) {
         if (previews.has(id)) throw new Error('Duplicate preview anchor "' + id + '" in ' + pageTitle);
         const opening = Object.hasOwn(openings, id) ? openings[id] : undefined;
         const context = { id, node, parent, paragraph, siblings, index, headingHtml, opening };

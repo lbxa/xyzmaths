@@ -1,4 +1,5 @@
 import { contentsHiddenStorageKey, mountContentsDivider } from "./contents-width";
+import { showReaderEvent } from "./contents-location";
 
 const dockedContentsQuery = "(min-width: 48rem)";
 export const showSidebarEvent = "xyzmaths:show-sidebar";
@@ -56,6 +57,9 @@ export function mountContentsDrawer(trigger: HTMLButtonElement, onOpenChange: (o
   const restore = () => setOpen(tablet.matches && !root.hasAttribute("data-contents-hidden"));
 
   trigger.addEventListener("click", () => toggle(drawer.inert), { signal });
+  document.addEventListener(showReaderEvent, () => {
+    if (drawer.dataset.open === "true") setOpen(false);
+  }, { signal });
   drawer.addEventListener(showSidebarEvent, () => {
     if (drawer.inert) toggle(true);
   }, { signal });

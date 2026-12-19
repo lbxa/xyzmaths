@@ -11,7 +11,7 @@ import {
 import { FileTree } from "@/components/ui/file-tree";
 import PdfPages from "@/components/PdfPages";
 import type { ContentsEntry } from "@/lib/book-contents";
-import { normalizeHref, trailTo, watchPageFragment } from "@/lib/contents-location";
+import { normalizeHref, showReaderEvent, trailTo, watchPageFragment } from "@/lib/contents-location";
 import { showSidebarEvent } from "@/lib/contents-drawer";
 
 interface Props {
@@ -23,6 +23,11 @@ interface Props {
 
 function selectionFor({ entries, currentPath, bookHref }: Omit<Props, "pdfHref">, hash: string) {
   const path = normalizeHref(currentPath);
+  if (hash.startsWith("#passage-")) {
+    let heading = document.getElementById(hash.slice(1))?.previousElementSibling;
+    while (heading && !heading.matches("h2[id], h3[id], h4[id], h5[id], h6[id]")) heading = heading.previousElementSibling;
+    if (heading) hash = "#" + heading.id;
+  }
   const trail = (hash && trailTo(entries, path + hash)) || trailTo(entries, path);
   if (trail) return { selected: trail.at(-1), open: trail.filter(entry => entry.children?.length) };
   const part = path === normalizeHref(bookHref)
@@ -71,6 +76,12 @@ export default function BookContents({ entries, currentPath, bookHref, pdfHref }
     setSelected(selected);
     setExpanded(previous => open.every(entry => previous.has(entry)) ? previous : new Set([...previous, ...open]));
   }), [entries, currentPath, bookHref]);
+
+  useEffect(() => {
+    const showReader = () => setView("contents");
+    document.addEventListener(showReaderEvent, showReader);
+    return () => document.removeEventListener(showReaderEvent, showReader);
+  }, []);
 
   const toggle = useCallback((entry: ContentsEntry, open: boolean) => {
     setExpanded(previous => {

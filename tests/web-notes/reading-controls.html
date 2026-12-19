@@ -37,6 +37,7 @@
     const sidebar = find("#left-aside");
     const views = sidebar.querySelector('button[aria-label="Sidebar menu"]');
     const settings = find('[aria-label="Reading settings"]');
+    const search = find('button[aria-label="Search"]');
     const book = find('[role="combobox"][aria-label="Book"]');
     const style = node => frame.contentWindow.getComputedStyle(node);
     const centre = node => box(node).top + box(node).height / 2;
@@ -50,7 +51,7 @@
         "Sidebar, navigation and reading tools must be independent");
       check(box(main).top === box(header).bottom && header.scrollWidth <= header.clientWidth,
         "The header overflowed or left empty space above the reader at " + width);
-      const row = [drawer, brand, book, links, bar, menu].filter(node => node.offsetWidth);
+      const row = [drawer, brand, book, links, search, bar, menu].filter(node => node.offsetWidth);
       for (const [index, node] of row.entries()) {
         check(Math.abs(centre(node) - centre(header)) < 1, "A control wrapped below the title at " + width);
         if (index) check(box(row[index - 1]).right < box(node).left, "Overlapping header items at " + width);
@@ -71,7 +72,7 @@
         const gap = box(find("article")).top - box(header).bottom;
         check(gap > 0 && gap < box(bar).height, "Unexpected space below the header at " + width);
       }
-      const buttons = [...bar.querySelectorAll("button")].filter(button => button.offsetWidth);
+      const buttons = [search, ...bar.querySelectorAll("button")].filter(button => button.offsetWidth);
       check(box(drawer).left === box(header).left + parseFloat(style(header).paddingLeft) &&
         box(menu.offsetWidth ? menu : buttons.at(-1)).right === right,
         "The control bar should line up with the header gutters at " + width);
@@ -195,11 +196,12 @@
     const siteLinks = siteHeader.querySelector("[data-site-links]");
     const siteMenu = siteHeader.querySelector('[aria-label="Site menu"]');
     const appearance = siteHeader.querySelector('[aria-label="Appearance settings"]');
+    const homeSearch = siteHeader.querySelector('[aria-label="Search"]');
     await until(() => !home.querySelector("astro-island[ssr], [data-brand-intro]"), "Home did not hydrate");
     for (const width of [1200, 640, 552, 480, 390, 320]) {
       frame.width = width;
       await until(() => frame.contentWindow.innerWidth === width, "Could not resize the home page");
-      const controls = siteMenu.offsetWidth ? [homeBrand, appearance, siteMenu] : [homeBrand, siteLinks, appearance];
+      const controls = siteMenu.offsetWidth ? [homeBrand, homeSearch, appearance, siteMenu] : [homeBrand, siteLinks, homeSearch, appearance];
       check((width >= 480 ? siteLinks : siteMenu).offsetWidth, "Wrong home navigation at " + width);
       for (const [index, node] of controls.entries()) {
         check(Math.abs(centre(node) - centre(siteHeader)) < 1, "Home navigation wrapped below the title at " + width);

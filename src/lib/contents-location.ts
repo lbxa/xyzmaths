@@ -1,3 +1,6 @@
+// A search can target the current chapter without remounting the reader.
+export const showReaderEvent = "xyzmaths:show-reader";
+
 export function normalizeHref(href: string) {
   return href.replace(/\/(?=#|$)/, "");
 }

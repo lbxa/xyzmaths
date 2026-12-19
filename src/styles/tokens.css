@@ -61,6 +61,8 @@
 
   --color-on-frame: #ffffff;
   --container-settings: 19rem;
+  --container-search: 37.5rem;
+  --spacing-search-height: 43.75rem;
 
   /* Controls, floating panels, and the outer display. */
   --radius-control: var(--spacing-phi-0);

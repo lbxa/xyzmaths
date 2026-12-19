@@ -8,6 +8,7 @@ import DisplayFrame from "../components/DisplayFrame.astro";
 import ReadingSettings from "../components/ReadingSettings";
 import SidebarToggle from "../components/SidebarToggle";
 import SiteMenu from "../components/SiteMenu";
+import SiteSearch from "../components/SiteSearch";
 import SeoHead from "../components/SeoHead.astro";
 import SectionPreview from "../components/SectionPreview.astro";
 import { touchTarget } from "@/components/ui/touch-target";
@@ -153,7 +154,7 @@ const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${tit
         </div>
         <nav aria-label="Primary" class="contents text-sm font-medium">
           <div data-site-links class:list={[
-            "me-phi-2 flex items-center gap-phi-tight sm:gap-phi-2 [@media(scripting:none)]:overflow-x-auto",
+            "me-phi-1 flex items-center gap-phi-tight max-[35rem]:[&_svg]:hidden sm:me-phi-2 sm:gap-phi-2 [@media(scripting:none)]:overflow-x-auto",
             hasContents ? "max-lg:[@media(scripting:enabled)]:hidden" : "max-[30rem]:[@media(scripting:enabled)]:hidden",
           ]}>
             {siteSections.map(item => <a
@@ -170,6 +171,9 @@ const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${tit
             <SiteMenu client:load current={section} books={hasContents ? bookOptions : undefined} />
           </div>
         </nav>
+        <div class="me-phi-tight flex shrink-0 pointer-coarse:me-(--toolbar-touch-gap) [@media(scripting:none)]:hidden">
+          <SiteSearch client:load transition:persist="site-search" pageTitle={noindex ? undefined : title} pagePath={currentPath} />
+        </div>
         {hasContents ? <slot name="reader-controls" /> : <div class="flex shrink-0 [@media(scripting:none)]:hidden"><ReadingSettings client:load /></div>}
       </header>
 
@@ -212,7 +216,7 @@ const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${tit
           transition:name="page-content"
           transition:animate={fade({ duration: "var(--default-transition-duration)" })}
           class:list={[
-            "relative min-h-0 min-w-0 scroll-fade scroll-py-phi-2 overflow-y-auto overscroll-contain bg-canvas px-phi-2 py-phi-3 [--scroll-fade-size:var(--spacing-phi-2)] print:scroll-fade-none print:overflow-visible print:p-0 [&_figure_img]:bg-diagram-paper",
+            "relative min-h-0 min-w-0 scroll-fade scroll-py-phi-2 overflow-y-auto overscroll-contain bg-canvas px-phi-2 py-phi-3 [--scroll-fade-size:var(--spacing-phi-2)] print:scroll-fade-none print:overflow-visible print:p-0 [&_figure_img]:bg-diagram-paper [&_p[id^=passage-]:target]:bg-link/10",
             !hasContents && (currentPath === "/" ? "sm:px-phi-3 lg:py-phi-4" : "sm:py-phi-4 md:px-phi-3 xl:py-phi-5"),
             hasContents && "col-start-1 row-start-1 sm:px-phi-3 md:col-start-2 [@media_screen]:peer-[:not(:empty)]/preview:invisible",
           ]}
