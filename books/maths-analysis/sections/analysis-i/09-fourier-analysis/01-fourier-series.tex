@@ -3,10 +3,12 @@
 \label{sec:analysis-i:fourier-series}
 
 
-Fourier series represent functions using trigonometric modes. We first
-study how finite sums of these modes approximate a periodic function.
-The inner product provides a way to measure approximation error and
-choose the coefficients that minimise it.
+\pendingreviewtext{A continuous function with period $2\pi$ takes
+the same value at $0$ and $2\pi$. An ordinary polynomial that
+approximates it on this interval may give different values at the
+two endpoints. Can we make the approximation periodic too?
+The circle in \autoref{sec:analysis-i:algebras-of-functions} suggests
+using sines and cosines. How should we choose their coefficients?}
 \historynote*{Fourier's \emph{Th\'eorie analytique de la chaleur}
 (1822) uses trigonometric expansions to solve heat-conduction problems
 ~\cite{Fourier1822}. The physical problem was to follow an initial
@@ -91,13 +93,63 @@ term cuts the height of the first in half
   pulleys. The motion of its free end added up the waves,
   tracing the predicted water level at a port.}
 
+% LEC12/IMG_9665 (top), trigonometric completeness via uniform density.
+\begin{theorem}[Density of trigonometric polynomials]
+  \label{thm:analysis-i:trigonometric-density}
+  For every $f\in C_{2\pi}$ and $\varepsilon>0$, there exists a
+  trigonometric polynomial $p$ such that
+  $|f(t)-p(t)|<\varepsilon$ for all $t\in\R$.
+\end{theorem}
+\begin{proof}
+  \begin{pendingreview}
+    Give the unit circle $K\subset\R^2$ the Euclidean metric.
+    The map $q:\R\to K$ given by $q(t)=(\cos t,\sin t)$ is continuous.
+    For any open cover of $K$, the preimages under $q$ form an open
+    cover of $[0,2\pi]$. By \autoref{thm:analysis-i:heine-borel},
+    finitely many suffice. The corresponding sets cover $K$ since
+    $q([0,2\pi])=K$, so $K$ is compact.
+
+    Periodicity makes $F(q(t))=f(t)$ well defined on $K$. To see
+    that $F$ is continuous near $q(s)$, choose the angle $t$ with
+    $|t-s|<\pi/2$ on the open semicircle centred at $q(s)$. For
+    $(x,y)=q(t)$ we have
+    \[
+      y\cos s-x\sin s=\sin(t-s).
+    \]
+    Sine is continuous and strictly increasing on $[-\pi/2,\pi/2]$,
+    so its inverse is continuous by \autoref{thm:analysis-i:continuous-inverse}.
+    Thus $t$ depends continuously on $(x,y)$ on this arc, and so does
+    $f(t)$.
+
+    The polynomials in $x$ and $y$ contain $1$ and separate points
+    of $K$. By \autoref{thm:analysis-i:stone-weierstrass} there is
+    such a polynomial $P$ with $\|F-P\|_\infty<\varepsilon$ on $K$.
+    Then $p(t)=P(\cos t,\sin t)$ is a trigonometric polynomial and
+    \[
+      |f(t)-p(t)|=|F(q(t))-P(q(t))|<\varepsilon
+      \qquad(t\in\R).
+    \]
+  \end{pendingreview}
+\end{proof}
+
 % Sources: LEC11/IMG_9654 (bottom)--IMG_9655 and
 % LEC12/IMG_9660--IMG_9663. Consolidate the repeated inner-product axioms.
 \subsection{Inner products and orthogonal projection}
 \label{sec:analysis-i:fourier-projection}
 
-The coefficients of a finite trigonometric expansion can be obtained
-from a general construction in a real inner product space.
+\begin{pendingreview}
+  Uniform density guarantees that some polynomial gives a small
+  error. Suppose instead that we have fixed the highest frequency $N$.
+  We want to choose the coefficients of $p_N$ to minimise
+  \[
+    \|f-p_N\|_2^2=\int_{-\pi}^{\pi}(f(t)-p_N(t))^2\,dt.
+  \]
+  This is the square of the integral norm in
+  \autoref{thm:analysis-i:integral-p-norm} with $p=2$.
+  Expanding the square introduces the product $f(t)p_N(t)$.
+  Integrating such products gives us a way to do geometry with
+  functions.
+\end{pendingreview}
 
 \begin{definition}[Real inner product]
   \label{thm:analysis-i:real-inner-product}
@@ -137,6 +189,21 @@ $u_n\to u$ if $\|u_n-u\|\to 0$ as $n\to\infty$.
   Positive definiteness and homogeneity follow directly from
   the inner product axioms.
 \end{pendingreview}
+
+% Sources: LEC11/IMG_9656--IMG_9657 (upper half).
+Let $a<b$. For real-valued continuous functions on $[a,b]$, the
+inner product
+\[
+  (f,g)=\int_a^b f(x)g(x)\,dx
+\]
+replaces the coordinate sum used for vectors. Linearity and
+symmetry follow from the properties of the integral. Its
+positive definiteness follows from continuity. If $f$ is nonzero
+at some point, then $f^2$ is positive on a subinterval of positive
+length, so $\int_a^b f^2(x)\,dx>0$.
+\pendingreviewtext{The mean squared error of an approximation $g$
+to $f$ is $\|f-g\|_2^2/(b-a)$. It tends to zero precisely when
+$\|f-g\|_2$ does. We call this \emph{mean-square convergence}.}
 
 If $u_1,\ldots,u_m$ are nonzero, mutually orthogonal vectors,
 then they are linearly independent. To see this, suppose that
@@ -212,129 +279,7 @@ the denominators disappear and the projection becomes
   v=\sum_{i=1}^m(u,u_i)u_i.
 \]
 
-\begin{definition}[Complete orthogonal system]
-  \label{thm:analysis-i:complete-orthogonal-system}
-  An orthogonal family $S$ of nonzero vectors of $U$ is
-  \emph{complete} in $U$ if
-  \[
-    (w,s)=0\text{ for all }s\in S
-    \quad\Longrightarrow\quad w=0.
-  \]
-\end{definition}
-Thus there is no additional nonzero vector perpendicular to every
-member of a complete orthogonal system.
-
-\begin{theorem}[Completeness of finite orthogonal systems]
-  \label{thm:analysis-i:finite-orthogonal-completeness}
-  A finite orthogonal family of nonzero vectors in $U$ is complete
-  if and only if it is a basis for $U$.
-\end{theorem}
-\begin{proof}
-  Let the family be $S=\{u_1,\ldots,u_m\}$ and suppose first that
-  it is complete. Given $u\in U$, apply
-  \autoref{thm:analysis-i:fourier-projection} to its span $V$.
-  Then $u=v+w$, with $v\in V$ and $w\perp V$.
-  In particular, $(w,u_i)=0$ for each $i$,
-  hence by completeness $w=0$. Therefore $u=v\in V$,
-  which proves that $S$ spans $U$. We already know that $S$ is
-  linearly independent, so it is a basis.
-
-  \pendingreviewtext{Conversely, if $S$ is a basis and $(w,u_i)=0$
-  for every $i$, then writing $w$ as a linear combination of the
-  $u_i$ gives $(w,w)=0$. Consequently $w=0$, and $S$ is complete.}
-\end{proof}
-
-% Sources: LEC11/IMG_9656--IMG_9657 (upper half),
-% LEC12/IMG_9664 (bottom), IMG_9665 (top), IMG_9668.
-\subsection{Complete systems of functions}
-\label{sec:analysis-i:complete-function-systems}
-
-Let $a<b$. For real-valued continuous functions on $[a,b]$, the
-inner product
-\[
-  (f,g)=\int_a^b f(x)g(x)\,dx
-\]
-replaces the coordinate sum used for vectors. Linearity and
-symmetry follow from the properties of the integral. Its
-positive definiteness follows from continuity. If $f$ is nonzero
-at some point, then $f^2$ is positive on a subinterval of positive
-length, so $\int_a^b f^2(x)\,dx>0$.
-
-\begin{example}[Completeness of the monomials]
-  \label{thm:analysis-i:monomial-completeness}
-  Suppose $f\in C[a,b]$ satisfies
-  \[
-    \int_a^b f(x)x^n\,dx=0
-    \quad\text{for every }n=0,1,2,\ldots.
-  \]
-  Then $f$ is identically zero. Thus the monomials
-  $1,x,x^2,\ldots$ form a complete system in the sense that only
-  the zero function is orthogonal to all of them.
-
-  By linearity of the integral, $(f,p)=0$ for every polynomial $p$.
-  Given $\varepsilon>0$, the Weierstrass approximation theorem
-  (\autoref{thm:analysis-i:weierstrass-approximation}) supplies a polynomial
-  $p$ with $|f(x)-p(x)|<\varepsilon$ for all $x\in[a,b]$.
-  Expanding the square and using $(f,p)=0$, we find that
-  \begin{align*}
-    \int_a^b f(x)^2\,dx
-      &=\int_a^b\bigl(f(x)-p(x)+p(x)\bigr)^2\,dx\\
-      &=\int_a^b(f(x)-p(x))^2\,dx
-          -\int_a^b p(x)^2\,dx\\
-      &\le\int_a^b(f(x)-p(x))^2\,dx\\
-      &\le\varepsilon^2(b-a).
-  \end{align*}
-  Since $\varepsilon$ is arbitrary, $\int_a^b f(x)^2\,dx=0$,
-  and positive definiteness gives $f=0$.
-\end{example}
-
-Here polynomial completeness expresses the same approximation
-principle as uniform density. The monomials themselves need
-not be orthogonal, which motivates orthogonalising them before
-computing Fourier coefficients.
-
-\begin{theorem}[Density of trigonometric polynomials]
-  \label{thm:analysis-i:trigonometric-density}
-  For every $f\in C_{2\pi}$ and $\varepsilon>0$, there exists a
-  trigonometric polynomial $p$ such that
-  $|f(t)-p(t)|<\varepsilon$ for all $t\in\R$.
-\end{theorem}
-\begin{proof}
-  \pendingreviewtext{Regard $f$ as a continuous real-valued function
-  on the unit circle by identifying $t$ with $(\cos t,\sin t)$.
-  We use the compact-space form of the Stone--Weierstrass theorem
-  (the interval case is \autoref{thm:analysis-i:stone-weierstrass}).
-  This form, stated here without a separate proof, says that a
-  real algebra of continuous functions on a compact Hausdorff
-  space is uniformly dense if it contains the constants and
-  separates points. The unit circle is compact and Hausdorff,
-  and the algebra generated by $1$, $\cos t$ and $\sin t$ has
-  both properties. The assertion follows.}
-\end{proof}
-
-It follows that if $f\in C_{2\pi}$ satisfies the orthogonality
-conditions
-\[
-  \begin{aligned}
-    \int_{-\pi}^{\pi} f(t)\cos(nt)\,dt&=0,
-      &&n=0,1,2,\ldots,\\
-    \int_{-\pi}^{\pi} f(t)\sin(nt)\,dt&=0,
-      &&n=1,2,\ldots,
-  \end{aligned}
-\]
-then $f=0$. Indeed the proof of
-\autoref{thm:analysis-i:monomial-completeness} applies with
-trigonometric polynomials in place of ordinary polynomials,
-using \autoref{thm:analysis-i:trigonometric-density}.
-\historynote{Fourier studied heat flowing round a ring insulated
-  from its surroundings~\cite[ch.~IV]{Fourier1822}. On a ring of
-  radius one, a temperature wave $\cos(nx)$ fades by a factor
-  $e^{-Kn^2t}$ in time $t$, where $K>0$ is the thermal diffusivity.
-  A wave with three crests loses half its amplitude in a ninth
-  of the time it takes a wave with one crest.}
-
-\input{problems/ps11/06-trigonometric-completeness/problem}
-
+% LEC12/IMG_9668, normalised coefficients.
 \subsection{The trigonometric Fourier coefficients}
 \label{sec:analysis-i:trigonometric-fourier-coefficients}
 
@@ -411,7 +356,113 @@ The partial sum $S_N f$ of \autoref{eq:analysis-i:trigonometric-fourier-series}
 through the $N$th mode is a trigonometric polynomial of degree at
 most $N$. By \autoref{thm:analysis-i:fourier-projection} it uniquely
 minimises the integrated squared distance from $f$ among these
-polynomials. For a continuous periodic function, the availability
-of trigonometric approximations of arbitrarily small uniform error
-then gives convergence of its Fourier partial sums in mean square,
-as we establish in the next section.
+polynomials.
+
+\subsection{Complete systems of functions}
+\label{sec:analysis-i:complete-function-systems}
+
+\pendingreviewtext{Could two different continuous periodic functions
+have exactly the same Fourier coefficients? Their difference would be
+orthogonal to every mode. This is a question about the whole system
+of functions, even though we compute the coefficients one at a time.}
+
+\begin{definition}[Complete orthogonal system]
+  \label{thm:analysis-i:complete-orthogonal-system}
+  An orthogonal family $S$ of nonzero vectors of $U$ is
+  \emph{complete} in $U$ if
+  \[
+    (w,s)=0\text{ for all }s\in S
+    \quad\Longrightarrow\quad w=0.
+  \]
+\end{definition}
+Thus there is no additional nonzero vector perpendicular to every
+member of a complete orthogonal system.
+
+\begin{theorem}[Completeness of finite orthogonal systems]
+  \label{thm:analysis-i:finite-orthogonal-completeness}
+  A finite orthogonal family of nonzero vectors in $U$ is complete
+  if and only if it is a basis for $U$.
+\end{theorem}
+\begin{proof}
+  Let the family be $S=\{u_1,\ldots,u_m\}$ and suppose first that
+  it is complete. Given $u\in U$, apply
+  \autoref{thm:analysis-i:fourier-projection} to its span $V$.
+  Then $u=v+w$, with $v\in V$ and $w\perp V$.
+  In particular, $(w,u_i)=0$ for each $i$,
+  hence by completeness $w=0$. Therefore $u=v\in V$,
+  which proves that $S$ spans $U$. We already know that $S$ is
+  linearly independent, so it is a basis.
+
+  \pendingreviewtext{Conversely, if $S$ is a basis and $(w,u_i)=0$
+  for every $i$, then writing $w$ as a linear combination of the
+  $u_i$ gives $(w,w)=0$. Consequently $w=0$, and $S$ is complete.}
+\end{proof}
+
+% Sources: LEC11/IMG_9656--IMG_9657 (upper half),
+% LEC12/IMG_9664 (bottom), IMG_9665 (top).
+\pendingreviewtext{For an infinite system, a function may require
+arbitrarily many terms to approximate it. We can test whether any
+nonzero function is orthogonal to every term by using uniform density.
+First try the argument on ordinary polynomials.}
+
+\begin{example}[Completeness of the monomials]
+  \label{thm:analysis-i:monomial-completeness}
+  Suppose $f\in C[a,b]$ satisfies
+  \[
+    \int_a^b f(x)x^n\,dx=0
+    \quad\text{for every }n=0,1,2,\ldots.
+  \]
+  Then $f$ is identically zero. Thus the monomials
+  $1,x,x^2,\ldots$ form a complete system in the sense that only
+  the zero function is orthogonal to all of them.
+
+  By linearity of the integral, $(f,p)=0$ for every polynomial $p$.
+  Given $\varepsilon>0$, the Weierstrass approximation theorem
+  (\autoref{thm:analysis-i:weierstrass-approximation}) supplies a polynomial
+  $p$ with $|f(x)-p(x)|<\varepsilon$ for all $x\in[a,b]$.
+  Expanding the square and using $(f,p)=0$, we find that
+  \begin{align*}
+    \int_a^b f(x)^2\,dx
+      &=\int_a^b\bigl(f(x)-p(x)+p(x)\bigr)^2\,dx\\
+      &=\int_a^b(f(x)-p(x))^2\,dx
+          -\int_a^b p(x)^2\,dx\\
+      &\le\int_a^b(f(x)-p(x))^2\,dx\\
+      &\le\varepsilon^2(b-a).
+  \end{align*}
+  Since $\varepsilon$ is arbitrary, $\int_a^b f(x)^2\,dx=0$,
+  and positive definiteness gives $f=0$.
+\end{example}
+
+\pendingreviewtext{Uniform density gave us completeness without
+assuming orthogonality of the monomials. For trigonometric polynomials
+we have both density and orthogonality of the modes.}
+
+It follows that if $f\in C_{2\pi}$ satisfies the orthogonality
+conditions
+\[
+  \begin{aligned}
+    \int_{-\pi}^{\pi} f(t)\cos(nt)\,dt&=0,
+      &&n=0,1,2,\ldots,\\
+    \int_{-\pi}^{\pi} f(t)\sin(nt)\,dt&=0,
+      &&n=1,2,\ldots,
+  \end{aligned}
+\]
+then $f=0$. Indeed the proof of
+\autoref{thm:analysis-i:monomial-completeness} applies with
+trigonometric polynomials in place of ordinary polynomials,
+using \autoref{thm:analysis-i:trigonometric-density}.
+\pendingreviewtext{Applying this conclusion to the difference of
+two continuous periodic functions shows that their Fourier coefficients
+determine them uniquely.}
+\historynote{Fourier studied heat flowing round a ring insulated
+  from its surroundings~\cite[ch.~IV]{Fourier1822}. On a ring of
+  radius one, a temperature wave $\cos(nx)$ fades by a factor
+  $e^{-Kn^2t}$ in time $t$, where $K>0$ is the thermal diffusivity.
+  A wave with three crests loses half its amplitude in a ninth
+  of the time it takes a wave with one crest.}
+
+\input{problems/ps11/06-trigonometric-completeness/problem}
+
+\pendingreviewtext{We can now distinguish two questions. Knowing all
+the coefficients determines $f$ in $C_{2\pi}$. How close to $f$ is
+the approximation obtained by keeping only the first $N$ modes?}

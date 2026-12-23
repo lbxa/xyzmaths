@@ -3,8 +3,10 @@
 \label{sec:analysis-i:convergence-of-fourier-series}
 
 
-A formal trigonometric expansion needs hypotheses before it can be
-identified with the function it is meant to represent.
+\pendingreviewtext{The Fourier partial sum $S_N f$ minimises the
+integral of the squared error among trigonometric polynomials of
+degree at most $N$. Can we use the density theorem to show that
+this error tends to zero?}
 \historynote*{Dirichlet's 1829 paper establishes convergence under
 specific conditions and examines shortcomings in earlier arguments
 ~\cite{Dirichlet1829}. Riemann later revisited representation and
@@ -12,10 +14,53 @@ integration~\cite{Riemann1867}. This sequence of problems explains
 why Fourier analysis helped drive more careful definitions of
 function, continuity, and convergence.}
 
+% Sources: LEC12/IMG_9668--IMG_9670 (upper half).
+\subsection{Trigonometric approximation in mean square}
+\label{sec:analysis-i:trigonometric-mean-square}
+
+The projection $S_N f$ \pendingreviewtext{with coefficients given by}
+\autoref{eq:analysis-i:normalized-fourier-coefficients}
+approximates $f\in C_{2\pi}$ in mean square.
+Indeed, fix $\varepsilon>0$. By
+\autoref{thm:analysis-i:trigonometric-density}, choose a
+trigonometric polynomial $p$ with $|f(t)-p(t)|<\varepsilon$
+for all $t\in\R$. For every $N$ at least the degree of $p$,
+optimality of $S_N f$ yields
+\[
+  \int_{-\pi}^{\pi}|f(t)-S_N f(t)|^2\,dt
+    \le\int_{-\pi}^{\pi}|f(t)-p(t)|^2\,dt
+    \le2\pi\varepsilon^2.
+\]
+Thus $\|f-S_N f\|_2\to0$.
+\begin{pendingreview}
+  Since $f-S_N f$ is orthogonal to each of the modes in $S_N f$,
+  the Pythagorean identity gives
+  \[
+    \|f\|_2^2=a_0^2+\sum_{n=1}^N(a_n^2+b_n^2)+\|f-S_N f\|_2^2.
+  \]
+\end{pendingreview}
+\pendingreviewtext{Letting $N\to\infty$ gives the trigonometric form
+of \emph{Parseval's identity},}
+\begin{equation}
+  \label{eq:analysis-i:trigonometric-parseval}
+  \int_{-\pi}^{\pi}|f(t)|^2\,dt
+    =a_0^2+\sum_{n=1}^{\infty}(a_n^2+b_n^2).
+\end{equation}
+\marginnote{\pendingreviewtext{Even a smooth wave can fool a
+  sampler. Take $N$ equally spaced readings per period.
+  At $t_j=2\pi j/N$, the angles $(N+1)t_j$ and $t_j$
+  differ by $2\pi j$. The waves $\sin((N+1)t)$ and $\sin t$
+  give identical samples, yet their inner product over a period
+  is zero. This is \emph{aliasing}.}}
+
 % Sources: LEC12/IMG_9663--IMG_9664 and IMG_9667,
 % IMG_9671 (lower half), IMG_9672 (first paragraph).
 \subsection{Bessel's inequality and completeness}
 \label{sec:analysis-i:bessel-inequality}
+
+\pendingreviewtext{Orthogonality gave the finite identity. Uniform
+density made the error tend to zero. What can we still conclude for
+an arbitrary orthonormal system when we have no density theorem?}
 
 Suppose $\{u_i\}_{i=1}^{\infty}$ is an orthonormal system in a
 real inner product space $U$, so $(u_i,u_j)=0$ when $i\ne j$
@@ -61,8 +106,8 @@ coefficient, as \autoref{fig:fourier:bessel-residual} shows.}
 \begin{figure}[htbp]
   \centering
   \input{figures/fourier/bessel-residual}
-  \caption[The change in squared projection error.]{\pendingreviewtext{In
-    this schematic comparison each row has length $\|u\|^2$. The
+  \caption[The change in squared projection error.]{\pendingreviewtext{Each
+    row has length $\|u\|^2$. The
     first $N$ terms keep their values. The next term takes a piece
     of length $a_{N+1}^2$ from the white region representing the
     squared error.}}
@@ -86,8 +131,10 @@ coefficient, as \autoref{fig:fourier:bessel-residual} shows.}
   $\sum_{i=1}^{\infty}a_i^2$.
 \end{proof}
 
-To conclude that a Cauchy sequence converges to an element
-of the space, the space itself must be complete. Recall the
+\subsection{Complete spaces and Parseval's identity}
+
+\pendingreviewtext{To guarantee that \emph{every} Cauchy sequence
+converges to an element of the space, we need completeness.} Recall the
 metric notion of completeness from
 \autoref{thm:analysis-i:complete-metric-space}.
 For a normed vector space $U$, the distance
@@ -101,9 +148,12 @@ between $u$ and $v$ is $\|u-v\|$.
   in the norm $\|u\|=(u,u)^{1/2}$.
 \end{definition}
 
-Recall that a norm satisfies positive definiteness, homogeneity,
-and the triangle inequality
-(\autoref{thm:analysis-i:normed-space}). The inner product norm
+\pendingreviewtext{For example, a Cauchy sequence in $C[a,b]$ with the
+supremum norm converges uniformly by
+\autoref{thm:analysis-i:uniform-cauchy-criterion}. Its limit is continuous
+by \autoref{thm:analysis-i:uniform-limit-continuity}, so $C[a,b]$ is a
+Banach space.}
+The inner product norm
 of a Hilbert space makes it a Banach space.
 
 Two different notions of completeness occur here. Completeness of
@@ -132,22 +182,26 @@ the residual is zero.
   \pendingreviewtext{Since $U$ is Hilbert, there exists a vector
   $v\in U$ such that $\|v_N-v\|\to0$.}
   Write $w=u-v$. Fix $i$ and take $N\ge i$ so
-  $(u-v_N,u_i)=0$. We have
-  \[
-    (w,u_i)=(v_N-v,u_i).
-  \]
-  \pendingreviewtext{The finite form of Bessel's inequality for
-  the single unit vector $u_i$ gives
-  $|(v_N-v,u_i)|\le\|v_N-v\|\to0$.}
+  $(u-v_N,u_i)=0$.
+  \begin{pendingreview}
+    Bessel's inequality for the single unit vector $u_i$ gives
+    \[
+      |(w,u_i)|=|(v_N-v,u_i)|\le\|v_N-v\|\to0.
+    \]
+  \end{pendingreview}
   Hence $(w,u_i)=0$ for every $i$.
 
-  The vector $v_N$ is orthogonal to $w$ for every $N$. Letting
-  $N\to\infty$ in the Pythagorean identity
-  $\|v_N+w\|^2=\|v_N\|^2+\|w\|^2$ gives
+  \begin{pendingreview}
+    For $w_N=u-v_N$, the reverse triangle inequality gives
+    \[
+      \bigl|\|w_N\|-\|w\|\bigr|\le\|w_N-w\|=\|v_N-v\|\to0.
+    \]
+  \end{pendingreview}
+  \pendingreviewtext{Taking limits in the finite Pythagorean identity from the proof of
+  \autoref{thm:analysis-i:bessel-inequality} yields}
   \[
-    \|u\|^2=\sum_{i=1}^{\infty}|(u,u_i)|^2+\|w\|^2,
+    \|u\|^2=\sum_{i=1}^{\infty}|(u,u_i)|^2+\|w\|^2.
   \]
-  since $v_N+w\to v+w=u$ and the norm is continuous.
   If the orthonormal family is complete, the preceding
   orthogonality equations force $w=0$. This yields both
   Parseval's identity and the stated expansion.
@@ -167,11 +221,15 @@ the residual is zero.
 \subsection{Polynomial approximation in mean square}
 \label{sec:analysis-i:legendre-approximation}
 
-The monomials in \autoref{thm:analysis-i:monomial-completeness}
+\pendingreviewtext{How can we use the same projection method for
+ordinary polynomials?} The monomials in
+\autoref{thm:analysis-i:monomial-completeness}
 form a complete system of functions on $[-1,1]$ by the
-Weierstrass theorem. Applying the Gram--Schmidt orthogonalisation
-procedure to $1,x,x^2,\ldots$ gives a new sequence of polynomials,
-each orthogonal to all the earlier polynomials. With the usual
+Weierstrass theorem. \pendingreviewtext{They are not mutually
+orthogonal, since $(1,x^2)=2/3$. At each step, subtract from $x^n$
+its projection onto the polynomials of degree less than $n$.
+The remainder is orthogonal to all those polynomials and still
+has degree $n$. This is the Gram--Schmidt procedure.} With the usual
 normalisation $P_n(1)=1$, these are the Legendre polynomials.
 
 \begin{example}[Legendre polynomials]
@@ -228,29 +286,34 @@ $v_N(x)=\sum_{n=0}^N a_n u_n(x)$ in this norm, then
   \lim_{N\to\infty}\int_{-1}^1
     \left(u(x)-\sum_{n=0}^N a_nu_n(x)\right)^2\,dx=0.
 \]
-This is called \emph{mean-square convergence}.
 The least-squares polynomial approximants are obtained by taking
 $a_n=(u,u_n)$ as in \autoref{thm:analysis-i:fourier-projection}.
 
 For continuous $u$ on $[-1,1]$, the Weierstrass theorem gives
 ordinary polynomial approximants of arbitrarily small uniform
-error. Their mean-square error is at most $2\varepsilon^2$ if
-their uniform error is at most $\varepsilon$. Because $v_N$ is the
-best approximation among polynomials of degree at most $N$, its
-mean-square error can be no larger. Thus $v_N\to u$ in the norm
-$\|\cdot\|_2$. This form of approximation needs less regularity
-than uniform polynomial approximation.
+error. \pendingreviewtext{If one such polynomial $p$ has uniform
+error at most $\varepsilon$, then $\|u-p\|_2^2\le2\varepsilon^2$.
+For every $N$ at least the degree of $p$, the best approximation
+$v_N$ has $\|u-v_N\|_2^2\le\|u-p\|_2^2$.} Thus $v_N\to u$ in the norm
+$\|\cdot\|_2$.
 
 % Sources: LEC12/IMG_9667 (upper half) and IMG_9669 (upper half).
 \subsection{Square-integrable functions}
 \label{sec:analysis-i:square-integrable-functions}
 
-For Fourier approximation, it is natural to consider
-$L^2(a,b)$, and in particular $L^2(-1,1)$ or $L^2(-\pi,\pi)$.
+On $C[a,b]$, a nonzero value persists on a neighbourhood and
+forces a positive squared norm. For discontinuous functions,
+the integral of the square can be zero even when the function
+is nonzero at some points.
+\pendingreviewtext{To extend mean-square approximation to functions
+with jumps we must decide when to regard two functions as the same.
+In $L^2(a,b)$ we identify functions whose difference has zero
+integrated square.}
+
 \begin{pendingreview}
   This space consists of equivalence classes of real-valued
-  square-integrable functions, with functions that agree except
-  on a set of measure zero representing the same element.
+  functions with $\int_a^b |f(x)|^2\,dx<\infty$. Functions that agree
+  except on a set of measure zero represent the same element.
   The inner product and norm are
   \[
     \begin{aligned}
@@ -263,10 +326,6 @@ $L^2(a,b)$, and in particular $L^2(-1,1)$ or $L^2(-\pi,\pi)$.
   $L^2(a,b)$ is a Hilbert space.
 \end{pendingreview}
 
-On $C[a,b]$, a nonzero value persists on a neighbourhood and
-forces a positive squared norm. For discontinuous functions,
-the integral of the square can be zero even when the function
-is nonzero at some points.
 \marginnote{\pendingreviewtext{Imagine a meter that reads a
   signal at ten fixed instants. A signal equal to $1$ at just
   those instants and $0$ elsewhere gives ten readings of $1$.
@@ -296,39 +355,25 @@ is nonzero at some points.
   In $L^2(a,b)$, $T$ and the zero function are the same element.
 \end{example}
 
-% Sources: LEC12/IMG_9668--IMG_9670 (upper half).
-\subsection{Trigonometric approximation in mean square}
-\label{sec:analysis-i:trigonometric-mean-square}
+\begin{pendingreview}
+  On $[-1,1]$, the Legendre system gives mean-square approximation
+  for every element of $L^2(-1,1)$. We use without proof that continuous
+  functions are dense in this space. First approximate a given element
+  by a continuous function within $\varepsilon/2$ in the integral norm.
+  Then approximate that function by a polynomial within $\varepsilon/2$
+  in the same norm. The triangle inequality gives an error less than
+  $\varepsilon$, and the best polynomial approximation of the same
+  degree can only improve the bound.
+\end{pendingreview}
 
-The projection $S_N f$ defined by
-\autoref{eq:analysis-i:normalized-fourier-coefficients}
-approximates $f\in C_{2\pi}$ in mean square.
-Indeed, fix $\varepsilon>0$. By
-\autoref{thm:analysis-i:trigonometric-density}, choose a
-trigonometric polynomial $p$ with $|f(t)-p(t)|<\varepsilon$
-for all $t\in\R$. For every $N$ at least the degree of $p$,
-optimality of $S_N f$ yields
-\[
-  \int_{-\pi}^{\pi}|f(t)-S_N f(t)|^2\,dt
-    \le\int_{-\pi}^{\pi}|f(t)-p(t)|^2\,dt
-    \le2\pi\varepsilon^2.
-\]
-Thus $\|f-S_N f\|_2\to0$. Orthogonality of the Fourier modes
-then yields the trigonometric form of Parseval's identity,
-\begin{equation}
-  \label{eq:analysis-i:trigonometric-parseval}
-  \int_{-\pi}^{\pi}|f(t)|^2\,dt
-    =a_0^2+\sum_{n=1}^{\infty}(a_n^2+b_n^2).
-\end{equation}
-\marginnote{\pendingreviewtext{Even a smooth wave can fool a
-  sampler. Take $N$ equally spaced readings per period.
-  At $t_j=2\pi j/N$, the angles $(N+1)t_j$ and $t_j$
-  differ by $2\pi j$. The waves $\sin((N+1)t)$ and $\sin t$
-  give identical samples, yet their inner product over a period
-  is zero. This is \emph{aliasing}.}}
+% Sources: LEC12/IMG_9668--IMG_9670 (upper half).
+\subsection{Parseval's identity on an interval and the Basel sum}
 
 \begin{pendingreview}
-  These conclusions extend to $L^2(-\pi,\pi)$. The
+  We can now drop the periodic endpoint condition in
+  \autoref{sec:analysis-i:trigonometric-mean-square}. Mean-square
+  convergence and \autoref{eq:analysis-i:trigonometric-parseval}
+  extend to $L^2(-\pi,\pi)$. The
   extension uses the fact, stated without proof here, that
   continuous periodic functions restricted to $[-\pi,\pi]$
   are dense in $L^2(-\pi,\pi)$ in the integral norm.
@@ -336,7 +381,10 @@ then yields the trigonometric form of Parseval's identity,
   to $f$ in this norm, we may approximate it by a trigonometric
   polynomial as above. The triangle inequality then gives
   arbitrarily accurate trigonometric polynomial approximations
-  to $f$ in mean square.
+  to $f$ in mean square. Optimality gives the same error bound
+  for the projections $S_N f$ of every sufficiently high degree.
+  Taking the limit in the finite Pythagorean identity gives Parseval's
+  identity as before.
 \end{pendingreview}
 \begin{pendingreview}
   In particular, if $f\in C[-\pi,\pi]$ and all its
@@ -347,16 +395,12 @@ then yields the trigonometric form of Parseval's identity,
   also complete for continuous functions on $[-\pi,\pi]$ that
   are not assumed periodic.
 
-  By the same reasoning, the Legendre polynomial system
-  gives mean-square approximation for $L^2(-1,1)$, using the
-  density of continuous functions in this space and polynomial
-  approximation. We also use this density without proof.
 \end{pendingreview}
 
 \begin{example}[The Basel sum]
   \label{thm:analysis-i:basel-sum}
   We can now derive the Basel sum $\sum_{n=1}^{\infty}1/n^2$
-  introduced earlier in \autoref{sec:analysis-i:convergence-preview}.
+  introduced earlier in \pendingreviewtext{\autoref{sec:analysis-i:basel-problem}}.
   We apply Parseval's identity to the function $f(t)=t$ on
   $[-\pi,\pi]$. This is square-integrable. Since $t$ and
   $t\cos(nt)$ are odd functions, its Fourier cosine
@@ -421,6 +465,12 @@ whereas the function $t\mapsto t$ takes different values there.
   \end{minipage}
 \end{fullwidth}
 
+\pendingreviewtext{Here the periodic extension has a jump at the
+identified endpoints. To study a Fourier series at a single point,
+we need information about how the function varies near that point.
+One way to quantify this variation is to bound it by a power of
+the distance.}
+
 \begin{definition}[Hölder continuity at a point]
   \label{thm:analysis-i:holder-continuity}
   A function $f$ is H\"older continuous at $t_0$ with exponent
@@ -448,4 +498,21 @@ assert convergence to its value at every point.}
 \input{problems/ps12/01-riemann-lebesgue-lemma/problem}
 \input{problems/ps12/02-square-wave/problem}
 \input{problems/ps12/03-rectified-sine/problem}
+
+\begin{pendingreview}
+  The final exercise asks us to integrate the series for $f(t)=t$.
+  Each partial sum vanishes at both endpoints, where $f$ takes the
+  values $-\pi$ and $\pi$. Thus the partial sums cannot converge
+  uniformly to $f$ on $[-\pi,\pi]$. Mean-square convergence suffices
+  for integration. For $-\pi\le a<b\le\pi$, apply
+  \autoref{thm:analysis-i:integral-cauchy-schwarz} on $[a,b]$ to
+  $f-S_N f$ and the constant function $1$. It gives
+  \[
+    \left|\int_a^b(f(t)-S_N f(t))\,dt\right|
+       \le \sqrt{b-a}\,\|f-S_N f\|_2\longrightarrow0,
+  \]
+  where the norm is taken over the whole period. Thus the integrals
+  of the partial sums converge to the integral of $f$.
+\end{pendingreview}
+
 \input{problems/ps12/05-fourier-series-quadratic/problem}
