@@ -1,7 +1,7 @@
 ---
 key: "ps05:two-by-two-determinant"
 source: "problems/ps05/02-two-by-two-determinant/problem"
-title: "Exercise"
+title: "The determinant of a two-by-two matrix"
 number: "5.4.2"
 assignment: "ps05"
 question: 2

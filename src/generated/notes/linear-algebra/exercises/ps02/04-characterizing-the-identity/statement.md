@@ -1,7 +1,7 @@
 ---
 key: "ps02:characterizing-the-identity"
 source: "problems/ps02/04-characterizing-the-identity/problem"
-title: "Exercise"
+title: "Characterising the identity matrix"
 number: "2.1.4"
 assignment: "ps02"
 question: 4

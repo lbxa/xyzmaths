@@ -1,7 +1,7 @@
 ---
 key: "ps04:prescribed-kernel-and-image"
 source: "problems/ps04/03-prescribed-kernel-and-image/problem"
-title: "Exercise"
+title: "A map with prescribed kernel and image"
 number: "4.3.14"
 assignment: "ps04"
 question: 3

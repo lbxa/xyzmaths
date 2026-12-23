@@ -1,7 +1,7 @@
 ---
 key: "ps09:inverse-eigenvalues"
 source: "problems/ps09/08-inverse-eigenvalues/problem"
-title: "Exercise"
+title: "Eigenvalues of inverse maps"
 number: "7.5.4"
 assignment: "ps09"
 question: 8

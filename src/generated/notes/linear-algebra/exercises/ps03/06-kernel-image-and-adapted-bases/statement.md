@@ -1,7 +1,7 @@
 ---
 key: "ps03:kernel-image-and-adapted-bases"
 source: "problems/ps03/06-kernel-image-and-adapted-bases/problem"
-title: "Exercise"
+title: "Kernel, image and the rank-nullity theorem"
 number: "4.3.18"
 assignment: "ps03"
 question: 6

@@ -1,7 +1,7 @@
 ---
 key: "ps02:one-sided-inverses"
 source: "problems/ps02/11-one-sided-inverses/problem"
-title: "Exercise"
+title: "One-sided inverses of square matrices"
 number: "3.3.9"
 assignment: "ps02"
 question: 11

@@ -1,7 +1,7 @@
 ---
 key: "ps02:upper-triangular-subspace"
 source: "problems/ps02/08-upper-triangular-subspace/problem"
-title: "Exercise"
+title: "The subspace of upper triangular matrices"
 number: "2.1.7"
 assignment: "ps02"
 question: 8

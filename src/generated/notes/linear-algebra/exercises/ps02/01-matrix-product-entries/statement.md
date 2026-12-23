@@ -1,7 +1,7 @@
 ---
 key: "ps02:matrix-product-entries"
 source: "problems/ps02/01-matrix-product-entries/problem"
-title: "Exercise"
+title: "Entries of a matrix product"
 number: "2.1.1"
 assignment: "ps02"
 question: 1

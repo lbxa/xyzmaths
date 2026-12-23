@@ -1,7 +1,7 @@
 ---
 key: "ps02:two-by-two-matrix-identities"
 source: "problems/ps02/09-two-by-two-matrix-identities/problem"
-title: "Exercise"
+title: "Commutation, powers and inverses of matrices"
 number: "2.1.8"
 assignment: "ps02"
 question: 9

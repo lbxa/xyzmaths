@@ -1,7 +1,7 @@
 ---
 key: "ps09:self-adjoint-composition"
 source: "problems/ps09/02-self-adjoint-composition/problem"
-title: "Exercise"
+title: "Composition of self-adjoint maps"
 number: "10.2.5"
 assignment: "ps09"
 question: 2

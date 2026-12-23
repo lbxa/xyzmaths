@@ -1,7 +1,7 @@
 ---
 key: "ps09:complex-matrix-isomorphism"
 source: "problems/ps09/06-complex-matrix-isomorphism/problem"
-title: "Exercise"
+title: "Representing complex numbers by real matrices"
 number: "7.4.1"
 assignment: "ps09"
 question: 6

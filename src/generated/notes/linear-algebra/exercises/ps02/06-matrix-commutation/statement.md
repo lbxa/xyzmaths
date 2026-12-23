@@ -1,7 +1,7 @@
 ---
 key: "ps02:matrix-commutation"
 source: "problems/ps02/06-matrix-commutation/problem"
-title: "Exercise"
+title: "Matrix commutation and matrix units"
 number: "2.1.5"
 assignment: "ps02"
 question: 6

@@ -1,7 +1,7 @@
 ---
 key: "ps05:three-by-three-triangular-determinant"
 source: "problems/ps05/04-three-by-three-triangular-determinant/problem"
-title: "Exercise"
+title: "A three-by-three triangular determinant"
 number: "5.4.3"
 assignment: "ps05"
 question: 4

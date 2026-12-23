@@ -1,7 +1,7 @@
 ---
 key: "ps09:prescribed-unitary-basis"
 source: "problems/ps09/11-prescribed-unitary-basis/problem"
-title: "Exercise"
+title: "An inner product with a prescribed orthonormal basis"
 number: "9.2.2"
 assignment: "ps09"
 question: 11

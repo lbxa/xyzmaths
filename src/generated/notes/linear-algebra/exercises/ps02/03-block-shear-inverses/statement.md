@@ -1,7 +1,7 @@
 ---
 key: "ps02:block-shear-inverses"
 source: "problems/ps02/03-block-shear-inverses/problem"
-title: "Exercise"
+title: "Multiplication and inversion of block shears"
 number: "2.1.3"
 assignment: "ps02"
 question: 3

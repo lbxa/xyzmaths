@@ -1,7 +1,7 @@
 ---
 key: "ps06:triangular-matrix-eigenvectors"
 source: "problems/ps06/01-triangular-matrix-eigenvectors/problem"
-title: "Exercise"
+title: "Eigenvectors of a triangular matrix"
 number: "7.3.2"
 assignment: "ps06"
 question: 1

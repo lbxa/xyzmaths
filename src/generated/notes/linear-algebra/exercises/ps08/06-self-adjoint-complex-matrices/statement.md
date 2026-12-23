@@ -1,7 +1,7 @@
 ---
 key: "ps08:self-adjoint-complex-matrices"
 source: "problems/ps08/06-self-adjoint-complex-matrices/problem"
-title: "Exercise"
+title: "Self-adjoint matrices over the complex field"
 number: "10.2.8"
 assignment: "ps08"
 question: 6

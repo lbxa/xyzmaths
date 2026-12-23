@@ -1,7 +1,7 @@
 ---
 key: "ps07:tensor-inner-products"
 source: "problems/ps07/02-tensor-inner-products/problem"
-title: "Exercise"
+title: "Testing bilinear forms for inner products"
 number: "8.1.4"
 assignment: "ps07"
 question: 2

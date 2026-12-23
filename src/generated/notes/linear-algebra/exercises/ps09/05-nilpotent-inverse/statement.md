@@ -1,7 +1,7 @@
 ---
 key: "ps09:nilpotent-inverse"
 source: "problems/ps09/05-nilpotent-inverse/problem"
-title: "Exercise"
+title: "Inversion by a finite geometric sum"
 number: "3.3.10"
 assignment: "ps09"
 question: 5

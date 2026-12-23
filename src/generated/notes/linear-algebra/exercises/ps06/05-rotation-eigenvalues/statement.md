@@ -1,7 +1,7 @@
 ---
 key: "ps06:rotation-eigenvalues"
 source: "problems/ps06/05-rotation-eigenvalues/problem"
-title: "Exercise"
+title: "Eigenvalues of planar rotations"
 number: "7.4.3"
 assignment: "ps06"
 question: 5

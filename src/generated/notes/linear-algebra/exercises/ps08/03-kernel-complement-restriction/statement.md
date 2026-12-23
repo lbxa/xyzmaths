@@ -1,7 +1,7 @@
 ---
 key: "ps08:kernel-complement-restriction"
 source: "problems/ps08/03-kernel-complement-restriction/problem"
-title: "Exercise"
+title: "Restriction to the kernel's orthogonal complement"
 number: "10.3.2"
 assignment: "ps08"
 question: 3

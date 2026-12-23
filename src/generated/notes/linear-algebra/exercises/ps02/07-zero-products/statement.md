@@ -1,7 +1,7 @@
 ---
 key: "ps02:zero-products"
 source: "problems/ps02/07-zero-products/problem"
-title: "Exercise"
+title: "Zero products of nonzero matrices"
 number: "2.1.6"
 assignment: "ps02"
 question: 7

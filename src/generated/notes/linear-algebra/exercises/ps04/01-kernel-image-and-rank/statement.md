@@ -1,7 +1,7 @@
 ---
 key: "ps04:kernel-image-and-rank"
 source: "problems/ps04/01-kernel-image-and-rank/problem"
-title: "Exercise"
+title: "Computing kernel, image and rank"
 number: "4.3.11"
 assignment: "ps04"
 question: 1

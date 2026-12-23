@@ -1,7 +1,7 @@
 ---
 key: "ps09:self-adjoint-converse"
 source: "problems/ps09/09-self-adjoint-converse/problem"
-title: "Exercise"
+title: "Converse of the spectral theorem"
 number: "11.4.2"
 assignment: "ps09"
 question: 9

@@ -1,7 +1,7 @@
 ---
 key: "ps09:powers-of-i"
 source: "problems/ps09/07-powers-of-i/problem"
-title: "Exercise"
+title: "Powers of the imaginary unit"
 number: "7.4.2"
 assignment: "ps09"
 question: 7

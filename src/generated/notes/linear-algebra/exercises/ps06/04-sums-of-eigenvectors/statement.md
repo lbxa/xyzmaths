@@ -1,7 +1,7 @@
 ---
 key: "ps06:sums-of-eigenvectors"
 source: "problems/ps06/04-sums-of-eigenvectors/problem"
-title: "Exercise"
+title: "Sums of eigenvectors"
 number: "7.1.5"
 assignment: "ps06"
 question: 4

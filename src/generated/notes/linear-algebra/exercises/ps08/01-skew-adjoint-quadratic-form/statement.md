@@ -1,7 +1,7 @@
 ---
 key: "ps08:skew-adjoint-quadratic-form"
 source: "problems/ps08/01-skew-adjoint-quadratic-form/problem"
-title: "Exercise"
+title: "Skew-adjoint maps and quadratic forms"
 number: "10.2.3"
 assignment: "ps08"
 question: 1
