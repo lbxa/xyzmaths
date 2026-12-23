@@ -40,23 +40,18 @@
   For part (iii), the ratios are well defined because their denominators
   are positive. We have $r_2=1$. For $n\geq3$, substitute the recurrence
   into the numerator and split the fraction to obtain
-  \begin{align*}
-    r_n&=\frac{F_n}{F_{n-1}}\\
-       &=\frac{F_{n-1}+F_{n-2}}{F_{n-1}}\\
-       &=\frac{F_{n-1}}{F_{n-1}}+\frac{F_{n-2}}{F_{n-1}}\\
-       &=1+\frac{F_{n-2}}{F_{n-1}}.
-  \end{align*}
-  By part (i), we have $0<F_{n-2}\leq F_{n-1}$. Dividing by the
-  positive number $F_{n-1}$ gives
   \[
-    0<\frac{F_{n-2}}{F_{n-1}}\leq1.
+    r_n=\frac{F_n}{F_{n-1}}
+       =\frac{F_{n-1}+F_{n-2}}{F_{n-1}}
+       =1+\frac{F_{n-2}}{F_{n-1}}.
   \]
-  Adding $1$ now gives $1<r_n\leq2$.
+  By part (i), we have $0<F_{n-2}\leq F_{n-1}$.
+  \pendingreviewtext{The last fraction is positive and at most $1$,
+  so $1<r_n\leq2$.}
   Including $r_2$, we conclude that
   \[
     \forall n\geq2,\quad 1\leq r_n\leq2.
   \]
-  Thus the ratio sequence is bounded.
 
   For part (iv), assume that $r_n\to L$. The bounds above give
   $1\leq L\leq2$, so $L$ is nonzero.
@@ -68,19 +63,8 @@
       at $\varphi\approx1.618$. The axes use equal units.}
     \label{fig:ps03:golden-ratio-fixed-point}
   \end{marginfigure}
-  To express $r_n$ in terms of $r_{n-1}$, recall from part (iii) that,
-  for $n\geq3$,
-  \[
-    r_n=\frac{F_n}{F_{n-1}}=1+\frac{F_{n-2}}{F_{n-1}}.
-  \]
-  The preceding ratio is $r_{n-1}=F_{n-1}/F_{n-2}$. Since both
-  Fibonacci terms are positive, we can take its reciprocal to obtain
-  \[
-    \frac{1}{r_{n-1}}
-      =\frac{1}{F_{n-1}/F_{n-2}}
-      =\frac{F_{n-2}}{F_{n-1}}.
-  \]
-  Substituting this into the expression for $r_n$ gives the recurrence
+  \pendingreviewtext{The fraction $F_{n-2}/F_{n-1}$ in part (iii) is
+  the reciprocal of $r_{n-1}=F_{n-1}/F_{n-2}$. Thus}
   \[
     r_n=1+\frac{1}{r_{n-1}},\qquad n\geq3.
   \]

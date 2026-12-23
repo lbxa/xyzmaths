@@ -22,11 +22,11 @@ The choices are made in this order because the tolerance $\eta$ for $f$ comes fr
 
 ::::figure{id="fig:ps05:composition-neighbourhoods"}
 
-[![ Schematic neighbourhoods for a composition. First choose \\eta to reach the required output tolerance \\varepsilon. Then choose \\delta to reach that intermediate tolerance \\eta. The arrows show the order in which inputs pass through the maps.](/notes/maths-analysis/figures/composition-neighbourhoods.svg){.tikz-diagram}](/notes/maths-analysis/figures/composition-neighbourhoods.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![ First choose \\eta to reach the required output tolerance \\varepsilon. Then choose \\delta to reach that intermediate tolerance \\eta. The arrows show the order in which inputs pass through the maps.](/notes/maths-analysis/figures/composition-neighbourhoods.svg){.tikz-diagram}](/notes/maths-analysis/figures/composition-neighbourhoods.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure C.23. Schematic neighbourhoods for a composition. First choose $\eta$ to reach the required output tolerance $\varepsilon$. Then choose $\delta$ to reach that intermediate tolerance $\eta$. The arrows show the order in which inputs pass through the maps.
+Figure C.23. First choose $\eta$ to reach the required output tolerance $\varepsilon$. Then choose $\delta$ to reach that intermediate tolerance $\eta$. The arrows show the order in which inputs pass through the maps.
 
 :::
 

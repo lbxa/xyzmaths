@@ -1,6 +1,6 @@
 ::::::div{class="proof"}
 
-*Solution.* [^108] Fix a set $S$ such that $A_\gamma\subseteq S$ for every $\gamma\in\Gamma$. All complements in this proof are taken relative to $S$, so
+*Solution.* [^109] Fix a set $S$ such that $A_\gamma\subseteq S$ for every $\gamma\in\Gamma$. All complements in this proof are taken relative to $S$, so
 
 $$
 A_\gamma^c=S\setminus A_\gamma.
@@ -30,25 +30,13 @@ $$
 x\in\left(\bigcup_{\gamma\in\Gamma}A_\gamma\right)^c.
 $$
 
-Then $x\in S$ and $x$ does not belong to the union. If $x$ belonged to any $A_\gamma$, it would belong to the union. Therefore $x\notin A_\gamma$ for every $\gamma\in\Gamma$. Since $x\in S$, this gives $x\in A_\gamma^c$ for every $\gamma$, and hence
+:span[Then $x\in S$ and none of the sets $A_\gamma$ contains $x$. Thus $x$ belongs to every $A_\gamma^c$, so]{class="pending-review"}
 
 $$
 x\in\bigcap_{\gamma\in\Gamma}A_\gamma^c.
 $$
 
-Conversely, suppose that
-
-$$
-x\in\bigcap_{\gamma\in\Gamma}A_\gamma^c.
-$$
-
-Then $x\in S$ and $x\notin A_\gamma$ for every $\gamma\in\Gamma$. Thus no member of the family contains $x$, so $x$ does not belong to their union. Consequently,
-
-$$
-x\in\left(\bigcup_{\gamma\in\Gamma}A_\gamma\right)^c.
-$$
-
-Both inclusions hold, proving the first equality.
+:span[Conversely, if $x$ belongs to every $A_\gamma^c$, then $x\in S$ and $x\notin A_\gamma$ for every $\gamma$. Hence $x$ lies in the complement of the union.]{class="pending-review"}
 
 *The complement of the intersection.* Suppose that
 
@@ -62,19 +50,7 @@ $$
 x\in\bigcup_{\gamma\in\Gamma}A_\gamma^c.
 $$
 
-Conversely, suppose that
-
-$$
-x\in\bigcup_{\gamma\in\Gamma}A_\gamma^c.
-$$
-
-Then $x\in A_{\gamma_0}^c$ for at least one index $\gamma_0$. Hence $x\in S$ and $x\notin A_{\gamma_0}$. Since $x$ fails to belong to this member of the family, it cannot belong to the intersection. Thus
-
-$$
-x\in\left(\bigcap_{\gamma\in\Gamma}A_\gamma\right)^c.
-$$
-
-Both inclusions hold, proving the second equality.
+:span[Conversely, if $x$ belongs to the union of the complements, then $x\in A_{\gamma_0}^c$ for some $\gamma_0$. Thus $x\in S$ and $x\notin A_{\gamma_0}$, so $x$ lies outside the intersection.]{class="pending-review"}
 
 If $\Gamma$ is empty, we use the relative conventions
 
@@ -91,8 +67,8 @@ Both identities then follow from $\varnothing^c=S$ and $S^c=\varnothing$.
 
 ::::::
 
-:::notes{id="footnotes-106"}
+:::notes{id="footnotes-108"}
 
-[^108]: To prove $A=B$, prove both inclusions. Start with an arbitrary $x\in A$ and show $x\in B$. Then start with an arbitrary $x\in B$ and show $x\in A$. No separate choice of a universe is needed unless complements are involved.
+[^109]: To prove $A=B$, prove both inclusions. Start with an arbitrary $x\in A$ and show $x\in B$. Then start with an arbitrary $x\in B$ and show $x\in A$. No separate choice of a universe is needed unless complements are involved.
 
 :::

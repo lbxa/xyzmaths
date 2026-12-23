@@ -38,17 +38,17 @@ $$
 \bigl||x|-|y|\bigr|<|x|+|y|=|x-y|.
 $$
 
-Thus equality holds exactly when $xy\geq0$. Taking absolute values can be pictured as folding the number line at zero. Points on the same side keep their separation, while points on opposite sides move closer together. [Figure C.13](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps03:reverse-triangle-distance) illustrates this folding.
+Thus equality holds exactly when $xy\geq0$. Taking absolute values can be pictured as folding the number line at zero. Points on the same side keep their separation, while points on opposite sides move closer together. [Figure C.3](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps03:reverse-triangle-distance) illustrates this folding.
 
 :::::div{class="margin-figure"}
 
 ::::figure{id="fig:ps03:reverse-triangle-distance"}
 
-[![Schematic folding by t\\mapsto\|t\|. Both rows use the same scale. Here y\<0\<x\<\|y\|, and the gap shrinks from \|x-y\| to \\bigl\|\|x\|-\|y\|\\bigr\|. Points on the same half-line keep their separation.](/notes/maths-analysis/figures/reverse-triangle-distance.svg){.tikz-diagram}](/notes/maths-analysis/figures/reverse-triangle-distance.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![The map t\\mapsto\|t\| folds the number line at zero. Both rows use the same scale. Here y\<0\<x\<\|y\|, and the gap shrinks from \|x-y\| to \\bigl\|\|x\|-\|y\|\\bigr\|. Points on the same half-line keep their separation.](/notes/maths-analysis/figures/reverse-triangle-distance.svg){.tikz-diagram}](/notes/maths-analysis/figures/reverse-triangle-distance.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure C.13. Schematic folding by $t\mapsto|t|$. Both rows use the same scale. Here $y<0<x<|y|$, and the gap shrinks from $|x-y|$ to $\bigl||x|-|y|\bigr|$. Points on the same half-line keep their separation.
+Figure C.3. The map $t\mapsto|t|$ folds the number line at zero. Both rows use the same scale. Here $y<0<x<|y|$, and the gap shrinks from $|x-y|$ to $\bigl||x|-|y|\bigr|$. Points on the same half-line keep their separation.
 
 :::
 

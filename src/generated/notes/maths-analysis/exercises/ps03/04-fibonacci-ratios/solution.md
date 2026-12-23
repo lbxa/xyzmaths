@@ -23,28 +23,16 @@ But $F_n\geq1$ for every $n\geq1$, so taking limits gives $L\geq1$. This contrad
 For part (iii), the ratios are well defined because their denominators are positive. We have $r_2=1$. For $n\geq3$, substitute the recurrence into the numerator and split the fraction to obtain
 
 $$
-\begin{aligned}
-    r_n&=\frac{F_n}{F_{n-1}}\\
-       &=\frac{F_{n-1}+F_{n-2}}{F_{n-1}}\\
-       &=\frac{F_{n-1}}{F_{n-1}}+\frac{F_{n-2}}{F_{n-1}}\\
-       &=1+\frac{F_{n-2}}{F_{n-1}}.
-  
-\end{aligned}
+r_n=\frac{F_n}{F_{n-1}}
+       =\frac{F_{n-1}+F_{n-2}}{F_{n-1}}
+       =1+\frac{F_{n-2}}{F_{n-1}}.
 $$
 
-By part (i), we have $0<F_{n-2}\leq F_{n-1}$. Dividing by the positive number $F_{n-1}$ gives
-
-$$
-0<\frac{F_{n-2}}{F_{n-1}}\leq1.
-$$
-
-Adding $1$ now gives $1<r_n\leq2$. Including $r_2$, we conclude that
+By part (i), we have $0<F_{n-2}\leq F_{n-1}$. :span[The last fraction is positive and at most $1$, so $1<r_n\leq2$.]{class="pending-review"} Including $r_2$, we conclude that
 
 $$
 \forall n\geq2,\quad 1\leq r_n\leq2.
 $$
-
-Thus the ratio sequence is bounded.
 
 For part (iv), assume that $r_n\to L$. The bounds above give $1\leq L\leq2$, so $L$ is nonzero.
 
@@ -56,7 +44,7 @@ For part (iv), assume that $r_n\to L$. The bounds above give $1\leq L\leq2$, so 
 
 :::figcaption
 
-Figure C.19. The positive intersection satisfies $\varphi=1+1/\varphi$. Dotted guides locate both coordinates at $\varphi\approx1.618$. The axes use equal units.
+Figure C.11. The positive intersection satisfies $\varphi=1+1/\varphi$. Dotted guides locate both coordinates at $\varphi\approx1.618$. The axes use equal units.
 
 :::
 
@@ -64,21 +52,7 @@ Figure C.19. The positive intersection satisfies $\varphi=1+1/\varphi$. Dotted g
 
 :::::
 
-To express $r_n$ in terms of $r_{n-1}$, recall from part (iii) that, for $n\geq3$,
-
-$$
-r_n=\frac{F_n}{F_{n-1}}=1+\frac{F_{n-2}}{F_{n-1}}.
-$$
-
-The preceding ratio is $r_{n-1}=F_{n-1}/F_{n-2}$. Since both Fibonacci terms are positive, we can take its reciprocal to obtain
-
-$$
-\frac{1}{r_{n-1}}
-      =\frac{1}{F_{n-1}/F_{n-2}}
-      =\frac{F_{n-2}}{F_{n-1}}.
-$$
-
-Substituting this into the expression for $r_n$ gives the recurrence
+:span[The fraction $F_{n-2}/F_{n-1}$ in part (iii) is the reciprocal of $r_{n-1}=F_{n-1}/F_{n-2}$. Thus]{class="pending-review"}
 
 $$
 r_n=1+\frac{1}{r_{n-1}},\qquad n\geq3.
@@ -90,7 +64,7 @@ $$
 L=1+\frac{1}{L}.
 $$
 
-Geometrically, $(L,L)$ lies on both $y=x$ and $y=1+1/x$, as shown in [Figure C.19](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps03:golden-ratio-fixed-point). Multiplying by $L$ and bringing all terms to one side gives
+Geometrically, $(L,L)$ lies on both $y=x$ and $y=1+1/x$, as shown in [Figure C.11](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps03:golden-ratio-fixed-point). Multiplying by $L$ and bringing all terms to one side gives
 
 $$
 L^2=L+1,\qquad L^2-L-1=0.
@@ -116,7 +90,7 @@ The identity $\varphi-1=1/\varphi$ also has a geometric interpretation.
 
 :::figcaption
 
-Figure C.20. A golden rectangle subdivides into squares with side lengths $1,\varphi^{-1},\varphi^{-2},\ldots$. The golden spiral passes through successive corners. Each quarter-turn inward shrinks the distance from its centre by $1/\varphi$. The subdivision continues indefinitely.
+Figure C.12. A golden rectangle subdivides into squares with side lengths $1,\varphi^{-1},\varphi^{-2},\ldots$. The golden spiral passes through successive corners. Each quarter-turn inward shrinks the distance from its centre by $1/\varphi$. The subdivision continues indefinitely.
 
 :::
 
@@ -124,4 +98,4 @@ Figure C.20. A golden rectangle subdivides into squares with side lengths $1,\va
 
 :::::
 
-A rectangle with side lengths $1$ and $\varphi$ leaves a smaller, rotated copy of itself when a unit square is removed. Repeating this step gives the squares in [Figure C.20](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps03:golden-rectangle-spiral). The golden spiral winds through their corners, shrinking its distance from the centre by $1/\varphi$ with each quarter-turn ([Duan 2019](/notes/maths-analysis/references/#ref-Duan2019GoldenSpirals)).
+A rectangle with side lengths $1$ and $\varphi$ leaves a smaller, rotated copy of itself when a unit square is removed. Repeating this step gives the squares in [Figure C.12](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps03:golden-rectangle-spiral). The golden spiral winds through their corners, shrinking its distance from the centre by $1/\varphi$ with each quarter-turn ([Duan 2019](/notes/maths-analysis/references/#ref-Duan2019GoldenSpirals)).

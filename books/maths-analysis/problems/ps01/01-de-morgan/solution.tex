@@ -30,27 +30,15 @@ Suppose that
 \[
   x\in\left(\bigcup_{\gamma\in\Gamma}A_\gamma\right)^c.
 \]
-Then $x\in S$ and $x$ does not belong to the union.
-If $x$ belonged to any $A_\gamma$, it would belong to the union.
-Therefore $x\notin A_\gamma$ for every $\gamma\in\Gamma$.
-Since $x\in S$, this gives $x\in A_\gamma^c$ for every $\gamma$,
-and hence
+\pendingreviewtext{Then $x\in S$ and none of the sets $A_\gamma$
+contains $x$. Thus $x$ belongs to every $A_\gamma^c$, so}
 \[
   x\in\bigcap_{\gamma\in\Gamma}A_\gamma^c.
 \]
 
-Conversely, suppose that
-\[
-  x\in\bigcap_{\gamma\in\Gamma}A_\gamma^c.
-\]
-Then $x\in S$ and $x\notin A_\gamma$ for every $\gamma\in\Gamma$. Thus no member of the family contains $x$, so $x$ does not belong
-to their union. Consequently,
-\[
-  x\in\left(\bigcup_{\gamma\in\Gamma}A_\gamma\right)^c.
-\]
-Both inclusions hold, proving the first equality.
-
-\handoutonly{\clearpage}
+\pendingreviewtext{Conversely, if $x$ belongs to every $A_\gamma^c$,
+then $x\in S$ and $x\notin A_\gamma$ for every $\gamma$. Hence $x$
+lies in the complement of the union.}
 
 \textit{The complement of the intersection.}
 Suppose that
@@ -66,18 +54,10 @@ Thus $x\in A_{\gamma_0}^c$, which gives
   x\in\bigcup_{\gamma\in\Gamma}A_\gamma^c.
 \]
 
-Conversely, suppose that
-\[
-  x\in\bigcup_{\gamma\in\Gamma}A_\gamma^c.
-\]
-Then $x\in A_{\gamma_0}^c$ for at least one index $\gamma_0$.
-Hence $x\in S$ and $x\notin A_{\gamma_0}$.
-Since $x$ fails to belong to this member of the family, it cannot
-belong to the intersection. Thus
-\[
-  x\in\left(\bigcap_{\gamma\in\Gamma}A_\gamma\right)^c.
-\]
-Both inclusions hold, proving the second equality.
+\pendingreviewtext{Conversely, if $x$ belongs to the union of the
+complements, then $x\in A_{\gamma_0}^c$ for some $\gamma_0$. Thus
+$x\in S$ and $x\notin A_{\gamma_0}$, so $x$ lies outside the
+intersection.}
 
 If $\Gamma$ is empty, we use the relative conventions
 \[

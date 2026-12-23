@@ -7,7 +7,7 @@ f(x)=\frac1{1+x}-\frac1{1+ax},
     \qquad x\ge0,\quad a>1.
 $$
 
-To find the global maximum $x^*$ such that $f(x)\le f(x^*)$, first consider $f'(x^*)=0$,
+:span[To locate the maximum, we differentiate and factor the numerator to obtain]{class="pending-review"}
 
 $$
 \begin{aligned}
@@ -17,42 +17,7 @@ $$
     \end{aligned}
 $$
 
-Since $a>1$ and the denominator is strictly positive for $x\ge0$, the critical points satisfy
-
-$$
-\begin{aligned}
-      f'(x)=0&\iff 1-ax^2=0\\
-        &\iff x^2=\frac1a\\
-        &\iff x=\pm\frac1{\sqrt a}\\
-        &\iff x=\frac1{\sqrt a},\qquad x\ge0.
-    \end{aligned}
-$$
-
-The sign of $f'(x)$ is determined by the $(1-ax^2)$ term. For $x<1/\sqrt a$,
-
-$$
-\begin{aligned}
-      0\le x<\frac1{\sqrt a}
-        &\implies 0\le x^2<\frac1a\\
-        &\implies ax^2<1\\
-        &\implies 1-ax^2>0\\
-        &\implies f'(x)>0.
-    \end{aligned}
-$$
-
-Similarly, for $x>1/\sqrt a$,
-
-$$
-\begin{aligned}
-      0<\frac1{\sqrt a}<x
-        &\implies 0<\frac1a<x^2\\
-        &\implies 1<ax^2\\
-        &\implies 1-ax^2<0\\
-        &\implies f'(x)<0.
-    \end{aligned}
-$$
-
-Since $f'(x)>0$ for $0\le x<1/\sqrt a$ and $f'(x)<0$ for $x>1/\sqrt a$, the function $f$ is strictly increasing before $1/\sqrt a$ and strictly decreasing afterward. This follows from the mean value theorem on any closed interval on either side of $1/\sqrt a$, including intervals starting at $0$. The sign change is illustrated in [Figure C.31](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps07:rational-maximum).
+Since $a>1$ and the denominator is strictly positive for $x\ge0$, :span[$f'(x)$ has the sign of $1-ax^2$, which is positive for $0\le x<1/\sqrt a$, zero at $1/\sqrt a$ and negative for $x>1/\sqrt a$. Thus]{class="pending-review"} the function $f$ is strictly increasing before $1/\sqrt a$ and strictly decreasing afterward. This follows from the mean value theorem on any closed interval on either side of $1/\sqrt a$, including intervals starting at $0$. The sign change is illustrated in [Figure C.31](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps07:rational-maximum).
 
 :::::div{class="margin-figure"}
 
@@ -70,7 +35,7 @@ Figure C.31. The case $a=4$. The function increases up to $x^*=1/2$ and decrease
 
 :::::
 
-Therefore, $f$ attains its unique global maximum at $x^*=1/\sqrt a$,
+Therefore, $f$ attains its unique global maximum at $x^*=1/\sqrt a$, :span[which gives]{class="pending-review"}
 
 $$
 \begin{aligned}

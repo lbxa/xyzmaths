@@ -1,28 +1,12 @@
 ::::::div{class="proof"}
 
-*Solution.* **Claim.** Let $I\subseteq \mathbb{R}$ be an interval with finite endpoints $a$, $b$. If $f: I \rightarrow \mathbb{R}$ is uniformly continuous then $f$ is bounded on $I$.
-
-Suppose $f$ is uniformly continuous on $I$. By definition, for every $\varepsilon > 0$ there is a $\delta > 0$ such that
+*Solution.* Suppose $f$ is uniformly continuous on $I$. :span[Taking $\varepsilon=1$, choose $\delta>0$ such that for all $x,y\in I$,]{class="pending-review"}
 
 $$
-\forall x,y \in I,\quad |x - y| < \delta \implies |f(x) - f(y)| < \varepsilon.
+|x-y|<\delta \implies |f(x)-f(y)|<1.
 $$
 
-Choose $\varepsilon = 1$. Then there exists a $\delta > 0$ such that
-
-$$
-|x - y| < \delta \implies |f(x) - f(y)| < 1.
-$$
-
-Our goal is to show that there exists a finite constant $M > 0$ such that
-
-$$
-|f(x)| \le M,\quad \forall x \in I.
-$$
-
-If $I$ is empty, the claim is immediate. Otherwise, fix $x_0\in I$ once and for all.
-
-Since $a$ and $b$ are finite endpoints, we consider an arbitrary point $x\in I$. We will connect $x_0$ to $x$ by $N$ steps, each shorter than $\delta$. Uniform continuity then bounds each output change by $1$.
+If $I$ is empty, :span[boundedness is immediate.]{class="pending-review"} Otherwise, fix $x_0\in I$ once and for all. :span[We can reach any $x\in I$ from $x_0$ in a fixed number of steps, each shorter than $\delta$.]{class="pending-review"}
 
 [Figure C.26](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps05:uniform-continuity-chain) illustrates the finite chain of small steps.
 
@@ -30,11 +14,11 @@ Since $a$ and $b$ are finite endpoints, we consider an arbitrary point $x\in I$.
 
 ::::figure{id="fig:ps05:uniform-continuity-chain"}
 
-[![ A schematic chain inside I, with the open-interval case shown. Every successive gap is less than \\delta, so each corresponding output change is less than 1. The dots omit intermediate steps in the finite chain.](/notes/maths-analysis/figures/uniform-continuity-chain.svg){.tikz-diagram}](/notes/maths-analysis/figures/uniform-continuity-chain.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![ The chain stays inside I, even when I is open as shown. Every successive gap is less than \\delta, so each corresponding output change is less than 1. The dots omit intermediate steps in the finite chain.](/notes/maths-analysis/figures/uniform-continuity-chain.svg){.tikz-diagram}](/notes/maths-analysis/figures/uniform-continuity-chain.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure C.26. A schematic chain inside $I$, with the open-interval case shown. Every successive gap is less than $\delta$, so each corresponding output change is less than $1$. The dots omit intermediate steps in the finite chain.
+Figure C.26. The chain stays inside $I$, even when $I$ is open as shown. Every successive gap is less than $\delta$, so each corresponding output change is less than $1$. The dots omit intermediate steps in the finite chain.
 
 :::
 
@@ -42,21 +26,7 @@ Figure C.26. A schematic chain inside $I$, with the open-interval case shown. Ev
 
 :::::
 
-Since $I\subseteq[a,b]$, taking $N$ equally spaced steps between $x_0$ and $x$ makes each step no longer than
-
-$$
-\dfrac{b - a}{N}.
-$$
-
-To apply the uniform-continuity bound at each step, choose $N$ so that
-
-$$
-\dfrac{b - a}{N} < \delta \iff \dfrac{b - a}{\delta} < N.
-$$
-
-Since $b - a$ and $\delta$ are both fixed, we can select an integer $N\ge2$ that works for every pair of points in $I$.
-
-Such an integer exists by the Archimedean property. Set
+:span[Since $I\subseteq[a,b]$, the distance to cover is at most $b-a$. By the Archimedean property choose an integer $N\ge2$ with $N>(b-a)/\delta$. For any $x\in I$, set]{class="pending-review"}
 
 $$
 x_k=x_0+\frac{k}{N}(x-x_0),\qquad k=0,\ldots,N.
@@ -93,9 +63,9 @@ $$
 
 Set $M=N+|f(x_0)|>0$.
 
-Both $N$ and $x_0$ are fixed, so $M$ does not depend on $x$. Since $N$ and $|f(x_0)|$ are both finite, $f$ is bounded on $I$. Therefore we have proved that if $f$ is uniformly continuous over $I$, then it is bounded.
+Both $N$ and $x_0$ are fixed, so $M$ does not depend on $x$. :span[Hence $f$ is bounded on $I$.]{class="pending-review"}
 
-For $f(x)=1/(1+x)$ on $(-1,1)$, we will prove continuity and unboundedness. The contrapositive of the claim will then rule out uniform continuity on this bounded interval.
+:span[Now consider $f(x)=1/(1+x)$ on $(-1,1)$. This quotient of continuous functions is continuous there because $1+x>0$.]{class="pending-review"}
 
 [Figure C.27](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps05:unbounded-reciprocal) shows the graph near the excluded endpoint $-1$.
 
@@ -115,23 +85,13 @@ Figure C.27. The graph of $f(x)=1/(1+x)$ on $(-1,1)$ rises without bound as $x$ 
 
 :::::
 
-The numerator $1$ and denominator $1+x$ are continuous, and $1+x>0$ on $(-1,1)$. The quotient of two continuous functions is continuous wherever the denominator is not equal to zero, so for $x \in (-1, 1)$ the function $f(x)$ is continuous.
-
-At the excluded left endpoint,
-
-$$
-\lim_{x \rightarrow -1^+} \dfrac{1}{1 + x} = +\infty.
-$$
-
-This means that there is no finite upper bound for $f$ on $(-1,1)$. More explicitly, for any $B>0$, choose an integer $n>\max\{B,1\}$. Then
+:span[To see that $f$ is unbounded,]{class="pending-review"} for any $B>0$, choose an integer $n>\max\{B,1\}$. Then
 
 $$
 x_n=-1+\frac1n\in(-1,1),\qquad
   f(x_n)=\frac{1}{1+x_n}=n>B.
 $$
 
-Thus $f$ is unbounded on $(-1,1)$.
-
-By the contrapositive of the above claim, if $f$ is not bounded, then it cannot be uniformly continuous over $(-1,1)$. ◻
+Thus $f$ is unbounded on $(-1,1)$. :span[Since this interval is bounded, the contrapositive of the result just proved rules out uniform continuity.]{class="pending-review"} ◻
 
 ::::::
