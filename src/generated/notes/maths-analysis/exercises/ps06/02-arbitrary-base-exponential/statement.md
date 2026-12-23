@@ -1,11 +1,11 @@
 ---
 key: "ps06:arbitrary-base-exponential"
 source: "problems/ps06/02-arbitrary-base-exponential/problem"
-title: "Exercise"
-number: "8.6.13"
+title: "Exponential functions with arbitrary bases"
+number: "5.5.3"
 assignment: "ps06"
 question: 2
-statement-page: "analysis-i/sequences-and-series-of-functions"
+statement-page: "analysis-i/continuity"
 solution-page: "appendices/exercise-solutions"
 ---
 

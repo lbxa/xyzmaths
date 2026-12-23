@@ -1,8 +1,8 @@
 ---
 key: "ps06:equicontinuous-boundedness"
 source: "problems/ps06/08-equicontinuous-boundedness/problem"
-title: "Exercise"
-number: "8.3.10"
+title: "Equicontinuity and uniform boundedness"
+number: "8.3.19"
 assignment: "ps06"
 question: 8
 statement-page: "analysis-i/sequences-and-series-of-functions"

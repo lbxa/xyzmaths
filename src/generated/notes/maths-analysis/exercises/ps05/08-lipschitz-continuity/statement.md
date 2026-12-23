@@ -1,8 +1,8 @@
 ---
 key: "ps05:lipschitz-continuity"
 source: "problems/ps05/08-lipschitz-continuity/problem"
-title: "Exercise"
-number: "5.4.5"
+title: "Lipschitz functions and uniform continuity"
+number: "5.4.7"
 assignment: "ps05"
 question: 8
 statement-page: "analysis-i/continuity"

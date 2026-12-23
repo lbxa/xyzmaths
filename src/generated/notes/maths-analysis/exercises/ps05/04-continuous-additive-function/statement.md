@@ -1,8 +1,8 @@
 ---
 key: "ps05:continuous-additive-function"
 source: "problems/ps05/04-continuous-additive-function/problem"
-title: "Exercise"
-number: "5.1.9"
+title: "Continuous additive functions"
+number: "5.1.6"
 assignment: "ps05"
 question: 4
 statement-page: "analysis-i/continuity"

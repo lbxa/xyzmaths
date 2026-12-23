@@ -1,8 +1,8 @@
 ---
 key: "ps01:square-cardinality"
 source: "problems/ps01/08-square-cardinality/problem"
-title: "Exercise"
-number: "1.3.10"
+title: "Cardinality of the unit square"
+number: "1.11.10"
 assignment: "ps01"
 question: 8
 statement-page: "analysis-i/sets-and-foundations"

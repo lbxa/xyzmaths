@@ -1,7 +1,7 @@
 ---
 key: "ps04:lower-upper-comparison"
 source: "problems/ps04/05-lower-upper-comparison/problem"
-title: "Exercise"
+title: "Comparison tests using liminf and limsup"
 number: "4.2.4"
 assignment: "ps04"
 question: 5

@@ -1,8 +1,8 @@
 ---
 key: "ps02:factorial-sequence"
 source: "problems/ps02/05-factorial-sequence/problem"
-title: "Exercise"
-number: "1.9.10"
+title: "Bounds of factorial partial sums"
+number: "1.10.8"
 assignment: "ps02"
 question: 5
 statement-page: "analysis-i/sets-and-foundations"

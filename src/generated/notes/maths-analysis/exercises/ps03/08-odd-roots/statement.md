@@ -1,8 +1,8 @@
 ---
 key: "ps03:odd-roots"
 source: "problems/ps03/08-odd-roots/problem"
-title: "Exercise"
-number: "1.11.7"
+title: "Odd roots as increasing bijections"
+number: "1.9.5"
 assignment: "ps03"
 question: 8
 statement-page: "analysis-i/sets-and-foundations"

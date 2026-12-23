@@ -1,8 +1,8 @@
 ---
 key: "ps03:dedekind-infimum"
 source: "problems/ps03/01-dedekind-infimum/problem"
-title: "Exercise"
-number: "1.7.2"
+title: "Dedekind cuts and the greatest lower bound"
+number: "1.8.2"
 assignment: "ps03"
 question: 1
 statement-page: "analysis-i/sets-and-foundations"

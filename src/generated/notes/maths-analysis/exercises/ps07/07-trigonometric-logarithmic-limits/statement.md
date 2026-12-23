@@ -1,8 +1,8 @@
 ---
 key: "ps07:trigonometric-logarithmic-limits"
 source: "problems/ps07/07-trigonometric-logarithmic-limits/problem"
-title: "Exercise"
-number: "6.5.5"
+title: "Trigonometric and logarithmic limits"
+number: "6.6.6"
 assignment: "ps07"
 question: 7
 statement-page: "analysis-i/differentiation-and-applications"

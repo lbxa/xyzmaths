@@ -1,8 +1,8 @@
 ---
 key: "ps02:nested-rational-intervals"
 source: "problems/ps02/03-nested-rational-intervals/problem"
-title: "Exercise"
-number: "1.9.8"
+title: "Nested rational intervals and completeness"
+number: "1.10.5"
 assignment: "ps02"
 question: 3
 statement-page: "analysis-i/sets-and-foundations"

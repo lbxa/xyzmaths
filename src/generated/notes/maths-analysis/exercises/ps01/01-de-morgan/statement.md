@@ -1,7 +1,7 @@
 ---
 key: "ps01:de-morgan"
 source: "problems/ps01/01-de-morgan/problem"
-title: "Exercise"
+title: "De Morgan's laws"
 number: "1.1.1"
 assignment: "ps01"
 question: 1

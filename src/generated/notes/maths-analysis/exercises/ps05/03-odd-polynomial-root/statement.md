@@ -1,8 +1,8 @@
 ---
 key: "ps05:odd-polynomial-root"
 source: "problems/ps05/03-odd-polynomial-root/problem"
-title: "Exercise"
-number: "5.3.5"
+title: "Real roots of odd-degree polynomials"
+number: "5.3.6"
 assignment: "ps05"
 question: 3
 statement-page: "analysis-i/continuity"

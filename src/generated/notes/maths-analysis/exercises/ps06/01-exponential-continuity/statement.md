@@ -1,8 +1,8 @@
 ---
 key: "ps06:exponential-continuity"
 source: "problems/ps06/01-exponential-continuity/problem"
-title: "Exercise"
-number: "8.6.12"
+title: "Continuity of the exponential and logarithm"
+number: "8.4.4"
 assignment: "ps06"
 question: 1
 statement-page: "analysis-i/sequences-and-series-of-functions"

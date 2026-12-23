@@ -1,7 +1,7 @@
 ---
 key: "ps06:uniform-algebra"
 source: "problems/ps06/09-uniform-algebra/problem"
-title: "Exercise"
+title: "Products and sums of uniform limits"
 number: "8.3.5"
 assignment: "ps06"
 question: 9

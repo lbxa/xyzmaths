@@ -1,7 +1,7 @@
 ---
 key: "ps04:alternating-series"
 source: "problems/ps04/03-alternating-series/problem"
-title: "Exercise"
+title: "The alternating series test"
 number: "4.1.4"
 assignment: "ps04"
 question: 3

@@ -1,8 +1,8 @@
 ---
 key: "ps07:rational-maximum"
 source: "problems/ps07/05-rational-maximum/problem"
-title: "Exercise"
-number: "6.2.6"
+title: "Maximum of a rational difference"
+number: "6.3.9"
 assignment: "ps07"
 question: 5
 statement-page: "analysis-i/differentiation-and-applications"

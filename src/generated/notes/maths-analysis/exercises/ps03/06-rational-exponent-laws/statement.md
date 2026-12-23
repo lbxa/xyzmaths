@@ -1,8 +1,8 @@
 ---
 key: "ps03:rational-exponent-laws"
 source: "problems/ps03/06-rational-exponent-laws/problem"
-title: "Exercise"
-number: "1.11.6"
+title: "Laws of rational exponents"
+number: "1.9.7"
 assignment: "ps03"
 question: 6
 statement-page: "analysis-i/sets-and-foundations"

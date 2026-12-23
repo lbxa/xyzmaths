@@ -1,8 +1,8 @@
 ---
 key: "ps02:decreasing-sequence"
 source: "problems/ps02/04-decreasing-sequence/problem"
-title: "Exercise"
-number: "1.8.2"
+title: "Limits and bounds of a decreasing sequence"
+number: "1.8.5"
 assignment: "ps02"
 question: 4
 statement-page: "analysis-i/sets-and-foundations"
