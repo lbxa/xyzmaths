@@ -7,7 +7,11 @@ page: "13"
 
 # About these notes {id="about-these-notes" class="unnumbered"}
 
-This book develops the foundations of mathematical analysis. The foundations chapter progresses from sets and cardinality to completeness, density, and rational powers. The chapters on sequences and number series develop convergence, with power-series examples in the chapter on sequences and series of functions. Results stated without proof are explicitly identified.
+:::div{class="pending-review"}
+
+How accurately can a fraction describe the diagonal of a unit square? The first chapter follows that question from a proof of irrationality to a construction of the missing length. Along the way we learn what it means for approximations to converge and what the completeness of the real numbers guarantees.
+
+:::
 
 The main text contains the definitions and complete arguments. Margin notes provide reminders, secondary observations, and small diagrams. Examples quoted from later mathematics are identified when their proofs are outside the present scope.
 

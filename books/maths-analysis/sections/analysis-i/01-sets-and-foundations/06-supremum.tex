@@ -1,9 +1,14 @@
 % !TEX root = ../../../main.tex
-% Sources: LEC02, IMG_9121--IMG_9122; LEC03, IMG_9126.
+% Sources: LEC02, IMG_9121--IMG_9122.
 \section{Supremum and completeness}
 \label{sec:analysis-i:supremum}
 
+Consider the nonnegative rationals whose squares
+are less than $2$. They all lie below $2$, but so do they all lie
+below $3/2$. How far can we lower the bound?
+
 \begin{definition}[Bounds, supremum and infimum]
+  \label{thm:analysis-i:bounds}
   A number $u$ is an \emph{upper bound} of $S\subseteq\R$ if $s\leq u$
   for all $s\in S$. The \emph{supremum}, or least upper bound, is an upper
   bound $L$ such that $L\leq u$ for every upper bound $u$. We write
@@ -12,13 +17,15 @@
 \end{definition}
 If a supremum belongs to $S$, it is the maximum of $S$. Membership is not
 required for a supremum. For example, $(0,1)$ has supremum $1$, but no
-maximum. Also, whenever the infimum exists,
+maximum. Every $x\in(0,1)$ has a larger neighbour
+$(x+1)/2$ in the interval, and no number below $1$ bounds the interval
+above. Also, whenever the infimum exists,
 $\inf S=-\sup\{-s\mid s\in S\}$.
-\marginnote{\pendingreviewtext{A parcel must weigh strictly less than
+\marginnote{A parcel must weigh strictly less than
   $2$ kg. In a model allowing every positive real weight below that
   limit, there is no heaviest parcel. If the scale admits only whole
   grams, the heaviest permitted reading is $1999$ g. Changing the
-  set of possible values changes the answer.}}
+  set of possible values changes the answer.}
 
 We take the following completeness property as part of the description of
 the real numbers.
@@ -39,66 +46,14 @@ The rational field does not have this property. The set
 \[
   S=\{q\in\Q\mid q\geq0,\ q^2<2\}
 \]
-is nonempty and bounded above, but has no rational supremum. Its supremum
-in $\R$ is $\sqrt{2}$. The gap argument in
-\autoref{sec:analysis-i:rational-gaps} excludes a rational boundary.
+is nonempty and bounded above, but has no rational supremum.
 
-\subsection{An immediate consequence of LUBP}
-\historynote*{The name recalls the comparison of magnitudes used in
-ancient exhaustion arguments. Archimedes states a related assumption
-in \emph{On the Sphere and Cylinder}~\cite{ArchimedesHeath1897}.
-Here it becomes an ordered-field property, letting finite multiples
-exceed any prescribed bound. Its ancient geometric role should be
-distinguished from this modern real-number formulation.}
-An ordered field is \emph{Archimedean} if, for every $\varepsilon>0$ and
-every $M$, there is an $n\in\N$ with $n\varepsilon>M$.
-We establish this property before using it to shrink intervals.
+Indeed, a rational supremum would be at least $1$, would bound
+the whole lower part of the cut in \autoref{sec:analysis-i:rational-gaps},
+and would lie below or at every member of the upper part. We proved
+that there is no such rational boundary.
 
-\begin{theorem}[Archimedean property]
-  \label{thm:analysis-i:archimedean}
-  For every $\varepsilon>0$ and every $M\in\R$, there is an $n\in\N$
-  such that $n\varepsilon>M$.
-\end{theorem}
-\begin{proof}
-  Fix $\varepsilon>0$. Suppose $S=\{n\varepsilon\mid n\in\N\}$
-  were bounded above. By LUBP, it would have a supremum $L$.
-  Since $L-\varepsilon<L$, there would be an $m\in\N$ with
-  $m\varepsilon>L-\varepsilon$. It would follow that
-  $(m+1)\varepsilon>L$, contradicting that $L$ bounds $S$.
-  Thus $S$ is unbounded above, which proves the assertion.
-\end{proof}
-In particular, $\N$ is unbounded in $\R$. Given $\delta>0$, choose
-$N>1/\delta$. Then $1/n<\delta$ for every $n\geq N$, so $1/n\to0$.
-Induction gives $2^n\geq n+1$, and hence $2^{-n}\to0$ as well.
-For an integer $b\geq2$, the bound $0\leq b^{-n}\leq2^{-n}$ also gives
-$b^{-n}\to0$.
-These consequences require no later equivalence of completeness properties.
-
-\subsection{Six forms of completeness}
-The following properties express completeness through order, sequences,
-or intervals. A sequence is \emph{bounded} if all its terms lie between
-two fixed numbers. It is \emph{monotone} if it is nondecreasing or
-nonincreasing. A \emph{subsequence} $(x_{n_k})$ uses strictly increasing
-indices $n_1<n_2<\cdots$.
-
-\begin{description}
-  \item[LUBP] Every nonempty set bounded above has a least upper bound.
-  \item[MCT] Every bounded monotone sequence converges.
-  \item[NIP] Every nested sequence of nonempty closed bounded intervals
-    $I_1\supseteq I_2\supseteq\cdots$ has nonempty intersection.
-  \item[BWT] Every bounded sequence has a convergent subsequence
-    (the Bolzano--Weierstrass theorem).
-  \item[CC] Every Cauchy sequence converges. Here $(x_n)$ is \emph{Cauchy}
-    when, for every $\varepsilon>0$, there is an $N$ such that
-    $|x_n-x_m|<\varepsilon$ whenever $m,n\geq N$.
-    Both indices are chosen from the same tail. Equivalently, we may
-    check only $m>n\geq N$, since exchanging the indices preserves
-    the absolute difference and equal indices give zero.
-  \item[DC] Whenever the field is partitioned into nonempty sets $A,B$
-    with $a<b$ for every $a\in A$, $b\in B$, there is a boundary $c$
-    satisfying $a\leq c\leq b$ for all such $a,b$.
-\end{description}
-The last statement is the \emph{Dedekind cut property}. Since $c$ belongs
-to one side of the partition, it is either the greatest element of $A$
-or the least element of $B$. This is the precise sense in which there is
-no gap at the cut.
+In $\R$, \autoref{thm:analysis-i:lubp} supplies a least upper bound
+for $S$. To identify it with $\sqrt2$, we will construct the root
+in \autoref{thm:analysis-i:positive-roots} and use rational
+approximation in \autoref{thm:analysis-i:rational-density}.

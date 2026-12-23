@@ -7,7 +7,7 @@
 elements, but we can ask whether every element has a place on a list.
 Throughout these notes, $\N=\{1,2,3,\ldots\}$.
 
-\subsection{Sets, operations, and maps}
+\subsection{Sets and operations}
 We write $x\in A$ when $x$ belongs to $A$, and $A\subseteq B$ when every
 element of $A$ belongs to $B$. Two sets are equal precisely when each is
 a subset of the other. The empty set is denoted by $\varnothing$.
@@ -62,6 +62,11 @@ set algebra with mathematical logic. See \autoref{fig:portrait:de-morgan}.}
 The next exercise extends De Morgan's laws to an arbitrary family.
 \input{problems/ps01/01-de-morgan/problem}
 
+\subsection{Comparing sets by maps}
+To count a set we pair its elements with numbers.
+To compare two sets we can pair their elements directly. A map
+records which pairs we choose.
+
 The \emph{Cartesian product} is the set of ordered pairs
 \[
   A\times B=\{(a,b)\mid a\in A, b\in B\}.
@@ -71,6 +76,9 @@ A \emph{function}, also called a \emph{map}, $f:A\to B$ assigns exactly
 one output $f(a)\in B$ to each input $a\in A$. The set $A$ is its
 \emph{domain}, and $B$ is its \emph{codomain}. Different inputs may have
 the same output, and some elements of $B$ may never be reached.
+If $g:B\to C$, we can use the output of $f$ as the
+input of $g$. Their \emph{composition} $g\circ f:A\to C$ sends $a$ to
+$g(f(a))$.
 
 The map is \emph{injective} if $f(a)=f(a')$ implies $a=a'$, and
 \emph{surjective} if every $b\in B$ equals $f(a)$ for some $a\in A$.
@@ -79,6 +87,7 @@ A map with both properties is a \emph{bijection}.
 finite-set diagrams and examples in Euclidean spaces.
 
 \begin{definition}[Cardinality and countability]
+  \label{thm:analysis-i:cardinality}
   Two sets have the same \emph{cardinality}, written $|A|=|B|$, when there
   is a bijection between them. A set is \emph{countably infinite} if it
   has the same cardinality as $\N$. It is \emph{countable} if it is finite
@@ -90,7 +99,7 @@ mean uncountable. For example, the even positive integers form a proper
 subset of $\N$, yet $n\mapsto 2n$ is a bijection between these two sets.
 \marginnote{For finite sets a proper subset has fewer elements. For infinite
 sets, containment alone does not determine whether cardinality is smaller.}
-\historynote{In Galileo's 1638 dialogue, Salviati counts ten squares
+\historynote*{In Galileo's 1638 dialogue, Salviati counts ten squares
   among the first hundred positive integers and only a thousand among
   the first million~\cite{Galilei1914}. The squares grow ever sparser,
   yet $n\mapsto n^2$ pairs every positive integer with one of them.
@@ -142,13 +151,18 @@ sets, containment alone does not determine whether cardinality is smaller.}
 \end{figure*}
 
 
-The inequalities need not be strict. In the even-integer example above,
-both domain and codomain are $\N$, although the odd outputs are missed.
+The inequalities need not be strict. Take the same
+rule $n\mapsto 2n$ but now choose all of $\N$ as the codomain.
+Both sets have size $\aleph_0$, although the odd outputs are missed.
 Equal cardinalities describe the two sets. They do not make every
 function between those sets bijective.
 
 
 \subsection{Induction and the least natural number}
+Suppose we cross some entries off a list.
+Can we number the remaining entries without skipping any of them?
+We need a way to choose the first remaining entry at every step.
+
 Mathematical induction proves a statement $P(n)$ for every $n\in\N$ by
 proving $P(1)$ and proving that $P(n)$ implies $P(n+1)$.
 For example, $2^n\geq n+1$ holds at $n=1$. If it holds at $n$, then
@@ -184,6 +198,7 @@ distinguish $(m,n)$ from $(n,m)$. The following encoding retains both pieces
 of information.
 
 \begin{proposition}
+  \label{thm:analysis-i:countable-product}
   The map $h:\N^2\to\N$ given by
   \[
     h(m,n)=m+2^{m+n}
@@ -203,6 +218,7 @@ of information.
 For the next argument, we use the axiom of countable choice to select
 one enumeration for each nonempty set in a countable family.
 \begin{proposition}
+  \label{thm:analysis-i:countable-union}
   A countable union of countable sets is countable.
 \end{proposition}
 \begin{proof}
@@ -222,19 +238,23 @@ one enumeration for each nonempty set in a countable family.
   \label{fig:countable-grid}
 \end{marginfigure}
 
-\subsection{Counting the rationals}
-Every positive rational has a unique reduced representation $p/q$ with
-$p,q\in\N$. Thus $\Q_{>0}$ is encoded by a subset of $\N^2$ and is
-countable. Adding zero and the negatives gives a countable set $\Q$.
-Since $\N\subseteq\Q$, it is infinite, and therefore
-\[
-  |\Q|=|\N|=\aleph_0.
-\]
-The encoding is a map into pairs of integers. It does not assert that
-rational numbers themselves are a subset of $\N$.
-
-\subsection{Exercise on enumeration}
 The following exercise makes the diagonal enumeration of a countable
 union explicit.
 
 \input{problems/ps01/10-countable-union/problem}
+
+\subsection{Counting the rationals}
+Write $\Z$ for the integers and $\Q$ for the fractions $p/q$ with
+$p\in\Z$ and $q\in\N$. Read the pairs $(p,q)$ in the grid in
+\autoref{fig:countable-grid} as positive fractions $p/q$. Whenever a
+fraction repeats, skip it. For instance, once we have listed $1/2$,
+we skip $2/4$. Every positive rational appears after finitely many
+steps. Start the list with $0$ and follow each positive fraction by
+its negative to list all of $\Q$.
+
+Since $\N\subseteq\Q$, it is infinite, and therefore
+\[
+  |\Q|=|\N|=\aleph_0.
+\]
+The equality compares sizes. It gives us a way to
+number the fractions, even though most fractions are not integers.

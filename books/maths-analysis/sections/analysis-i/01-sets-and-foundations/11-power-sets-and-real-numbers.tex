@@ -9,9 +9,19 @@
 \section{Power sets and the size of the real line}
 \label{sec:analysis-i:power-sets}
 
+Every real number is the limit of a sequence of rationals. We could
+list the rationals. Can we list all the limits? Consider a simpler
+choice first. At each natural number, write either $0$ or $1$.
+The positions of the ones specify a subset of $\N$, and we will
+see that even these two choices at each step produce too many
+possibilities for a list.
+
 The \emph{power set} $\mathcal P(X)$ is the set of all subsets of $X$.
 For a finite set with $n$ elements, a subset is specified by deciding,
-independently for each element, whether to include it. Thus
+independently for each element, whether to include it.
+Write $\binom{n}{k}$ for the number of subsets
+with exactly $k$ elements. Counting all choices directly or grouping
+them by size gives
 \[
   |\mathcal P(X)|=2^n=\sum_{k=0}^{n}\binom{n}{k}.
 \]
@@ -19,8 +29,8 @@ The smallest case distinguishes the empty set from the set containing it.
 \input{problems/ps01/02-power-set/problem}
 
 Cantor's theorem extends the strict increase in size to every set.
-\historynote*{Cantor's 1874 paper separated countable algebraic numbers
-from the uncountable real line. His later diagonal argument, in the
+\historynote*{Cantor proved in 1874 that the real
+line is uncountable. His later diagonal argument, in the
 volume dated 1891, gives the general obstruction behind the power-set
 theorem~\cite{Cantor1874,Cantor1891}. This changed infinity from a single
 size into a subject of comparison and founded transfinite set theory.}
@@ -42,6 +52,11 @@ size into a subject of comparison and founded transfinite set theory.}
 \end{samepage}
 The map $x\mapsto\{x\}$ is injective, so the theorem is expressed as
 $|X|<|\mathcal P(X)|$. In particular, $\mathcal P(\N)$ is uncountable.
+
+To compare $\mathcal P(\N)$ with an interval,
+we will encode subsets by points and points by subsets. The two
+encodings need not undo each other. The next theorem explains why
+an injection in each direction suffices.
 
 \begin{theorem}[Cantor--Bernstein]
   \label{thm:analysis-i:cantor-bernstein}
@@ -70,7 +85,9 @@ The names record different contributions, rather than a joint paper. See \autore
     A_0=A\setminus g(B),\qquad A_{n+1}=g(f(A_n))\quad(n\ge0),
     \qquad U=\bigcup_{n=0}^{\infty}A_n.
   \]
-  We use $f$ on $U$ and reverse $g$ on the remaining points. Define
+  We use $f$ on $U$ and reverse $g$ on the remaining points.
+  Since $A_0\subseteq U$, every point outside
+  $U$ lies in $g(B)$, where $g^{-1}$ is defined. Define
   \[
     h(a)=
     \begin{cases}
@@ -78,42 +95,25 @@ The names record different contributions, rather than a joint paper. See \autore
       g^{-1}(a),&a\in A\setminus U.
     \end{cases}
   \]
-  Here $g^{-1}$ is the inverse from $g(B)$ to $B$. This branch is
-  well-defined because $A_0\subseteq U$, so every point outside $U$
-  belongs to $g(B)$.
 
-  Each branch is injective. Their images are disjoint as well. Indeed,
-  if $a\in U$, $a'\notin U$, and $f(a)=g^{-1}(a')$, then
-  $a'=g(f(a))$. Some $A_n$ contains $a$, so $a'\in A_{n+1}\subseteq U$,
-  a contradiction. Thus $h$ is injective.
-
-  To prove surjectivity, let $b\in B$. If $g(b)\notin U$, then
-  $h(g(b))=b$. Otherwise, $g(b)\in U$ but $g(b)\notin A_0$, so
-  $g(b)\in A_{n+1}$ for some $n\ge0$. Hence $g(b)=g(f(a))$ for some
-  $a\in A_n$. Injectivity of $g$ gives $b=f(a)=h(a)$.
-  Every point of $B$ is therefore reached, and $h$ is a bijection.
+  The first branch maps $U$ bijectively onto $f(U)$. To see which
+  points remain, observe that
+  \[
+    g(f(U))=\bigcup_{n\ge0}g(f(A_n))=\bigcup_{n\ge1}A_n.
+  \]
+  Thus $U$ consists of $A_0$, which lies outside $g(B)$, and the
+  images under $g$ of the points in $f(U)$. Since $g$ is injective,
+  it maps $B\setminus f(U)$ bijectively onto $A\setminus U$.
+  Its inverse therefore pairs the remaining points of $A$ with
+  exactly the remaining points of $B$. Hence $h$ is a bijection.
 \end{proof}
 
 
-\subsection{Digits as subsets}
-For these counting arguments, we use the usual positional representation
-of real numbers as background. We state precisely the representation facts
-needed before using them.
-\begin{theorem}[Positional representation]
-  \label{thm:analysis-i:positional-representation}
-  Let $b\geq2$ be an integer. Every digit string with digits in
-  $\{0,\ldots,b-1\}$ represents a number in $[0,1]$, and every number
-  in $[0,1]$ has such a representation. Two distinct strings represent
-  the same number only when a terminating expansion is replaced by one
-  ending in repeated digits $b-1$. In $[0,1)$, choosing the expansion
-  that is not eventually all $b-1$ makes the digits unique.
-  The tail after position $j$ is at most $b^{-j}$, attained by taking
-  every later digit to be $b-1$.
-\end{theorem}
-The endpoint $1$ is represented by $0.(b-1)(b-1)\ldots$.
-We justify these familiar representation facts from completeness in
-\autoref{sec:analysis-i:denseness}. Their statement is enough for the
-digit constructions in this section.
+\subsection{Completeness justifies positional notation}
+The decimal approximations in
+\autoref{sec:analysis-i:denseness} gave us digits for a number.
+To encode a set we need to go the other way. Does every string
+of digits specify a number, and can two strings give the same one?
 
 Decimal notation is a sum of place values. For example,
 \[
@@ -127,7 +127,54 @@ More generally, a base-$b$ expansion of a number in $[0,1]$ has the form
 Successively subdividing an interval into $b$ equal parts supplies these
 digits. The remaining interval has length $b^{-n}$ after $n$ steps.
 
+\begin{theorem}[Positional representation]
+  \label{thm:analysis-i:positional-representation}
+  Let $b\geq2$ be an integer. Every digit string with digits in
+  $\{0,\ldots,b-1\}$ represents a number in $[0,1]$, and every number
+  in $[0,1]$ has such a representation. Two distinct strings represent
+  the same number only when a terminating expansion is replaced by one
+  ending in repeated digits $b-1$. In $[0,1)$, choosing the expansion
+  that is not eventually all $b-1$ makes the digits unique.
+  The tail after position $j$ is at most $b^{-j}$, attained by taking
+  every later digit to be $b-1$.
+\end{theorem}
+\begin{proof}
+  For digits $a_k\in\{0,\ldots,b-1\}$, the partial sums
+  $s_n=\sum_{k=1}^{n}a_k/b^k$ increase and satisfy
+  $0\leq s_n\leq1-b^{-n}<1$ by the finite geometric identity.
+  Monotone convergence supplies a limit in $[0,1]$.
 
+  Conversely, let $0\leq x<1$, put $m_0=0$, and set
+  $m_n=\lfloor b^nx\rfloor$. The floor inequalities give
+  $bm_{n-1}\leq m_n\leq bm_{n-1}+b-1$.
+  Thus $a_n=m_n-bm_{n-1}$ is an allowed digit, and telescoping gives
+  \[
+    \sum_{k=1}^{n}\frac{a_k}{b^k}=\frac{m_n}{b^n},\qquad
+    0\leq x-\frac{m_n}{b^n}<b^{-n}\longrightarrow0.
+  \]
+  This constructs an expansion of $x$. Its digits cannot be eventually
+  all $b-1$. If all digits after position $N$ were $b-1$, the geometric
+  tail would give $x=(m_N+1)/b^N$, contrary to $b^Nx<m_N+1$.
+  The endpoint $x=1$ is represented by taking every digit to be $b-1$.
+
+  Finally, suppose two strings first differ at position $j$, with the
+  first having the larger digit. Its advantage there is at least $b^{-j}$.
+  The largest possible opposing tail by
+  \autoref{eq:analysis-i:geometric-sum} is
+  \[
+    \sum_{k>j}\frac{b-1}{b^k}=b^{-j}.
+  \]
+  Equal values therefore require a digit difference of exactly one,
+  followed by all zeros in the first string and all $b-1$ in the second.
+  These are precisely the two forms of a terminating expansion.
+  Excluding eventual strings of $b-1$ gives uniqueness in $[0,1)$.
+\end{proof}
+\marginnote{Why is a tenth awkward in binary?
+  A finite binary fraction has the form $m/2^n$. Equality with
+  $1/10$ would force $2^n=10m$, impossible because $5$ never
+  divides a power of $2$. Even a short decimal can require rounding
+  in a binary calculation.}
+\subsection{Digits as subsets}
 A binary sequence $(b_1,b_2,\ldots)$ records a subset of $\N$ by putting
 $n$ in the subset exactly when $b_n=1$. Thus
 \[
@@ -163,18 +210,16 @@ Here $\{0,1\}^{\N}$ denotes all infinite sequences of zeros and ones.
   \begin{figure}[htbp]
     \centering
     \input{figures/foundations/binary-interval-halving}
-    \caption[Encoding a point by interval halving.]{A
-      schematic point $x$ remains in each chosen closed interval.
+    \caption[Encoding a point by interval halving.]{Each chosen half
+      contains $x$.
       Recording left as $0$ and right as $1$ gives the prefix $0111$.
-      The intervals continue to shrink. The displayed rows are not
-      a final interval.}
+      The intervals continue to shrink beyond the rows shown.}
     \label{fig:binary-interval-halving}
   \end{figure}
 
-  Suppose that $x<y$ were assigned the same sequence. Both would then
-  lie in the same interval $I_n$ for every $n$. Since $y-x>0$, choose
-  $n$ so large that $2^{-n}<y-x$. An interval of length $2^{-n}$ cannot
-  contain both points, a contradiction. Hence the encoding is injective,
+  If $x$ and $y$ have the same code, they lie in
+  the same interval $I_n$ for every $n$. Thus $|x-y|\le 2^{-n}$ for
+  every $n$, forcing $x=y$. Hence the encoding is injective,
   and $|[0,1]|\le2^{|\N|}$.
 
   To prove the reverse inequality, first consider reading an arbitrary
@@ -185,7 +230,8 @@ Here $\{0,1\}^{\N}$ denotes all infinite sequences of zeros and ones.
   \]
   The evaluation exists by
   \autoref{thm:analysis-i:positional-representation}.
-  For example, $0.1011\ldots{}_2=1/2+1/8+1/16+\cdots$.
+  For example, $0.1011\ldots{}_2=1/2+1/8+1/16+\cdots$ and
+  $0.1111\ldots{}_2=1/2+1/4+1/8+\cdots=1$.
   This map need not be injective, since
   \[
     0.0111\ldots{}_2
@@ -193,17 +239,11 @@ Here $\{0,1\}^{\N}$ denotes all infinite sequences of zeros and ones.
       =\frac{1/4}{1-1/2}=\frac12
       =0.1000\ldots{}_2.
   \]
-  Also $0.1111\ldots{}_2=1/2+1/4+1/8+\cdots=1$. Thus different binary
-  sequences can represent the same real number.
-
-
   Geometrically, the closed halves touch at their common midpoint.
   The intervals with prefixes $0,01,011,\ldots$ and $1,10,100,\ldots$
-  shrink onto $1/2$ from opposite sides. Each path determines one point,
-  but two different paths can determine the same point. Choosing one
-  code for each real number makes the earlier encoding injective.
-  It does not make evaluation of \emph{all} binary sequences injective.
-
+  shrink onto $1/2$ from opposite sides. Our midpoint
+  rule chooses just one code for $1/2$, but an injection into
+  $[0,1]$ must distinguish \emph{all} binary sequences.
 
   Instead, use ternary digits $0$ and $2$ to encode a subset
   $A\subseteq\N$ by
@@ -220,8 +260,7 @@ Here $\{0,1\}^{\N}$ denotes all infinite sequences of zeros and ones.
     E_1=[0,1/3]\cup[2/3,1].
   \]
   \autoref{fig:separated-interval-codes} shows the first stages of this
-  construction. The gaps separate the retained intervals at every stage.
-
+  construction.
 
   \begin{figure}[htbp]
     \centering
@@ -234,14 +273,9 @@ Here $\{0,1\}^{\N}$ denotes all infinite sequences of zeros and ones.
     \label{fig:separated-interval-codes}
   \end{figure}
 
-
-  A left choice records the ternary digit $0$ and a right choice the
-  digit $2$. Now different children are separated by a gap rather than
-  sharing a boundary.
-
-
   \begin{samepage}
-  The corresponding expansions are separated more widely. In particular,
+  Even the nearest endpoints of the two outer
+  thirds are separated by a gap. Their ternary expansions give
   \begin{align*}
     0.2000\ldots{}_3&=\frac23,\\
     0.0222\ldots{}_3
@@ -303,9 +337,26 @@ the whole interval.
 
 \subsection{From the unit interval to the real line}
 
-For the next explicit map, we use the usual strict
-monotonicity of the exponential and its inverse relation with the
-natural logarithm as elementary background.
+We have counted the points of a closed interval.
+Can an unbounded line have more points?
+The function $x\mapsto\tfrac12(1+x/(1+|x|))$ injects $\R$ into $(0,1)$.
+To see injectivity, $x/(1+|x|)$ is strictly increasing on each side of zero
+by cross multiplication, and has the sign of $x$. Together with the
+inclusion $[0,1]\subseteq\R$, \autoref{thm:analysis-i:cantor-bernstein}
+gives $|\R|=|[0,1]|$. By
+\autoref{thm:analysis-i:binary-interval-cardinality} we have
+\[
+  |\R|=|[0,1]|=2^{|\N|}=2^{\aleph_0}=:\mathfrak c.
+\]
+\marginnote{The \emph{continuum hypothesis} is the additional
+assertion that there is no cardinality strictly between $\aleph_0$ and
+$\mathfrak c$. The identity $|\R|=2^{\aleph_0}$ does not assume that hypothesis.}
+
+Can we write down a bijection explicitly? For this
+example we take the exponential as a strictly increasing bijection
+from $\R$ onto $(0,\infty)$ with inverse $\ln$. We prove these facts
+in \autoref{sec:analysis-i:exponential-and-logarithm}. The counting
+argument above needed only arithmetic and order for the injection.
 
 \begin{example}[The sigmoid bijection]
   \label{ex:analysis-i:sigmoid-bijection}
@@ -392,22 +443,6 @@ Reversing the construction in
 \autoref{ex:analysis-i:endpoint-shift} gives the bijection requested next.
 \input{problems/ps01/05-open-to-closed-interval/problem}
 
-Combining $|\R|=|(0,1)|$ and $|(0,1)|=|[0,1]|$ with
-\autoref{thm:analysis-i:binary-interval-cardinality} gives
-\[
-  |\R|=|[0,1]|=2^{|\N|}=2^{\aleph_0}=:\mathfrak c.
-\]
-There is also an algebraic comparison that avoids
-the exponential and logarithm.
-The function $x\mapsto\tfrac12(1+x/(1+|x|))$ injects $\R$ into $(0,1)$.
-To see injectivity, $x/(1+|x|)$ is strictly increasing on each side of zero
-by cross multiplication, and has the sign of $x$. Together with the
-inclusion $[0,1]\subseteq\R$, Cantor--Bernstein
-gives the same comparison $|\R|=|[0,1]|$.
-\marginnote{The \emph{continuum hypothesis} is the additional
-assertion that there is no cardinality strictly between $\aleph_0$ and
-$\mathfrak c$. The identity $|\R|=2^{\aleph_0}$ does not assume that hypothesis.}
-
 
 \subsection{From an interval to a square}
 The next exercise extends the digit-encoding idea to a pair of points.
@@ -418,148 +453,3 @@ For the square, use the unique decimal expansions from
 both directions. None of these exercises requires a continuity proof.
 
 \input{problems/ps01/08-square-cardinality/problem}
-
-\subsection{Algebraic and transcendental numbers}
-\label{sec:analysis-i:algebraic-transcendental}
-\historynote*{Cantor sent Dedekind a proposed uncountability argument
-on 7 December 1873~\cite{CantorDedekind1873}. The 1874 paper then
-contrasts the algebraic numbers with the real continuum
-~\cite{Cantor1874}. The correspondence documents an exchange of
-ideas. It should be distinguished from a joint publication. The
-result proves the existence of transcendental numbers by counting.}
-A polynomial is a finite sum $a_0+a_1X+\cdots+a_mX^m$.
-If $a_m\ne0$, its degree is $m$.
-A real number is \emph{algebraic} if it is a root of a nonzero polynomial
-with rational coefficients. It is \emph{transcendental} otherwise.
-\marginnote{\autoref{sec:analysis-i:number-systems}
-brings these sets together in a nesting diagram and compares their sizes
-with the natural, rational, real, and complex numbers.}
-For instance, $\sqrt{2}$ is algebraic because it satisfies $x^2-2=0$.
-Rational numbers are algebraic as well, since $p/q$ satisfies $qx-p=0$.
-Clearing denominators shows that rational and integer coefficients give
-the same notion of algebraicity.
-\index{algebraic number}\index{transcendental number}
-
-The elementary root bound follows from the identity
-$X^j-r^j=(X-r)(X^{j-1}+X^{j-2}r+\cdots+r^{j-1})$ for $j\geq1$.
-If $p(r)=0$, apply this identity to $p(X)-p(r)$ to factor
-$p(X)=(X-r)q(X)$, where $q$ has degree one less.
-Induction then shows that a nonzero degree-$m$ polynomial has at most
-$m$ distinct real roots.
-
-\begin{proposition}
-  \label{thm:analysis-i:algebraic-transcendental-cardinalities}
-  The set $\mathcal A$ of real algebraic numbers is countably infinite.
-  The set $\mathcal T=\R\setminus\mathcal A$ has cardinality $\mathfrak c$.
-\end{proposition}
-\begin{proof}
-  For each $m\geq1$, polynomials of degree $m$ with rational coefficients
-  are encoded by a subset of $\Q^{m+1}$, which is countable by repeated
-  products of countable sets. Each nonzero degree-$m$ polynomial has at
-  most $m$ real roots. Its factorization by $x-r$ at a root, followed by
-  induction on the degree, proves this bound. Thus the set of roots of
-  all such polynomials is countable. Taking the union over $m$ shows that
-  $\mathcal A$ is countable. It is infinite because it contains $\Q$.
-
-  If $\mathcal T$ were countable, then $\R=\mathcal A\cup\mathcal T$
-  would be countable, contrary to Cantor's theorem. Choose distinct
-  $t_1,t_2,\ldots\in\mathcal T$, and enumerate
-  $\mathcal A=\{a_1,a_2,\ldots\}$ without repetition.
-  Map $a_n$ to $t_{2n}$ and $t_n$ to $t_{2n-1}$, and leave every other
-  transcendental number fixed. This is a bijection from $\R$ to
-  $\mathcal T$, proving the cardinality assertion.
-\end{proof}
-
-Counting proves that transcendental numbers exist, without identifying a
-particular one. Specific examples include $e$, $\pi$, and the Liouville number
-\[
-  \ell=\sum_{n=1}^{\infty}10^{-n!}.
-\]
-Their transcendence is stated here without proof. Including the $n=0$
-term gives $\ell+1/10$, which is transcendental
-as well. These stronger results belong to transcendental number theory~\cite{Waldschmidt2017}.
-The elementary factorial argument in \autoref{sec:analysis-i:denseness}
-will establish only the irrationality of $e$.
-\marginnote{\pendingreviewtext{Imagine a library containing every
-  finite string over a fixed alphabet of finitely many symbols. List
-  the strings by length, then alphabetically. Even if each book
-  specified a different real number, the whole library would still
-  miss uncountably many reals.}}
-
-\subsection{Exercises on transcendence}
-The first exercise asks for the cardinality conclusion under CH, although
-the argument above establishes it without that additional hypothesis.
-The second applies the definition of transcendence to linear independence.
-
-\input{problems/ps01/06-transcendental-cardinality/problem}
-\input{problems/ps01/07-linear-independence/problem}
-
-One further algebraic fact will be useful for the recurrences that follow.
-By \autoref{thm:analysis-i:euclid-prime-divisors},
-a prime dividing a product of integers divides
-at least one factor. In particular, coprime integers have coprime powers.
-If a rational number $u/v$ in lowest terms is a root of a monic integer
-polynomial, multiplying its equation by $v^m$ shows that $v$ divides $u^m$.
-Since $u$ and $v$ are coprime, $v=1$. Thus such a rational root is an
-integer, and its equation shows that it divides the constant term.
-This is the monic case of the rational root theorem.
-
-\subsection{The Jacobian conjecture}
-\label{sec:analysis-i:jacobian-conjecture}
-This optional excursion connects bijections with later calculus.
-It supplies no prerequisite for the exercises above or the completeness
-arguments that follow. A map
-$F=(F_1,\ldots,F_d):\C^d\to\C^d$ is \emph{polynomial} when each
-coordinate $F_i$ is a polynomial in $z_1,\ldots,z_d$. Its
-\emph{Jacobian matrix} is the matrix of first derivatives,
-\[
-  \mathrm DF(z)=
-  \left(\frac{\partial F_i}{\partial z_j}(z)\right)_{1\leq i,j\leq d}.
-\]
-
-\begin{conjecture}[Jacobian]
-  If a polynomial map $F:\C^d\to\C^d$ satisfies
-  $\det\mathrm DF(z)=c$ for every $z\in\C^d$, where $c\ne0$ is
-  constant, then it has a polynomial inverse. That is, there is a
-  polynomial map $G:\C^d\to\C^d$ such that
-  \[
-    G\circ F=F\circ G=\operatorname{id}_{\C^d}.
-  \]
-\end{conjecture}
-This is the classical formulation~\cite{deGoursac2016}.
-
-The determinant condition makes the linear approximation invertible at
-every point. The inverse function theorem, a result from later differential
-calculus, gives $F$ an inverse on a neighborhood of each point.
-The conjecture asks for one inverse on all of $\C^d$, with polynomial
-coordinates.
-
-\autoref{fig:jacobian-shear} illustrates a simple case,
-$F(x,y)=(x+y^2,y)$, on the real plane inside $\C^2$. Here
-\[
-  \mathrm DF(x,y)=\begin{pmatrix}1&2y\\0&1\end{pmatrix},
-  \qquad \det\mathrm DF(x,y)=1.
-\]
-The inverse $G(u,v)=(u-v^2,v)$ keeps the second coordinate and undoes
-the horizontal shift. This supplies a polynomial inverse
-for this particular map. The example illustrates the classical conjecture's
-conclusion without establishing a general result~\cite{deGoursac2016}.
-\begin{figure}[htbp]
-  \centering
-  \input{figures/foundations/jacobian-shear}
-  \caption[A polynomial shear and its inverse.]{A real slice of the
-    polynomial shear $F(x,y)=(x+y^2,y)$. Horizontal grid segments stay
-    horizontal. Vertical ones become parabolic arcs. The inverse
-    subtracts $v^2$ from the first coordinate. This example has a
-    global polynomial inverse.}
-  \label{fig:jacobian-shear}
-\end{figure}
-
-\newthought{Motivation.} Earlier we studied injectivity
-and surjectivity. A global inverse requires both. The Jacobian determinant
-tests behavior near each point, so the conjecture connects those global
-questions with local differential calculus. Requiring the inverse to be
-polynomial adds an algebraic constraint. It illustrates why the precise
-hypotheses of a theorem matter, just as existence by counting does not
-identify a particular transcendental number. None of the arguments here
-depends on its resolution.

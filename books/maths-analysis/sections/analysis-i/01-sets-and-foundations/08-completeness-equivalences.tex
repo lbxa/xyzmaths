@@ -3,14 +3,50 @@
 \section{The completeness proof chain}
 \label{sec:analysis-i:completeness-equivalences}
 
+Suppose we know that successive approximations increase and never
+pass some fixed bound. Their set of values has a supremum. Once a term
+comes close to that supremum, all later terms stay close to it.
+This is the first link between an order property and convergence.
+
+\subsection{Six forms of completeness}
+The following properties express completeness through order, sequences,
+or intervals. A sequence is \emph{bounded} if all its terms lie between
+two fixed numbers. It is \emph{monotone} if it is nondecreasing or
+nonincreasing. These alternatives mean that
+$x_n\le x_{n+1}$ for every $n$, or that $x_n\ge x_{n+1}$ for every $n$.
+We use subsequences as in \autoref{thm:analysis-i:subsequence}.
+
+\begin{description}
+  \item[LUBP] Every nonempty set bounded above has a least upper bound.
+  \item[MCT] Every bounded monotone sequence converges.
+  \item[NIP] Every nested sequence of nonempty closed bounded intervals
+    $I_1\supseteq I_2\supseteq\cdots$ has nonempty intersection.
+  \item[BWT] Every bounded sequence has a convergent subsequence
+    (the Bolzano--Weierstrass theorem).
+  \item[CC] Every Cauchy sequence converges. Here $(x_n)$ is \emph{Cauchy}
+    when, for every $\varepsilon>0$, there is an $N$ such that
+    $|x_n-x_m|<\varepsilon$ whenever $m,n\geq N$.
+    Both indices are chosen from the same tail. Equivalently, we may
+    check only $m>n\geq N$, since exchanging the indices preserves
+    the absolute difference and equal indices give zero.
+  \item[DC] Whenever the field is partitioned into nonempty sets $A,B$
+    with $a<b$ for every $a\in A$, $b\in B$, there is a boundary $c$
+    satisfying $a\leq c\leq b$ for all such $a,b$.
+\end{description}
+The last statement is the \emph{Dedekind cut property}. Since $c$ belongs
+to one side of the partition, it is either the greatest element of $A$
+or the least element of $B$. This is the precise sense in which there is
+no gap at the cut.
+
 The preceding section derives the Archimedean property directly from
 LUBP and proves $1/n\to0$ and $2^{-n}\to0$. Thus $\R$ has the
 Archimedean hypothesis needed for the shrinking intervals in this chain.
 In any Archimedean ordered field the same estimates hold.
 
 \begin{theorem}[Completeness equivalences]
-  In an Archimedean ordered field, the six completeness properties in
-  \autoref{sec:analysis-i:supremum} are equivalent.
+  \label{thm:analysis-i:completeness-equivalences}
+  In an Archimedean ordered field, the six completeness properties
+  listed above are equivalent.
 \end{theorem}
 We follow the cycle in \autoref{fig:completeness-cycle}.
 The final implication returns to LUBP and completes the equivalence.
@@ -76,7 +112,7 @@ $b_n-a_n\to0$, then $a=b$ and the intersection is a singleton.
 \begin{marginfigure}
   \centering
   \input{figures/foundations/nested-bisection}
-  \caption[Nested intervals under bisection.]{Schematic bisection. Each chosen interval contains infinitely
+  \caption[Nested intervals under bisection.]{Each chosen half contains infinitely
     many terms, counted by index. The process continues beyond the rows shown.}
   \label{fig:nested-bisection}
 \end{marginfigure}
@@ -135,14 +171,14 @@ The converse needs completeness.
   $a<s\leq b$. The partition satisfies DC, which supplies a number $c$
   with $a\leq c\leq b$ for all $a\in A$, $b\in B$.
 
-  We claim that $c\in B$. Otherwise some $s_0\in S$ satisfies $c<s_0$.
-  Its midpoint with $c$ satisfies
+  If some $s_0\in S$ exceeded $c$, their midpoint
+  would satisfy
   \[
     c<\frac{c+s_0}{2}<s_0.
   \]
-  This midpoint cannot belong to $A$, since it exceeds $c$, and cannot
-  belong to $B$, since it is smaller than the element $s_0$ of $S$.
-  That contradicts the partition. Hence $c$ is an upper bound of $S$.
+  Being below $s_0$, the midpoint would belong to
+  $A$, contradicting the fact that $c$ bounds $A$ from above.
+  Hence $c$ is an upper bound of $S$.
   Since $c\leq b$ for every upper bound $b$, it is the least upper bound.\marginnote{The
   midpoint is the useful choice. Adding a fixed amount such as $1$ to $c$
   need not leave the result below $s_0$.}
@@ -162,3 +198,10 @@ to exclude any fixed point from the intersection.
 
 \input{problems/ps02/01-nested-bounded-intervals/problem}
 \input{problems/ps02/02-nested-closed-intervals/problem}
+
+\subsection{Exercise on bounds and convergence}
+An explicit sequence connects the definitions of Cauchy convergence,
+infimum, and supremum. The Archimedean property supplies the indices
+needed in its estimates.
+
+\input{problems/ps02/04-decreasing-sequence/problem}

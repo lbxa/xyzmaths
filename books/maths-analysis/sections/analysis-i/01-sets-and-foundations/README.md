@@ -1,13 +1,80 @@
 # Sets and foundations of real analysis
 
-This chapter contains the first three weeks of Analysis I. Its first eleven
-sections retain the lecturer's syllabus headings and order. A closing overview
-of number systems and cardinalities supplements that sequence. The [problem set placement
-map](../../../README.md#problem-set-placement-map) records every shared exercise
-and its appendix order; the [book-wide changelog](../../../README.md#changelog)
-records the constraint on the syllabus structure.
+The first three weeks of Analysis I supply most of this chapter. The
+[chapter inputs](chapter.tex) give the reading order. The [placement
+map](../../../README.md#problem-set-placement-map) records every exercise
+and its position in the solutions appendix.
+
+| Sections | Question | Prerequisites developed here |
+| --- | --- | --- |
+| 1.1–1.2 | Can a list of fractions contain every length? | Maps, countability, lowest terms and the unit diagonal |
+| 1.3–1.5 | What would it mean to approximate the missing length? | Ordered fields, polynomials, distance, limits and subsequences |
+| 1.6–1.8 | What guarantees that a limit exists? | Bounds, the Archimedean property and equivalent forms of completeness |
+| 1.9–1.10 | What do the approximations converge to? | Roots, rational powers, iteration, density and closure |
+| 1.11 | Can a list contain all the real numbers? | Digit expansions, diagonal arguments and the size of the continuum |
+| 1.12 | How can the rationals be countable, dense in the line and incomplete? | Comparing number systems by their elements, sizes, closures and missing limits |
+
+## Number systems source notes
+
+Lucas's three pages are stored locally in the ignored
+`images/number-systems/` directory. The comparison follows
+the real-line counting argument so it can use the cardinality of an
+interval. It also gives the earlier definitions of density and
+completeness a common application.
+
+| Page | Use in §1.12 |
+| --- | --- |
+| IMG_9715 | Decimal truncations of √2, the interval test and polynomial examples. Require rational or integer coefficients. Distinguish the real root 2 of x − 2 from the complex roots ±2i of x² + 4. The Taylor estimate above the divider is unrelated. |
+| IMG_9716 | The nested sets, the dashed countability boundary and the numerator–denominator grid. A degree bound limits the number of roots per polynomial. Bounding the coefficients as well makes each batch finite. The interval sketches compare the integers and rationals. |
+| IMG_9717 | Relative density, the complement of the algebraic numbers, and six tests at √2. Countability of the algebraic numbers leaves transcendental numbers in every interval. The recap follows the handwritten order of the boxes and refers back to the proof order in §1.8. |
 
 ## Changelog
+
+### 2026-12-23
+
+- Lucas approved the text, proofs, figures and margin notes in all
+  twelve sections of Chapter 1. The problem sets and their solutions
+  retain their separate review status.
+
+### 2026-12-22
+
+- The author approved all of §1.12, “Comparing number systems,”
+  including the margin notes and captions.
+- Give new terms a definition, supporting results a lemma when used
+  in a subsequent proof, and principal conclusions a proposition with
+  its proof. In §1.12 the bound on the number of roots precedes the
+  countability argument. The fraction grid and the finite enumeration
+  stages illustrate the proofs.
+- Treat spoken explanations as source material for the mathematical
+  argument. Preserve the author's examples and reasoning in concise
+  academic prose. In §1.12, distinguish the bound on the roots of one
+  polynomial from the countability of all coefficient tuples of a
+  fixed degree.
+
+### 2026-12-21
+
+- Use the author's questions to connect countability with density and
+  completeness in §1.12. Keep the proofs at their first use and bring
+  the results together after §§1.10–1.11. Compare all closures in the
+  same ambient space, the complex plane with its usual distance.
+- Introduce algebraic and transcendental numbers separately in §1.12.
+  Compare the equations for √2 and e, then add one to each number.
+  The paired examples show why a single equation establishes algebraicity
+  and why transcendence requires an argument for every degree. Place
+  the diagram, counting proof and Set 1 Q6–7 after these examples.
+- Reorder the numbered sections with the author's approval. Introduce
+  induction for enumeration and return to it for shrinking intervals.
+  Identify the possible limit of the square-root iteration in §1.5 and
+  prove convergence after constructing roots in §1.9. Prove the
+  continued-fraction iteration converges before introducing a different
+  algorithm for the same root.
+- Use the floor and geometric estimates before constructing positional
+  expansions. Keep Cantor's arguments with the comparisons of cardinality
+  and introduce transcendence before the open questions about e and π.
+- Move the bounded tail argument, figure and Set 3 Q3 to §3.4 after
+  subsequence selection. Place Euler's sum in §4.2 after the p-series
+  test and the Jacobian question in §6.2 after the derivative of an
+  inverse. Keep original source identifiers on the moved passages.
 
 ### 2026-11-04
 

@@ -11,4 +11,10 @@ Analysis studies how infinite processes interact with arithmetic and geometry. A
 
 The distinction between existence and computation runs throughout this book. A proposed formula for a limit does not show that the sequence converges. A drawing may suggest that a curve reaches a value, while continuity and completeness provide the justification. We will repeatedly turn such suggestions into arguments by choosing a tolerance, bounding an error, and showing that the bound works wherever the conclusion requires it.
 
-The foundations chapter introduces the set, order, and limit tools used later. The subsequent chapters develop sequences, series, continuity, and differentiation within the book’s stated assumptions. Some later sections remain outlines. Their headings preserve the intended progression, and a historical introduction does not replace a missing definition or proof.
+:::div{class="pending-review"}
+
+The object we approximate changes as we go. At first we measure the distance between two numbers. A metric lets us ask the same questions about points in other spaces. For a series we estimate how much the sum can change when we add more terms.
+
+Consider the exponential series. At a fixed input its sum is a number. Vary the input and we have a function. We will prove that this function is continuous, find its derivative and integrate it. Can we get those same answers by doing the calculus on finite sums and then taking a limit? That question leads to uniform convergence. Fourier series will give us a reason to measure errors by their mean square as well.
+
+:::
