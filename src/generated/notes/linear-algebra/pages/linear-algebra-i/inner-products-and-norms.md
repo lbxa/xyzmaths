@@ -4,7 +4,7 @@ group: "Part I"
 order: 14
 part: "Part I"
 chapter: 8
-page: "117"
+page: "115"
 outline: [{"id": "sec:linear-algebra-i:real-inner-products", "title": "8.1 Real and Hermitian inner products", "level": 2}, {"id": "the-dot-product", "title": "The dot product", "level": 3}, {"id": "the-real-inner-product-axioms", "title": "The real inner-product axioms", "level": 3}, {"id": "why-the-real-field-matters", "title": "Why the real field matters", "level": 3}, {"id": "testing-real-inner-products", "title": "Testing real inner products", "level": 3}, {"id": "sec:linear-algebra-i:examples-of-inner-products", "title": "8.2 Examples of inner products", "level": 2}, {"id": "polynomials", "title": "Polynomials", "level": 3}, {"id": "trigonometric-polynomials", "title": "Trigonometric polynomials", "level": 3}, {"id": "matrices", "title": "Matrices", "level": 3}, {"id": "complex-functions", "title": "Complex functions", "level": 3}, {"id": "sec:linear-algebra-i:inner-product-nondegeneracy", "title": "8.3 Nondegeneracy", "level": 2}, {"id": "nondegeneracy-and-positivity", "title": "Nondegeneracy and positivity", "level": 3}, {"id": "sec:linear-algebra-i:inner-product-norms-and-angles", "title": "8.4 Norms and angles", "level": 2}, {"id": "a-minimization-problem", "title": "A minimization problem", "level": 3}, {"id": "angles", "title": "Angles", "level": 3}, {"id": "sec:linear-algebra-i:orthogonality-and-coordinate-products", "title": "8.5 Orthogonality and coordinate inner products", "level": 2}, {"id": "an-inner-product-chosen-from-a-basis", "title": "An inner product chosen from a basis", "level": 3}]
 ---
 
@@ -334,9 +334,15 @@ $$
 
 The axioms for a norm specified independently of an inner product appear in [Definition 9.1.1](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#thm:linear-algebra-i:normed-vector-space).
 
+### A minimization problem {id="a-minimization-problem"}
+
+:span[How close can a scalar multiple of $w$ come to $v$? Minimizing the squared distance $\lVert v-tw\rVert^2$ gives a bound on $(v,w)^2$.]{class="pending-review"} In this exercise, single bars denote the induced norm.
+
+::statement{key="ps07:minimization-and-cauchy-schwarz"}
+
 :::div{id="thm:linear-algebra-i:cauchy-schwarz" class="result theorem"}
 
-**Theorem 8.4.2 (Cauchy–Schwarz inequality).** For any $v,w$ in a real inner-product space,
+**Theorem 8.4.3 (Cauchy–Schwarz inequality).** For any $v,w$ in a real inner-product space,
 
 $$
 \lvert(v,w)\rvert\le\lVert v\rVert\lVert w\rVert.
@@ -350,7 +356,7 @@ Equality holds if and only if the pair $v,w$ is linearly dependent, including th
 
 :::div{class="proof"}
 
-*Proof.* The minimization argument in [Exercise 8.4.3](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#ex:ps07:minimization-and-cauchy-schwarz), proved in its solution on [the linked page](/notes/linear-algebra/appendices/exercise-solutions/#sol:ps07:minimization-and-cauchy-schwarz), uses only the inner-product axioms and establishes
+*Proof.* The minimization argument in [Exercise 8.4.2](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#ex:ps07:minimization-and-cauchy-schwarz), proved in its solution on [the linked page](/notes/linear-algebra/appendices/exercise-solutions/#sol:ps07:minimization-and-cauchy-schwarz), uses only the inner-product axioms and establishes
 
 $$
 (v,w)^2\leq(v,v)(w,w)
@@ -358,17 +364,14 @@ $$
 
 for all $v,w\in V$. It also proves that equality holds exactly when $v=sw$ or $w=sv$ for some real scalar $s$.
 
-By the definition of the induced norm,
+Taking nonnegative square roots preserves both the inequality and its equality cases. By the definition of the induced norm,
 
 $$
-\lvert(v,w)\rvert^2=(v,w)^2,
-    \qquad
-    \bigl(\lVert v\rVert\lVert w\rVert\bigr)^2=(v,v)(w,w).
+\lvert(v,w)\rvert=\sqrt{(v,w)^2}
+      \leq\sqrt{(v,v)(w,w)}=\lVert v\rVert\lVert w\rVert.
 $$
 
-Both $\lvert(v,w)\rvert$ and $\lVert v\rVert\lVert w\rVert$ are nonnegative. Taking nonnegative square roots therefore gives the stated inequality and preserves equality.
-
-To identify the equality condition, suppose the pair is dependent. Choose real $a,b$, not both zero, with $av+bw=0$. If $a\ne0$, then $v=-(b/a)w$. If $a=0$, then $b\ne0$ and $w=0=0v$. Conversely, $v=sw$ gives the nontrivial relation $v-sw=0$, and $w=sv$ gives $w-sv=0$. Thus the scalar-multiple alternatives are equivalent to linear dependence, including the zero-vector cases. This proves the full equality characterization. ◻
+Either equality condition gives a nontrivial relation, $v-sw=0$ or $w-sv=0$. Conversely, if $av+bw=0$ with $a,b$ not both zero, solve for the vector with nonzero coefficient. For $a\ne0$ this gives $v=-(b/a)w$. For $a=0$ we have $b\ne0$, so $w=0=0v$. Thus equality holds exactly for dependent pairs, including those with a zero vector. ◻
 
 :::
 
@@ -379,12 +382,6 @@ The same norm $\lVert v\rVert=\sqrt{(v,v)}$ makes sense for a Hermitian inner pr
 $$
 \lVert v+w\rVert\le\lVert v\rVert+\lVert w\rVert.
 $$
-
-### A minimization problem {id="a-minimization-problem"}
-
-Minimizing a squared norm leads to the Cauchy–Schwarz inequality in [Exercise 8.4.3](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#ex:ps07:minimization-and-cauchy-schwarz). In this exercise, single bars denote the induced norm.
-
-::statement{key="ps07:minimization-and-cauchy-schwarz"}
 
 ### Angles {id="angles"}
 
@@ -402,11 +399,11 @@ The Cauchy–Schwarz inequality puts the displayed quotient in $[-1,1]$, so it d
 
 ::::figure{id="fig:linear-algebra-i:inner-product-angle"}
 
-[![A real-plane schematic with the ordinary dot product. The vectors have lengths \\lVert v\\rVert, \\lVert w\\rVert, and angle \\theta.](/notes/linear-algebra/figures/inner-product-angle.svg){.tikz-diagram}](/notes/linear-algebra/figures/inner-product-angle.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![In the real plane, the ordinary dot product determines the lengths \\lVert v\\rVert and \\lVert w\\rVert and the angle \\theta between the vectors.](/notes/linear-algebra/figures/inner-product-angle.svg){.tikz-diagram}](/notes/linear-algebra/figures/inner-product-angle.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure 8.1. A real-plane schematic with the ordinary dot product. The vectors have lengths $\lVert v\rVert$, $\lVert w\rVert$, and angle $\theta$.
+Figure 8.1. In the real plane, the ordinary dot product determines the lengths $\lVert v\rVert$ and $\lVert w\rVert$ and the angle $\theta$ between the vectors.
 
 :::
 

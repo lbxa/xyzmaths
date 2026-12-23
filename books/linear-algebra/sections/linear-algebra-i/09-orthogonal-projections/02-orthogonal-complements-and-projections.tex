@@ -73,9 +73,13 @@ An \emph{orthonormal basis}\index{orthonormal basis}\index{basis!orthonormal}
 \index{unitary basis!see orthonormal basis}
 satisfies \((e_j,e_k)=\delta_{jk}\), as in
 \autoref{sec:linear-algebra-i:orthogonality-and-coordinate-products}.
+\pendingreviewtext{There we chose an inner product to make a given basis
+orthonormal over \(\R\). The same question makes sense over \(\C\).}
 
 \input{problems/ps09/11-prescribed-unitary-basis/problem}
 
+\pendingreviewtext{Now keep the inner product fixed. How can we extend
+an orthonormal family by one vector?}
 Suppose \(e_1,\ldots,e_k\) form an orthonormal basis of a proper
 subspace \(E_k\). Choose \(v\) outside \(E_k\), as in
 \autoref{fig:linear-algebra-i:extending-a-plane}. To find a new basis
@@ -148,8 +152,8 @@ The two projections appear in
 \begin{marginfigure}
   \centering
   \input{figures/orthogonal-projection-components}
-  \caption[Components of an orthogonal projection]{The two components
-    of \(v\) along \(E\) and \(E^\perp\), shown schematically.}
+  \caption[Components of an orthogonal projection]{The projections
+    of \(v\) onto \(E\) and \(E^\perp\) add up to \(v\).}
   \label{fig:linear-algebra-i:orthogonal-projection-components}
 \end{marginfigure}
 

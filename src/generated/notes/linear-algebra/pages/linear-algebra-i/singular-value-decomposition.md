@@ -74,7 +74,17 @@ $$
 
 Let $s_1,\ldots,s_m$ be the eigenvalues of $\lvert L\rvert$, counted with multiplicity. They are nonnegative, and the eigenvalues of $L^*L$ in the same basis are $s_1^2,\ldots,s_m^2$. How many of the $s_k$ are positive?
 
-The kernel identity in [Exercise 10.3.3](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#ex:ps08:kernel-of-adjoint-composition) gives $\ker(L^*L)=\ker L$. Squaring the eigenvalues leaves precisely the same zeros. Thus the number of zero entries in the list is
+:::div{class="pending-review"}
+
+If $L^*L(v)=0$, the squared-length identity gives $\lVert L(v)\rVert^2=0$, so $L(v)=0$. Conversely, $L(v)=0$ implies $L^*L(v)=0$, as in [Exercise 10.3.3](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#ex:ps08:kernel-of-adjoint-composition). In the common eigenbasis, $s_j$ and $s_j^2$ vanish for exactly the same indices. The corresponding basis vectors therefore span
+
+$$
+\ker\lvert L\rvert=\ker(L^*L)=\ker L.
+$$
+
+:::
+
+Thus the number of zero entries in the list is
 
 $$
 \dim\ker\lvert L\rvert=\dim\ker(L^*L)=\dim\ker L.
@@ -87,7 +97,7 @@ $$
       =\operatorname{rank}L.
 $$
 
-:::div{id="web:sections/linear-algebra-i/12-singular-value-decomposition/02-singular-values:1158" class="result definition"}
+:::div{id="thm:linear-algebra-i:singular-values" class="result definition"}
 
 **Definition 12.2.1 (Singular values).** Put $r=\operatorname{rank}L$ and list the positive eigenvalues first, so $s_j>0$ for $1\le j\le r$ and $s_j=0$ for $r<j\le m$. We call $s_1,\ldots,s_r$ the *singular values* of $L$, counting repetitions.
 
@@ -99,7 +109,9 @@ This convention lists only the positive values. The remaining $m-r$ directions b
 
 Choose an orthonormal eigenbasis $e_1,\ldots,e_m$ of $\lvert L\rvert$ in the order just described. These are the *right singular vectors*. The last $m-r$ form a basis of $\ker L$, and the first $r$ form a basis of $(\ker L)^\perp$.
 
-For $1\le j\le r$, put $\widetilde f_j=L(e_j)$. These vectors form a basis of the image because $L$ restricts to an isomorphism from $(\ker L)^\perp$ onto $\operatorname{im}L$, as in [Exercise 10.3.2](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#ex:ps08:kernel-complement-restriction). The reason for using the eigenvectors of $\lvert L\rvert$ becomes apparent when we pair two of their images. Since $\lvert L\rvert$ is self-adjoint, we get
+For $1\le j\le r$, put $\widetilde f_j=L(e_j)$. :span[If we list the kernel vectors first, the argument in the proof of [Lemma 4.3.9](/notes/linear-algebra/linear-algebra-i/kernel-image-and-rank/#thm:linear-algebra-i:adapted-basis) shows that $\widetilde f_1,\ldots,\widetilde f_r$ form a basis of the image. Thus $L$ takes a basis of $(\ker L)^\perp$ to a basis of $\operatorname{im}L$. This is the isomorphism in [Exercise 10.3.2](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#ex:ps08:kernel-complement-restriction).]{class="pending-review"}
+
+The reason for using the eigenvectors of $\lvert L\rvert$ becomes apparent when we pair two of their images. Since $\lvert L\rvert$ is self-adjoint, we get
 
 $$
 \begin{aligned}
@@ -133,11 +145,11 @@ The two decompositions in [Figure 12.1](/notes/linear-algebra/linear-algebra-i/s
 
 ::::figure{id="fig:linear-algebra-i:singular-subspaces"}
 
-[![In this schematic the first r directions in V map to the image in W. The remaining directions in V map to zero. The vertical directions in W lie outside the image except at the origin.](/notes/linear-algebra/figures/singular-subspaces.svg){.tikz-diagram}](/notes/linear-algebra/figures/singular-subspaces.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![The images of the first r basis vectors in V span \\operatorname\{im\}L. The remaining basis vectors in V map to zero. The vertical axis in W represents (\\operatorname\{im\}L)^\\perp.](/notes/linear-algebra/figures/singular-subspaces.svg){.tikz-diagram}](/notes/linear-algebra/figures/singular-subspaces.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure 12.1. In this schematic the first $r$ directions in $V$ map to the image in $W$. The remaining directions in $V$ map to zero. The vertical directions in $W$ lie outside the image except at the origin.
+Figure 12.1. The images of the first $r$ basis vectors in $V$ span $\operatorname{im}L$. The remaining basis vectors in $V$ map to zero. The vertical axis in $W$ represents $(\operatorname{im}L)^\perp$.
 
 :::
 
@@ -174,11 +186,11 @@ Among the inputs with least error we seek the one of smallest norm.
 
 ::::figure{id="fig:linear-algebra-i:nearest-output"}
 
-[![In this schematic the perpendicular from b to S ends at p. Moving to another point s in S increases the squared distance by \\lVert p-s\\rVert^2.](/notes/linear-algebra/figures/nearest-output.svg){.tikz-diagram}](/notes/linear-algebra/figures/nearest-output.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![The perpendicular from b to S ends at p. Moving to another point s in S increases the squared distance by \\lVert p-s\\rVert^2.](/notes/linear-algebra/figures/nearest-output.svg){.tikz-diagram}](/notes/linear-algebra/figures/nearest-output.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure 12.2. In this schematic the perpendicular from $b$ to $S$ ends at $p$. Moving to another point $s$ in $S$ increases the squared distance by $\lVert p-s\rVert^2$.
+Figure 12.2. The perpendicular from $b$ to $S$ ends at $p$. Moving to another point $s$ in $S$ increases the squared distance by $\lVert p-s\rVert^2$.
 
 :::
 
@@ -200,7 +212,7 @@ Only the second term varies. It vanishes at $s=p$, so the minimizers are precise
 
 ### Choosing the shortest input {id="choosing-the-shortest-input"}
 
-By [Exercise 10.3.2](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#ex:ps08:kernel-complement-restriction), restricting $L$ to $(\ker L)^\perp$ gives a bijection onto $S$. Thus exactly one $v_0\in(\ker L)^\perp$ satisfies $L(v_0)=p$. All solutions have the form $v_0+w$ with $w\in\ker L$, so
+The bases in [§ 12.3](/notes/linear-algebra/linear-algebra-i/singular-value-decomposition/#sec:linear-algebra-i:singular-vectors) show that restricting $L$ to $(\ker L)^\perp$ gives a bijection onto $S$. Thus exactly one $v_0\in(\ker L)^\perp$ satisfies $L(v_0)=p$. All solutions have the form $v_0+w$ with $w\in\ker L$, so
 
 $$
 \lVert v_0+w\rVert^2=\lVert v_0\rVert^2+\lVert w\rVert^2.
@@ -231,11 +243,11 @@ $$
 
 ::::figure{id="fig:linear-algebra-i:pseudoinverse"}
 
-[![A schematic of the two steps. In W the dashed segment gives the residual b-p. In V the dashed line represents all inputs with output p. Its intersection with (\\ker L)^\\perp is v\_0=L^\\dagger b.](/notes/linear-algebra/figures/pseudoinverse.svg){.tikz-diagram}](/notes/linear-algebra/figures/pseudoinverse.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![In W the dashed segment gives the residual b-p. In V the dashed line represents all inputs with output p. Its intersection with (\\ker L)^\\perp is v\_0=L^\\dagger b.](/notes/linear-algebra/figures/pseudoinverse.svg){.tikz-diagram}](/notes/linear-algebra/figures/pseudoinverse.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure 12.3. A schematic of the two steps. In $W$ the dashed segment gives the residual $b-p$. In $V$ the dashed line represents all inputs with output $p$. Its intersection with $(\ker L)^\perp$ is $v_0=L^\dagger b$.
+Figure 12.3. In $W$ the dashed segment gives the residual $b-p$. In $V$ the dashed line represents all inputs with output $p$. Its intersection with $(\ker L)^\perp$ is $v_0=L^\dagger b$.
 
 :::
 

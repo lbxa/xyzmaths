@@ -12,6 +12,11 @@ same coordinate formula with a complex orthonormal basis.
 
 ## Changelog
 
+### 2026-12-21
+
+- In §9.2, connect Problem Set 9, Problem 11 to the choice of inner
+  product in §8.5. Fix the inner product again before extending the basis.
+
 ### 2026-12-17
 
 - Place [review Problem 3](../../../README.md#review-exercise-placement-map)

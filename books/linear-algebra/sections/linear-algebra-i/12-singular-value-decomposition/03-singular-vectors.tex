@@ -9,9 +9,13 @@ Choose an orthonormal eigenbasis \(e_1,\ldots,e_m\) of
 \(\ker L\), and the first \(r\) form a basis of \((\ker L)^\perp\).
 
 For \(1\le j\le r\), put \(\widetilde f_j=L(e_j)\).
-These vectors form a basis of the image because \(L\) restricts to
-an isomorphism from \((\ker L)^\perp\) onto \(\operatorname{im}L\),
-as in \autoref{ex:ps08:kernel-complement-restriction}.
+\pendingreviewtext{If we list the kernel vectors first, the argument in
+the proof of \autoref{thm:linear-algebra-i:adapted-basis} shows that
+\(\widetilde f_1,\ldots,\widetilde f_r\) form a basis of the image.
+Thus \(L\) takes a basis of \((\ker L)^\perp\) to a basis of
+\(\operatorname{im}L\). This is the isomorphism in
+\autoref{ex:ps08:kernel-complement-restriction}.}
+
 The reason for using the eigenvectors of \(\lvert L\rvert\) becomes
 apparent when we pair two of their images. Since
 \(\lvert L\rvert\) is self-adjoint, we get
@@ -51,10 +55,10 @@ and \(r+\dim(\operatorname{im}L)^\perp=n\).
 \begin{figure}[htbp]
   \centering
   \input{figures/singular-subspaces}
-  \caption[The singular vector bases]{In this schematic the first
-    \(r\) directions in \(V\) map to the image in \(W\). The remaining directions
-    in \(V\) map to zero. The vertical directions in \(W\) lie
-    outside the image except at the origin.}
+  \caption[The singular vector bases]{The images of the first \(r\)
+    basis vectors in \(V\) span \(\operatorname{im}L\). The remaining
+    basis vectors in \(V\) map to zero. The vertical axis in \(W\)
+    represents \((\operatorname{im}L)^\perp\).}
   \label{fig:linear-algebra-i:singular-subspaces}
 \end{figure}
 
