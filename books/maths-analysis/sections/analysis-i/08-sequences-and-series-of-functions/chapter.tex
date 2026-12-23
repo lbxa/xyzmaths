@@ -2,17 +2,82 @@
 \chapter{Sequences and series of functions}
 \label{ch:analysis-i:sequences-and-series-of-functions}
 
-Sequences and series of functions have values that depend on a variable.
-For each fixed input, the scalar convergence tools apply.
-The difference between pointwise and uniform convergence
-determines whether continuity passes from the functions to their limit.
-The power-series examples in \autoref{sec:analysis-i:power-series}
-use the tests from \autoref{ch:analysis-i:infinite-series-of-numbers}.
+\pendingreviewtext{In \autoref{sec:analysis-i:exponential-and-logarithm}
+we built the exponential function from a sequence of polynomials.
+Its first few approximations are}
+\[
+\begin{aligned}
+E_0(x)&=1,\\
+E_1(x)&=1+x,\\
+E_2(x)&=1+x+\frac{x^2}{2!},\\
+E_3(x)&=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}.
+\end{aligned}
+\]
+
+\pendingreviewtext{At each fixed $x$, we know that $E_n(x)\to e^x$.
+Each polynomial is easy to differentiate and integrate. Can we
+recover the derivative or the integral of the exponential by passing
+to the limit in these calculations?}
+
+Suppose a sequence of functions $(f_n)$ converges to $f$ on $[a,b]$.
+If $f_n\in C[a,b]$ for every $n$, must $f\in C[a,b]$?
+When can we interchange limits, so that
+$\lim_{n\to\infty}\lim_{x\to x_0} f_n(x)
+=\lim_{x\to x_0}\lim_{n\to\infty} f_n(x)$?
+Can we differentiate the limit, obtaining
+$(\lim_{n\to\infty} f_n)'=\lim_{n\to\infty} f_n'$?
+Can we integrate the limit, obtaining
+$\int_a^b f(x)\,dx
+=\lim_{n\to\infty}\int_a^b f_n(x)\,dx$?
+
+\pendingreviewtext{The continuity question has a simple counterexample.}
+Consider the polynomials
+$f_n(x)=x^n$ on $[0,1]$. For each fixed $x<1$, the powers $x^n$ tend to
+zero, while $1^n=1$ for every $n$. Thus the pointwise limit is
+\[
+  f(x)=\lim_{n\to\infty}x^n=
+  \begin{cases}
+    0,&0\le x<1,\\
+    1,&x=1.
+  \end{cases}
+\]
+Every function $f_n$ is continuous, yet the limiting function is
+discontinuous at $1$, as shown in \autoref{fig:analysis-i:truncated-powers}.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/function-sequences/truncated-powers}
+  \caption[Powers and their pointwise limit.]{The graphs of $x^n$ for
+    $n=1,2,4,8,16$ from left to right, and their pointwise limit on $[0,1]$.}
+  \label{fig:analysis-i:truncated-powers}
+\end{figure}
+
+Pointwise convergence alone cannot guarantee that continuity survives the
+limit. This motivates the stronger notion of uniform convergence, which
+will guarantee the continuity of the limit in \autoref{sec:analysis-i:uniform-convergence}.
+
+For series of functions, the convergence conditions form the hierarchy in
+\autoref{fig:functions:convergence-pyramid}. Each higher tier implies those
+below it. \pendingreviewtext{Begin at the base and follow the partial
+sums. We shall see in \autoref{sec:analysis-i:power-series} why the
+exponential series on $[0,1]$ reaches the highest tier, normal convergence.}
+
+\begin{figure*}[!htbp]
+  \centering
+  \input{figures/function-sequences/convergence-pyramid}
+  \caption[Hierarchy of convergence for series of functions.]{Convergence
+    conditions for $\sum_{n=0}^{\infty}f_n(x)$ on $D=[0,1]$.
+    In each tail criterion, $N\to\infty$.}
+  \label{fig:functions:convergence-pyramid}
+\end{figure*}
 
 \input{sections/analysis-i/08-sequences-and-series-of-functions/01-sequences-of-functions}
 \input{sections/analysis-i/08-sequences-and-series-of-functions/02-series-of-functions}
 \input{sections/analysis-i/08-sequences-and-series-of-functions/03-uniform-convergence}
-\input{sections/analysis-i/08-sequences-and-series-of-functions/03-normed-space-examples}
-\input{sections/analysis-i/08-sequences-and-series-of-functions/04-cauchy-criterion-for-uniform-convergence}
-\input{sections/analysis-i/08-sequences-and-series-of-functions/05-uniform-convergence-and-integration}
-\input{sections/analysis-i/08-sequences-and-series-of-functions/06-power-series}
+\input{sections/analysis-i/08-sequences-and-series-of-functions/03-uniform-convergence-and-integration}
+\input{sections/analysis-i/08-sequences-and-series-of-functions/03-cauchy-criterion-for-uniform-convergence}
+\input{sections/analysis-i/08-sequences-and-series-of-functions/04-power-series}
+\input{sections/analysis-i/08-sequences-and-series-of-functions/04-termwise-power-series}
+\input{sections/analysis-i/08-sequences-and-series-of-functions/04-analytic-functions}
+\input{sections/analysis-i/08-sequences-and-series-of-functions/04-complex-zeta}
+\input{sections/analysis-i/08-sequences-and-series-of-functions/05-polynomial-approximation}

@@ -7,6 +7,18 @@
 Let $f_n:D\to\R$ be a function for each $n\in\N$. For a fixed $x\in D$,
 the values $f_n(x)$ form a sequence of real numbers. Its limit may depend
 on the input $x$.
+\pendingreviewtext{Applied to the partial sums of a function series,
+the pointwise condition gives the convergence tier outlined in
+\autoref{fig:functions:pyramid-sequences}.}
+
+\begin{marginfigure}
+  \centering
+  \input{figures/function-sequences/convergence-pyramid-sequences}
+  \caption[Pointwise convergence in the hierarchy.]{%
+    \pendingreviewtext{Pointwise convergence in the hierarchy of
+    \autoref{fig:functions:convergence-pyramid}.}}
+  \label{fig:functions:pyramid-sequences}
+\end{marginfigure}
 
 \begin{definition}[Pointwise convergence]
   \label{thm:analysis-i:pointwise-convergence}
@@ -41,19 +53,10 @@ on the input $x$.
       1,&x\ge1.
     \end{cases}
   \]
-  This function is discontinuous at $1$. The continuous curves and
-  their pointwise limit are shown in
+  This function is discontinuous at $1$. Its restriction to $[0,1]$
+  is the pointwise limit shown in
   \autoref{fig:analysis-i:truncated-powers}.
 \end{example}
-
-\begin{marginfigure}
-  \centering
-  \input{figures/function-sequences/truncated-powers}
-  \caption[Truncated powers and their pointwise limit.]{Truncated powers for $n=2$ (gray) and $n=16$
-    (black). The dashed graph is the pointwise limit. Its value at $1$
-    is one.}
-  \label{fig:analysis-i:truncated-powers}
-\end{marginfigure}
 
 \begin{example}[Truncated roots]
   \label{ex:analysis-i:truncated-roots}

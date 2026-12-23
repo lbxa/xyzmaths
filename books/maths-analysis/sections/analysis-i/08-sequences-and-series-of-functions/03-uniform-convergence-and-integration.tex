@@ -1,11 +1,25 @@
 % !TEX root = ../../../main.tex
-\section{Uniform convergence and integration}
+\subsection{Uniform convergence and integration}
 \label{sec:analysis-i:uniform-convergence-and-integration}
 
-The integral over a bounded interval is controlled by the largest
-value of the integrand on that interval. Uniform convergence supplies
-just such a bound for the difference between a function and its
-approximations.
+\begin{pendingreview}
+For $f_n,f\in C[a,b]$, the supremum norm $\|f_n-f\|_\infty$ measures
+the greatest vertical distance between their graphs. Multiplying by
+the interval length $b-a$ gives an upper bound for the area between
+the graphs. Under uniform convergence this bound tends to zero.
+\autoref{fig:functions:pyramid-integration} marks the corresponding
+condition for the partial sums of a series.
+\end{pendingreview}
+
+\begin{marginfigure}
+  \centering
+  \input{figures/function-sequences/convergence-pyramid-integration}
+  \caption[Uniform convergence and termwise integration.]{%
+    \pendingreviewtext{Uniform convergence and the stronger tiers of
+    \autoref{fig:functions:convergence-pyramid} supply the required
+    error bound for integration.}}
+  \label{fig:functions:pyramid-integration}
+\end{marginfigure}
 
 % Supporting result for the termwise integration formula in LEC12,
 % IMG_9671. This argument is editorial, not a separate supplied proof.
@@ -46,7 +60,7 @@ enclosing rectangle has area $\varepsilon$.
     \pendingreviewtext{The dark area bounds the difference between
     the integrals in absolute value. Uniform convergence puts the
     entire error curve below the top edge of the rectangle for all
-    sufficiently large $n$. The curve is schematic.}}
+    sufficiently large $n$.}}
   \label{fig:functions:uniform-integral-bound}
 \end{marginfigure}
 

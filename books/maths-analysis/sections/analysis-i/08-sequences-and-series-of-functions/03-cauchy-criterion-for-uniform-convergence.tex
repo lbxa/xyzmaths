@@ -1,12 +1,31 @@
 % !TEX root = ../../../main.tex
-\section{Cauchy criterion for uniform convergence}
+\subsection{Cauchy criterion for uniform convergence}
 \label{sec:analysis-i:cauchy-criterion-for-uniform-convergence}
 
 % Editorial completion authorised by the PS06 topic-coverage request.
 
-The Cauchy criterion tests convergence without first identifying the
-limit. For functions, the comparisons must hold at every input with
-the same index threshold.
+\begin{pendingreview}
+To integrate a series of continuous functions term by term using
+\autoref{thm:analysis-i:uniform-limit-integral}, we must first establish
+uniform convergence of its partial sums. Even when the sum is unknown,
+we can compare two partial sums directly.
+
+For a sequence of functions $(f_n)$, the Cauchy criterion asks whether
+we can make $|f_m(x)-f_n(x)|$ arbitrarily small by taking $m,n\ge N$,
+with one $N$ for all $x$.
+\autoref{fig:functions:pyramid-cauchy} shows how the criterion and the
+Weierstrass majorant test apply to series.
+\end{pendingreview}
+
+\begin{marginfigure}
+  \centering
+  \input{figures/function-sequences/convergence-pyramid-cauchy}
+  \caption[Uniform Cauchy and majorant criteria.]{%
+    \pendingreviewtext{The upper four tiers of
+    \autoref{fig:functions:convergence-pyramid} arise from the
+    uniform Cauchy criterion and the Weierstrass majorant test.}}
+  \label{fig:functions:pyramid-cauchy}
+\end{marginfigure}
 
 \begin{definition}[Uniformly Cauchy sequence]
   \label{thm:analysis-i:uniformly-cauchy}
@@ -48,7 +67,21 @@ $C[a,b]$ by \autoref{thm:analysis-i:uniform-limit-continuity}.
 Thus Cauchy sequences for the supremum norm have limits in this same
 normed space.
 
-\subsection{The criterion for a series}
+\paragraph{The criterion for a series}
+
+\pendingreviewtext{When we know the sum $S$, the error in its $N$th
+partial sum is the entire remaining tail,}
+\[
+  S(x)-S_N(x)=\sum_{n=N+1}^{\infty}f_n(x).
+\]
+\begin{pendingreview}
+For $m>n$, the difference of two partial sums is the finite tail
+\[
+  S_m(x)-S_n(x)=\sum_{k=n+1}^{m}f_k(x).
+\]
+We can estimate this sum before we know whether the series converges.
+\end{pendingreview}
+
 Apply \autoref{thm:analysis-i:uniform-cauchy-criterion} to the partial
 sums in \autoref{thm:analysis-i:function-series}. The series
 $\sum_{n=0}^{\infty}f_n$ converges uniformly on $D$ exactly when
@@ -59,10 +92,25 @@ $\sum_{n=0}^{\infty}f_n$ converges uniformly on $D$ exactly when
     \left|\sum_{k=n+1}^{m}f_k(x)\right|<\varepsilon.
   \end{gathered}
 \]
-The small quantity is the sum of a whole tail, rather than just one
-term of the series.
+\pendingreviewtext{The bound must hold for every length of the tail
+and every input, as in \autoref{fig:functions:convergence-pyramid}.}
 
-\subsection{The Weierstrass majorant test}
+Uniform convergence of the individual terms $f_n$ to zero is necessary
+for uniform convergence of the series, but is insufficient by itself.
+Indeed, if $S_N\to S$ uniformly, then for $N\ge1$,
+\[
+  |f_N(x)|\le |S_N(x)-S(x)|+|S_{N-1}(x)-S(x)|,
+\]
+and both errors become uniformly small.
+For example, the constant functions $f_n(x)=1/(n+1)$ tend uniformly to
+zero on every nonempty domain, whereas their series is harmonic and
+diverges at every input.
+
+\paragraph{The Weierstrass majorant test}
+\pendingreviewtext{One way to control all the finite tails at once
+is to bound each term by a number that works at every input. If
+those numbers have a finite sum, their tails give the required bound.}
+
 \begin{theorem}[Weierstrass $M$-test]
   \label{thm:analysis-i:weierstrass-m-test}
   Suppose $f_n:D\to\R$ and there are numbers $M_n\ge0$ such that
@@ -98,6 +146,15 @@ consideration. Once it is found, a numerical tail estimate controls all
 functional errors at once. If every $f_n$ is continuous on $[a,b]$,
 its partial sums are continuous. The sum is then continuous by
 \autoref{thm:analysis-i:uniform-limit-continuity}.
+
+The strongest condition in \autoref{fig:functions:convergence-pyramid}
+is called \emph{normal convergence}. It is the condition
+$\sum_{n=0}^{\infty}\sup_{x\in D}|f_n(x)|<\infty$.
+With $M_n=\sup_{x\in D}|f_n(x)|$, the $M$-test shows that normal
+convergence implies \emph{uniform absolute convergence}, meaning that
+the series $\sum_{n=0}^{\infty}|f_n|$ converges uniformly on $D$.
+Uniform absolute convergence gives both absolute convergence at each
+input and uniform convergence of the original series.
 \marginnote{\pendingreviewtext{Suppose the $k$th echo of a sound
   has amplitude at most $2^{-k}$ at every instant, with the first
   echo numbered $1$. Keep the first ten echoes. Even if all the
@@ -105,6 +162,7 @@ its partial sums are continuous. The sum is then continuous by
   at most $1/1024$.}}
 
 \begin{example}[A uniform geometric tail]
+  \label{ex:analysis-i:uniform-geometric-tail}
   For $0<r<1$ and $x\in[-r,r]$, we have $|x^n|\le r^n$. The $M$-test
   proves absolute and uniform convergence of $\sum_{n=0}^{\infty}x^n$
   there, with the explicit estimate

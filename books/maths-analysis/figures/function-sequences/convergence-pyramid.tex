@@ -1,0 +1,40 @@
+% !TEX root = ../../main.tex
+% Adapted from convergence-pyramid.tex supplied by Lucas Barbosa (2026-12-19).
+\input{figures/function-sequences/convergence-pyramid-geometry}
+\begin{tikzpicture}[convergence pyramid]
+  \foreach \tiername/\upper/\height/\tone/\labely/\shortlabel in \pyramidtiers {
+    \fill[black!\tone] (0,0) -- ({-\pyramidslope*\height},\height)
+      -- ({\pyramidslope*\height},\height) -- cycle;
+  }
+  \foreach \tiername/\upper/\height/\tone/\labely/\shortlabel in \pyramidtiers {
+    \ifnum\upper>0
+      \draw[black!65] ({-\pyramidslope*\upper},\upper)
+        -- ({\pyramidslope*\upper},\upper);
+    \fi
+  }
+  \draw (0,0) -- ({-\pyramidslope*\pyramidheight},\pyramidheight)
+    -- ({\pyramidslope*\pyramidheight},\pyramidheight) -- cycle;
+
+  \draw[->] (-60,97) -- (-60,48);
+  \node[font=\footnotesize\itshape] at (-60,42) {More\\restrictive};
+
+  \node[tier] at (0,31) {\textbf{Normal}\\\textbf{convergence}\\[2pt]
+    $\sum_{n=0}^{\infty}\sup_{x\in D}|f_n(x)|<\infty$};
+
+  \node[tier] at (0,48.5) {\textbf{Uniform absolute convergence}\\[2pt]
+    $\sup_{M\ge N,\,x\in D}\sum_{n=N}^{M}|f_n(x)|\to0$};
+
+  \node[tier] at (0,65.5) {\textbf{Absolute and uniform convergence}\\[2pt]
+    $\sup_{M\ge N,\,x\in D}\left|\sum_{n=N}^{M} f_n(x)\right|\to0$\\[2pt]
+    and $\sum_{n=0}^{\infty}|f_n(x)|<\infty\quad\forall x\in D$};
+
+  \node[tier] at (0,82.5) {\textbf{Uniform convergence}\\[2pt]
+    $\sup_{M\ge N,\,x\in D}\left|\sum_{n=N}^{M} f_n(x)\right|\to0$};
+
+  \node[tier] at (0,97.5) {\textbf{Pointwise convergence}\\[2pt]
+    $\sup_{M\ge N}\left|\sum_{n=N}^{M} f_n(x)\right|\to0
+      \quad\forall x\in D$};
+
+  \node[tier] at (0,112.5) {\textbf{All series of functions}\\[2pt]
+    $\sum_{n=0}^{\infty}f_n(x),\qquad x\in D$};
+\end{tikzpicture}
