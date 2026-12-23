@@ -2,7 +2,7 @@
 key: "ps08:logarithmic-series"
 source: "problems/ps08/02-logarithmic-series/problem"
 title: "The logarithmic Taylor series"
-number: "6.3.3"
+number: "6.4.3"
 assignment: "ps08"
 question: 2
 statement-page: "analysis-i/differentiation-and-applications"

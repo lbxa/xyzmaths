@@ -62,7 +62,7 @@
             =\frac{(x-2)^2}{2(1+x^2)}\geq0.
     $$
 
-    The nonnegativity of the numerator is illustrated in [Figure C.17](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps02:nonnegative-parabola).
+    The nonnegativity of the numerator is illustrated in [Figure C.9](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps02:nonnegative-parabola).
 
     :::::div{class="margin-figure"}
 
@@ -72,7 +72,7 @@
 
     :::figcaption
 
-    Figure C.17. The numerator $(x-2)^2$ is nonnegative, with equality only at $x=2$.
+    Figure C.9. The numerator $(x-2)^2$ is nonnegative, with equality only at $x=2$.
 
     :::
 
@@ -101,7 +101,7 @@
           \end{aligned}
     $$
 
-    Every factor in the last expression is positive. Equivalently, the quadratic $-2x^2+3x+2=(2-x)(2x+1)$ is positive on $(-1/2,2)$, as shown in [Figure C.18](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps02:concave-parabola).
+    Every factor in the last expression is positive. Equivalently, the quadratic $-2x^2+3x+2=(2-x)(2x+1)$ is positive on $(-1/2,2)$, as shown in [Figure C.10](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps02:concave-parabola).
 
     :::::div{class="margin-figure"}
 
@@ -111,7 +111,7 @@
 
     :::figcaption
 
-    Figure C.18. The quadratic $-2x^2+3x+2$ is positive between its roots $-1/2$ and $2$.
+    Figure C.10. The quadratic $-2x^2+3x+2$ is positive between its roots $-1/2$ and $2$.
 
     :::
 

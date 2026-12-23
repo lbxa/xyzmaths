@@ -2,7 +2,7 @@
 key: "ps08:jensen"
 source: "problems/ps08/04-jensen/problem"
 title: "Jensen's inequality for finite averages"
-number: "6.4.5"
+number: "6.5.5"
 assignment: "ps08"
 question: 4
 statement-page: "analysis-i/differentiation-and-applications"

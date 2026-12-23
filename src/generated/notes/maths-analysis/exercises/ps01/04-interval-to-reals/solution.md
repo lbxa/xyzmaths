@@ -1,6 +1,6 @@
 :::::div{class="proof"}
 
-*Solution.* A map from $A$ to $B$ is a bijection if it is both one-to-one and onto. This means that every element of $B$ is the image of exactly one element of $A$. [Figure C.3](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps01:bijections) contrasts bijections with a map that fails both conditions.
+*Solution.* A map from $A$ to $B$ is a bijection if it is both one-to-one and onto. This means that every element of $B$ is the image of exactly one element of $A$. [Figure C.14](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps01:bijections) contrasts bijections with a map that fails both conditions.
 
 ::::figure{id="fig:ps01:bijections"}
 
@@ -8,7 +8,7 @@
 
 :::figcaption
 
-Figure C.3. The first two maps are bijections. The third map is neither one-to-one nor onto. Crossing arrows do not prevent a map from being bijective.
+Figure C.14. The first two maps are bijections. The third map is neither one-to-one nor onto. Crossing arrows do not prevent a map from being bijective.
 
 :::
 
@@ -51,7 +51,7 @@ $$
 
 If $f(x_1)=f(x_2)$, applying $g$ gives $x_1=x_2$. Therefore $f$ is also one-to-one and hence is a bijection.
 
-[Figure C.4](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps01:tangent-overview) shows the central branch of $y=\tan t$ in blue and the transformed graph alongside it. The horizontal change $x=t/\pi+1/2$ compresses that branch by a factor of $1/\pi$ and shifts it to the right by $1/2$. Its domain becomes $(0,1)$, while its range remains all of $\mathbb{R}$.
+[Figure C.15](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps01:tangent-overview) shows the central branch of $y=\tan t$ in blue and the transformed graph alongside it. The horizontal change $x=t/\pi+1/2$ compresses that branch by a factor of $1/\pi$ and shifts it to the right by $1/2$. Its domain becomes $(0,1)$, while its range remains all of $\mathbb{R}$.
 
 ::::figure{id="fig:ps01:tangent-overview"}
 
@@ -59,7 +59,7 @@ If $f(x_1)=f(x_2)$, applying $g$ gives $x_1=x_2$. Therefore $f$ is also one-to-o
 
 :::figcaption
 
-Figure C.4. The left panel highlights the central tangent branch on $(-\pi/2,\pi/2)$. The right panel shows this branch after the change of input. The vertical asymptotes now occur at $x=0$ and $x=1$. The horizontal axes use different scales.
+Figure C.15. The left panel highlights the central tangent branch on $(-\pi/2,\pi/2)$. The right panel shows this branch after the change of input. The vertical asymptotes now occur at $x=0$ and $x=1$. The horizontal axes use different scales.
 
 :::
 

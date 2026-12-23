@@ -2,7 +2,7 @@
 key: "ps08:trigonometric-series"
 source: "problems/ps08/01-trigonometric-series/problem"
 title: "Taylor series and Euler's formula"
-number: "8.6.23"
+number: "8.4.16"
 assignment: "ps08"
 question: 1
 statement-page: "analysis-i/sequences-and-series-of-functions"

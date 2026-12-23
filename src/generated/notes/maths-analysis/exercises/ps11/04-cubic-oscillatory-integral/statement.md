@@ -2,7 +2,7 @@
 key: "ps11:cubic-oscillatory-integral"
 source: "problems/ps11/04-cubic-oscillatory-integral/problem"
 title: "Conditional convergence of an oscillatory integral"
-number: "7.5.26"
+number: "7.6.14"
 assignment: "ps11"
 question: 4
 statement-page: "analysis-i/riemann-integration"

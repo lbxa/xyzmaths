@@ -2,7 +2,7 @@
 key: "ps11:gaussian-tail"
 source: "problems/ps11/03-gaussian-tail/problem"
 title: "A bound on the Gaussian tail"
-number: "7.5.27"
+number: "7.6.15"
 assignment: "ps11"
 question: 3
 statement-page: "analysis-i/riemann-integration"

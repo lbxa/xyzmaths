@@ -2,7 +2,7 @@
 key: "ps09:uniform-limit-integral"
 source: "problems/ps09/07-uniform-limit-integral/problem"
 title: "Interchanging uniform limits and integration"
-number: "8.5.2"
+number: "8.3.21"
 assignment: "ps09"
 question: 7
 statement-page: "analysis-i/sequences-and-series-of-functions"

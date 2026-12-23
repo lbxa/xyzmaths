@@ -8,7 +8,7 @@ $$
 x_j=a_j^{1/n},\qquad p_j=n,\qquad 1\le j\le n.
 $$
 
-Then $x_j>0$, $p_j>1$, and $\sum_{j=1}^{n}1/p_j=n/n=1$. All hypotheses of [Exercise 6.4.6](/notes/maths-analysis/analysis-i/differentiation-and-applications/#ex:ps08:young) are satisfied. Applying it gives
+Then $x_j>0$, $p_j>1$, and $\sum_{j=1}^{n}1/p_j=n/n=1$. All hypotheses of [Exercise 6.5.6](/notes/maths-analysis/analysis-i/differentiation-and-applications/#ex:ps08:young) are satisfied. Applying it gives
 
 $$
 (a_1\cdots a_n)^{1/n}

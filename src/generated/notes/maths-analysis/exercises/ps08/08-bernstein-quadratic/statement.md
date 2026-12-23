@@ -2,7 +2,7 @@
 key: "ps08:bernstein-quadratic"
 source: "problems/ps08/08-bernstein-quadratic/problem"
 title: "Bernstein approximation of a quadratic"
-number: "8.6.26"
+number: "8.5.3"
 assignment: "ps08"
 question: 8
 statement-page: "analysis-i/sequences-and-series-of-functions"

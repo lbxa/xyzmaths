@@ -2,7 +2,7 @@
 key: "ps13:minkowski-sums"
 source: "problems/ps13/05-minkowski-sums/problem"
 title: "Minkowski's inequality for finite sums"
-number: "8.3.19"
+number: "8.3.15"
 assignment: "ps13"
 question: 5
 statement-page: "analysis-i/sequences-and-series-of-functions"

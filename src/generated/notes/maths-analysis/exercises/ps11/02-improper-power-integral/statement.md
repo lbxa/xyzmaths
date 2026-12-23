@@ -2,7 +2,7 @@
 key: "ps11:improper-power-integral"
 source: "problems/ps11/02-improper-power-integral/problem"
 title: "Convergence of a power integral"
-number: "7.5.20"
+number: "7.6.8"
 assignment: "ps11"
 question: 2
 statement-page: "analysis-i/riemann-integration"

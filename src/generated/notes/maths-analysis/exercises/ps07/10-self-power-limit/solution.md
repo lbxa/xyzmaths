@@ -1,6 +1,6 @@
 :::div{class="proof"}
 
-*Solution.* We take the limit from the right because the real-power expression here is defined for $x>0$. Applying the same transformation from [Exercise 6.1.10](/notes/maths-analysis/analysis-i/differentiation-and-applications/#ex:ps07:self-power-derivative) gives
+*Solution.* We take the limit from the right because the real-power expression here is defined for $x>0$. Applying the same transformation from [Exercise 6.2.4](/notes/maths-analysis/analysis-i/differentiation-and-applications/#ex:ps07:self-power-derivative) gives
 
 $$
 \lim_{x\to0^+}x^x

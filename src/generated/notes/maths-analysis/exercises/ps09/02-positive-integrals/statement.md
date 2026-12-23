@@ -2,7 +2,7 @@
 key: "ps09:positive-integrals"
 source: "problems/ps09/02-positive-integrals/problem"
 title: "Nonnegative integrable functions"
-number: "7.4.15"
+number: "7.4.10"
 assignment: "ps09"
 question: 2
 statement-page: "analysis-i/riemann-integration"

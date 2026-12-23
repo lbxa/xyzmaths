@@ -2,7 +2,7 @@
 key: "ps13:discrete-topology"
 source: "problems/ps13/01-discrete-topology/problem"
 title: "Topology of a discrete metric space"
-number: "5.1.5"
+number: "5.1.15"
 assignment: "ps13"
 question: 1
 statement-page: "analysis-i/continuity"

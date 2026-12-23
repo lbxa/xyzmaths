@@ -2,7 +2,7 @@
 key: "ps10:exponential-oscillatory-integral"
 source: "problems/ps10/08-exponential-oscillatory-integral/problem"
 title: "An exponentially oscillating improper integral"
-number: "7.5.25"
+number: "7.6.13"
 assignment: "ps10"
 question: 8
 statement-page: "analysis-i/riemann-integration"

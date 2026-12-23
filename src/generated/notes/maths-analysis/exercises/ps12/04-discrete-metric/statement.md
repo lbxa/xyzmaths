@@ -2,7 +2,7 @@
 key: "ps12:discrete-metric"
 source: "problems/ps12/04-discrete-metric/problem"
 title: "The discrete metric"
-number: "2.1.5"
+number: "2.1.3"
 assignment: "ps12"
 question: 4
 statement-page: "analysis-i/metric-spaces-and-topology"

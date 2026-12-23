@@ -12,7 +12,7 @@ $$
 I_{n+1}=[n+1,\infty)\subset[n,\infty)=I_n,
 $$
 
-Thus the intervals are nested, as shown in [Figure C.10](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps02:unbounded-intervals).
+Thus the intervals are nested, as shown in [Figure C.5](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps02:unbounded-intervals).
 
 For any $x\in\mathbb{R}$, the Archimedean property gives a positive integer $n>x$. Then $x\notin[n,\infty)=I_n$. Consequently, no real number belongs to every $I_n$, and
 
@@ -28,7 +28,7 @@ $$
 
 :::figcaption
 
-Figure C.10. Each ray $[n,\infty)$ includes its finite left endpoint and extends indefinitely to the right.
+Figure C.5. Each ray $[n,\infty)$ includes its finite left endpoint and extends indefinitely to the right.
 
 :::
 

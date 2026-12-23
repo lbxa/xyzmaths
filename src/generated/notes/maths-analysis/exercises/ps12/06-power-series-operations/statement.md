@@ -2,7 +2,7 @@
 key: "ps12:power-series-operations"
 source: "problems/ps12/06-power-series-operations/problem"
 title: "Power-series operations"
-number: "8.6.7"
+number: "8.4.12"
 assignment: "ps12"
 question: 6
 statement-page: "analysis-i/sequences-and-series-of-functions"

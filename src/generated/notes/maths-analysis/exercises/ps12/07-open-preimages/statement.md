@@ -2,7 +2,7 @@
 key: "ps12:open-preimages"
 source: "problems/ps12/07-open-preimages/problem"
 title: "Continuity and open preimages"
-number: "5.1.4"
+number: "5.1.14"
 assignment: "ps12"
 question: 7
 statement-page: "analysis-i/continuity"

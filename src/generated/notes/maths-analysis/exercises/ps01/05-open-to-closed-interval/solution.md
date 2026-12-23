@@ -1,6 +1,6 @@
 ::::::div{class="proof"}
 
-*Solution.* The identity $f(x)=x$ maps $(0,1)$ to itself, but it misses the endpoints of $[0,1]$, as shown in [Figure C.5](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps01:identity-map). We can make room for them by moving a countable sequence of points.
+*Solution.* The identity $f(x)=x$ maps $(0,1)$ to itself, but it misses the endpoints of $[0,1]$, as shown in [Figure C.16](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps01:identity-map). We can make room for them by moving a countable sequence of points.
 
 First assign
 
@@ -17,7 +17,7 @@ $$
 
 :::figcaption
 
-Figure C.5. The identity on $(0,1)$ misses the target values $0$ and $1$. Both endpoints of the graph are excluded.
+Figure C.16. The identity on $(0,1)$ misses the target values $0$ and $1$. Both endpoints of the graph are excluded.
 
 :::
 
@@ -33,7 +33,7 @@ f\left(\frac14\right)=\frac12,\quad
   f\left(\frac16\right)=\frac14,\quad\ldots
 $$
 
-[Figure C.6](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps01:reciprocal-shift) illustrates this shift. We leave all other points fixed. Define a map $f$ from $(0,1)$ to $[0,1]$ by
+[Figure C.17](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps01:reciprocal-shift) illustrates this shift. We leave all other points fixed. Define a map $f$ from $(0,1)$ to $[0,1]$ by
 
 $$
 f(x)=
@@ -51,7 +51,7 @@ $$
 
 :::figcaption
 
-Figure C.6. The reciprocal sequence is shifted to accommodate both endpoints. Every point outside this sequence remains fixed.
+Figure C.17. The reciprocal sequence is shifted to accommodate both endpoints. Every point outside this sequence remains fixed.
 
 :::
 

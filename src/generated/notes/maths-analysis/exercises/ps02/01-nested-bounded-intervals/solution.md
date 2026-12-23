@@ -13,7 +13,7 @@ I_{n+1}=\left(0,\frac1{n+1}\right)
     \subset I_n.
 $$
 
-Thus the intervals are nested, as shown in [Figure C.9](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps02:open-intervals).
+Thus the intervals are nested, as shown in [Figure C.4](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps02:open-intervals).
 
 :::::div{class="margin-figure"}
 
@@ -23,7 +23,7 @@ Thus the intervals are nested, as shown in [Figure C.9](/notes/maths-analysis/ap
 
 :::figcaption
 
-Figure C.9. The nested intervals $I_n=(0,1/n)$ exclude $0$.
+Figure C.4. The nested intervals $I_n=(0,1/n)$ exclude $0$.
 
 :::
 
@@ -41,7 +41,7 @@ The nested interval property guarantees a nonempty intersection for nested nonem
 
 ::::::
 
-:::notes{id="footnotes-108"}
+:::notes{id="footnotes-109"}
 
 [^110]: *Archimedean property.* For every $M\in\mathbb{R}$, there is a positive integer $n>M$.
 
