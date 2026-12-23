@@ -2,8 +2,11 @@
 \section{L'H\^opital's rules}
 \label{sec:analysis-i:lhopital-rules}
 
-L'H\^opital's rules resolve certain indeterminate quotients by comparing
-derivatives.
+Suppose both the numerator and denominator of a
+quotient tend to zero. The quotient law for limits no longer applies.
+\autoref{thm:analysis-i:cauchy-mean-value} lets us compare the rates
+at which the two functions approach zero by evaluating their derivatives
+at the same point.
 \historynote*{On 17 March 1694 the marquis de L'H\^opital offered
 Johann Bernoulli a retainer of 300 French livres and requested
 exclusive communication of discoveries~\cite{LHopital1694Letter}.
@@ -152,14 +155,21 @@ inside the exponential.
 \end{example}
 
 \subsection{Exercises on difference quotients and indeterminate forms}
+
+The first exercise changes the exponent in
+\autoref{ex:analysis-i:euler-approximant-limit} by one. Compare both
+the direction of change and the limiting value.
+\input{problems/ps07/06-decreasing-euler-approximants/problem}
+
 Symmetric differences use values on both sides of the input. The
 following question can be approached using the zero-quotient rule,
 with differentiation performed with respect to $h$ while $x$ is fixed.
 Taylor's theorem supplies another route.
 \input{problems/ps07/04-symmetric-differences/problem}
 The elementary derivative formulas in
-\autoref{sec:analysis-i:differentiation} provide the trigonometric and
-logarithmic tools needed for the next limits.
+\autoref{sec:analysis-i:differentiation}
+and \autoref{sec:analysis-i:inverse-function-theorem}
+provide the trigonometric and logarithmic tools needed for the next limits.
 \input{problems/ps07/07-trigonometric-logarithmic-limits/problem}
 
 \input{problems/ps07/08-power-sequence-limits/problem}

@@ -2,6 +2,10 @@
 % Retained Taylor-remainder identification from Problem Set 2, Question 5.
 \section{Taylor's theorem}
 \label{sec:analysis-i:taylor-theorem}
+The mean value theorem writes the change
+$f(x)-f(a)$ as $f'(\xi)(x-a)$ for some unknown $\xi$ between $a$ and
+$x$. If we know the derivatives at $a$, how closely can we predict
+$f(x)$ from them alone?
 \historynote*{Taylor's \emph{Methodus incrementorum} (1715) develops
 the expansion bearing his name~\cite{Taylor1715}. Lagrange's later
 analysis makes the finite remainder central~\cite{Lagrange1797}.
@@ -16,9 +20,12 @@ This is fundamental in approximation and numerical error estimates. See \autoref
 % moving-centre proof added below, distinct from the older editorial proof.
 \subsection{Higher derivatives}
 Successive differentiation gives $f'$, $f''$, and more generally $f^{(n)}$.
-Write $f^{(0)}=f$. A function belongs to $C^n[a,b]$
+Write $f^{(0)}=f$. For an open interval $I$, the
+space $C^n(I)$ consists of functions whose derivatives of orders $0$
+through $n$ are continuous on $I$. A function belongs to $C^n[a,b]$
 when its derivatives through order $n$ exist in the interior and extend
-continuously to the endpoints. In particular, $C^0[a,b]=C[a,b]$.
+continuously to the endpoints. In particular, $C^0[a,b]=C[a,b]$
+is the space of continuous functions on $[a,b]$.
 
 \subsection{Taylor expansion and remainder}
 The following statement gives a polynomial approximation together with a
@@ -108,15 +115,12 @@ finite error term.
   The definition of $H(a)$ is exactly the required Taylor error.
 \end{proof}
 
-\input{problems/ps08/03-vanishing-derivatives/problem}
-\input{problems/ps08/02-logarithmic-series/problem}
-
 \subsection{A polynomial approximation with an error bound}
-\marginnote{\pendingreviewtext{How small is a small angle? In
+\marginnote{How small is a small angle? In
   radians, the quadratic Taylor polynomial of $\sin x$ at zero
   is just $x$. Since $|\cos t|\le1$, the error is at most
   $|x|^3/6$. At $0.1$ radians it is below $0.00017$.
-  Halving the angle divides the bound by eight.}}
+  Halving the angle divides the bound by eight.}
 If $|f^{(n+1)}(t)|\le M$ on the segment from $a$ to $x$, then
 \autoref{thm:analysis-i:taylor-lagrange} gives
 \[
@@ -140,8 +144,8 @@ error controlled by this bound.
 \subsection{The factorial series and the exponential function}
 \autoref{ex:ps02:factorial-sequence} identified the supremum of the
 factorial partial sums using their series definition of $e$.
-Once the exponential function is available, \autoref{thm:analysis-i:taylor-lagrange} gives
-another identification of the same limit.
+We can now see how the error in the approximation
+of $\exp(1)$ tends to zero as we increase the degree.
 
 The exponential function has value $1$ at zero, and each derivative
 equals the same continuous function. Apply \autoref{thm:analysis-i:taylor-lagrange} about $0$
@@ -156,6 +160,15 @@ Since $\exp$ is increasing, the remainder satisfies
     \leq\frac{\exp(1)}{(n+1)!}\longrightarrow0.
 \]
 The factorials tend to infinity, for example because $(n+1)!\geq2^n$.
-Thus $\exp(1)=\sum_{k=0}^{\infty}1/k!=e$. This later calculus argument
-is independent of the elementary construction of the series limit in
-\autoref{sec:analysis-i:denseness}.
+Thus $\exp(1)=\sum_{k=0}^{\infty}1/k!=e$.
+We already knew this equality from the definition
+in \autoref{sec:analysis-i:exponential-and-logarithm}. Taylor's theorem
+also tells us how large the error can be at any finite stage.
+
+When all derivatives at $a$ exist, the polynomials
+$P_n(x)$ are the partial sums of the \emph{Taylor series} of $f$ at
+$a$. It sums to $f(x)$ exactly where $f(x)-P_n(x)\to0$.
+In the first exercise the remainder vanishes
+identically. In the second, the question is where it tends to zero.
+\input{problems/ps08/03-vanishing-derivatives/problem}
+\input{problems/ps08/02-logarithmic-series/problem}

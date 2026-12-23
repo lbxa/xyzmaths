@@ -2,8 +2,47 @@
 \section{Mean value theorems}
 \label{sec:analysis-i:mean-value-theorems}
 
+Return to a real function on an interval.
+Does its tangent somewhere have the same slope as the secant through
+the two endpoints? Start with a horizontal secant. We shall find the
+required tangent at a maximum or minimum.
+
+% Source: LEC06 IMG_9350--IMG_9353, rephotographed as IMG_9411--IMG_9414.
+\subsection{Stationary points and local extrema}
+\begin{definition}[Stationary point]
+  \label{thm:analysis-i:stationary-point}
+  A point $c$ is stationary if $f$ is differentiable at $c$ and $f'(c)=0$.
+\end{definition}
+Here we use \emph{stationary} for this precise condition.
+Some conventions also count points where the derivative is undefined as
+critical points. Differentiability alone does not imply $f'(c)=0$.
+
+\begin{proposition}[Interior extrema]
+  \label{thm:analysis-i:interior-extremum}
+  If $f$ has a local maximum or local minimum at an interior point $c$
+  of its domain and is differentiable there, then $f'(c)=0$.
+\end{proposition}
+\begin{proof}
+  At a local minimum, $f(c+h)-f(c)\ge0$ for all sufficiently small $h$.
+  The quotient is nonnegative for $h>0$ and nonpositive for $h<0$.
+  Since both one-sided limits equal $f'(c)$, that number must be zero.
+  At a local maximum the signs reverse and the same conclusion follows.
+\end{proof}
+The extrema in \autoref{fig:analysis-i:local-extrema} illustrate the
+interior-point condition.
+\begin{figure*}
+  \centering
+  \input{figures/differentiation/local-extrema}
+  \caption[Interior stationary extrema.]{At both the local minimum
+    and the local maximum, the tangent at the interior point $c$ is
+    horizontal, so $f'(c)=0$.}
+  \label{fig:analysis-i:local-extrema}
+\end{figure*}
+
 % Source: images/LEC06/IMG_9354--IMG_9356.
 % Rephotographed as images/LEC06/IMG_9415--IMG_9417.
+\subsection{Rolle's theorem and the mean value theorem}
+
 \begin{theorem}[Rolle's theorem]
   \label{thm:analysis-i:rolle}
   Let $f$ be continuous on $[a,b]$ and differentiable on $(a,b)$,
@@ -28,6 +67,10 @@ The following polynomial question can be approached
 by constructing a polynomial whose derivative is $P$ and comparing its
 endpoint values. No integration theorem is required.
 \input{problems/ps07/03-polynomial-rolle/problem}
+
+What if the endpoints have different heights?
+Subtracting the secant line makes both endpoint values zero. We can
+then apply \autoref{thm:analysis-i:rolle} to the difference.
 
 \begin{theorem}[Mean value theorem]
   \label{thm:analysis-i:mean-value}
@@ -64,37 +107,55 @@ The geometry of both results is shown in
   \input{figures/differentiation/mean-value-geometry}
   \caption[Rolle and mean-value geometry.]{On the
     left, equal endpoint heights give a horizontal tangent. On the right,
-    the tangent at $c$ is parallel to the secant through the endpoints.
-    These are schematic examples of the two theorems.}
+    the tangent at $c$ is parallel to the secant through the endpoints.}
   \label{fig:analysis-i:mean-value-geometry}
 \end{figure*}
 
-\subsection{An average-slope interpretation}
-% IMG_9354's integration picture motivates MVT; it is not its proof.
-If $f'$ is continuous on $[a,b]$, the fundamental theorem of calculus,
-assumed here and reserved for
-\autoref{sec:analysis-i:fundamental-theorem-of-calculus}, gives
-\[
-  \frac1{b-a}\int_a^b f'(x)\,dx=\frac{f(b)-f(a)}{b-a}.
-\]
-Thus the mean value theorem says that this average slope is attained
-at an interior point. The continuity of $f'$ is an additional hypothesis
-for this integral interpretation. The mean value theorem itself only
-requires differentiability on the open interval. A schematic illustration
-of average height appears in
-\autoref{fig:analysis-i:average-height}.
-\begin{figure}[htbp]
-  \centering
-  \input{figures/differentiation/average-height}
-  \caption[Average derivative and secant slope.]{\pendingreviewtext{At
-    left the light areas above the mean height $\overline\phi$ balance
-    the dark areas below it. At $c$ the derivative equals this mean.
-    At right the tangent to $f$ at the same $c$ is parallel to the
-    dashed secant.}}
-  \label{fig:analysis-i:average-height}
-\end{figure}
+\subsection{The extended mean value theorem}
+
+How can we compare the changes in two functions
+$f$ and $g$ over the same interval? Applying the ordinary mean value
+theorem separately to $f$ and $g$ gives two possibly different points.
+Cauchy's theorem relates both changes to the derivatives
+at a single point. Its proof uses one auxiliary function.
+
+\begin{theorem}[Cauchy's mean value theorem]
+  \label{thm:analysis-i:cauchy-mean-value}
+  Let $a<b$, and suppose $f$ and $g$ are continuous
+  on $[a,b]$ and differentiable on $(a,b)$. There exists $c\in(a,b)$
+  such that
+  \[
+    f'(c)\bigl(g(b)-g(a)\bigr)
+      =g'(c)\bigl(f(b)-f(a)\bigr).
+  \]
+\end{theorem}
+% IMG_9355 incorrectly identifies the two separate MVT points. IMG_9356
+% leaves the extended theorem's proof unfinished. The proof below is an
+% editorial addition requested by the author.
+\begin{proof}
+  Define
+  \[
+    H(t)=\bigl(g(b)-g(a)\bigr)\bigl(f(t)-f(a)\bigr)
+      -\bigl(f(b)-f(a)\bigr)\bigl(g(t)-g(a)\bigr).
+  \]
+  By the hypotheses on $f$ and $g$, the function $H$ is continuous on
+  $[a,b]$ and differentiable on $(a,b)$. Also, $H(a)=H(b)=0$.
+  Therefore \autoref{thm:analysis-i:rolle} supplies a point $c\in(a,b)$
+  with $H'(c)=0$. Differentiating gives
+  \[
+    \bigl(g(b)-g(a)\bigr)f'(c)
+      -\bigl(f(b)-f(a)\bigr)g'(c)=0,
+  \]
+  which is the required identity. No division by an endpoint difference
+  is needed, so the argument also covers zero endpoint differences.
+\end{proof}
 
 \subsection{Derivative signs and monotonicity}
+
+Taking $g(t)=t$ recovers the ordinary mean value
+theorem. Although it rarely tells us where the tangent is parallel
+to the secant, knowing the sign of every tangent slope often suffices.
+
 \begin{corollary}
   \label{thm:analysis-i:derivative-monotonicity}
   Let $f$ be differentiable on an open interval $I$.
@@ -131,12 +192,6 @@ The essential property is that $\ln$ is strictly increasing on
 $(0,\infty)$. The exponential and logarithm used here are constructed
 in \autoref{thm:analysis-i:exponential-properties} and
 \autoref{thm:analysis-i:logarithm-real-powers}.
-\marginnote{\pendingreviewtext{Suppose a model assigns probabilities
-  $p_1,\ldots,p_n>0$ to independent observations. A thousand
-  factors of $1/10$ give $10^{-1000}$, small enough to round to
-  zero on a calculator. The sum $\sum_i\ln p_i$ avoids forming
-  that product. The model with the largest product also has the
-  largest sum of logarithms.}}
 
 \begin{figure*}[htbp]
   \centering
@@ -179,6 +234,12 @@ in \autoref{thm:analysis-i:exponential-properties} and
   value with all nearby values, or all values in $I$, proves the
   statements about extrema.
 \end{proof}
+\marginnote{Suppose a model assigns probabilities
+  $p_1,\ldots,p_n>0$ to independent observations. A thousand
+  factors of $1/10$ give $10^{-1000}$, small enough to round to
+  zero on a calculator. The sum $\sum_i\ln p_i$ avoids forming
+  that product. The model with the largest product also has the
+  largest sum of logarithms.}
 
 When $f$ is differentiable, the chain rule gives a second way to see
 the connection,
@@ -279,44 +340,6 @@ the logarithm that must be positive throughout the interval.
   \end{proof}
 \end{example}
 
-The next question changes the exponent by one.
-The corresponding limit can be studied after
-\autoref{ex:analysis-i:euler-approximant-limit}, where the logarithmic
-quotient is evaluated. Its monotonicity can already be studied here.
-\input{problems/ps07/06-decreasing-euler-approximants/problem}
-
-\subsection{The extended mean value theorem}
-\begin{theorem}[Cauchy's mean value theorem]
-  \label{thm:analysis-i:cauchy-mean-value}
-  Let $a<b$, and suppose $f$ and $g$ are continuous
-  on $[a,b]$ and differentiable on $(a,b)$. There exists $c\in(a,b)$
-  such that
-  \[
-    f'(c)\bigl(g(b)-g(a)\bigr)
-      =g'(c)\bigl(f(b)-f(a)\bigr).
-  \]
-\end{theorem}
-Applying the ordinary mean value theorem separately
-to $f$ and $g$ gives two possibly different points. It does not show that
-they coincide. The extended theorem asserts a single common point.
-Its proof uses one auxiliary function.
-% IMG_9355 incorrectly identifies the two separate MVT points. IMG_9356
-% leaves the extended theorem's proof unfinished. The proof below is an
-% editorial addition requested by the author.
-\begin{proof}
-  Define
-  \[
-    H(t)=\bigl(g(b)-g(a)\bigr)\bigl(f(t)-f(a)\bigr)
-      -\bigl(f(b)-f(a)\bigr)\bigl(g(t)-g(a)\bigr).
-  \]
-  By the hypotheses on $f$ and $g$, the function $H$ is continuous on
-  $[a,b]$ and differentiable on $(a,b)$. Also, $H(a)=H(b)=0$.
-  Therefore \autoref{thm:analysis-i:rolle} supplies a point $c\in(a,b)$
-  with $H'(c)=0$. Differentiating gives
-  \[
-    \bigl(g(b)-g(a)\bigr)f'(c)
-      -\bigl(f(b)-f(a)\bigr)g'(c)=0,
-  \]
-  which is the required identity. No division by an endpoint difference
-  is needed, so the argument also covers zero endpoint differences.
-\end{proof}
+Monotonicity settles the direction in which the
+approximants move. We will determine their limit in
+\autoref{ex:analysis-i:euler-approximant-limit}.

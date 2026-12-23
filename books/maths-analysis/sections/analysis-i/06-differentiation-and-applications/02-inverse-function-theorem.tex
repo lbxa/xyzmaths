@@ -1,0 +1,127 @@
+% !TEX root = ../../../main.tex
+\section{Inverse function theorem}
+\label{sec:analysis-i:inverse-function-theorem}
+% Source: images/LEC06/IMG_9351--IMG_9352, inverse derivative calculation.
+
+
+We can differentiate $x^n$. Can we use its slope
+to find the slope of the inverse function $x^{1/n}$? Reflecting the
+graph across $y=x$ exchanges the rise and run of a secant, so we
+expect the slopes to be reciprocals. To pass to the limit we need the
+continuity of the inverse from \autoref{thm:analysis-i:continuous-inverse}.
+
+\begin{theorem}[Derivative of an inverse]
+  \label{thm:analysis-i:inverse-derivative}
+  Let $f:I\to J$ be a continuous strictly monotone bijection between
+  open intervals, and let $g=f^{-1}$. If $f$ is differentiable at
+  $x\in I$ and $f'(x)\ne0$, then $g$ is differentiable at $y=f(x)$ and
+  \[
+    g'(y)=\frac1{f'(x)}=\frac1{f'(g(y))}.
+  \]
+\end{theorem}
+\begin{proof}
+  Restrict $f$ to a closed subinterval of $I$ containing $x$ in its
+  interior. By \autoref{thm:analysis-i:continuous-inverse} and its
+  decreasing analogue, its inverse, and hence $g$, is continuous near $y$.
+  For $k\ne0$ sufficiently small, set $h=g(y+k)-g(y)$. Injectivity
+  gives $h\ne0$, and continuity of $g$ gives $h\to0$ as $k\to0$.
+  Also $k=f(x+h)-f(x)$, so
+  \[
+    \frac{g(y+k)-g(y)}{k}
+      =\frac1{\bigl(f(x+h)-f(x)\bigr)/h}
+      \longrightarrow\frac1{f'(x)}.
+  \]
+\end{proof}
+This difference-quotient argument establishes that the inverse derivative
+exists before applying the chain rule.
+\marginnote{A thermometer converts temperature
+  into voltage. Where its reading changes by $2$ millivolts per
+  degree, the inverse calibration changes by half a degree per
+  millivolt. A nearly flat calibration curve can turn a small
+  voltage error into a large temperature error.}
+
+Differentiating $g(f(x))=x$ now gives the identity
+\[
+  g'(f(x))f'(x)=1.
+\]
+% The pending argument fills a local justification, not a general
+% higher-dimensional inverse function theorem.
+
+% LEC06 IMG_9352--IMG_9353, rephotographed as IMG_9413--IMG_9414.
+\begin{example}[Roots and rational powers]
+  For $n\in\N$, the map $t\mapsto t^n$ is a
+  continuous, strictly increasing bijection of $(0,\infty)$ onto itself and its
+  derivative $nt^{n-1}$ is positive there. For $x>0$,
+  \autoref{thm:analysis-i:inverse-derivative} gives
+  \[
+    \frac{d}{dx}x^{1/n}=\frac1n x^{1/n-1}.
+  \]
+  In fact, if $y=t^n$ with $t>0$, then the inverse $t=y^{1/n}$ has
+  derivative $1/(nt^{n-1})=y^{1/n-1}/n$.
+  For $q=m/n\in\Q$, with $m\in\Z$ and $n\in\N$, the power and chain
+  rules therefore give
+  \[
+    \frac{d}{dx}x^q
+      =m(x^{1/n})^{m-1}\frac1n x^{1/n-1}
+      =\frac mn x^{(m-1)/n+1/n-1}
+      =q x^{q-1}.
+  \]
+  Negative integer powers use the reciprocal rule.
+  The case $m=0$ is the constant function. The restriction $x>0$ avoids
+  the zero endpoint, where a nontrivial root has no finite derivative.
+\end{example}
+% IMG_9352's intervening exponent algebra is incorrect; the corrected sum
+% is (m-1)/n+1/n-1=m/n-1. Its rational-approximation suggestion alone does
+% not justify taking a limit of derivatives to handle real exponents.
+
+\subsection{Exponential, logarithmic, and real-power derivatives}
+
+To extend the power rule to real exponents, recall
+that $x^r=e^{r\ln x}$ for $x>0$. The logarithm is the inverse of the
+exponential, so a single difference quotient will give us both
+derivatives. We use the addition law from
+\autoref{thm:analysis-i:exponential-properties}.
+
+\begin{example}[The derivative of the exponential]
+  Writing $E(x)=e^x$, the addition law gives
+  \[
+    \frac{e^{x+h}-e^x}{h}=e^x\frac{e^h-1}{h}
+      =e^x\sum_{k=1}^{\infty}\frac{h^{k-1}}{k!}.
+  \]
+  For $0<|h|\le1$, absolute convergence yields
+  \[
+    \left|\frac{e^h-1}{h}-1\right|
+       \le |h|\sum_{k=2}^{\infty}\frac1{k!}\longrightarrow0.
+  \]
+  This tail estimate justifies the limit of the series directly, without
+  differentiating an infinite sum term by term.
+  Hence $(e^x)'=e^x$.
+\end{example}
+% IMG_9353 has a lower index zero after subtracting the constant term.
+% Its question about who first found this formula is not evidence of
+% priority; the existing historical note concerns calculus more broadly.
+
+Since $E'(x)=e^x>0$, applying the inverse derivative
+rule to $y=e^x$ gives
+\[
+  (\ln y)'=\frac1{e^x}=\frac1y,\qquad y>0.
+\]
+For $a>0$, the representation $a^x=e^{x\ln a}$ and the chain rule show
+that $a^x$ is differentiable. Logarithmic differentiation therefore
+gives
+\[
+  \ln(a^x)=x\ln a,\qquad
+  \frac{(a^x)'}{a^x}=\ln a,\qquad
+  (a^x)'=a^x\ln a.
+\]
+Similarly, for any $r\in\R$ and $x>0$, writing $x^r=e^{r\ln x}$ gives
+\[
+  (x^r)'=e^{r\ln x}\frac r x=r x^{r-1}.
+\]
+This supplies a direct justification for real powers. Approximation of
+$r$ by rational numbers alone would not justify passing derivatives to a
+limit.
+
+When both base and exponent vary, first express the
+positive function through its logarithm and use the chain rule.
+\input{problems/ps07/09-self-power-derivative/problem}

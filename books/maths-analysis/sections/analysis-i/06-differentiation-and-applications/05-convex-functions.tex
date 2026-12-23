@@ -5,6 +5,11 @@
 % Expanded hypotheses, completed arguments, and illustrations await review.
 
 \subsection{Curvature, chords, and tangent lines}
+How much can we tell about a graph from the sign of
+its second derivative? In the first-order Taylor formula this sign
+determines whether the graph lies above or below its tangent. We begin
+with a related comparison that makes sense even at a corner.
+
 \begin{definition}[Convex and concave functions]
   \label{thm:analysis-i:convex-function}
   A function $f:I\to\R$ on an interval is \emph{convex} if
@@ -39,11 +44,11 @@ A tangent line, when it exists, lies below the graph instead.
   \end{enumerate}
   Reversing the inequalities gives the concave case.
 \end{proposition}
-\marginnote{\pendingreviewtext{Two identical machines share a
+\marginnote{Two identical machines share a
   load. If running one at load $x$ costs $x^2$ per hour, splitting
   $10$ units as $8$ and $2$ costs $68$. Splitting them evenly
   costs $50$. For any convex cost, the midpoint inequality
-  guarantees that an even split costs no more than any other.}}
+  guarantees that an even split costs no more than any other.}
 \begin{proof}
   Suppose first that $f''\ge0$. By
   \autoref{thm:analysis-i:derivative-monotonicity}, $f'$ is nondecreasing.
@@ -123,41 +128,7 @@ Convexity of the exponential extends this to conjugate exponents.
 \input{problems/ps08/05-young/problem}
 \input{problems/ps08/06-am-gm/problem}
 
-\subsection{Convexity and integral averages}
-The next application uses the order and linearity properties of the
-Riemann integral, developed in
-\autoref{sec:analysis-i:integration}. We assume these properties
-for this application. Its geometric content is that a convex function
-of an average is at most the average of the convex function.
-\begin{theorem}[Jensen's inequality for integral averages]
-  \label{thm:analysis-i:jensen-integral}
-  Let $a<b$, let $f$ be continuous on $[a,b]$, and let
-  $\phi\in C^2(I)$ on an open interval containing the range of $f$.
-  Suppose $\phi''\ge0$ on $I$. Put
-  \[
-    \overline f=\frac1{b-a}\int_a^b f(x)\,dx.
-  \]
-  Then
-  \[
-    \phi(\overline f)\le\frac1{b-a}\int_a^b\phi(f(x))\,dx.
-  \]
-\end{theorem}
-\historynote*{Johan Ludwig William Valdemar Jensen's 1906 paper begins
-with Cauchy's arithmetic--geometric mean argument and uses convexity
-to organise inequalities between means~\cite[pp.~175--176]{Jensen1906}.
-The historical definition starts with midpoint comparisons. The
-all-weight definition used here makes the averaging principle explicit,
-and does not require differentiability.}
-\begin{proof}
-  The extreme value theorem bounds $f$ between its minimum and maximum.
-  Integrating these bounds shows that $\overline f$ lies in the same
-  interval, hence in $I$. By
-  \autoref{thm:analysis-i:convex-second-derivative},
-  \[
-    \phi(f(x))\ge\phi(\overline f)
-      +\phi'(\overline f)(f(x)-\overline f).
-  \]
-  The functions are continuous, so these integrals exist. Integrate
-  the inequality and divide by $b-a$. The last term vanishes because
-  $\int_a^b(f(x)-\overline f)\,dx=0$, giving the result.
-\end{proof}
+In \autoref{ex:ps08:jensen} there are only finitely
+many values to average. When we learn how to average a function over an
+interval, the same supporting line will give
+\autoref{thm:analysis-i:jensen-integral}.
