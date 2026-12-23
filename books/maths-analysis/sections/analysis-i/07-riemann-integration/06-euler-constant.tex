@@ -1,10 +1,12 @@
 % !TEX root = ../../../main.tex
-% LEC11, IMG_9649--IMG_9651 (top), IMG_9653 (bottom).
+% LEC11, IMG_9649--IMG_9651 (top), IMG_9653 (bottom). Application of §7.6.
 \subsection{The Euler--Mascheroni constant}
 \label{sec:analysis-i:euler-mascheroni}
 
-The harmonic series diverges, as established in
-\autoref{sec:analysis-i:number-series}. Its partial sums grow slowly.
+\pendingreviewtext{The integral $\int_1^R dx/x=\ln R$ diverges as
+$R\to\infty$. So does the harmonic series from
+\autoref{sec:analysis-i:number-series}. How far apart are the sum and
+the integral when we stop both at the same integer?}
 We can compare this growth with that of the logarithm by setting
 \[
   H_n=\sum_{k=1}^n\frac1k,\qquad \gamma_n=H_n-\ln n.
@@ -80,7 +82,7 @@ The constant has the improper integral representation
 \[
   \gamma=-\int_0^{\infty}e^{-x}\ln x\,dx.
 \]
-Like the Gaussian evaluation in \autoref{sec:analysis-i:improper-integrals},
+Like the Gaussian evaluation in \pendingreviewtext{\autoref{sec:analysis-i:special-integrals}},
 this equality is stated here without proof.
 
 The approximation $H_n-\ln n$ can be improved by correction terms.
@@ -93,4 +95,7 @@ Euler's estimate and Ramanujan's estimate, respectively, begin with
 These are truncations of asymptotic expansions. We do not derive them
 or give bounds for their omitted terms here.
 
+\pendingreviewtext{The next exercise shifts the argument of the logarithm.
+The Taylor expansion in \autoref{ex:ps08:logarithmic-series} gives a way
+to measure the effect of this shift.}
 \input{problems/ps11/05-euler-constant-estimate/problem}

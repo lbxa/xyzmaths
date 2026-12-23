@@ -1,9 +1,12 @@
 % !TEX root = ../../../main.tex
 % LEC09 IMG_9621; LEC10 IMG_9638--IMG_9639, IMG_9642--IMG_9644.
 % LEC11 IMG_9651 (lower half), IMG_9652, IMG_9653 (upper half).
-\subsection{Improper integrals}
+\section{Improper integrals}
 \label{sec:analysis-i:improper-integrals}
 
+\pendingreviewtext{For $R>1$ the fundamental theorem gives
+$\int_1^R x^{-2}\,dx=1-1/R$. As $R$ grows, the area approaches $1$.
+Can we give a meaning to the integral all the way to infinity?}
 The Riemann integral so far has been defined for finite closed intervals.
 An improper integral extends the construction through a second limit,
 in which an endpoint of the interval approaches infinity or a singularity
@@ -45,6 +48,7 @@ endpoints to move symmetrically is an extra constraint that can cancel
 positive and negative contributions that diverge separately.
 
 \begin{example}[Symmetric cancellation]
+  \label{ex:analysis-i:symmetric-cancellation}
   The improper integral of $x$ over $\R$ does not converge. For any
   fixed $a\in\R$,
   \begin{align*}
@@ -73,6 +77,7 @@ positive and negative contributions that diverge separately.
 \end{figure}
 
 \begin{example}[A power singularity]
+  \label{ex:analysis-i:power-singularity}
   Take $p>0$ in $\int_0^1 x^{-p}\,dx$. On a truncated interval
   $[\varepsilon,1]$ with $0<\varepsilon<1$, the fundamental theorem
   gives
@@ -98,6 +103,7 @@ positive and negative contributions that diverge separately.
 % evaluating its integral. The short calculation applies integration by parts.
 \begin{pendingreview}
 \begin{example}[A logarithmic singularity]
+  \label{ex:analysis-i:logarithmic-singularity}
   The logarithm is unbounded at zero, but integration by parts
   evaluates its improper integral on $(0,1]$. For $0<\varepsilon<1$,
   \begin{align*}
@@ -105,13 +111,15 @@ positive and negative contributions that diverge separately.
       &=\bigl[x\ln x-x\bigr]_\varepsilon^1\\
       &=-1-\varepsilon\ln\varepsilon+\varepsilon.
   \end{align*}
-  The limit of $\varepsilon\ln\varepsilon$ is zero as
-  $\varepsilon\to0^+$ by L'H\^opital's rule, writing this expression
-  as $\ln\varepsilon/(1/\varepsilon)$. Thus $\int_0^1\ln x\,dx=-1$.
+  As $\varepsilon\to0^+$, both $-\ln\varepsilon$ and $1/\varepsilon$
+  tend to $+\infty$. Their derivatives have ratio $\varepsilon$.
+  By L'H\^opital's rule in \autoref{sec:analysis-i:lhopital-rules},
+  $-\varepsilon\ln\varepsilon\to0$. Thus $\int_0^1\ln x\,dx=-1$.
 \end{example}
 \end{pendingreview}
 
 \begin{example}[Integrating the exponential tail]
+  \label{ex:analysis-i:exponential-tail}
   Another example is
   \begin{align*}
     \int_0^\infty e^{-x}\,dx
@@ -121,6 +129,10 @@ positive and negative contributions that diverge separately.
 \end{example}
 
 \subsection{Comparing improper integrals}
+
+\pendingreviewtext{The preceding examples have explicit antiderivatives.
+To decide whether an integral converges without finding one, we can
+compare tails, just as we did for series.}
 
 \begin{theorem}[Comparison test for improper integrals]
   \label{thm:analysis-i:improper-integral-comparison}
@@ -142,12 +154,20 @@ positive and negative contributions that diverge separately.
   \[
     \left|\int_a^B f(x)\,dx-\int_a^A f(x)\,dx\right|\to0.
   \]
-  The Cauchy criterion for real limits gives convergence of the
-  truncated integrals of $f$ as their upper endpoint tends to infinity.
+  \pendingreviewtext{In particular, the truncated integrals with integer
+  endpoints $n>a$ form a Cauchy sequence, so they have a finite limit.
+  For any real $B$ tending to infinity, take $A=\lfloor B\rfloor$.
+  The same estimate shows that the difference between the truncations
+  at $B$ and $A$ tends to zero. Thus all the truncated integrals tend
+  to that same limit.}
 \end{proof}
 In particular, convergence of the integral of $|f|$ at infinity
 implies convergence of the integral of $f$. An analogous comparison
 holds at a singular finite endpoint.
+\pendingreviewtext{When the integral of $|f|$ converges, we say that
+the integral of $f$ converges \emph{absolutely}. If the integral of
+$f$ converges while that of $|f|$ diverges, the convergence is
+\emph{conditional}.}
 \marginnote{\pendingreviewtext{Here is Gabriel's horn from
   \autoref{sec:analysis-i:comparison-tests}. Rotate $y=1/x$ for
   $x\ge1$ about the $x$-axis. The disks give volume
@@ -160,6 +180,12 @@ holds at a singular finite endpoint.
 \input{problems/ps11/02-improper-power-integral/problem}
 
 \subsection{Oscillatory integrals}
+
+\pendingreviewtext{When the integral of $|f|$ diverges, comparison by
+magnitude can miss cancellation. Recall how summation by parts
+exploited bounded partial sums in \autoref{sec:analysis-i:dirichlet-test}.
+For an integral, the corresponding quantity is the accumulated integral
+of the oscillating factor.}
 
 % The proof recorded out of order in IMG_9651--IMG_9652 supplies the
 % added regularity hypotheses and integration-by-parts argument for
@@ -219,6 +245,7 @@ nonincreasing amplitude tending to zero without the differentiability
 assumption. We state this more general version without proof.
 
 \begin{example}[The Dirichlet integral]
+  \label{ex:analysis-i:dirichlet-integral}
   Take $f(t)=\sin t$ and $g(t)=1/t$ on $[1,\infty)$. The integral
   $F(x)=\int_1^x\sin t\,dt=\cos1-\cos x$ is bounded. Moreover,
   $g(t)\to0$ and
@@ -232,10 +259,21 @@ assumption. We state this more general version without proof.
   \[
     \int_0^\infty\frac{\sin x}{x}\,dx=\frac\pi2.
   \]
-  In contrast, the absolute integral diverges,
-  \[
-    \int_0^\infty\frac{|\sin x|}{x}\,dx=+\infty.
-  \]
+  \begin{pendingreview}
+    To test absolute convergence, split the tail at the zeros of
+    the sine function. On each interval $[k\pi,(k+1)\pi]$ with
+    $k\ge1$, the sine has constant sign in the interior, so
+    \begin{align*}
+      \int_{k\pi}^{(k+1)\pi}\frac{|\sin x|}{x}\,dx
+        &\ge\frac1{(k+1)\pi}\int_{k\pi}^{(k+1)\pi}|\sin x|\,dx\\
+        &=\frac2{(k+1)\pi}.
+    \end{align*}
+    The harmonic series diverges, so these lower bounds give
+    \[
+      \int_0^\infty\frac{|\sin x|}{x}\,dx=+\infty.
+    \]
+    The Dirichlet integral therefore converges conditionally.
+  \end{pendingreview}
   The oscillation of the sine function produces cancellation in the
   convergent integral. \pendingreviewtext{In
   \autoref{fig:integration:dirichlet-lobes}, the darker lobes change
@@ -263,6 +301,7 @@ assumption. We state this more general version without proof.
 \end{figure}
 
 \begin{example}[A Fresnel integral]
+  \label{ex:analysis-i:fresnel-integral}
   % Original prompt in IMG_9653: study the convergence of the integral
   % of cos(u^2) from 1 to infinity.
   For $R>1$, let $I(R)=\int_1^R\cos(u^2)\,du$. The substitution
@@ -286,6 +325,7 @@ assumption. We state this more general version without proof.
 \input{problems/ps11/04-cubic-oscillatory-integral/problem}
 
 \subsection{Special functions and integrals}
+\label{sec:analysis-i:special-integrals}
 
 The Gaussian integral is an important example of an absolutely
 convergent improper integral whose value is

@@ -8,6 +8,8 @@ The fundamental theorem connects integration, which accumulates
 quantities, with differentiation, which measures local change. One
 direction evaluates an integral using an antiderivative. The other
 constructs an antiderivative from the integral itself.
+\pendingreviewtext{By an \emph{antiderivative} of $f$ on $(a,b)$ we
+mean a function $F$ satisfying $F'(x)=f(x)$ throughout $(a,b)$.}
 \historynote*{Newton's \emph{De analysi} (1669) computes areas using
 series and rules relating powers to quadratures~\cite{Newton1669}.
 Together with the differential calculus published by Leibniz
@@ -48,7 +50,38 @@ $f$ need only be Riemann integrable.
   independent of the partition, giving the desired equality.
 \end{proof}
 
+\subsection{An average-slope interpretation}
+% LEC06 IMG_9354's integration picture motivates MVT; it is not its proof.
+\pendingreviewtext{We can now read the secant slope in
+\autoref{thm:analysis-i:mean-value} as an average. If $f\in C^1[a,b]$,
+then $f'$ is integrable by \autoref{thm:analysis-i:continuous-integrability}.
+Applying \autoref{thm:analysis-i:fundamental-theorem-of-calculus}
+to $f'$ gives}
+\[
+  \frac1{b-a}\int_a^b f'(x)\,dx=\frac{f(b)-f(a)}{b-a}.
+\]
+Thus the mean value theorem says that this average slope is attained
+at an interior point. \pendingreviewtext{Continuity of $f'$ suffices
+for the integral interpretation. The mean value theorem itself only
+requires continuity of $f$ on $[a,b]$ and differentiability on $(a,b)$.}
+In \autoref{fig:analysis-i:average-height}, the average height of
+the graph of $f'$ equals the slope of the secant to the graph of $f$.
+\begin{figure}[htbp]
+  \centering
+  \input{figures/differentiation/average-height}
+  \caption[Average derivative and secant slope.]{\pendingreviewtext{At
+    left the light areas above the mean height $\overline\phi$ balance
+    the dark areas below it. At $c$ the derivative equals this mean.
+    At right the tangent to $f$ at the same $c$ is parallel to the
+    dashed secant.}}
+  \label{fig:analysis-i:average-height}
+\end{figure}
+
 \subsection{Differentiating an integral}
+
+\pendingreviewtext{So far we have started with a known antiderivative.
+Can we construct one when we know only the integrand? Let the upper
+endpoint vary.}
 
 For an integrable function $f$ on $[a,b]$, the accumulated integral
 \[
@@ -121,8 +154,21 @@ endpoints, $F(a)=0$, whereas $F(b)=\int_a^b f(t)\,dt$.
   \end{pendingreview}
 \end{proof}
 
-Combining this theorem with the chain rule, if $\phi$ is differentiable
-and $f$ is continuous at the interior point $\phi(t)$, then
+\input{problems/ps09/06-variable-endpoint-limits/problem}
+
+\pendingreviewtext{The next two exercises place a jump in different
+functions. In the first the candidate antiderivative jumps. In the
+second the integrand jumps. Which conclusions of the two theorems
+survive in each case?}
+\input{problems/ps10/01-discontinuous-antiderivative/problem}
+\input{problems/ps10/02-integrated-step-function/problem}
+
+\subsection{Variable endpoints and the chain rule}
+
+\pendingreviewtext{When the upper endpoint itself varies with $t$,
+combine \autoref{thm:analysis-i:integral-as-antiderivative} with the
+chain rule. If $\phi$ is differentiable at $t$ and the integrable
+function $f$ is continuous at the interior point $\phi(t)$, then}
 \begin{align*}
   \frac{d}{dt}\int_a^{\phi(t)}f(x)\,dx
     &=\frac{d}{dt}F(\phi(t))\\
@@ -130,9 +176,6 @@ and $f$ is continuous at the interior point $\phi(t)$, then
     &=f(\phi(t))\phi'(t).
 \end{align*}
 
-\input{problems/ps09/06-variable-endpoint-limits/problem}
-\input{problems/ps10/01-discontinuous-antiderivative/problem}
-\input{problems/ps10/02-integrated-step-function/problem}
 \input{problems/ps10/04-variable-limit-differentiation/problem}
 \input{problems/ps10/05-integral-equations/problem}
 
@@ -177,14 +220,23 @@ other. It is a consequence of the product rule.
 
 \subsection{Change of variables}
 
+\pendingreviewtext{A change of variables uses the chain rule in the
+same way that integration by parts uses the product rule. As the new
+variable $t$ moves from $\alpha$ to $\beta$, the value $x=\phi(t)$
+changes at a rate $\phi'(t)$. This accounts for the extra factor
+in the integral.}
+
 \begin{property}[Substitution]
   \label{thm:analysis-i:integral-substitution}
   Suppose $f$ is continuous on $[a,b]$ and $\phi:[\alpha,\beta]\to[a,b]$
-  is continuously differentiable with $\phi(\alpha)=a$ and
-  $\phi(\beta)=b$. Under the substitution $x=\phi(t)$,
-  \[
-    \int_a^b f(x)\,dx=\int_\alpha^\beta f(\phi(t))\phi'(t)\,dt.
-  \]
+  is continuously differentiable.
+  \begin{pendingreview}
+    Under the substitution $x=\phi(t)$,
+    \[
+      \int_{\phi(\alpha)}^{\phi(\beta)} f(x)\,dx
+        =\int_\alpha^\beta f(\phi(t))\phi'(t)\,dt.
+    \]
+  \end{pendingreview}
 \end{property}
 % IMG_9636 supplies the formula; added regularity hypotheses ensure
 % the chain rule and integrability used in IMG_9637.
@@ -194,18 +246,21 @@ other. It is a consequence of the product rule.
   quarters. The factor $2t$ assigns exactly these weights to the
   two halves.}}
 \begin{proof}
-  Set $F(x)=\int_a^x f(u)\,du$ and $G(t)=F(\phi(t))$. The two endpoint
-  values give
-  \begin{align*}
-    G(\alpha)&=F(\phi(\alpha))=F(a)=0,\\
-    G(\beta)&=F(\phi(\beta))=F(b)=\int_a^b f(x)\,dx.
-  \end{align*}
+  Set $F(x)=\int_a^x f(u)\,du$ and $G(t)=F(\phi(t))$.
+  \begin{pendingreview}
+    By interval additivity and the convention for reversed endpoints,
+    \begin{align*}
+      G(\beta)-G(\alpha)&=F(\phi(\beta))-F(\phi(\alpha))\\
+        &=\int_{\phi(\alpha)}^{\phi(\beta)}f(x)\,dx.
+    \end{align*}
+  \end{pendingreview}
   The chain rule gives $G'(t)=f(\phi(t))\phi'(t)$ whenever
   $\phi(t)\in(a,b)$.
   \pendingreviewtext{If $t$ lies in the interior of $[\alpha,\beta]$
   and $\phi(t)$ equals $a$ or $b$, then $\phi'(t)=0$ by the extremum
-  condition. The bound $|F(v)-F(u)|\le B|v-u|$ from the preceding
-  continuity argument also gives $G'(t)=0$ there.}
+  condition. The bound $|F(v)-F(u)|\le B|v-u|$ from the proof of
+  \autoref{thm:analysis-i:integral-as-antiderivative} gives
+  $G'(t)=0$ there.}
   Thus $G'$ agrees with the continuous function $f(\phi(t))\phi'(t)$
   throughout the interior. Since $G$ is continuous on the closed
   interval, the fundamental theorem applied to $G$ gives
@@ -216,8 +271,9 @@ other. It is a consequence of the product rule.
   Comparing with the endpoint values proves the substitution formula.
 \end{proof}
 
+\pendingreviewtext{The new limits record where $\phi$ starts and
+ends. The formula still holds if $\phi$ changes direction or
+returns to its starting value.}
+
 \input{problems/ps10/03-trigonometric-substitution/problem}
 \input{problems/ps10/06-sine-substitution/problem}
-
-\input{sections/analysis-i/07-riemann-integration/05-improper-integrals}
-\input{sections/analysis-i/07-riemann-integration/05-euler-constant}
