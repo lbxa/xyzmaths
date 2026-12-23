@@ -1,8 +1,8 @@
 [
   {
     "book": "linear-algebra",
-    "edition": "linear-algebra-v4",
-    "outputs": "a00dc3aac131aef6f7e4d3f05e4ab0862e966c3be15e2e8d50eadc13d3b88c84",
+    "edition": "linear-algebra-v5",
+    "outputs": "e180b4a6769eec006e6573ef6715f42e98b6d2ec6dc11bacf60f65ebc94d2f19",
     "pages": {
       "appendices/assumed-knowledge": "179",
       "appendices/exercise-solutions": "183",
