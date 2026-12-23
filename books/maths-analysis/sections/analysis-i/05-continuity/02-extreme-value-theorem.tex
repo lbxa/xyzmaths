@@ -2,6 +2,16 @@
 \section{Maximum (extreme value theorem)}
 \label{sec:analysis-i:extreme-value-theorem}
 
+\begin{pendingreview}
+The function $f(x)=x$ on $(0,1)$ is continuous and has supremum
+$1$, yet it never reaches that value. Inputs approaching $1$ leave
+us with a limit outside the domain. On $[0,1]$ this cannot happen.
+By \autoref{thm:analysis-i:real-sequential-compactness}, every
+sequence of inputs has a subsequence converging to a point of
+the interval. Continuity then identifies the limit of the
+corresponding outputs.
+\end{pendingreview}
+
 % Sources: LEC05/IMG_9252, property 1; IMG_9253, boundedness and maximum proof.
 % Editorial additions awaiting review supply the lower-bound and minimum cases.
 \begin{theorem}[Extreme value theorem]
@@ -24,9 +34,10 @@
 \begin{marginfigure}
   \centering
   \input{figures/continuity/attained-extrema}
-  \caption[Attaining the extreme values.]{Schematic graph
-    on a closed interval. The maximum $M$ and minimum $m$ are values of
-    the function. The gray points illustrate values approaching $M$.}
+  \caption[Attaining the extreme values.]{On the closed interval
+    $[a,b]$, the function attains its maximum $M$ at $x_{\max}$ and
+    its minimum $m$ at $x_{\min}$. The gray points show values
+    approaching $M$.}
   \label{fig:continuity:attained-extrema}
 \end{marginfigure}
 
@@ -35,18 +46,15 @@
   $x_n\in[a,b]$ such that $f(x_n)>n$. By
   \autoref{thm:analysis-i:bolzano-weierstrass}, the bounded sequence
   $(x_n)$ has a convergent subsequence $(x_{n_k})$ with
-  $x_{n_k}\to x_0\in[a,b]$. Continuity and
+  $x_{n_k}\to x_0$. \pendingreviewtext{Since $[a,b]$ is closed,
+  $x_0\in[a,b]$ by \autoref{thm:analysis-i:closed-sequence-limits}.}
+  Continuity and
   \autoref{thm:analysis-i:sequential-continuity} give
   \[
     f(x_{n_k})\longrightarrow f(x_0).
   \]
   But $f(x_{n_k})>n_k\to\infty$, which is a contradiction. Hence $f$
   is bounded above.
-
-
-    The function $-f$ is also continuous. The same argument shows that
-    $-f$ is bounded above, so $f$ is bounded below as well.
-
 
   Put $M=\sup\{f(x)\mid x\in[a,b]\}$. This is a finite real number.
   Since $M-1/n$ is not an upper bound, for each $n\in\N$ there is
@@ -55,18 +63,13 @@
     M-\frac1n<f(x_n)\le M.
   \]
   Again take a convergent subsequence $x_{n_k}\to x_{\max}\in[a,b]$.
-  Continuity gives
-  \[
-    f(x_{\max})=\lim_{k\to\infty}f(x_{n_k})\ge M.
-  \]
-  On the other hand, $f(x_{\max})\le M$ by the definition of the
-  supremum. Therefore $f(x_{\max})=M$.
+  \pendingreviewtext{The two bounds give $f(x_{n_k})\to M$ by the
+  squeeze principle. By continuity, $f(x_{\max})=M$.}
 
-
-    Apply the maximum argument to $-f$. There is $x_{\min}\in[a,b]$
-    such that $-f(x)\le-f(x_{\min})$ for every $x\in[a,b]$. Thus
-    $f(x_{\min})$ is the minimum of $f$.
-
+  \pendingreviewtext{Apply the same argument to the continuous function
+  $-f$. It attains its maximum at some $x_{\min}\in[a,b]$, so
+  $-f(x)\le-f(x_{\min})$ for every $x\in[a,b]$. Thus $f$ is bounded
+  below and attains its minimum at $x_{\min}$.}
 \end{proof}
 
 \marginnote{\pendingreviewtext{Where should a ferry land? For each
@@ -75,4 +78,32 @@
   With straight paths and constant positive speeds the total varies
   continuously. If both ends of the stretch are allowed, a fastest
   route exists.}}
+
+\subsection{Limits at infinity and global minima}
+
+\begin{pendingreview}
+On an unbounded interval, inputs whose outputs approach the infimum
+may escape to infinity. For example, $f(x)=1/x$ on $[1,\infty)$
+approaches zero without attaining it.
+
+For an interval $I$ unbounded above, $f(x)\to L$ as $x\to+\infty$
+means that for each $\varepsilon>0$ there is an $A\in\R$ such that
+\[
+  x\in I,\quad x>A\quad\Longrightarrow\quad |f(x)-L|<\varepsilon.
+\]
+For $1/x$ we can take $A=1/\varepsilon$. For $x\to-\infty$ on an
+interval unbounded below, use $x<A$ instead.
+
+The output can also grow without bound. For $f(x)\to+\infty$,
+we require that for every $M\in\R$ we can restrict the inputs
+sufficiently far along the interval to ensure $f(x)>M$.
+For $f(x)\to-\infty$ we require $f(x)<M$ instead. At a finite
+endpoint the same output conditions apply to inputs sufficiently
+close to the endpoint from within the interval.
+
+If $f(x)\to+\infty$ as $x\to+\infty$ and as $x\to-\infty$, a
+sequence of inputs giving nearly minimal values must stay bounded.
+The next exercise gives a concrete condition that forces this growth.
+\end{pendingreview}
+
 \input{problems/ps05/10-coercive-minimum/problem}

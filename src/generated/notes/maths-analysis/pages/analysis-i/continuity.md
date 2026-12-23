@@ -4,19 +4,25 @@ group: "Part I"
 order: 10
 part: "Part I"
 chapter: 5
-page: "93"
-outline: [{"id": "sec:analysis-i:continuity", "title": "5.1 Continuity", "level": 2}, {"id": "limits-and-continuity-at-a-point", "title": "Limits and continuity at a point", "level": 3}, {"id": "continuity-and-open-sets", "title": "Continuity and open sets", "level": 3}, {"id": "algebra-of-limits", "title": "Algebra of limits", "level": 3}, {"id": "testing-continuity-with-sequences", "title": "Testing continuity with sequences", "level": 3}, {"id": "examples-of-discontinuity", "title": "Examples of discontinuity", "level": 3}, {"id": "composition", "title": "Composition", "level": 3}, {"id": "sec:analysis-i:extreme-value-theorem", "title": "5.2 Maximum (extreme value theorem)", "level": 2}, {"id": "intermediate-value-theorem", "title": "Intermediate value theorem", "level": 2}, {"id": "continuous-images-of-connected-sets", "title": "Continuous images of connected sets", "level": 3}, {"id": "roots-as-an-application", "title": "Roots as an application", "level": 3}, {"id": "continuity-of-an-inverse", "title": "Continuity of an inverse", "level": 3}, {"id": "sec:analysis-i:monotone-discontinuities", "title": "Discontinuities of monotone functions", "level": 3}, {"id": "sec:analysis-i:uniform-continuity", "title": "5.4 Uniform continuity", "level": 2}, {"id": "exercises-on-uniform-continuity", "title": "Exercises on uniform continuity", "level": 3}, {"id": "piecewise-linear-approximation", "title": "Piecewise linear approximation", "level": 3}]
+page: "103"
+outline: [{"id": "sec:analysis-i:continuity", "title": "5.1 Continuity", "level": 2}, {"id": "limits-and-continuity-at-a-point", "title": "Limits and continuity at a point", "level": 3}, {"id": "algebra-of-limits", "title": "Algebra of limits", "level": 3}, {"id": "testing-continuity-with-sequences", "title": "Testing continuity with sequences", "level": 3}, {"id": "composition", "title": "Composition", "level": 3}, {"id": "examples-of-discontinuity", "title": "Examples of discontinuity", "level": 3}, {"id": "continuity-and-open-sets", "title": "Continuity and open sets", "level": 3}, {"id": "sec:analysis-i:extreme-value-theorem", "title": "5.2 Maximum (extreme value theorem)", "level": 2}, {"id": "limits-at-infinity-and-global-minima", "title": "Limits at infinity and global minima", "level": 3}, {"id": "sec:analysis-i:intermediate-value-theorem", "title": "5.3 Intermediate value theorem", "level": 2}, {"id": "continuous-images-of-connected-sets", "title": "Continuous images of connected sets", "level": 3}, {"id": "roots-as-an-application", "title": "Roots as an application", "level": 3}, {"id": "continuity-of-an-inverse", "title": "Continuity of an inverse", "level": 3}, {"id": "sec:analysis-i:monotone-discontinuities", "title": "Discontinuities of monotone functions", "level": 3}, {"id": "sec:analysis-i:uniform-continuity", "title": "5.4 Uniform continuity", "level": 2}, {"id": "piecewise-linear-approximation", "title": "Piecewise linear approximation", "level": 3}, {"id": "exercises-on-uniform-continuity", "title": "Exercises on uniform continuity", "level": 3}, {"id": "sec:analysis-i:exponential-and-logarithm", "title": "5.5 The exponential and logarithm", "level": 2}, {"id": "the-exponential-series", "title": "The exponential series", "level": 3}, {"id": "the-logarithm-and-real-powers", "title": "The logarithm and real powers", "level": 3}, {"id": "exponential-and-logarithmic-limits", "title": "Exponential and logarithmic limits", "level": 3}]
 ---
 
 # Chapter 5. Continuity {id="ch:analysis-i:continuity"}
 
-Continuity turns small changes in an input into small changes in its output. We begin with this local condition, then use subsequences and completeness to prove that continuous functions attain extrema and intermediate values. On a closed bounded interval, uniform continuity also lets us approximate the whole graph by straight segments.
+:::div{class="pending-review"}
+
+The partial sums $s_n$ of the factorial series tend to $e$. When can we evaluate a function at those approximations and be sure that $f(s_n)$ tends to $f(e)$? Continuity gives precisely this guarantee for every sequence approaching a point.
+
+On a closed bounded interval we can say more. A continuous function attains both extreme values and takes every value between them. We will use these facts to study inverse functions and to construct the logarithm as the inverse of the exponential.
+
+:::
 
 ## 5.1 Continuity {id="sec:analysis-i:continuity"}
 
 ### Limits and continuity at a point {id="limits-and-continuity-at-a-point"}
 
-Let $I\subseteq\mathbb{R}$ be an interval containing at least two points, and let $f:I\to\mathbb{R}$.
+Let $I\subseteq\mathbb{R}$ be an interval containing at least two points, and let $f:I\to\mathbb{R}$. :span[Instead of choosing one sequence of inputs approaching $c$, consider all inputs close to $c$ at once. How near must $x$ be to $c$ to put $f(x)$ within $\varepsilon$ of a proposed limit $L$?]{class="pending-review"}
 
 :::div{id="thm:analysis-i:function-limit" class="result definition"}
 
@@ -47,9 +53,9 @@ $$
 
 Their definitions restrict the input condition to $0<c-x<\delta$ and $0<x-c<\delta$, respectively. When $c$ is an interior point of $I$, the two-sided limit exists exactly when both one-sided limits exist and have the same value.
 
-::::div{id="web:sections/analysis-i/05-continuity/01-continuity:1111" class="result definition"}
+::::div{id="web:sections/analysis-i/05-continuity/01-continuity:1321" class="result definition"}
 
-**Definition 5.1.2 (Continuity).** [^49] :anchor[]{id="thm:analysis-i:continuity-at-a-point"} The function $f$ is *continuous at* $c\in I$ if
+**Definition 5.1.2 (Continuity).** [^48] :anchor[]{id="thm:analysis-i:continuity-at-a-point"} The function $f$ is *continuous at* $c\in I$ if
 
 $$
 \lim_{x\to c}f(x)=f(c).
@@ -66,7 +72,7 @@ It is *continuous on* $I$ if it is continuous at every point of $I$.
 
 :::notes{id="footnotes-47"}
 
-[^49]: Cauchy described continuity through infinitesimal increments in 1821. Heine’s 1872 presentation gives the later quantified framework ([Cauchy 1821](/notes/maths-analysis/references/#ref-Cauchy1821), ch. II) ([Heine 1872](/notes/maths-analysis/references/#ref-Heine1872)). The modern epsilon–delta statement separates a point, an output tolerance, and a permitted input change. This precision made discontinuous functions and rigorous limiting arguments manageable.
+[^48]: Cauchy described continuity through infinitesimal increments in 1821. Heine’s 1872 presentation gives the later quantified framework ([Cauchy 1821](/notes/maths-analysis/references/#ref-Cauchy1821), ch. II) ([Heine 1872](/notes/maths-analysis/references/#ref-Heine1872)). The modern epsilon–delta statement separates a point, an output tolerance, and a permitted input change. This precision made discontinuous functions and rigorous limiting arguments manageable.
 
 :::
 
@@ -83,69 +89,23 @@ Each condition is considered when $c$ can be approached from that side through t
 
 ::::figure{id="fig:analysis-i:continuity-basic-neighbourhood"}
 
-[![ A schematic continuous graph. Inputs within \\delta of c have outputs within \\varepsilon of f(c). The graph over the shaded input strip lies inside the horizontal output band. The arrows measure 2\\delta and 2\\varepsilon.](/notes/maths-analysis/figures/continuity-basic-neighbourhood.svg){.tikz-diagram}](/notes/maths-analysis/figures/continuity-basic-neighbourhood.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![ Inputs within \\delta of c have outputs within \\varepsilon of f(c). The graph over the shaded input strip lies inside the horizontal output band. The arrows measure 2\\delta and 2\\varepsilon.](/notes/maths-analysis/figures/continuity-basic-neighbourhood.svg){.tikz-diagram}](/notes/maths-analysis/figures/continuity-basic-neighbourhood.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure 5.1. A schematic continuous graph. Inputs within $\delta$ of $c$ have outputs within $\varepsilon$ of $f(c)$. The graph over the shaded input strip lies inside the horizontal output band. The arrows measure $2\delta$ and $2\varepsilon$.
+Figure 5.1. Inputs within $\delta$ of $c$ have outputs within $\varepsilon$ of $f(c)$. The graph over the shaded input strip lies inside the horizontal output band. The arrows measure $2\delta$ and $2\varepsilon$.
 
 :::
 
 ::::
-
-### Continuity and open sets {id="continuity-and-open-sets"}
-
-The neighbourhood formulation of continuity extends to topological spaces. The relevant condition is that the inverse image of an open set in the codomain must be open in the domain.
-
-:::div{id="thm:analysis-i:topological-continuity" class="result definition"}
-
-**Definition 5.1.3 (Continuous map of topological spaces).** Let $(X,\mathcal O_X)$ and $(Y,\mathcal O_Y)$ be topological spaces. A function $f:X\to Y$ is *continuous* if
-
-$$
-f^{-1}(V)=\{x\in X\mid f(x)\in V\}\in\mathcal O_X
-$$
-
-for every $V\in\mathcal O_Y$.
-
-:::
-
-:::div{class="pending-review"}
-
-For $f(x)=x^2$ the preimage of $(-1,4)$ is $(-2,2)$. The band contains the vertex of the parabola ([Figure 5.2](/notes/maths-analysis/analysis-i/continuity/#fig:continuity:open-preimage)).
-
-Raising the lower edge to $y=1$ splits the preimage into two intervals. Their union $(-2,-1)\cup(1,2)$ is still open.
-
-:::
-
-::::figure{id="fig:continuity:open-preimage"}
-
-[![ Follow the portions of the parabola inside the shaded band V down to the input axis. The dark intervals form f^\{-1\}(V). The second band misses every point of the graph with \|x\|\\le1.](/notes/maths-analysis/figures/open-preimage.svg){.tikz-diagram}](/notes/maths-analysis/figures/open-preimage.svg "Open original SVG"){.diagram-link data-astro-reload=""}
-
-:::figcaption
-
-Figure 5.2. :span[Follow the portions of the parabola inside the shaded band $V$ down to the input axis. The dark intervals form $f^{-1}(V)$. The second band misses every point of the graph with $|x|\le1$.]{class="pending-review"}
-
-:::
-
-::::
-
-:::div{class="pending-review"}
-
-When $X$ and $Y$ are metric spaces, this condition recovers the epsilon–delta definition. Suppose first that $f$ satisfies the epsilon–delta condition at every point. Let $V$ be open in $Y$. For $x\in f^{-1}(V)$, choose an output ball $N_\varepsilon(f(x))\subseteq V$. Continuity at $x$ supplies an input ball $N_\delta(x)$ whose image is contained in that output ball. It follows that $N_\delta(x)\subseteq f^{-1}(V)$, hence $f^{-1}(V)$ is open.
-
-Conversely, suppose inverse images of open sets are open. For $x\in X$ and any $\varepsilon>0$, the set $f^{-1}(N_\varepsilon(f(x)))$ is open and contains $x$. There is therefore a $\delta>0$ such that $N_\delta(x)\subseteq f^{-1}(N_\varepsilon(f(x)))$. Every point of that input ball has image within distance $\varepsilon$ of $f(x)$, which is the epsilon–delta condition at $x$.
-
-:::
-
-::statement{key="ps12:open-preimages"}
-
-::statement{key="ps13:discrete-topology"}
 
 ### Algebra of limits {id="algebra-of-limits"}
 
+:span[Can we combine two continuous functions without checking the definition afresh at each point? The estimates for sequences in [Example 3.1.1](/notes/maths-analysis/analysis-i/sequences-of-real-numbers/#ex:analysis-i:limit-law-bounds) work again. This time we choose a small enough input interval in place of a sufficiently late tail.]{class="pending-review"}
+
 :::div{id="thm:analysis-i:function-limit-laws" class="result proposition"}
 
-**Proposition 5.1.6 (Limit laws).** Suppose that
+**Proposition 5.1.3 (Limit laws).** Suppose that
 
 $$
 \lim_{x\to c}f(x)=F,
@@ -216,23 +176,23 @@ Shrinking the neighbourhood to also require $|g(x)-G|<\varepsilon|G|^2/2$ makes 
 
 :::
 
-The last condition ensures that $g(x)$ is nonzero sufficiently near $c$. These laws show that sums, scalar multiples, and products of continuous functions are continuous. A quotient is continuous wherever its denominator is nonzero. In particular, constant functions and $x\mapsto x$ are continuous, so every polynomial is continuous.
+The last condition ensures that $g(x)$ is nonzero sufficiently near $c$. These laws show that sums, scalar multiples, and products of continuous functions are continuous. A quotient is continuous wherever its denominator is nonzero. :span[Constant functions are continuous because their values never change. For $x\mapsto x$, taking $\delta=\varepsilon$ suffices. Sums and products of these functions give all polynomials, so every polynomial is continuous.]{class="pending-review"}
 
 ::statement{key="ps05:absolute-value-continuity"}
 
 ### Testing continuity with sequences {id="testing-continuity-with-sequences"}
 
-The following characterization connects the definition above with the sequence methods already developed. The sequences approach $c$ through the domain of the function, including from only one side at an endpoint. [^50]
+:span[Return to the question of evaluating $f$ at successive approximations to $c$. A single sequence can expose a failure of continuity. To establish continuity we must account for every sequence approaching $c$ through the domain.]{class="pending-review"} [^49]
 
 :::notes{id="footnotes-48"}
 
-[^50]: :span[A plotter samples a function at finitely many inputs. Suppose it uses only rational numbers. It will draw exactly the same picture for the constant $1$ and the function that is $1$ on $\mathbb{Q}$ and $0$ elsewhere. Try approaching zero through $\sqrt{2}/n$ instead.]{class="pending-review"}
+[^49]: :span[A plotter samples a function at finitely many inputs. Suppose it uses only rational numbers. It will draw exactly the same picture for the constant $1$ and the function that is $1$ on $\mathbb{Q}$ and $0$ elsewhere. Try approaching zero through $\sqrt{2}/n$ instead.]{class="pending-review"}
 
 :::
 
 :::div{id="thm:analysis-i:sequential-continuity" class="result theorem"}
 
-**Theorem 5.1.8 (Sequential characterization of continuity).** Let $f:I\to\mathbb{R}$ and $c\in I$. Then $f$ is continuous at $c$ if and only if every sequence $(x_n)$ in $I$ satisfies
+**Theorem 5.1.5 (Sequential characterization of continuity).** Let $f:I\to\mathbb{R}$ and $c\in I$. Then $f$ is continuous at $c$ if and only if every sequence $(x_n)$ in $I$ satisfies
 
 $$
 x_n\to c\quad\Longrightarrow\quad f(x_n)\to f(c).
@@ -257,11 +217,35 @@ Thus $x_n\to c$, while $f(x_n)$ does not tend to $f(c)$. This contradicts the st
 
 ::statement{key="ps05:continuous-additive-function"}
 
+### Composition {id="composition"}
+
+:span[We can apply the sequence test twice to study a composition. The outputs of the first function form the input sequence for the second.]{class="pending-review"}
+
+:::div{id="thm:analysis-i:continuous-composition" class="result theorem"}
+
+**Theorem 5.1.7 (Composition of continuous functions).** Let $f:I\to\mathbb{R}$ and $g:J\to\mathbb{R}$, where $f(I)\subseteq J$. If $f$ is continuous at $c$ and $g$ is continuous at $f(c)$, then $g\circ f$ is continuous at $c$, where
+
+$$
+(g\circ f)(x)=g(f(x)).
+$$
+
+:::
+
+:::div{class="proof"}
+
+*Proof.* If $x_n\to c$ with $x_n\in I$, continuity of $f$ gives $f(x_n)\to f(c)$. These values lie in $J$, so continuity of $g$ gives $g(f(x_n))\to g(f(c))$. Apply [Theorem 5.1.5](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:sequential-continuity) to $g\circ f$. ◻
+
+:::
+
+::statement{key="ps05:composition-continuity"}
+
 ### Examples of discontinuity {id="examples-of-discontinuity"}
+
+:span[A function taking just two values can already have very different patterns of discontinuity. Where can we switch between the two values by changing the input arbitrarily little?]{class="pending-review"}
 
 :::div{id="thm:analysis-i:indicator-function" class="result definition"}
 
-**Definition 5.1.10 (Indicator function).** For a set $S\subseteq\mathbb{R}$, its *indicator function* is
+**Definition 5.1.9 (Indicator function).** For a set $S\subseteq\mathbb{R}$, its *indicator function* is
 
 $$
 \mathbf{1}_S(x)=
@@ -275,7 +259,7 @@ $$
 
 :::div{id="thm:analysis-i:step-discontinuity" class="result example"}
 
-**Example 5.1.11 (A jump at one point).** Fix $a\in\mathbb{R}$ and define
+**Example 5.1.10 (A jump at one point).** Fix $a\in\mathbb{R}$ and define
 
 $$
 H(x)=
@@ -298,7 +282,7 @@ Consequently $H$ is discontinuous at $a$, although it is constant near every oth
 
 ::::div{id="thm:analysis-i:dirichlet-function" class="result example"}
 
-**Example 5.1.12 (The Dirichlet function).** [^51] The *Dirichlet function* is
+**Example 5.1.11 (The Dirichlet function).** [^50] The *Dirichlet function* is
 
 $$
 D(x)=\mathbf{1}_{\mathbb{Q}}(x)=
@@ -312,7 +296,7 @@ This function is nowhere continuous.
 
 :::notes{id="footnotes-49"}
 
-[^51]: Dirichlet’s 1829 discussion of trigonometric representation includes the rational/irrational distinction  ([Dirichlet 1829](/notes/maths-analysis/references/#ref-Dirichlet1829)). Such examples force a broader concept of function than a single familiar analytic formula. This one shows how dense interwoven sets can prevent continuity everywhere.
+[^50]: Dirichlet’s 1829 discussion of trigonometric representation includes the rational/irrational distinction  ([Dirichlet 1829](/notes/maths-analysis/references/#ref-Dirichlet1829)). Such examples force a broader concept of function than a single familiar analytic formula. This one shows how dense interwoven sets can prevent continuity everywhere.
 
 :::
 
@@ -322,11 +306,11 @@ Every neighbourhood of a real number contains both rational and irrational numbe
 
 ::::::div{id="thm:analysis-i:thomae-function" class="result example"}
 
-**Example 5.1.13 (Thomae’s function).** [^52]
+**Example 5.1.12 (Thomae’s function).** [^51]
 
 :::notes{id="footnotes-50"}
 
-[^52]: Thomae’s 1875 book on definite integrals uses a rational-denominator example to investigate discontinuity  ([Thomae 1875](/notes/maths-analysis/references/#ref-Thomae1875)). Its values become small as denominators grow. This separates the density of the discontinuity set from its effect on continuity at an irrational point, and motivates finer integrability criteria. See [Figure 5.3](/notes/maths-analysis/analysis-i/continuity/#fig:portrait:dirichlet-thomae).
+[^51]: Thomae’s 1875 book on definite integrals uses a rational-denominator example to investigate discontinuity  ([Thomae 1875](/notes/maths-analysis/references/#ref-Thomae1875)). Its values become small as denominators grow. This separates the density of the discontinuity set from its effect on continuity at an irrational point, and motivates finer integrability criteria. See [Figure 5.2](/notes/maths-analysis/analysis-i/continuity/#fig:portrait:dirichlet-thomae).
 
 :::
 
@@ -338,7 +322,7 @@ Every neighbourhood of a real number contains both rational and irrational numbe
 
 :::figcaption
 
-Figure 5.3. Lejeune Dirichlet (left) and Johannes Thomae (right). Portrait sources ([MacTutor History of Mathematics n.d.x](/notes/maths-analysis/references/#ref-PortraitDirichlet), [n.d.r](/notes/maths-analysis/references/#ref-PortraitThomae); [Bookofproofs contributors, n.d.](/notes/maths-analysis/references/#ref-BookofproofsPortraits)).
+Figure 5.2. Lejeune Dirichlet (left) and Johannes Thomae (right). Portrait sources ([MacTutor History of Mathematics n.d.x](/notes/maths-analysis/references/#ref-PortraitDirichlet), [n.d.r](/notes/maths-analysis/references/#ref-PortraitThomae); [Bookofproofs contributors, n.d.](/notes/maths-analysis/references/#ref-BookofproofsPortraits)).
 
 :::
 
@@ -346,7 +330,7 @@ Figure 5.3. Lejeune Dirichlet (left) and Johannes Thomae (right). Portrait sourc
 
 :::::
 
-*Thomae’s function*, also called the *popcorn function*, is
+:span[Keep the value zero at every irrational point. Can we make the values at rational points small enough to recover continuity at each irrational point?]{class="pending-review"} *Thomae’s function*, also called the *popcorn function*, is
 
 $$
 T(x)=
@@ -360,15 +344,7 @@ In the rational case, the fraction is written in lowest terms, with $p\in\mathbb
 
 The function $T$ is discontinuous at every rational point. Indeed, if $c=p/q$ is rational in lowest terms, then $T(c)=1/q>0$. Choose irrational numbers $x_n\to c$. Since $T(x_n)=0$ for every $n$, the sequential characterization rules out continuity at $c$.
 
-The function $T$ is continuous at every irrational point $c$. For a sequence of rational numbers $r_k=p_k/q_k\to c$, the denominators tend to infinity, giving
-
-$$
-T(r_k)=\frac1{q_k}\longrightarrow0=T(c).
-$$
-
-To justify the assertion about denominators, fix $M\in\mathbb{N}$. The convergent sequence $(r_k)$ eventually lies in $[c-1,c+1]$. Only finitely many reduced fractions in this interval have denominator at most $M$, since their numerators are also bounded. None equals the irrational number $c$, so a sufficiently small neighbourhood of $c$ avoids all of them. Eventually $q_k>M$, proving that $q_k\to\infty$.
-
-Now take any sequence $x_n\to c$. Its irrational terms have $T(x_n)=0$, while the argument above makes the values at its rational terms arbitrarily small as well. Hence $T(x_n)\to0=T(c)$, and [Theorem 5.1.8](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:sequential-continuity) proves continuity at $c$. [Figure 5.4](/notes/maths-analysis/analysis-i/continuity/#fig:analysis-i:continuity-basic-thomae) illustrates why only finitely many large values need to be avoided near $c$.
+The function $T$ is continuous at every irrational point $c$. :span[Let $x_n\to c$ and fix $M\in\mathbb{N}$. Eventually $x_n\in[c-1,c+1]$.]{class="pending-review"} Only finitely many reduced fractions in this interval have denominator at most $M$, since their numerators are also bounded. None equals the irrational number $c$, so a sufficiently small neighbourhood of $c$ avoids all of them. :span[Once $x_n$ stays in this neighbourhood, each rational term has denominator $q>M$ in lowest terms, so $T(x_n)=1/q<1/M$. For irrational terms $T(x_n)=0$. Since $M$ is arbitrary,]{class="pending-review"} $T(x_n)\to0=T(c)$, and [Theorem 5.1.5](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:sequential-continuity) proves continuity at $c$. [Figure 5.3](/notes/maths-analysis/analysis-i/continuity/#fig:analysis-i:continuity-basic-thomae) illustrates why only finitely many large values need to be avoided near $c$.
 
 ::::::
 
@@ -380,7 +356,7 @@ Now take any sequence $x_n\to c$. Its irrational terms have $T(x_n)=0$, while th
 
 :::figcaption
 
-Figure 5.4. Selected values of $T$ on $[0,1]$. Dots show all reduced fractions with denominator at most $8$. Larger denominators give smaller heights. Irrational inputs have value $0$. The finite drawing shows only part of the graph.
+Figure 5.3. Selected values of $T$ on $[0,1]$. Dots show all reduced fractions with denominator at most $8$. Larger denominators give smaller heights. Irrational inputs have value $0$. The finite drawing shows only part of the graph.
 
 :::
 
@@ -388,27 +364,65 @@ Figure 5.4. Selected values of $T$ on $[0,1]$. Dots show all reduced fractions w
 
 :::::
 
-### Composition {id="composition"}
+### Continuity and open sets {id="continuity-and-open-sets"}
 
-:::div{id="thm:analysis-i:continuous-composition" class="result theorem"}
+:::div{class="pending-review"}
 
-**Theorem 5.1.14 (Composition of continuous functions).** Let $f:I\to\mathbb{R}$ and $g:J\to\mathbb{R}$, where $f(I)\subseteq J$. If $f$ is continuous at $c$ and $g$ is continuous at $f(c)$, then $g\circ f$ is continuous at $c$, where
-
-$$
-(g\circ f)(x)=g(f(x)).
-$$
+For the Dirichlet function the inputs with values in $(1/2,3/2)$ form the set $\mathbb{Q}$. This set is not open. If the function were continuous, each such input would have a whole neighbourhood of inputs whose outputs stayed in the interval. This way of describing continuity needs only the open sets of the two spaces.
 
 :::
 
-:::div{class="proof"}
+:::div{id="thm:analysis-i:topological-continuity" class="result definition"}
 
-*Proof.* If $x_n\to c$ with $x_n\in I$, continuity of $f$ gives $f(x_n)\to f(c)$. These values lie in $J$, so continuity of $g$ gives $g(f(x_n))\to g(f(c))$. Apply [Theorem 5.1.8](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:sequential-continuity) to $g\circ f$. ◻
+**Definition 5.1.13 (Continuous map of topological spaces).** Let $(X,\mathcal O_X)$ and $(Y,\mathcal O_Y)$ be topological spaces. A function $f:X\to Y$ is *continuous* if
+
+$$
+f^{-1}(V)=\{x\in X\mid f(x)\in V\}\in\mathcal O_X
+$$
+
+for every $V\in\mathcal O_Y$.
 
 :::
 
-::statement{key="ps05:composition-continuity"}
+:::div{class="pending-review"}
+
+Here $f^{-1}(V)$ denotes the *preimage* of $V$, which makes sense even if $f$ has no inverse function. For $f(x)=x^2$ the preimage of $(-1,4)$ is $(-2,2)$. The band contains the vertex of the parabola ([Figure 5.4](/notes/maths-analysis/analysis-i/continuity/#fig:continuity:open-preimage)).
+
+Raising the lower edge to $y=1$ splits the preimage into two intervals. Their union $(-2,-1)\cup(1,2)$ is still open.
+
+:::
+
+::::figure{id="fig:continuity:open-preimage"}
+
+[![ Follow the portions of the parabola inside the shaded band V down to the input axis. The dark intervals form f^\{-1\}(V). The second band misses every point of the graph with \|x\|\\le1.](/notes/maths-analysis/figures/open-preimage.svg){.tikz-diagram}](/notes/maths-analysis/figures/open-preimage.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+
+:::figcaption
+
+Figure 5.4. :span[Follow the portions of the parabola inside the shaded band $V$ down to the input axis. The dark intervals form $f^{-1}(V)$. The second band misses every point of the graph with $|x|\le1$.]{class="pending-review"}
+
+:::
+
+::::
+
+:::div{class="pending-review"}
+
+When $X$ and $Y$ are metric spaces, this condition recovers the epsilon–delta definition, with distances in $X$ and $Y$ in place of absolute differences. Suppose first that $f$ satisfies the epsilon–delta condition at every point. Let $V$ be open in $Y$. For $x\in f^{-1}(V)$, choose an output ball $N_\varepsilon(f(x))\subseteq V$. Continuity at $x$ supplies an input ball $N_\delta(x)$ whose image is contained in that output ball. It follows that $N_\delta(x)\subseteq f^{-1}(V)$, hence $f^{-1}(V)$ is open.
+
+Conversely, suppose inverse images of open sets are open. For $x\in X$ and any $\varepsilon>0$, the set $f^{-1}(N_\varepsilon(f(x)))$ is open and contains $x$. There is therefore a $\delta>0$ such that $N_\delta(x)\subseteq f^{-1}(N_\varepsilon(f(x)))$. Every point of that input ball has image within distance $\varepsilon$ of $f(x)$, which is the epsilon–delta condition at $x$.
+
+:::
+
+::statement{key="ps12:open-preimages"}
+
+::statement{key="ps13:discrete-topology"}
 
 ## 5.2 Maximum (extreme value theorem) {id="sec:analysis-i:extreme-value-theorem"}
+
+:::div{class="pending-review"}
+
+The function $f(x)=x$ on $(0,1)$ is continuous and has supremum $1$, yet it never reaches that value. Inputs approaching $1$ leave us with a limit outside the domain. On $[0,1]$ this cannot happen. By [Theorem 2.4.1](/notes/maths-analysis/analysis-i/metric-spaces-and-topology/#thm:analysis-i:real-sequential-compactness), every sequence of inputs has a subsequence converging to a point of the interval. Continuity then identifies the limit of the corresponding outputs.
+
+:::
 
 :::div{id="thm:analysis-i:extreme-value" class="result theorem"}
 
@@ -427,11 +441,11 @@ Boundedness gives a finite supremum. Attainment says more. There must actually b
 
 ::::figure{id="fig:continuity:attained-extrema"}
 
-[![Schematic graph on a closed interval. The maximum M and minimum m are values of the function. The gray points illustrate values approaching M.](/notes/maths-analysis/figures/attained-extrema.svg){.tikz-diagram}](/notes/maths-analysis/figures/attained-extrema.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![On the closed interval \[a,b\], the function attains its maximum M at x\_\{\\max\} and its minimum m at x\_\{\\min\}. The gray points show values approaching M.](/notes/maths-analysis/figures/attained-extrema.svg){.tikz-diagram}](/notes/maths-analysis/figures/attained-extrema.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure 5.5. Schematic graph on a closed interval. The maximum $M$ and minimum $m$ are values of the function. The gray points illustrate values approaching $M$.
+Figure 5.5. On the closed interval $[a,b]$, the function attains its maximum $M$ at $x_{\max}$ and its minimum $m$ at $x_{\min}$. The gray points show values approaching $M$.
 
 :::
 
@@ -441,7 +455,7 @@ Figure 5.5. Schematic graph on a closed interval. The maximum $M$ and minimum $m
 
 :::div{class="proof"}
 
-*Proof.* Suppose first that $f$ is unbounded above. For each $n\in\mathbb{N}$, choose $x_n\in[a,b]$ such that $f(x_n)>n$. By [Theorem 3.3.1](/notes/maths-analysis/analysis-i/sequences-of-real-numbers/#thm:analysis-i:bolzano-weierstrass), the bounded sequence $(x_n)$ has a convergent subsequence $(x_{n_k})$ with $x_{n_k}\to x_0\in[a,b]$. Continuity and [Theorem 5.1.8](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:sequential-continuity) give
+*Proof.* Suppose first that $f$ is unbounded above. For each $n\in\mathbb{N}$, choose $x_n\in[a,b]$ such that $f(x_n)>n$. By [Theorem 3.3.1](/notes/maths-analysis/analysis-i/sequences-of-real-numbers/#thm:analysis-i:bolzano-weierstrass), the bounded sequence $(x_n)$ has a convergent subsequence $(x_{n_k})$ with $x_{n_k}\to x_0$. :span[Since $[a,b]$ is closed, $x_0\in[a,b]$ by [Proposition 2.3.2](/notes/maths-analysis/analysis-i/metric-spaces-and-topology/#thm:analysis-i:closed-sequence-limits).]{class="pending-review"} Continuity and [Theorem 5.1.5](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:sequential-continuity) give
 
 $$
 f(x_{n_k})\longrightarrow f(x_0).
@@ -449,45 +463,61 @@ $$
 
 But $f(x_{n_k})>n_k\to\infty$, which is a contradiction. Hence $f$ is bounded above.
 
-The function $-f$ is also continuous. The same argument shows that $-f$ is bounded above, so $f$ is bounded below as well.
-
 Put $M=\sup\{f(x)\mid x\in[a,b]\}$. This is a finite real number. Since $M-1/n$ is not an upper bound, for each $n\in\mathbb{N}$ there is $x_n\in[a,b]$ such that
 
 $$
 M-\frac1n<f(x_n)\le M.
 $$
 
-Again take a convergent subsequence $x_{n_k}\to x_{\max}\in[a,b]$. Continuity gives
+Again take a convergent subsequence $x_{n_k}\to x_{\max}\in[a,b]$. :span[The two bounds give $f(x_{n_k})\to M$ by the squeeze principle. By continuity, $f(x_{\max})=M$.]{class="pending-review"}
 
-$$
-f(x_{\max})=\lim_{k\to\infty}f(x_{n_k})\ge M.
-$$
-
-On the other hand, $f(x_{\max})\le M$ by the definition of the supremum. Therefore $f(x_{\max})=M$.
-
-Apply the maximum argument to $-f$. There is $x_{\min}\in[a,b]$ such that $-f(x)\le-f(x_{\min})$ for every $x\in[a,b]$. Thus $f(x_{\min})$ is the minimum of $f$. ◻
+:span[Apply the same argument to the continuous function $-f$. It attains its maximum at some $x_{\min}\in[a,b]$, so $-f(x)\le-f(x_{\min})$ for every $x\in[a,b]$. Thus $f$ is bounded below and attains its minimum at $x_{\min}$.]{class="pending-review"} ◻
 
 :::
 
-[^53]
+[^52]
 
 :::notes{id="footnotes-51"}
 
-[^53]: :span[Where should a ferry land? For each point on a straight stretch of shore, add the sailing time to that point and the walking time from there to a fixed destination. With straight paths and constant positive speeds the total varies continuously. If both ends of the stretch are allowed, a fastest route exists.]{class="pending-review"}
+[^52]: :span[Where should a ferry land? For each point on a straight stretch of shore, add the sailing time to that point and the walking time from there to a fixed destination. With straight paths and constant positive speeds the total varies continuously. If both ends of the stretch are allowed, a fastest route exists.]{class="pending-review"}
+
+:::
+
+### Limits at infinity and global minima {id="limits-at-infinity-and-global-minima"}
+
+:::div{class="pending-review"}
+
+On an unbounded interval, inputs whose outputs approach the infimum may escape to infinity. For example, $f(x)=1/x$ on $[1,\infty)$ approaches zero without attaining it.
+
+For an interval $I$ unbounded above, $f(x)\to L$ as $x\to+\infty$ means that for each $\varepsilon>0$ there is an $A\in\mathbb{R}$ such that
+
+$$
+x\in I,\quad x>A\quad\Longrightarrow\quad |f(x)-L|<\varepsilon.
+$$
+
+For $1/x$ we can take $A=1/\varepsilon$. For $x\to-\infty$ on an interval unbounded below, use $x<A$ instead.
+
+The output can also grow without bound. For $f(x)\to+\infty$, we require that for every $M\in\mathbb{R}$ we can restrict the inputs sufficiently far along the interval to ensure $f(x)>M$. For $f(x)\to-\infty$ we require $f(x)<M$ instead. At a finite endpoint the same output conditions apply to inputs sufficiently close to the endpoint from within the interval.
+
+If $f(x)\to+\infty$ as $x\to+\infty$ and as $x\to-\infty$, a sequence of inputs giving nearly minimal values must stay bounded. The next exercise gives a concrete condition that forces this growth.
 
 :::
 
 ::statement{key="ps05:coercive-minimum"}
 
-## Intermediate value theorem {id="intermediate-value-theorem"}
+## 5.3 Intermediate value theorem {id="sec:analysis-i:intermediate-value-theorem"}
 
-[^54] :anchor[]{id="sec:analysis-i:intermediate-value-theorem"}
+::::div{class="pending-review"}
+
+We now know the lowest and highest points reached by a continuous function on a closed bounded interval. Can the graph miss a horizontal line between these heights? [^53]
 
 :::notes{id="footnotes-52"}
 
-[^54]: Bolzano’s 1817 title announces his aim of proving the existence of a real root between opposite-sign values by analysis, without relying on a drawn curve ([Bolzano 1817](/notes/maths-analysis/references/#ref-Bolzano1817)). The result therefore ties continuity to completeness. Today it underlies existence arguments and the bracketing step in numerical root finding.
+[^53]: Bolzano’s 1817 title announces his aim of proving the existence of a real root between opposite-sign values by analysis, without relying on a drawn curve ([Bolzano 1817](/notes/maths-analysis/references/#ref-Bolzano1817)). The result therefore ties continuity to completeness. Today it underlies existence arguments and the bracketing step in numerical root finding.
 
 :::
+
+::::
 
 :::div{id="thm:analysis-i:intermediate-value" class="result theorem"}
 
@@ -506,17 +536,17 @@ $$
 
 :::
 
-The extreme value theorem supplies the endpoints of the image. The intermediate value theorem says there are no gaps between them. [Figure 5.6](/notes/maths-analysis/analysis-i/continuity/#fig:continuity:intermediate-crossing) shows the central idea. Subtracting the desired value turns the problem into finding a zero.
+[Figure 5.6](/notes/maths-analysis/analysis-i/continuity/#fig:continuity:intermediate-crossing) shows the central idea. Subtracting the desired value turns the problem into finding a zero.
 
 :::::div{class="margin-figure"}
 
 ::::figure{id="fig:continuity:intermediate-crossing"}
 
-[![Schematic continuous graph. A level y\_0 between the extreme values is reached at some x\_0. For g=f-y\_0, that point is a zero.](/notes/maths-analysis/figures/intermediate-crossing.svg){.tikz-diagram}](/notes/maths-analysis/figures/intermediate-crossing.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![The continuous function f reaches the intermediate level y\_0 at x\_0. Thus x\_0 is a zero of g=f-y\_0.](/notes/maths-analysis/figures/intermediate-crossing.svg){.tikz-diagram}](/notes/maths-analysis/figures/intermediate-crossing.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure 5.6. Schematic continuous graph. A level $y_0$ between the extreme values is reached at some $x_0$. For $g=f-y_0$, that point is a zero.
+Figure 5.6. The continuous function $f$ reaches the intermediate level $y_0$ at $x_0$. Thus $x_0$ is a zero of $g=f-y_0$.
 
 :::
 
@@ -546,17 +576,21 @@ If $b_1<a_1$, apply the same argument to $-g$ on $[b_1,a_1]$. Its left endpoint 
 
 :::
 
-[^55]
+[^54]
 
 :::notes{id="footnotes-53"}
 
-[^55]: :span[Must two opposite points on a circular track have the same temperature? Assume temperature varies continuously along the track at a fixed instant. Subtract the reading at one end of a diameter from the other. Turning the diameter halfway round reverses the sign, so somewhere the difference is zero.]{class="pending-review"}
+[^54]: :span[Must two opposite points on a circular track have the same temperature? Assume temperature varies continuously along the track at a fixed instant. Subtract the reading at one end of a diameter from the other. Turning the diameter halfway round reverses the sign, so somewhere the difference is zero.]{class="pending-review"}
 
 :::
 
 ### Continuous images of connected sets {id="continuous-images-of-connected-sets"}
 
-The intermediate value property has a topological formulation through [Definition 2.2.6](/notes/maths-analysis/analysis-i/metric-spaces-and-topology/#thm:analysis-i:connected-space). Every closed real interval is connected by [Example 2.2.7](/notes/maths-analysis/analysis-i/metric-spaces-and-topology/#ex:analysis-i:connected-interval).
+:::div{class="pending-review"}
+
+There is a second way to rule out a missing value. It would split the image into two disjoint relatively open pieces. By [Definition 5.1.13](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:topological-continuity), their preimages would be open too. This would contradict the connectedness of $[a,b]$ proved in [Example 2.2.7](/notes/maths-analysis/analysis-i/metric-spaces-and-topology/#ex:analysis-i:connected-interval). The argument works for every connected space.
+
+:::
 
 :::div{id="thm:analysis-i:continuous-image-connected" class="result theorem"}
 
@@ -585,15 +619,23 @@ Since $X$ is connected, there must be a point $x\in O_1\cap O_2$. Its image $f(x
 
 :::div{class="pending-review"}
 
-Apply this result to a continuous $f:[a,b]\to\mathbb{R}$ with its image $f([a,b])$ as the codomain, equipped with the relative topology. If an intermediate value $\gamma$ between two attained values were missing, the intersections of the image with $(-\infty,\gamma)$ and $(\gamma,\infty)$ would give a partition into two nonempty relatively open sets. Connectedness rules out this partition. In particular the image of each closed subinterval $[s,t]\subseteq[a,b]$ has the same intermediate value property. This recovers the interval result of [Theorem 5.3.1](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:intermediate-value).
+Apply this result to a continuous $f:[a,b]\to\mathbb{R}$ with its image $f([a,b])$ as the codomain, equipped with the relative topology. This makes $f$ surjective and leaves it continuous, since the preimage of $f([a,b])\cap O$ is just $f^{-1}(O)$ for every open set $O\subseteq\mathbb{R}$. If an intermediate value $\gamma$ between two attained values were missing, the intersections of the image with $(-\infty,\gamma)$ and $(\gamma,\infty)$ would give a partition into two nonempty relatively open sets. Connectedness rules out this partition. In particular the image of each closed subinterval $[s,t]\subseteq[a,b]$ has the same intermediate value property. This recovers the interval result of [Theorem 5.3.1](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:intermediate-value).
 
 :::
 
 ### Roots as an application {id="roots-as-an-application"}
 
+:span[The intermediate value theorem gives existence of a solution to $f(x)=c$ whenever two outputs bracket $c$. To obtain uniqueness in the power example below, we also need to know how the outputs are ordered.]{class="pending-review"}
+
+:::div{id="thm:analysis-i:monotone-functions" class="result definition"}
+
+**Definition 5.3.3 (Monotone functions).** A function $f:I\to\mathbb{R}$ is *nondecreasing* if $x<y$ implies $f(x)\le f(y)$, and *nonincreasing* if $x<y$ implies $f(x)\ge f(y)$. It is *monotone* if it has either property. Replacing these weak inequalities by strict inequalities defines *strictly increasing* and *strictly decreasing* functions. These two cases are called *strictly monotone*.
+
+:::
+
 :::div{id="ex:continuity:roots-by-intermediate-value" class="result example"}
 
-**Example 5.3.3 (Reaching every nonnegative value with a power).** Let $n\in\mathbb{N}$ and consider $f(x)=x^n$ for $x\ge0$. This function is continuous and strictly increasing, with $f(0)=0$ and $f(x)\to\infty$ as $x\to\infty$. For any $c>0$, choose $A>0$ with $A^n>c$. On $[0,A]$, the function takes every value in $[0,A^n]$. Thus there is $b\in[0,A]$ with $b^n=c$, and $b=c^{1/n}$. Every nonnegative real number therefore has an $n$th root. Strict increase gives uniqueness. This is an alternative existence argument to [Theorem 1.11.1](/notes/maths-analysis/analysis-i/sets-and-foundations/#thm:analysis-i:positive-roots), whose earlier proof used completeness directly. The present argument uses continuity of $x^n$, without presupposing continuity of its inverse.
+**Example 5.3.4 (Reaching every nonnegative value with a power).** Let $n\in\mathbb{N}$ and consider $f(x)=x^n$ for $x\ge0$. This function is continuous and strictly increasing, with $f(0)=0$ and $f(x)\to\infty$ as $x\to\infty$. For any $c>0$, choose $A>0$ with $A^n>c$. On $[0,A]$, the function takes every value in $[0,A^n]$. Thus there is $b\in[0,A]$ with $b^n=c$, and $b=c^{1/n}$. Every nonnegative real number therefore has an $n$th root. Strict increase gives uniqueness. This is an alternative existence argument to [Theorem 1.9.1](/notes/maths-analysis/analysis-i/sets-and-foundations/#thm:analysis-i:positive-roots), whose earlier proof used completeness directly. The present argument uses continuity of $x^n$, without presupposing continuity of its inverse.
 
 :::
 
@@ -603,9 +645,9 @@ Apply this result to a continuous $f:[a,b]\to\mathbb{R}$ with its image $f([a,b]
 
 ### Continuity of an inverse {id="continuity-of-an-inverse"}
 
-:::div{id="thm:analysis-i:monotone-functions" class="result definition"}
+:::div{class="pending-review"}
 
-**Definition 5.3.6 (Monotone functions).** A function $f:I\to\mathbb{R}$ is *nondecreasing* if $x<y$ implies $f(x)\le f(y)$, and *nonincreasing* if $x<y$ implies $f(x)\ge f(y)$. It is *monotone* if it has either property. Replacing these weak inequalities by strict inequalities defines *strictly increasing* and *strictly decreasing* functions. These two cases are called *strictly monotone*.
+For each $c\ge0$ we have a unique solution $b=c^{1/n}$ to $b^n=c$ with $b\ge0$. Does a small change in $c$ produce a small change in $b$? We can answer this question for the inverse of any continuous strictly increasing function on a closed bounded interval.
 
 :::
 
@@ -644,7 +686,7 @@ $$
       |g(y_n)-x_0|\ge\varepsilon_0.
 $$
 
-Set $x_n=g(y_n)$. Since $x_n\in[a,b]$, [Theorem 3.3.1](/notes/maths-analysis/analysis-i/sequences-of-real-numbers/#thm:analysis-i:bolzano-weierstrass) gives a subsequence $x_{n_k}\to x^*\in[a,b]$. Continuity of $f$ yields
+Set $x_n=g(y_n)$. Since $x_n\in[a,b]$, [Theorem 3.3.1](/notes/maths-analysis/analysis-i/sequences-of-real-numbers/#thm:analysis-i:bolzano-weierstrass) gives a subsequence $x_{n_k}\to x^*$:span[, with $x^*\in[a,b]$ by closedness]{class="pending-review"}. Continuity of $f$ yields
 
 $$
 y_{n_k}=f(x_{n_k})\longrightarrow f(x^*).
@@ -666,7 +708,11 @@ For $m\in\mathbb{Z}$ and $n\in\mathbb{N}$, the rational power $x\mapsto x^{m/n}$
 
 ### Discontinuities of monotone functions {id="sec:analysis-i:monotone-discontinuities"}
 
-A monotone function can have jumps. However, an increase in the function’s value is shared among all its jumps, so the number of jumps with size greater than a prescribed positive threshold must be finite.
+:::div{class="pending-review"}
+
+The inverse theorem used both continuity and strict increase. What can we say about continuity if we know only that a function is monotone? The step function in [Example 5.1.10](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:step-discontinuity) is nondecreasing and has a jump. On $[a,b]$ all the jumps of a nondecreasing function must fit within its total increase $f(b)-f(a)$. This limits how many jumps can exceed any given height.
+
+:::
 
 :::div{id="thm:analysis-i:monotone-discontinuities" class="result theorem"}
 
@@ -676,7 +722,22 @@ A monotone function can have jumps. However, an increase in the function’s val
 
 ::::::div{class="proof"}
 
-*Proof.* Let $f$ be nondecreasing, and let $x_0\in(a,b)$. Since the values of $f$ are bounded between $f(a)$ and $f(b)$, the one-sided limits exist. More explicitly, the left-hand limit is the supremum of the values to the left of $x_0$, and the right-hand limit is the infimum of the values to its right. Monotonicity gives
+*Proof.* Let $f$ be nondecreasing, and let $x_0\in(a,b)$.
+
+:::div{class="pending-review"}
+
+Since $f(a)\le f(x)\le f(b)$, the numbers
+
+$$
+L=\sup_{a\le x<x_0}f(x),\qquad
+      R=\inf_{x_0<x\le b}f(x)
+$$
+
+exist. Given $\varepsilon>0$, choose $u<x_0<v$ with $f(u)>L-\varepsilon$ and $f(v)<R+\varepsilon$. For $u<x<x_0$, monotonicity gives $L-\varepsilon<f(u)\le f(x)\le L$. For $x_0<x<v$ we have $R\le f(x)\le f(v)<R+\varepsilon$. Thus $L$ and $R$ are the left-hand and right-hand limits at $x_0$.
+
+:::
+
+Monotonicity gives
 
 $$
 \lim_{x\to x_0^-}f(x)\le f(x_0)\le\lim_{x\to x_0^+}f(x).
@@ -694,11 +755,11 @@ is strictly positive, as in [Figure 5.8](/notes/maths-analysis/analysis-i/contin
 
 ::::figure{id="fig:continuity:monotone-jump"}
 
-[![A schematic nondecreasing function with different one-sided limits at x\_0. The filled point shows one possible choice of f(x\_0) between its limits.](/notes/maths-analysis/figures/monotone-jump.svg){.tikz-diagram}](/notes/maths-analysis/figures/monotone-jump.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![The nondecreasing function has different one-sided limits at x\_0. The filled point shows one possible choice of f(x\_0) between its limits.](/notes/maths-analysis/figures/monotone-jump.svg){.tikz-diagram}](/notes/maths-analysis/figures/monotone-jump.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure 5.8. A schematic nondecreasing function with different one-sided limits at $x_0$. The filled point shows one possible choice of $f(x_0)$ between its limits.
+Figure 5.8. The nondecreasing function has different one-sided limits at $x_0$. The filled point shows one possible choice of $f(x_0)$ between its limits.
 
 :::
 
@@ -758,17 +819,17 @@ $$
 S=\bigcup_{n=1}^{\infty}S_n.
 $$
 
-A countable union of finite sets is at most countable. Including the two possible endpoint discontinuities preserves this property. If $f$ is nonincreasing, apply the preceding argument to $-f$, whose discontinuities are the same as those of $f$. ◻
+A countable union of finite sets is at most countable :span[by [Proposition 1.1.5](/notes/maths-analysis/analysis-i/sets-and-foundations/#thm:analysis-i:countable-union)]{class="pending-review"}. Including the two possible endpoint discontinuities preserves this property. If $f$ is nonincreasing, apply the preceding argument to $-f$, whose discontinuities are the same as those of $f$. ◻
 
 ::::::
 
-Thus a monotone function is continuous outside an at most countable exceptional set. If these exceptional points are enumerated as $z_n$, then for every $\varepsilon>0$ they can be covered by open intervals centred at $z_n$ with lengths $\varepsilon/2^{n+1}$ for $n\ge1$. Their total length is less than $\varepsilon$. A set that can be covered in this way by intervals of arbitrarily small total length has measure zero. A monotone function is therefore continuous *almost everywhere*.
+Thus a monotone function is continuous outside an at most countable exceptional set. :span[We can cover it by the same method as in [Exercise 1.10.6](/notes/maths-analysis/analysis-i/sets-and-foundations/#ex:ps03:rational-interval-cover).]{class="pending-review"} If these exceptional points are enumerated as $z_n$, then for every $\varepsilon>0$ they can be covered by open intervals centred at $z_n$ with lengths $\varepsilon/2^{n+1}$ for $n\ge1$. Their total length is less than $\varepsilon$. A set that can be covered in this way by intervals of arbitrarily small total length has measure zero. A monotone function is therefore continuous *almost everywhere*.
 
 ## 5.4 Uniform continuity {id="sec:analysis-i:uniform-continuity"}
 
-For continuity at a single point $c$, the choice of $\delta$ may depend on $c$ as well as $\varepsilon$. Uniform continuity asks for one $\delta$ that works throughout the domain.
+:span[Suppose we want to sample a continuous function at equally spaced points. How fine must the spacing be to keep the variation in every gap below $\varepsilon$?]{class="pending-review"} For continuity at a single point $c$, the choice of $\delta$ may depend on $c$ as well as $\varepsilon$. Uniform continuity asks for one $\delta$ that works throughout the domain.
 
-:::div{id="web:sections/analysis-i/05-continuity/04-uniform-continuity:281" class="result definition"}
+:::div{id="web:sections/analysis-i/05-continuity/04-uniform-continuity:460" class="result definition"}
 
 **Definition 5.4.1 (Uniform continuity).** A function $f:I\to\mathbb{R}$ is *uniformly continuous* on $I$ if for every $\varepsilon>0$ there is a $\delta>0$ such that
 
@@ -812,6 +873,8 @@ $$
 
 Keep $\varepsilon_0=1$ fixed. Whatever $\delta>0$ is chosen, taking $n>1/\delta$ gives inputs closer than $\delta$ whose outputs are more than $1$ apart. This is the failure of uniform continuity. Continuity at each point allows the input tolerance to shrink as the point moves.
 
+:span[In this example the pairs escape to infinity. On a closed bounded interval every sequence of such pairs has a subsequence whose two coordinates converge in the interval. If the gaps shrink to zero the two limits must coincide.]{class="pending-review"}
+
 :::div{id="thm:analysis-i:heine-cantor" class="result theorem"}
 
 **Theorem 5.4.2 (Heine–Cantor).** Every continuous function on a closed bounded interval $[a,b]$ is uniformly continuous there.
@@ -838,11 +901,11 @@ $$
 
 ::::figure{id="fig:continuity:paired-subsequences"}
 
-[![Schematic pairs selected with common indices. Their separation tends to zero. Once both subsequences converge, their limits must coincide. The selection continues beyond the three pairs drawn.](/notes/maths-analysis/figures/paired-subsequences.svg){.tikz-diagram}](/notes/maths-analysis/figures/paired-subsequences.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![Each row pairs terms with the same index. Their separation tends to zero, so the two convergent subsequences have the same limit. The selection continues beyond the three pairs drawn.](/notes/maths-analysis/figures/paired-subsequences.svg){.tikz-diagram}](/notes/maths-analysis/figures/paired-subsequences.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure 5.11. Schematic pairs selected with common indices. Their separation tends to zero. Once both subsequences converge, their limits must coincide. The selection continues beyond the three pairs drawn.
+Figure 5.11. Each row pairs terms with the same index. Their separation tends to zero, so the two convergent subsequences have the same limit. The selection continues beyond the three pairs drawn.
 
 :::
 
@@ -857,7 +920,7 @@ $$
     <\frac1{n_{k_i}}\longrightarrow0,
 $$
 
-so $x_0=y_0$. By continuity and [Theorem 5.1.8](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:sequential-continuity),
+so $x_0=y_0$. By continuity and [Theorem 5.1.5](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:sequential-continuity),
 
 $$
 |f(x_{n_{k_i}})-f(y_{n_{k_i}})|
@@ -868,11 +931,11 @@ This contradicts the lower bound $\varepsilon_0$ on every one of these differenc
 
 ::::::
 
-[^56]
+[^55]
 
 :::notes{id="footnotes-54"}
 
-[^56]: Heine’s 1872 *Elemente der Functionenlehre* establishes uniform continuity on a closed interval  ([Heine 1872](/notes/maths-analysis/references/#ref-Heine1872)). The key advance is one input tolerance that works across the whole interval. This links local continuity with compactness and supports uniform approximation and integration. The paired name should not be read as a coauthored paper. See [Figure 5.12](/notes/maths-analysis/analysis-i/continuity/#fig:portrait:heine).
+[^55]: Heine’s 1872 *Elemente der Functionenlehre* establishes uniform continuity on a closed interval  ([Heine 1872](/notes/maths-analysis/references/#ref-Heine1872)). The key advance is one input tolerance that works across the whole interval. This links local continuity with compactness and supports uniform approximation and integration. The paired name should not be read as a coauthored paper. See [Figure 5.12](/notes/maths-analysis/analysis-i/continuity/#fig:portrait:heine).
 
 :::
 
@@ -894,41 +957,9 @@ Figure 5.12. Eduard Heine. ([MacTutor History of Mathematics n.d.f](/notes/math
 
 The indices in the proof matter. We first select a convergent subsequence of the $x_n$, then refine its indices to make the corresponding $y_n$ converge too. We never separate the pairs. Their shrinking distance then forces the same limit, as [Figure 5.11](/notes/maths-analysis/analysis-i/continuity/#fig:continuity:paired-subsequences) illustrates.
 
-### Exercises on uniform continuity {id="exercises-on-uniform-continuity"}
-
-::statement{key="ps05:uniform-continuity-boundedness"}
-
-::statement{key="ps05:square-not-uniformly-continuous"}
-
-[^57]
-
-:::notes{id="footnotes-55"}
-
-[^57]: Lipschitz’s 1864 study of trigonometric expansions uses a quantitative condition on changes in function values  ([Lipschitz 1864](/notes/maths-analysis/references/#ref-Lipschitz1864)). The linear bound in the following exercise is a particularly useful regularity condition. It supplies an explicit uniform-continuity estimate and later controls uniqueness and stability questions for differential equations. See [Figure 5.13](/notes/maths-analysis/analysis-i/continuity/#fig:portrait:lipschitz).
-
-:::
-
-:::::div{class="margin-figure"}
-
-::::figure{id="fig:portrait:lipschitz"}
-
-![Rudolf Lipschitz](/notes/maths-analysis/figures/lipschitz.jpg)
-
-:::figcaption
-
-Figure 5.13. Rudolf Lipschitz. ([MacTutor History of Mathematics n.d.z](/notes/maths-analysis/references/#ref-PortraitLipschitz); [Bookofproofs contributors, n.d.](/notes/maths-analysis/references/#ref-BookofproofsPortraits))
-
-:::
-
-::::
-
-:::::
-
-::statement{key="ps05:lipschitz-continuity"}
-
 ### Piecewise linear approximation {id="piecewise-linear-approximation"}
 
-Partition $[a,b]$ into
+:span[We can now choose a single spacing for the entire interval. Joining the sampled points gives a graph whose error we can control even between samples.]{class="pending-review"} Partition $[a,b]$ into
 
 $$
 a=x_0<x_1<\cdots<x_n=b.
@@ -936,9 +967,9 @@ $$
 
 The partition is equally spaced when $x_k-x_{k-1}=(b-a)/n$ for $k=1,\ldots,n$.
 
-:::div{id="web:sections/analysis-i/05-continuity/04-uniform-continuity:5206" class="result definition"}
+:::div{id="web:sections/analysis-i/05-continuity/04-uniform-continuity:5085" class="result definition"}
 
-**Definition 5.4.6 (Piecewise linear function).** A function $g:[a,b]\to\mathbb{R}$ is *piecewise linear* if, on each interval $[x_{k-1},x_k]$, it agrees with an affine function $L_k(x)=\alpha_k+\beta_kx$.
+**Definition 5.4.3 (Piecewise linear function).** A function $g:[a,b]\to\mathbb{R}$ is *piecewise linear* if, on each interval $[x_{k-1},x_k]$, it agrees with an affine function $L_k(x)=\alpha_k+\beta_kx$.
 
 :::
 
@@ -955,7 +986,7 @@ g(x)=f(x_{k-1})
     +\frac{f(x_k)-f(x_{k-1})}{x_k-x_{k-1}}(x-x_{k-1}).
 $$
 
-The pieces agree at the partition points, since $g(x_k)=f(x_k)$. The curved graph and its straight interpolating segments are shown in [Figure 5.14](/notes/maths-analysis/analysis-i/continuity/#fig:continuity:polygonal-approximation).
+The pieces agree at the partition points, since $g(x_k)=f(x_k)$. The curved graph and its straight interpolating segments are shown in [Figure 5.13](/notes/maths-analysis/analysis-i/continuity/#fig:continuity:polygonal-approximation).
 
 :::::div{class="margin-figure"}
 
@@ -965,7 +996,7 @@ The pieces agree at the partition points, since $g(x_k)=f(x_k)$. The curved grap
 
 :::figcaption
 
-Figure 5.14. The black curve is $f(x)=1+x^2/4$ on $[0,2]$. The two gray segments interpolate equally spaced values. Refining the partition makes the whole polygonal graph close to the curve.
+Figure 5.13. The black curve is $f(x)=1+x^2/4$ on $[0,2]$. The two gray segments interpolate equally spaced values. Refining the partition makes the whole polygonal graph close to the curve.
 
 :::
 
@@ -975,7 +1006,7 @@ Figure 5.14. The black curve is $f(x)=1+x^2/4$ on $[0,2]$. The two gray segments
 
 :::div{id="thm:analysis-i:polygonal-approximation" class="result proposition"}
 
-**Proposition 5.4.7 (Piecewise linear approximation).** If $f:[a,b]\to\mathbb{R}$ is continuous, then for every $\varepsilon>0$ there is a piecewise linear function $g$ such that
+**Proposition 5.4.4 (Piecewise linear approximation).** If $f:[a,b]\to\mathbb{R}$ is continuous, then for every $\varepsilon>0$ there is a piecewise linear function $g$ such that
 
 $$
 \text{for every }x\in[a,b],\quad |f(x)-g(x)|<\varepsilon.
@@ -1009,10 +1040,189 @@ The same partition works for every $x\in[a,b]$, as required. ◻
 
 :::
 
-The construction also motivates integration. A piecewise linear function can be treated one segment at a time, turning its integral into a finite sum. We return to this idea in [Chapter 7](/notes/maths-analysis/analysis-i/riemann-integration/#ch:analysis-i:riemann-integration). [^58]
+:span[The segment slopes $m_k$ suggest a further question. If we fix one endpoint and bring the other towards it, do the slopes approach a limit? This is the question of differentiability in [§ 6.1](/notes/maths-analysis/analysis-i/differentiation-and-applications/#sec:analysis-i:differentiation).]{class="pending-review"} The construction also motivates integration. A piecewise linear function can be treated one segment at a time, turning its integral into a finite sum. We return to this idea in [Chapter 7](/notes/maths-analysis/analysis-i/riemann-integration/#ch:analysis-i:riemann-integration). [^56]
+
+:::notes{id="footnotes-55"}
+
+[^56]: :span[A map stores a trail’s elevation at evenly spaced distances and joins the readings by line segments. If the elevation varies by less than a metre over every stretch shorter than $\delta$, a spacing below $\delta$ keeps the entire elevation profile within a metre of the true one.]{class="pending-review"}
+
+:::
+
+### Exercises on uniform continuity {id="exercises-on-uniform-continuity"}
+
+:span[Which conclusions survive if we remove an endpoint, or allow the interval to be unbounded? In the first exercise, a common spacing still lets us cross the interval in a bounded number of steps.]{class="pending-review"}
+
+::statement{key="ps05:uniform-continuity-boundedness"}
+
+::statement{key="ps05:square-not-uniformly-continuous"}
+
+[^57]
 
 :::notes{id="footnotes-56"}
 
-[^58]: :span[A map stores a trail’s elevation at evenly spaced distances and joins the readings by line segments. If the elevation varies by less than a metre over every stretch shorter than $\delta$, a spacing below $\delta$ keeps the entire elevation profile within a metre of the true one.]{class="pending-review"}
+[^57]: Lipschitz’s 1864 study of trigonometric expansions uses a quantitative condition on changes in function values  ([Lipschitz 1864](/notes/maths-analysis/references/#ref-Lipschitz1864)). The linear bound in the following exercise is a particularly useful regularity condition. It supplies an explicit uniform-continuity estimate and later controls uniqueness and stability questions for differential equations. See [Figure 5.14](/notes/maths-analysis/analysis-i/continuity/#fig:portrait:lipschitz).
 
 :::
+
+:::::div{class="margin-figure"}
+
+::::figure{id="fig:portrait:lipschitz"}
+
+![Rudolf Lipschitz](/notes/maths-analysis/figures/lipschitz.jpg)
+
+:::figcaption
+
+Figure 5.14. Rudolf Lipschitz. ([MacTutor History of Mathematics n.d.z](/notes/maths-analysis/references/#ref-PortraitLipschitz); [Bookofproofs contributors, n.d.](/notes/maths-analysis/references/#ref-BookofproofsPortraits))
+
+:::
+
+::::
+
+:::::
+
+::statement{key="ps05:lipschitz-continuity"}
+
+## 5.5 The exponential and logarithm {id="sec:analysis-i:exponential-and-logarithm"}
+
+:::div{class="pending-review"}
+
+In [§ 4.2](/notes/maths-analysis/analysis-i/infinite-series-of-numbers/#sec:analysis-i:real-power-series-tests) we defined $2^{\sqrt2}$ using rational exponents below $\sqrt2$. What if we approximate $\sqrt2$ from above? To see why both approaches give the same value, we will construct a continuous function $E$ with $E(x+y)=E(x)E(y)$. Its inverse will let us choose any positive base.
+
+:::
+
+### The exponential series {id="the-exponential-series"}
+
+Consider the polynomials and their limiting series
+
+$$
+E_N(x)=\sum_{k=0}^{N}\frac{x^k}{k!},\qquad
+  E(x)=\sum_{k=0}^{\infty}\frac{x^k}{k!}.
+$$
+
+For fixed $x\ne0$, the absolute successive-term ratio is
+
+$$
+\frac{|x|^{k+1}/(k+1)!}{|x|^k/k!}
+  =\frac{|x|}{k+1}\longrightarrow0.
+$$
+
+The ratio test :span[in [Theorem 4.2.5](/notes/maths-analysis/analysis-i/infinite-series-of-numbers/#thm:analysis-i:ratio-test)]{class="pending-review"} proves absolute convergence for every such $x$. At $x=0$, only the constant term remains, so $E(0)=1$. :span[At $x=1$ we recover the factorial series for $e$ from [§ 1.10](/notes/maths-analysis/analysis-i/sets-and-foundations/#sec:analysis-i:denseness). The factorials also give us the addition law. Multiplying two of these series brings the binomial coefficients into the calculation.]{class="pending-review"}
+
+:::div{id="thm:analysis-i:exponential-properties" class="result theorem"}
+
+**Theorem 5.5.1 (The exponential function).** The series $E(x)=\sum_{n=0}^{\infty}x^n/n!$ defines a continuous, strictly increasing bijection from $\mathbb{R}$ onto $(0,\infty)$. It satisfies
+
+$$
+E(0)=1,\qquad E(1)=e,\qquad E(x+y)=E(x)E(y),
+$$
+
+and
+
+$$
+E(-x)=\frac1{E(x)},\qquad
+    \lim_{x\to\infty}E(x)=+\infty,\qquad
+    \lim_{x\to-\infty}E(x)=0.
+$$
+
+:::
+
+::::div{class="proof"}
+
+*Proof.* :span[The series for $E(x)$ and $E(y)$ converge absolutely.]{class="pending-review"} By [Theorem 4.4.4](/notes/maths-analysis/analysis-i/infinite-series-of-numbers/#thm:analysis-i:absolute-cauchy-product), their product is the series whose $n$th coefficient is
+
+$$
+\sum_{k=0}^{n}\frac{x^ky^{n-k}}{k!(n-k)!}
+      =\frac1{n!}\sum_{k=0}^{n}\binom nk x^ky^{n-k}
+      =\frac{(x+y)^n}{n!}.
+$$
+
+The finite binomial theorem therefore gives $E(x)E(y)=E(x+y)$. Taking $y=-x$ gives $E(x)E(-x)=1$, so neither factor is zero. Also $E(x)=E(x/2)^2>0$.
+
+:::div{class="pending-review"}
+
+The addition law reduces continuity at any $x$ to continuity at zero. For $|h|\le1$, absolute convergence gives
+
+$$
+|E(h)-1|\le\sum_{k=1}^\infty\frac{|h|^k}{k!}
+        \le |h|\sum_{k=1}^\infty\frac1{k!}=(e-1)|h|.
+$$
+
+Thus $E(x+h)-E(x)=E(x)(E(h)-1)\to0$ as $h\to0$.
+
+:::
+
+If $h>0$, the series gives $E(h)\ge1+h>1$. Hence $E(x+h)=E(x)E(h)>E(x)$, proving strict increase. For $x\ge0$, the same bound $E(x)\ge1+x$ gives divergence to $+\infty$. The reciprocal identity gives the limit zero at $-\infty$. Continuity and [Theorem 5.3.1](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:intermediate-value) now show that every positive value is attained, and strict increase gives uniqueness. ◻
+
+::::
+
+### The logarithm and real powers {id="the-logarithm-and-real-powers"}
+
+:span[For a given $a>0$ we can now solve $E(x)=a$ uniquely. The solution is the exponent we need to change the base from $e$ to $a$.]{class="pending-review"}
+
+:::div{id="thm:analysis-i:logarithm-real-powers" class="result definition"}
+
+**Definition 5.5.2 (Natural logarithm and positive-base powers).** The *natural logarithm* is the inverse function $\ln:(0,\infty)\to\mathbb{R}$ of $E$. We write :span[$e^x=\exp(x)=E(x)$]{class="pending-review"}, and for a positive base $a$ and real exponent $r$ define
+
+$$
+a^r=E(r\ln a).
+$$
+
+:::
+
+The inverse is continuous by [Theorem 5.3.7](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:continuous-inverse), applied on closed subintervals of $\mathbb{R}$, and is strictly increasing. Its defining identities and endpoint limits are
+
+$$
+\begin{gathered}
+    \ln(e^x)=x,\qquad e^{\ln t}=t\quad(t>0),\\
+    \ln1=0,\qquad \ln e=1,\\
+    \lim_{t\to0^+}\ln t=-\infty,\qquad
+    \lim_{t\to\infty}\ln t=+\infty.
+  \end{gathered}
+$$
+
+For the endpoint limits, compare $t$ with $E(A)$ for any fixed real $A$ and use the strict increase of the inverse.
+
+For $u,v>0$, the addition law gives $E(\ln u+\ln v)=uv$. Applying the inverse, and then using the reciprocal identity, proves
+
+$$
+\ln(uv)=\ln u+\ln v,\qquad
+  \ln(u/v)=\ln u-\ln v.
+$$
+
+The definition of powers consequently gives, for $a,b>0$ and $r,s\in\mathbb{R}$,
+
+$$
+\begin{gathered}
+    a^0=1,\qquad a^{r+s}=a^ra^s,\qquad
+    \ln(a^r)=r\ln a,\\
+    (a^r)^s=a^{rs},\qquad (ab)^r=a^rb^r.
+  \end{gathered}
+$$
+
+For rational $r=m/n$, the positive number $E(r\ln a)$ has $n$th power $a^m$, so uniqueness of positive roots identifies it with the earlier rational power. The real-exponent definition therefore extends that construction. Continuity of $E$ and $\ln$ makes $a^r$ continuous in each variable on its domain. As a function of $r$ it is strictly increasing for $a>1$, constant for $a=1$, and strictly decreasing for $0<a<1$, according to the sign of $\ln a$.
+
+:::div{class="pending-review"}
+
+For an integer $n\ge1$ and $s>0$, the two definitions of $n^s$ agree. Indeed, $E(s\ln n)$ bounds all the powers $n^q$ with $0\le q\le s$ rational. By [Theorem 1.10.4](/notes/maths-analysis/analysis-i/sets-and-foundations/#thm:analysis-i:rational-density) we can choose such $q$ arbitrarily close to $s$. Continuity gives $n^q=E(q\ln n)\to E(s\ln n)$ as $q\to s$, so no smaller upper bound is possible. At $s=0$ both definitions give $1$, and for $s<0$ both give the reciprocal of $n^{-s}$.
+
+In particular, for any sequence of rationals $q_k\to\sqrt2$, continuity gives $2^{q_k}\to 2^{\sqrt2}$, even if some or all of the $q_k$ exceed $\sqrt2$.
+
+For fixed $r>0$, as $a\to0^+$ we have $r\ln a\to-\infty$ and hence $a^r\to0$. Defining $0^r=0$ for $r>0$ extends this power function continuously to the endpoint.
+
+:::
+
+:span[The next exercises recover the laws of powers directly from the addition law and continuity of $E$.]{class="pending-review"}
+
+::statement{key="ps06:arbitrary-base-exponential"}
+
+::statement{key="ps06:exponential-scaling"}
+
+::statement{key="ps06:logarithm-power-law"}
+
+### Exponential and logarithmic limits {id="exponential-and-logarithmic-limits"}
+
+:span[For $x>0$ each term of the exponential series gives a lower bound on its sum. How does this compare the growth of $e^x$ with that of a fixed power of $x$? The same comparison arises in the second exercise when we write $x=e^{-t}$ and let $t\to\infty$.]{class="pending-review"}
+
+::statement{key="ps06:exponential-dominates-powers"}
+
+::statement{key="ps06:logarithmic-boundary-limit"}

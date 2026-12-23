@@ -3,32 +3,45 @@
 % question. The author requested a worked example; the proof below uses
 % only monotone convergence and the sequence tools already established.
 \section{Conditional convergence}
+\label{sec:analysis-i:conditional-convergence}
+
+\pendingreviewtext{For the alternating harmonic series the signs are
+essential to convergence. This gives a reason to distinguish two
+kinds of convergent series.}
 \historynote*{In his 1854 work on trigonometric series, Riemann
 examined how a conditionally convergent series changes when its terms
 are reordered~\cite[\S~3]{Riemann1867}. The work was published after
 his death. This made the order of summation a mathematical hypothesis,
 with consequences for Fourier series and the distinction between
 absolute and conditional convergence.}
-\label{sec:analysis-i:conditional-convergence}
 
 \begin{definition}[Conditional convergence]
   A series is \emph{conditionally convergent} if it converges but
   does not converge absolutely.
 \end{definition}
 
-\begin{example}[Alternating power series]
+\begin{example}[Alternating $p$-series]
   \label{ex:analysis-i:alternating-power-series}
-  For every real $s>0$, the series
+  For every \pendingreviewtext{real} $s>0$, the series
   \[
     \sum_{n=1}^{\infty}\frac{(-1)^n}{n^s}
   \]
-  converges. Its even and odd partial sums give a direct way to see why.
+  converges.
 
   \begin{proof}
     Put $u_n=1/n^s$ and $S_n=\sum_{j=1}^n(-1)^ju_j$.
-    The positive terms $u_n$ decrease to zero. Indeed, for any
-    $\varepsilon>0$, choosing $n>\varepsilon^{-1/s}$ gives
-    $u_n<\varepsilon$. Consecutive partial sums of the same parity satisfy
+    \pendingreviewtext{In \autoref{sec:analysis-i:real-power-series-tests}
+    we defined $n^s$ as a supremum of powers $n^q$ with $0\le q\le s$
+    rational. Each $n^q$ is nondecreasing in $n$, so their supremum
+    is too. Thus $u_n$ is nonincreasing. Choose an
+    integer $m>1/s$. Since $1/m<s$, we have
+    $0<u_n\le 1/n^{1/m}$. For any $\varepsilon>0$, taking
+    $n>\varepsilon^{-m}$ gives $u_n<\varepsilon$.}
+
+    \pendingreviewtext{The partial sums of $(-1)^n$ are bounded,
+    so \autoref{thm:analysis-i:dirichlet-series-test} proves convergence.
+    We can also see the cancellation directly.}
+    Consecutive partial sums of the same parity satisfy
     \begin{align*}
       S_{2k+2}-S_{2k}&=u_{2k+2}-u_{2k+1}\le0,\\
       S_{2k+1}-S_{2k-1}&=u_{2k}-u_{2k+1}\ge0.
@@ -83,7 +96,10 @@ power-series multiplication, including the exponential addition law.}
 
 Multiplying finite sums pairs every term from one sum with every term
 from the other. For infinite sums we must also justify how the resulting
-terms are grouped.
+terms are grouped. \pendingreviewtext{If convergence depends on
+cancellation, collecting the products in a different order may
+destroy that cancellation. We will see this happen when we multiply
+two copies of the alternating $p$-series with exponent $1/2$.}
 
 \begin{definition}[Cauchy product]
   \label{thm:analysis-i:cauchy-product}

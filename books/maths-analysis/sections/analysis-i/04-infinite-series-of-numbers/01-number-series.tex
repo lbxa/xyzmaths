@@ -3,8 +3,10 @@
 \section{Number series}
 \label{sec:analysis-i:number-series}
 
-An infinite sum is defined through finite sums. This lets us use the
-sequence tools from the preceding chapter.
+An infinite sum is defined through finite sums.
+\pendingreviewtext{This is how we defined $e$ in
+\autoref{sec:analysis-i:denseness}. We now apply the same idea
+to an arbitrary sequence of terms.}
 
 \begin{definition}[Partial sums and convergence of a series]
   Given real numbers $a_1,a_2,\ldots$, their \emph{partial sums} are
@@ -33,21 +35,17 @@ sequence tools from the preceding chapter.
         -\sum_{k=1}^{n}a_k\\
       &=\sum_{k=n+1}^{m}a_k.
   \end{align*}
-  The shared terms $a_1,\ldots,a_n$ cancel. The first remaining term
-  is $a_{n+1}$ and the last is $a_m$, so the remaining sum has $m-n$
-  terms. In particular, when $m=n+1$, it contains just $a_{n+1}$.
-  Taking absolute values therefore gives
-  \[
-    |S_m-S_n|=\left|\sum_{k=n+1}^{m}a_k\right|.
-  \]
-  Thus the expression in the criterion measures the distance between
-  two partial sums, using precisely the terms added after the $n$th one.
+  The shared terms $a_1,\ldots,a_n$ cancel. \pendingreviewtext{This leaves
+  $m-n$ terms, from $a_{n+1}$ to $a_m$. When $m=n+1$, only $a_{n+1}$
+  remains.}
 
-  The restriction $m>n$ simply orders the two partial sums. Exchanging the indices
+  \pendingreviewtext{The tail estimate is therefore $|S_m-S_n|<\varepsilon$
+  for $m>n\ge N$.} Exchanging the indices
   gives the same absolute difference, and equal indices give zero.
-  Thus checking $m>n\ge N$ is equivalent to checking every pair
-  $m,n\ge N$. The criterion therefore says exactly that $(S_n)$
-  is Cauchy. By \autoref{thm:analysis-i:cauchy-completeness}, this is
+  \pendingreviewtext{Thus requiring the estimate for $m>n\ge N$ is
+  equivalent to requiring it for all $m,n\ge N$, the Cauchy condition
+  for $(S_n)$.}
+  By \autoref{thm:analysis-i:cauchy-completeness}, this is
   equivalent to convergence of $(S_n)$ in $\R$, which is the definition
   of convergence of the series.
 \end{proof}
@@ -98,6 +96,9 @@ contributes at least another $1/2$.
 
 \subsection{The geometric series}
 
+\pendingreviewtext{For a geometric series we can compute the partial
+sums exactly. The cancellation in \autoref{eq:analysis-i:geometric-sum}
+also works for negative ratios.}
 For $x\ne1$, multiplying a finite sum by $1-x$ gives
 \[
   (1-x)\sum_{k=0}^N x^k=1-x^{N+1},\qquad

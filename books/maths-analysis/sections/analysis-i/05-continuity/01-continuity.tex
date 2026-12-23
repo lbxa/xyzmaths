@@ -11,6 +11,10 @@
 
 Let $I\subseteq\R$ be an interval
 containing at least two points, and let $f:I\to\R$.
+\pendingreviewtext{Instead of choosing one sequence of inputs
+approaching $c$, consider all inputs close to $c$ at once.
+How near must $x$ be to $c$ to put $f(x)$ within $\varepsilon$
+of a proposed limit $L$?}
 
 \begin{definition}[Limit of a function]
   \label{thm:analysis-i:function-limit}
@@ -84,73 +88,20 @@ neighbourhood is chosen to fit a prescribed output neighbourhood.
   \centering
   \input{figures/continuity/continuity-basic-neighbourhood}
   \caption[Input and output neighbourhoods for continuity.]{%
-    A schematic continuous graph. Inputs within
+    Inputs within
     $\delta$ of $c$ have outputs within $\varepsilon$ of $f(c)$.
     The graph over the shaded input strip lies inside the horizontal
     output band. The arrows measure $2\delta$ and $2\varepsilon$.}
   \label{fig:analysis-i:continuity-basic-neighbourhood}
 \end{figure}
 
-\subsection{Continuity and open sets}
-
-% Sources: images/LEC9-13/LEC12/IMG_9674 (bottom) and
-% LEC13/IMG_9677 (middle).
-The neighbourhood formulation of continuity extends to topological
-spaces. The relevant condition is that the inverse image of an open
-set in the codomain must be open in the domain.
-
-\begin{definition}[Continuous map of topological spaces]
-  \label{thm:analysis-i:topological-continuity}
-  Let $(X,\mathcal O_X)$ and $(Y,\mathcal O_Y)$ be topological
-  spaces. A function $f:X\to Y$ is \emph{continuous} if
-  \[
-    f^{-1}(V)=\{x\in X\mid f(x)\in V\}\in\mathcal O_X
-  \]
-  for every $V\in\mathcal O_Y$.
-\end{definition}
-
-\begin{pendingreview}
-  For $f(x)=x^2$ the preimage of $(-1,4)$ is $(-2,2)$. The band
-  contains the vertex of the parabola (\autoref{fig:continuity:open-preimage}).
-
-  Raising the lower edge to $y=1$ splits the preimage into two
-  intervals. Their union $(-2,-1)\cup(1,2)$ is still open.
-\end{pendingreview}
-\begin{figure}[htbp]
-  \centering
-  \input{figures/continuity/open-preimage}
-  \caption[One interval or two in an open preimage.]{%
-    \pendingreviewtext{Follow the portions of the parabola inside the
-    shaded band $V$ down to the input axis. The dark intervals form
-    $f^{-1}(V)$. The second band misses every point of the graph with
-    $|x|\le1$.}}
-  \label{fig:continuity:open-preimage}
-\end{figure}
-
-\begin{pendingreview}
-  When $X$ and $Y$ are metric spaces, this condition recovers
-  the epsilon--delta definition. Suppose first that $f$ satisfies
-  the epsilon--delta condition at every point. Let $V$ be open
-  in $Y$. For $x\in f^{-1}(V)$, choose an output ball
-  $N_\varepsilon(f(x))\subseteq V$. Continuity at $x$ supplies an
-  input ball $N_\delta(x)$ whose image is contained in that output
-  ball. It follows that $N_\delta(x)\subseteq f^{-1}(V)$, hence
-  $f^{-1}(V)$ is open.
-
-  Conversely, suppose inverse images of open sets are open.
-  For $x\in X$ and any $\varepsilon>0$, the set
-  $f^{-1}(N_\varepsilon(f(x)))$ is open and contains $x$.
-  There is therefore a $\delta>0$ such that
-  $N_\delta(x)\subseteq f^{-1}(N_\varepsilon(f(x)))$.
-  Every point of that input ball has image within distance
-  $\varepsilon$ of $f(x)$, which is the epsilon--delta condition
-  at $x$.
-\end{pendingreview}
-
-\input{problems/ps12/07-open-preimages/problem}
-\input{problems/ps13/01-discrete-topology/problem}
-
 \subsection{Algebra of limits}
+
+\pendingreviewtext{Can we combine two continuous functions without
+checking the definition afresh at each point? The estimates for
+sequences in \autoref{ex:analysis-i:limit-law-bounds} work again.
+This time we choose a small enough input interval in place of a
+sufficiently late tail.}
 
 \begin{proposition}[Limit laws]
   \label{thm:analysis-i:function-limit-laws}
@@ -227,8 +178,10 @@ set in the codomain must be open in the domain.
 The last condition ensures that $g(x)$ is nonzero sufficiently near $c$.
 These laws show that sums, scalar multiples, and products of continuous
 functions are continuous. A quotient is continuous wherever its denominator
-is nonzero. In particular, constant functions and $x\mapsto x$ are
-continuous, so every polynomial is continuous.
+is nonzero. \pendingreviewtext{Constant functions are continuous because
+their values never change. For $x\mapsto x$, taking $\delta=\varepsilon$
+suffices. Sums and products of these functions give all polynomials,
+so every polynomial is continuous.}
 
 
 \input{problems/ps05/06-absolute-value-continuity/problem}
@@ -236,9 +189,10 @@ continuous, so every polynomial is continuous.
 \subsection{Testing continuity with sequences}
 
 
-The following characterization connects the definition above with the
-sequence methods already developed. The sequences approach $c$ through
-the domain of the function, including from only one side at an endpoint.
+\pendingreviewtext{Return to the question of evaluating $f$ at
+successive approximations to $c$. A single sequence can expose a
+failure of continuity. To establish continuity we must account
+for every sequence approaching $c$ through the domain.}
 \marginnote{\pendingreviewtext{A plotter samples a function at
   finitely many inputs. Suppose it uses only rational numbers.
   It will draw exactly the same picture for the constant $1$ and
@@ -275,7 +229,37 @@ the domain of the function, including from only one side at an endpoint.
 
 \input{problems/ps05/04-continuous-additive-function/problem}
 
+\subsection{Composition}
+
+\pendingreviewtext{We can apply the sequence test twice to study a
+composition. The outputs of the first function form the input
+sequence for the second.}
+
+% Source: images/LEC05/IMG_9258.jpg, paragraph headed "Composition".
+\begin{theorem}[Composition of continuous functions]
+  \label{thm:analysis-i:continuous-composition}
+  Let $f:I\to\R$ and $g:J\to\R$, where $f(I)\subseteq J$.
+  If $f$ is continuous at $c$ and $g$ is continuous at $f(c)$, then
+  $g\circ f$ is continuous at $c$, where
+  \[
+    (g\circ f)(x)=g(f(x)).
+  \]
+\end{theorem}
+
+\begin{proof}
+  If $x_n\to c$ with $x_n\in I$, continuity of $f$ gives
+  $f(x_n)\to f(c)$. These values lie in $J$, so continuity of $g$ gives
+  $g(f(x_n))\to g(f(c))$. Apply
+  \autoref{thm:analysis-i:sequential-continuity} to $g\circ f$.
+\end{proof}
+
+\input{problems/ps05/05-composition-continuity/problem}
+
 \subsection{Examples of discontinuity}
+
+\pendingreviewtext{A function taking just two values can already
+have very different patterns of discontinuity. Where can we switch
+between the two values by changing the input arbitrarily little?}
 
 \begin{definition}[Indicator function]
   \label{thm:analysis-i:indicator-function}
@@ -343,6 +327,9 @@ the domain of the function, including from only one side at an endpoint.
   integrability criteria. See \autoref{fig:portrait:dirichlet-thomae}.}
 \historyportraitpair*{dirichlet}{Lejeune Dirichlet}{PortraitDirichlet}{thomae}{Johannes Thomae}{PortraitThomae}{dirichlet-thomae}
 
+  \pendingreviewtext{Keep the value zero at every irrational point.
+  Can we make the values at rational points small enough to recover
+  continuity at each irrational point?}
   \emph{Thomae's function}, also called the \emph{popcorn function}, is
   \[
     T(x)=
@@ -362,23 +349,15 @@ the domain of the function, including from only one side at an endpoint.
   rules out continuity at $c$.
 
   The function $T$ is continuous at every irrational point $c$.
-  For a sequence of rational numbers $r_k=p_k/q_k\to c$, the denominators
-  tend to infinity, giving
-  \[
-    T(r_k)=\frac1{q_k}\longrightarrow0=T(c).
-  \]
-
-
-  To justify the assertion about denominators, fix $M\in\N$.
-  The convergent sequence $(r_k)$ eventually lies in $[c-1,c+1]$.
+  \pendingreviewtext{Let $x_n\to c$ and fix $M\in\N$. Eventually
+  $x_n\in[c-1,c+1]$.}
   Only finitely many reduced fractions in this interval have denominator
   at most $M$, since their numerators are also bounded. None equals the
   irrational number $c$, so a sufficiently small neighbourhood of $c$
-  avoids all of them. Eventually $q_k>M$, proving that $q_k\to\infty$.
-
-  Now take any sequence $x_n\to c$. Its irrational terms have
-  $T(x_n)=0$, while the argument above makes the values at its rational
-  terms arbitrarily small as well. Hence $T(x_n)\to0=T(c)$, and
+  avoids all of them. \pendingreviewtext{Once $x_n$ stays in this
+  neighbourhood, each rational term has denominator $q>M$ in lowest
+  terms, so $T(x_n)=1/q<1/M$. For irrational terms $T(x_n)=0$.
+  Since $M$ is arbitrary,} $T(x_n)\to0=T(c)$, and
   \autoref{thm:analysis-i:sequential-continuity} proves continuity at $c$.
   \autoref{fig:analysis-i:continuity-basic-thomae} illustrates why only
   finitely many large values need to be avoided near $c$.
@@ -396,26 +375,68 @@ the domain of the function, including from only one side at an endpoint.
   \label{fig:analysis-i:continuity-basic-thomae}
 \end{marginfigure}
 
-\subsection{Composition}
+\subsection{Continuity and open sets}
 
-% Source: images/LEC05/IMG_9258.jpg, paragraph headed "Composition".
-\begin{theorem}[Composition of continuous functions]
-  \label{thm:analysis-i:continuous-composition}
-  Let $f:I\to\R$ and $g:J\to\R$, where $f(I)\subseteq J$.
-  If $f$ is continuous at $c$ and $g$ is continuous at $f(c)$, then
-  $g\circ f$ is continuous at $c$, where
+% Sources: images/LEC9-13/LEC12/IMG_9674 (bottom) and
+% LEC13/IMG_9677 (middle).
+\begin{pendingreview}
+For the Dirichlet function the inputs with values in $(1/2,3/2)$
+form the set $\Q$. This set is not open. If the function were
+continuous, each such input would have a whole neighbourhood of
+inputs whose outputs stayed in the interval. This way of describing
+continuity needs only the open sets of the two spaces.
+\end{pendingreview}
+
+\begin{definition}[Continuous map of topological spaces]
+  \label{thm:analysis-i:topological-continuity}
+  Let $(X,\mathcal O_X)$ and $(Y,\mathcal O_Y)$ be topological
+  spaces. A function $f:X\to Y$ is \emph{continuous} if
   \[
-    (g\circ f)(x)=g(f(x)).
+    f^{-1}(V)=\{x\in X\mid f(x)\in V\}\in\mathcal O_X
   \]
-\end{theorem}
+  for every $V\in\mathcal O_Y$.
+\end{definition}
 
+\begin{pendingreview}
+  Here $f^{-1}(V)$ denotes the \emph{preimage} of $V$, which makes
+  sense even if $f$ has no inverse function.
+  For $f(x)=x^2$ the preimage of $(-1,4)$ is $(-2,2)$. The band
+  contains the vertex of the parabola (\autoref{fig:continuity:open-preimage}).
 
-\begin{proof}
-  If $x_n\to c$ with $x_n\in I$, continuity of $f$ gives
-  $f(x_n)\to f(c)$. These values lie in $J$, so continuity of $g$ gives
-  $g(f(x_n))\to g(f(c))$. Apply
-  \autoref{thm:analysis-i:sequential-continuity} to $g\circ f$.
-\end{proof}
+  Raising the lower edge to $y=1$ splits the preimage into two
+  intervals. Their union $(-2,-1)\cup(1,2)$ is still open.
+\end{pendingreview}
+\begin{figure}[htbp]
+  \centering
+  \input{figures/continuity/open-preimage}
+  \caption[One interval or two in an open preimage.]{%
+    \pendingreviewtext{Follow the portions of the parabola inside the
+    shaded band $V$ down to the input axis. The dark intervals form
+    $f^{-1}(V)$. The second band misses every point of the graph with
+    $|x|\le1$.}}
+  \label{fig:continuity:open-preimage}
+\end{figure}
 
+\begin{pendingreview}
+  When $X$ and $Y$ are metric spaces, this condition recovers
+  the epsilon--delta definition, with distances in $X$ and $Y$
+  in place of absolute differences. Suppose first that $f$ satisfies
+  the epsilon--delta condition at every point. Let $V$ be open
+  in $Y$. For $x\in f^{-1}(V)$, choose an output ball
+  $N_\varepsilon(f(x))\subseteq V$. Continuity at $x$ supplies an
+  input ball $N_\delta(x)$ whose image is contained in that output
+  ball. It follows that $N_\delta(x)\subseteq f^{-1}(V)$, hence
+  $f^{-1}(V)$ is open.
 
-\input{problems/ps05/05-composition-continuity/problem}
+  Conversely, suppose inverse images of open sets are open.
+  For $x\in X$ and any $\varepsilon>0$, the set
+  $f^{-1}(N_\varepsilon(f(x)))$ is open and contains $x$.
+  There is therefore a $\delta>0$ such that
+  $N_\delta(x)\subseteq f^{-1}(N_\varepsilon(f(x)))$.
+  Every point of that input ball has image within distance
+  $\varepsilon$ of $f(x)$, which is the epsilon--delta condition
+  at $x$.
+\end{pendingreview}
+
+\input{problems/ps12/07-open-preimages/problem}
+\input{problems/ps13/01-discrete-topology/problem}

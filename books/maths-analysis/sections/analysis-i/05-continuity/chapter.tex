@@ -2,16 +2,21 @@
 \chapter{Continuity}
 \label{ch:analysis-i:continuity}
 
+\begin{pendingreview}
+The partial sums $s_n$ of the factorial series tend to $e$.
+When can we evaluate a function at those approximations and be
+sure that $f(s_n)$ tends to $f(e)$? Continuity gives precisely
+this guarantee for every sequence approaching a point.
 
-Continuity turns small changes in an input into small changes in its output.
-We begin with this local condition, then use subsequences and completeness
-to prove that continuous functions attain extrema and intermediate values.
-On a closed bounded interval, uniform continuity also lets us approximate
-the whole graph by straight segments.
-
+On a closed bounded interval we can say more. A continuous
+function attains both extreme values and takes every value between
+them. We will use these facts to study inverse functions and to
+construct the logarithm as the inverse of the exponential.
+\end{pendingreview}
 
 \input{sections/analysis-i/05-continuity/01-continuity}
 \input{sections/analysis-i/05-continuity/02-extreme-value-theorem}
 \input{sections/analysis-i/05-continuity/03-intermediate-value-theorem}
 \input{sections/analysis-i/05-continuity/03-monotone-discontinuities}
 \input{sections/analysis-i/05-continuity/04-uniform-continuity}
+\input{sections/analysis-i/05-continuity/05-exponential-and-logarithm}

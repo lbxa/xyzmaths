@@ -3,9 +3,15 @@
 \subsection{Discontinuities of monotone functions}
 \label{sec:analysis-i:monotone-discontinuities}
 
-A monotone function can have jumps. However, an increase in the
-function's value is shared among all its jumps, so the number of jumps
-with size greater than a prescribed positive threshold must be finite.
+\begin{pendingreview}
+The inverse theorem used both continuity and strict increase.
+What can we say about continuity if we know only that a function
+is monotone? The step function in
+\autoref{thm:analysis-i:step-discontinuity} is nondecreasing and
+has a jump. On $[a,b]$ all the jumps of a nondecreasing function
+must fit within its total increase $f(b)-f(a)$. This limits how
+many jumps can exceed any given height.
+\end{pendingreview}
 
 \begin{theorem}[Discontinuities of a monotone function]
   \label{thm:analysis-i:monotone-discontinuities}
@@ -14,11 +20,21 @@ with size greater than a prescribed positive threshold must be finite.
 \end{theorem}
 
 \begin{proof}
-  Let $f$ be nondecreasing, and let $x_0\in(a,b)$. Since the values of
-  $f$ are bounded between $f(a)$ and $f(b)$, the one-sided limits exist.
-  More explicitly, the left-hand limit is the supremum of the values to
-  the left of $x_0$, and the right-hand limit is the infimum of the values
-  to its right. Monotonicity gives
+  Let $f$ be nondecreasing, and let $x_0\in(a,b)$.
+  \begin{pendingreview}
+    Since $f(a)\le f(x)\le f(b)$, the numbers
+    \[
+      L=\sup_{a\le x<x_0}f(x),\qquad
+      R=\inf_{x_0<x\le b}f(x)
+    \]
+    exist. Given $\varepsilon>0$, choose $u<x_0<v$ with
+    $f(u)>L-\varepsilon$ and $f(v)<R+\varepsilon$.
+    For $u<x<x_0$, monotonicity gives
+    $L-\varepsilon<f(u)\le f(x)\le L$. For $x_0<x<v$ we have
+    $R\le f(x)\le f(v)<R+\varepsilon$. Thus $L$ and $R$ are
+    the left-hand and right-hand limits at $x_0$.
+  \end{pendingreview}
+  Monotonicity gives
   \[
     \lim_{x\to x_0^-}f(x)\le f(x_0)\le\lim_{x\to x_0^+}f(x).
   \]
@@ -31,8 +47,8 @@ with size greater than a prescribed positive threshold must be finite.
   \begin{marginfigure}
     \centering
     \input{figures/continuity/monotone-jump}
-    \caption[Jump of a nondecreasing function.]{A schematic nondecreasing
-      function with different one-sided limits at $x_0$. The filled point
+    \caption[Jump of a nondecreasing function.]{The nondecreasing
+      function has different one-sided limits at $x_0$. The filled point
       shows one possible choice of $f(x_0)$ between its limits.}
     \label{fig:continuity:monotone-jump}
   \end{marginfigure}
@@ -81,14 +97,17 @@ with size greater than a prescribed positive threshold must be finite.
   \[
     S=\bigcup_{n=1}^{\infty}S_n.
   \]
-  A countable union of finite sets is at most countable. Including the
+  A countable union of finite sets is at most countable
+  \pendingreviewtext{by \autoref{thm:analysis-i:countable-union}}. Including the
   two possible endpoint discontinuities preserves this property. If $f$
   is nonincreasing, apply the preceding argument to $-f$, whose
   discontinuities are the same as those of $f$.
 \end{proof}
 
 Thus a monotone function is continuous outside an at most countable
-exceptional set. If these exceptional points are enumerated as $z_n$,
+exceptional set. \pendingreviewtext{We can cover it by the same
+method as in \autoref{ex:ps03:rational-interval-cover}.}
+If these exceptional points are enumerated as $z_n$,
 then for every $\varepsilon>0$ they can be covered by open intervals
 centred at $z_n$ with lengths $\varepsilon/2^{n+1}$ for $n\ge1$.
 Their total length is less than $\varepsilon$. A set that can be

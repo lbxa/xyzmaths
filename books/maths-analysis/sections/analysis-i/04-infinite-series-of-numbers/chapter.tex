@@ -2,10 +2,18 @@
 \chapter{Infinite series of numbers}
 \label{ch:analysis-i:infinite-series-of-numbers}
 
-A series converges when its sequence of partial sums converges.
-We begin with this definition and its Cauchy criterion, then use
-geometric series to control more complicated sums. Absolute convergence
-provides that control even when the terms have different signs.
+\begin{pendingreview}
+The terms of both sums
+\[
+  1+\frac12+\frac14+\frac18+\cdots
+  \qquad\text{and}\qquad
+  1+\frac12+\frac13+\frac14+\cdots
+\]
+tend to zero. The first sum approaches $2$, while the second grows
+without bound. The difference lies in how much a whole block of late
+terms can contribute. When the signs vary, cancellation within a
+block also matters.
+\end{pendingreview}
 
 \input{sections/analysis-i/04-infinite-series-of-numbers/01-number-series}
 \input{sections/analysis-i/04-infinite-series-of-numbers/02-comparison-tests}
