@@ -1,0 +1,41 @@
+% !TEX root = ../../../main.tex
+\section{Uniform convergence and equicontinuity}
+\label{sec:appendix:formula-sheet-uniform}
+\begin{pendingreview}
+  \formulagroup{Prove uniform convergence}{ex:ps08:bernstein-quadratic}
+  Find $f(x)$ for fixed $x$. Bound $\sup_x|f_n(x)-f(x)|$
+  by $B_n\to0$. Choose one $N$ for all $x$ so that
+  $B_n<\varepsilon$ whenever $n\ge N$.
+
+  \textit{Bernstein example.} For $f(x)=x^2$ on $[0,1]$, expand
+  $(k/n-x)^2$ in the variance identity. This gives
+  \[
+    0\le P_n(x)-x^2=\frac{x(1-x)}n\le\frac1{4n}.
+  \]
+  Take any integer $N>1/(4\varepsilon)$.
+
+  \formulagroup{Disprove equicontinuity}{ex:ps05:pointwise-not-uniform}
+  At a fixed $t$, one $\delta$ must work for every $n$. To
+  disprove this, find $x_n\to t$ with $|f_n(x_n)-f_n(t)|\ge
+  \varepsilon_0>0$. For $f_n(x)=nx/(1+n^2x^2)$ on $[0,1]$, take
+  $t=0$. Given any $\delta>0$, choose $n>1/\delta$. Then
+  \[
+    1/n<\delta,\qquad |f_n(1/n)-f_n(0)|=1/2.
+  \]
+  Thus every $\delta$ fails for $\varepsilon_0=1/2$. For fixed $x>0$,
+  $0\le f_n(x)\le1/(nx)\to0$. The peak rules out uniform convergence to $0$.
+
+  \formulagroup{Equicontinuity without convergence}{ex:ps06:equicontinuous-boundedness}
+  Uniform convergence in $C[a,b]$ implies equicontinuity.
+  The converse fails. For $f_n(x)=n$ any $\delta$ works, yet
+  $f_n$ diverges everywhere.
+
+  \formulagroup{Pass a limit through an integral}{ex:ps09:uniform-limit-integral}
+  For integrable $f_n$ converging uniformly to $f$ on $[a,b]$,
+  $|\int_a^b(f_n-f)|\le(b-a)\sup_{[a,b]}|f_n-f|\to0$.
+
+  \formulagroup{Test a series of functions}{ex:ps06:exponential-continuity}
+  If $|u_k(x)|\le M_k$ for all $x$ and $\sum M_k<\infty$,
+  the M-test gives uniform convergence of $\sum u_k$.
+  On $[-A,A]$, use $|x^k/k!|\le A^k/k!$.
+\end{pendingreview}

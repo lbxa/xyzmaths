@@ -1,0 +1,13 @@
+% !TEX root = ../../../main.tex
+\section{Continuity and differentiation}
+\label{sec:appendix:formula-sheet-continuity}
+\begin{pendingreview}
+  \formulagroup{Disprove uniform continuity}{ex:ps05:square-not-uniformly-continuous}
+  For $x^2$ on $\R$, try $n$ and $n+1/n$. The input gap tends
+  to $0$ but the squares differ by $2+1/n^2$.
+
+  \formulagroup{Compare powers and exponentials}{ex:ps06:exponential-dominates-powers}
+  For $p>0$, choose an integer $m>p$. Use $e^x\ge x^m/m!$
+  at $x>0$ to get $x^pe^{-x}\le m!\,x^{p-m}\to0$ as $x\to\infty$.
+  At $0^+$, set $t=-\ln x$. Then $x^p\ln x=-te^{-pt}\to0$.
+\end{pendingreview}

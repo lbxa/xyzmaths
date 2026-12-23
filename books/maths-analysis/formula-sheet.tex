@@ -1,12 +1,56 @@
 % !TEX TS-program = pdflatexmk
 % !TEX program = pdflatex
 % Standalone entry. Typeset here in TeXShop, or run make formula-sheet.
+% Print the study copy in black. The manuscript retains the review colours.
+\PassOptionsToPackage{monochrome}{xcolor}
 \documentclass[nohyper,nobib,nofonts,oneside,openany]{tufte-book}
 \input{preamble}
 \input{macros}
 \geometry{left=0.4in,right=0.4in,top=0.4in,bottom=0.4in}
 \renewenvironment{fullwidth}{}{}
 \newcommand{\standaloneformulasheet}{}
+
+% The book links each method to an exercise. On paper, identify the same
+% example by its position in the handout, without requiring any .aux files.
+\ExplSyntaxOn
+\ior_new:N \l_sheet_handout_ior
+\int_new:N \l_sheet_problem_int
+\seq_new:N \l_sheet_path_seq
+\prop_new:N \l_sheet_examples_prop
+\cs_new_protected:Npn \sheet_read_set:n #1
+  {
+    \ior_open:Nn \l_sheet_handout_ior {problems/ps#1.tex}
+    \int_zero:N \l_sheet_problem_int
+    \ior_str_map_inline:Nn \l_sheet_handout_ior
+      {
+        \regex_extract_once:nnNT
+          { \A \s* \\input \{ problems/ps#1/\d+ - ([a-z0-9-]+) /problem \} }
+          {##1} \l_sheet_path_seq
+          {
+            \int_incr:N \l_sheet_problem_int
+            \prop_put:Nee \l_sheet_examples_prop
+              { ex:ps#1:\seq_item:Nn \l_sheet_path_seq {2} }
+              { Set~\int_eval:n {#1},~Problem~\int_use:N \l_sheet_problem_int }
+          }
+      }
+    \ior_close:N \l_sheet_handout_ior
+  }
+\clist_map_function:nN {01,02,03,04,05,06,07,08,09,10,11,12} \sheet_read_set:n
+\NewDocumentCommand{\sheetexample}{m}
+  {
+    \prop_get:NnNTF \l_sheet_examples_prop {#1} \l_tmpa_tl
+      { \l_tmpa_tl }
+      { \PackageError{formula-sheet}{Missing~handout~example~#1}{} }
+  }
+\ExplSyntaxOff
+
+% Count physical pages after the columns have been flushed.
+\AddToHook{enddocument/afterlastpage}{%
+  \ifnum\ReadonlyShipoutCounter>2
+    \PackageError{formula-sheet}{The exam sheet exceeds two pages}%
+      {Shorten the overflowing column in sections/appendices/formula-sheet/.}%
+  \fi
+}
 
 \title{Formula sheet}
 \author{Lucas Barbosa}

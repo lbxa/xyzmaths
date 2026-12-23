@@ -1,0 +1,44 @@
+% !TEX root = ../../../main.tex
+\section{Definite integrals}
+\label{sec:appendix:formula-sheet-integrals}
+\begin{pendingreview}
+  \formulagroup{Recognise a Riemann sum}{ex:ps09:sampled-integral-limit}
+  Set $h=(b-a)/n$. For integrable $f$, the right sum
+  $h\sum_{k=1}^n f(a+kh)$ tends to $\int_a^b f$. Separate any
+  extra term $hf(a)\to0$. For $x^2$, expand $(a+kh)^2$.
+
+  \formulagroup{Deduce $f=0$ from zero area}{ex:ps09:positive-integrals}
+  For continuous $f\ge0$ on $[a,b]$, $a<b$, any $f(c)>0$
+  gives $f\ge f(c)/2$ on a subinterval of positive length.
+  This contradicts $\int_a^b f=0$.
+
+  \formulagroup{Solve an integral equation}{ex:ps10:integral-equations}
+  For continuous $f$ and differentiable limits, use
+  \[
+    \frac{d}{dx}\int_{u(x)}^{v(x)} f(t)\,dt
+      =f(v(x))v'(x)-f(u(x))u'(x).
+  \]
+  Solve for $f$. Continuity prevents switching between disjoint
+  roots. Substitute back to check the constant.
+
+  \formulagroup{Spot a hidden derivative}{ex:ps10:boundary-integration-by-parts}
+  For $f\in C^1[a,b]$, write $ff'=(f^2/2)'$. Integrate
+  $x(f^2/2)'$ by parts. If $f(a)=f(b)=0$, this leaves
+  $-\tfrac12\int_a^b f^2$.
+\end{pendingreview}
+
+\section{Improper integrals}
+\label{sec:appendix:formula-sheet-improper}
+\begin{pendingreview}
+  \formulagroup{Reduce to a power integral}{ex:ps11:improper-power-integral}
+  With $u=1+x^2$, the integral $\int_0^\infty x(1+x^2)^{-p}\,dx$
+  becomes $\tfrac12\int_1^\infty u^{-p}\,du$. This converges exactly
+  for $p>1$, with value $1/[2(p-1)]$.
+
+  \formulagroup{Test an oscillatory integral}{ex:ps11:cubic-oscillatory-integral}
+  For $\sin(x^3)$ use $u=x^3$ to get $\sin u/(3u^{2/3})$.
+  For $x\sin(e^x)$ use $u=e^x$ to get $(\ln u/u)\sin u$.
+  Both weights eventually decrease to $0$, so Dirichlet applies.
+  For the cubic, bound the absolute integral on $[k\pi,(k+1)\pi]$
+  below by $2/[3((k+1)\pi)^{2/3}]$ for $k\ge1$. The sum diverges.
+\end{pendingreview}

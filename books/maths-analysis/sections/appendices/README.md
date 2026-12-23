@@ -3,7 +3,7 @@
 - [Notation](notation.tex) collects the book's shared symbols.
 - [Assumed knowledge](assumed-knowledge.tex) recalls elementary mathematical background.
 - [Solutions to exercises](exercise-solutions.tex) repeats each exercise before its solution in book order.
-- [Formula sheet](formula-sheet.tex) follows book topic order through sets and cardinality, bounds and algebra, sequences, series, and power series, followed by common proof moves. Its portrait, two-column layout and explicit topic inputs are shared with the standalone version.
+- [Formula sheet](formula-sheet.tex) pairs a question type with a first step, the needed formulas and a practice problem. The first page runs from sets to differentiation. The second runs from Taylor polynomials to Fourier series.
 
 The root [formula-sheet.tex](../../formula-sheet.tex) builds the same content
 as a standalone document, through `make formula-sheet` or TeXShop.
@@ -13,17 +13,54 @@ the authoritative record of exercise inclusion and solution order.
 
 ## Formula-sheet coverage audit
 
-This audit connects the shared exercises to the formula sheet. The problem
-set placement map records where the exercises and their solutions appear.
+The exam covers Problem Sets 1–12. Those handouts contain 99 problems.
+The five practice finals draw their written questions from 66 of them.
+The sheet gives 32 examples, 29 of which appear on a practice final.
+The other three cover finite sums (Set 2 Problem 4), ratio and root
+tests for divergence (Set 4 Problem 6) and an equicontinuous family
+with no pointwise limit (Set 6 Problem 8). Problem Set 13 remains
+outside the exam scope.
 
-| Problem set | Question coverage in the shared reference |
-| --- | --- |
-| [Problem Set 1](../../problems/ps01.tex) | Q1 membership and De Morgan; Q2 power sets; Q3 and Q9 divisibility and root contradictions; Q4--Q5 interval maps; Q6 algebraic/transcendental cardinalities and CH; Q7 polynomial contradiction and clearing denominators; Q8 digit encoding and Cantor--Bernstein; Q10 countable unions and diagonal enumeration. |
-| [Problem Set 2](../../problems/ps02.tex) | Q1--Q3 nested-interval hypotheses and missing rational limits; Q4 arithmetic sums, monotonicity, Cauchy estimates, and extrema; Q5 factorial comparison, bounds, and the scaled remainder for e; Q6 Newton's formula, invariant intervals, sign factorisation, and fixed-point limits. |
-| [Problem Set 3](../../problems/ps03.tex) | Q1--Q2 direct Dedekind-cut and boundary arguments; Q3 residue classes and upper/lower limits; Q4 recurrence bounds and Fibonacci ratios; Q5 geometric covering sums, density, and incompleteness; Q6 and Q8 powers and root uniqueness; Q7 reverse triangle inequality and equality. |
-| [Problem Set 4](../../problems/ps04.tex) | Q1--Q2 standard root limits and dominant terms; Q3 alternating tails and Cauchy convergence; Q4 rationalisation, comparison, and telescoping; Q5 lower/upper limit comparison; Q6 ratio/root divergence; Q7 power-series radii and endpoints, including nonpositive integer powers; Q8 AM--GM and its equality condition. |
+| Handout | Problems identified on the sheet | Other uses of the same methods |
+| --- | --- | --- |
+| [Problem Set 1](../../problems/ps01.tex) | 1 De Morgan's laws, 3 Euclid's lemma and prime roots, 6 counting algebraic numbers | 10 countable unions |
+| [Problem Set 2](../../problems/ps02.tex) | 3 nested rational intervals, 4 finite sums, 6 Newton's method for a continued fraction | 1–2 open or unbounded nested intervals |
+| [Problem Set 3](../../problems/ps03.tex) | 1 infimum by a cut, 3 subsequences by residue class | 2 cut boundaries, 4 positive fixed points |
+| [Problem Set 4](../../problems/ps04.tex) | 2 high roots, 3 alternating tails, 4 shifted roots, 6 ratio and root tests, 7 radius and endpoints | 1 polynomial root limits, 5 comparison tests |
+| [Problem Set 5](../../problems/ps05.tex) | 7 uniform continuity, 9 moving peaks and failure of equicontinuity | 8 Lipschitz bounds |
+| [Problem Set 6](../../problems/ps06.tex) | 1 uniform comparison, 3 exponential decay, 8 equicontinuous constant functions | 6 logarithmic limit, 7 moving peaks |
+| [Problem Set 7](../../problems/ps07.tex) | 1 contraction, 8 varying powers | 7 logarithmic limits, 9–10 variable powers |
+| [Problem Set 8](../../problems/ps08.tex) | 2 Taylor's theorem and logarithmic series, 4 Jensen's inequality, 8 uniform error for a Bernstein polynomial | 1 Taylor series, 5 Young's inequality |
+| [Problem Set 9](../../problems/ps09.tex) | 2 positivity, 5 sampled limits, 7 uniform limits and integration | 3 quadratic sums, 8 termwise integration |
+| [Problem Set 10](../../problems/ps10.tex) | 5 integral equations, 7 integration by parts | 4 moving endpoints, 8 oscillatory integrals |
+| [Problem Set 11](../../problems/ps11.tex) | 2 power integral, 4 cubic phase and absolute divergence | 5 logarithmic expansion |
+| [Problem Set 12](../../problems/ps12.tex) | 2 square wave, 5 Parseval for a quadratic | 3 Fourier coefficients and Parseval for a half-wave |
+
+Each entry uses the exercise key in the shared topic file. The printed
+study copy reads the handouts in source order to recover the set and
+problem numbers. The book and web edition resolve the key to the
+numbered chapter exercise. The standalone build reports an error if it
+produces a third page. Check both PDFs for entries that cross a column
+break after editing.
 
 ## Changelog
+
+### 2026-12-22
+
+- Give the continued fraction and Taylor problems room for the error
+  estimates and bounds. Group tests for numerical sequences and series
+  on page one. Pair the Bernstein estimate with the moving peak on page
+  two to show which choices must work for every point or every index.
+- Replace the Sets 1–4 reference list and separate proof reminders with
+  selected methods from the first twelve sets. Keep the study copy
+  monochrome for printing and mark the revised manuscript for review.
+
+### 2026-12-21
+
+- Reorder the 104 statement and solution pairs to match the chapter inputs.
+  Keep each problem set handout in source order. Move the cardinality
+  comparisons after the approximation tools on the two-page formula sheet
+  and place exponential notation before derivatives.
 
 ### 2026-12-18
 

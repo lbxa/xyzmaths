@@ -1,0 +1,16 @@
+% !TEX root = ../../../main.tex
+\phantomsection\label{sec:appendix:formula-sheet-differentiation}
+\begin{pendingreview}
+  \formulagroup{Find a unique fixed point}{ex:ps07:contractive-fixed-point}
+  For $x_{n+1}=f(x_n)$ with $|f'|\le L<1$ on $\R$, the mean
+  value theorem gives $|x_{k+1}-x_k|\le L^k|x_1-x_0|$. Hence
+  \[
+    |x_m-x_n|\le |x_1-x_0|\frac{L^n}{1-L},\quad m>n.
+  \]
+  Completeness gives a limit. Continuity makes it fixed.
+  Two fixed points would have distance $d\le Ld$, so $d=0$.
+
+  \formulagroup{Take logs of a varying power}{ex:ps07:power-sequence-limits}
+  If $nu_n\to c$, use $\ln(1+t)/t\to1$ as $t\to0$ to get
+  $n\ln(1+u_n)\to c$. Hence $(1+u_n)^n\to e^c$.
+\end{pendingreview}
