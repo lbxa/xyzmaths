@@ -92,18 +92,27 @@ def tex_labels(aux):
     return labels
 
 
-def chapter_pages(toc):
-    """Index the finished print contents by numbered destination or unnumbered title."""
-    pages = {}
+def printed_contents(toc):
+    """Read page starts and section counters from the finished book, before instrumentation."""
+    pages, sections = {}, {}
+    chapter = None
     for line in toc.read_text().splitlines():
-        start = re.match(r"\\contentsline\s*\{chapter\}\s*", line)
-        if start:
-            title, end = group(line, start.end())
-            page, end = group(line, end)
+        start = re.match(r"\\contentsline\s*\{(chapter|section)\}\s*", line)
+        if not start:
+            continue
+        title, end = group(line, start.end())
+        page, end = group(line, end)
+        counter = re.match(r"\\numberline\s*", title)
+        if start[1] == "chapter":
             destination, _ = group(line, end)
-            key = destination if title.startswith(r"\numberline") else title
-            pages[key] = page
-    return pages
+            chapter = destination if counter else None
+            pages[chapter or title] = page
+            if chapter:
+                sections[chapter] = []
+        elif chapter and counter:
+            number, _ = group(title, counter.end())
+            sections[chapter].append(number)
+    return pages, sections
 
 
 def printed_list(book, suffix, kind, labels):
@@ -189,7 +198,11 @@ class Manuscript:
         if key not in self.labels:
             raise ValueError(f"Unresolved manuscript reference {key}")
         number, title, kind = self.labels[key]
-        kind = {"section": "§", "subsection": "§", "appendix": "Appendix"}.get(kind, kind.title())
+        # Tufte's unnumbered subheadings inherit their parent section number.
+        if kind.rstrip("*") in {"section", "subsection", "subsubsection"}:
+            kind = "§"
+        else:
+            kind = kind.title()
         text = (kind + " " + number).strip() if number else title
         return rf"\hyperlink{{{key}}}{{{text}}}"
 

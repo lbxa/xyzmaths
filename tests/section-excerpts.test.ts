@@ -54,12 +54,13 @@ test("figures, numbered results, citations and tables preview their own content"
     <div id="thm:first" class="result theorem"><p><strong>Theorem 1.</strong> Every <em>vector</em> has an inverse.</p></div>
     <div id="tab:first"><table><caption>Table 1. Coordinates</caption><tbody><tr><td>x</td><td>2</td></tr></tbody></table></div>
     <div id="ref-book" class="csl-entry"><p>An author. A title. <a href="https://example.org">https://example.org</a>.</p></div>
-    <section id="sol:a" class="exercise"><h3>Exercise 2</h3><p>Original problem.</p><div class="solution"><p>The solution opens here.</p></div></section>`, "Page", [figure, result, table, exercise, bibliography]);
+    <section id="sol:a" class="exercise"><header><strong>Exercise 2</strong></header><p>Original problem.</p><div class="solution"><p id="solution-passage">The solution opens here.</p></div></section>`, "Page", [figure, result, table, exercise, bibliography]);
   assert.deepEqual(fragments.get("fig:first"), { titleHtml: "Figure 1.2", html: "Two vectors &amp; their sum.", image: { src: "/first.svg", alt: "Two vectors" } });
   assert.deepEqual(fragments.get("thm:first"), { titleHtml: "Theorem 1.", html: "Every vector has an inverse." });
   assert.equal(fragments.get("tab:first")?.html, "x · 2");
   assert.equal(fragments.get("ref-book")?.html, "An author. A title.");
-  assert.equal(fragments.get("sol:a")?.html, "The solution opens here.");
+  assert.deepEqual(fragments.get("sol:a"), { titleHtml: "Solution · Exercise 2", html: "The solution opens here." });
+  assert.deepEqual(fragments.get("solution-passage"), { titleHtml: "Exercise 2", html: "The solution opens here." });
 });
 
 test("standalone bibliography cards credit repeated authors and retain complete, formatted references", () => {

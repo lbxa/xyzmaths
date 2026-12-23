@@ -10,7 +10,7 @@ interface Props {
 export default function Toggle({ summary, children, open = false }: Props) {
   return (
     <details className="group/toggle" open={open}>
-      <summary className="flex min-h-phi-3 w-fit cursor-pointer list-none items-center gap-phi-tight rounded-control pe-phi-tight font-interface font-bold leading-snug hover:bg-ink/5 focus-visible:outline-2 focus-visible:outline-ink [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-phi-3 w-fit cursor-pointer list-none items-center gap-phi-tight rounded-control pe-phi-tight font-interface text-meta font-semibold hover:bg-ink/5 focus-visible:outline-2 focus-visible:outline-ink [&::-webkit-details-marker]:hidden">
         <ChevronRightIcon className="size-phi-2 shrink-0 group-open/toggle:rotate-90 motion-safe:transition-transform" />
         {summary}
       </summary>

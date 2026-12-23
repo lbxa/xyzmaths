@@ -44,51 +44,29 @@
 
     const main = doc.querySelector("main");
     const shell = doc.querySelector("[data-site-shell]");
-    const light = doc.querySelector("[data-frame-light]");
-    const dye = light.querySelector("canvas");
     const paint = () => new Promise(resolve => win.requestAnimationFrame(resolve));
     check(win.getComputedStyle(main).maskImage !== "none", "Missing manuscript edge fade");
     check(!win.getComputedStyle(main.querySelector("article")).getPropertyValue("--scroll-fade-block"),
       "Scrolling should not propagate the changing fade gradient through the manuscript");
-    frame.width = "1023";
-    await paint();
-    const tablet = shell.getBoundingClientRect();
-    check(tablet.width === win.innerWidth && tablet.height === win.innerHeight && !light.getClientRects().length && dye.hidden,
-      "The tablet manuscript should fill the viewport");
-    frame.width = "1920";
-    await paint();
-    const desktop = shell.getBoundingClientRect();
-    check([desktop.left, desktop.top, win.innerWidth - desktop.right, win.innerHeight - desktop.bottom].every(gap => gap === 10),
-      "The wide desktop gutter should measure 10px on every edge");
-    check(dye.hidden === reduced, "The fluid simulation should follow the desktop motion preference");
-    if (!reduced && dye.transferControlToOffscreen) {
-      const readyBy = performance.now() + 3000;
-      while (dye.width <= 1 || dye.height <= 1) {
-        check(!dye.hidden && performance.now() < readyBy, "The desktop worker never painted the frame");
-        await paint();
-      }
+    function checkViewport() {
+      const rect = shell.getBoundingClientRect();
+      check(rect.left === 0 && rect.top === 0 && rect.right === win.innerWidth && rect.bottom === win.innerHeight,
+        "The reader should fill the viewport at " + win.innerWidth + "px");
+      check(win.getComputedStyle(shell).borderRadius === "0px", "The reader should have square viewport edges");
+      check(doc.documentElement.scrollHeight === win.innerHeight && doc.documentElement.scrollWidth === win.innerWidth,
+        "The reader should stay within the viewport");
+      check(!doc.querySelector("[data-frame-light]"), "The outer fluid decoration should be absent");
     }
-    frame.width = "1100";
-    await paint();
-    const lightY = () => {
-      const rect = light.getBoundingClientRect();
-      return rect.top + rect.height / 2;
-    };
-    const startY = lightY();
+    for (const width of [390, 1023, 1920, 1100]) {
+      frame.width = String(width);
+      await paint();
+      checkViewport();
+    }
     main.scrollTop = (main.scrollHeight - main.clientHeight) * 0.45;
     const savedTop = main.scrollTop;
     check(savedTop > 0, "Chapter should be scrolled before navigation");
-    const deadline = performance.now() + 3000;
-    do {
-      await paint();
-      check(doc.documentElement.scrollHeight === win.innerHeight && doc.documentElement.scrollWidth === win.innerWidth,
-        "The light extended the document beyond the fixed frame");
-      if (reduced) {
-        check(lightY() === startY && !light.getAnimations({ subtree: true }).length, "The reduced-motion light moved");
-        break;
-      }
-      check(performance.now() < deadline, "The light did not follow the manuscript to the lower gutter");
-    } while (Math.abs(lightY() - shell.getBoundingClientRect().bottom) > 1);
+    await paint();
+    checkViewport();
     const next = doc.querySelector('a[rel="next"]');
     await navigate(() => next.click(), next.pathname);
     const actions = () => doc.querySelector("[data-reading-bar]").getBoundingClientRect();

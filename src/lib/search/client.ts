@@ -140,7 +140,10 @@ export function rankTitles(items: Destination[], query: string) {
   function score({ title }: Destination) {
     const words = normalized(title);
     if (!term || !words.includes(term)) return 0;
-    if (words === term || normalized(title.replace(/^(Chapter )?[\d.]+\s+/, "")) === term) return 2;
+    if (words === term || normalized(title.replace(/^(Chapter )?[\d.]+\s+/, "")) === term) return 3;
+    // A result's name is the part in parentheses after its book number.
+    const result = title.match(/^(?:Theorem|Proposition|Lemma|Corollary|Definition|Example) \d+(?:\.\d+)* \((.+)\)$/);
+    if (result && normalized(result[1]) === term) return 2;
     return 1;
   }
   return items.sort((a, b) => score(b) - score(a));

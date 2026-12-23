@@ -1,5 +1,6 @@
 import { getCollection } from "astro:content";
 import { books, type Book } from "./books";
+import { compareProblems } from "./problem-order";
 
 export interface ContentsEntry {
   kind: "group" | "page" | "section";
@@ -52,16 +53,12 @@ export const problemSetsTitle = "Problem sets";
 
 export async function getBookProblemSets(book: Book) {
   const exercises = await getCollection("bookExercises", ({ data }) => data.book === book.slug);
+  exercises.sort((a, b) => compareProblems(a.data, b.data));
   const sets = Map.groupBy(exercises, ({ data }) => data.assignment ?? "lecture");
-  // Additional exercises follow the numbered sets in both editions.
-  const ordered = [...sets].sort(([a], [b]) =>
-    Number(a === "lecture") - Number(b === "lecture") || a.localeCompare(b));
-  return ordered.map(([id, entries]) => ({
+  return [...sets].map(([id, entries]) => ({
     id,
     title: id === "lecture" ? "Additional exercises" : `Problem Set ${Number(id.slice(2))}`,
-    problems: entries.sort((a, b) => id === "lecture"
-      ? a.data.number.localeCompare(b.data.number, "en", { numeric: true })
-      : (a.data.question ?? 0) - (b.data.question ?? 0)).map(entry => {
+    problems: entries.map(entry => {
       const { question, number, title } = entry.data;
       const label = question === null ? `Exercise ${number}` : `Problem ${question}`;
       return { entry, title: title === "Exercise" ? label : `${label} · ${title}` };

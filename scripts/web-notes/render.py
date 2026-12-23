@@ -1,6 +1,6 @@
 """Write the annotated Pandoc document as Markdown and resolve its book-wide references."""
 
-from collections import Counter
+from collections import Counter, deque
 from html import escape, unescape
 import json
 from pathlib import Path
@@ -70,7 +70,7 @@ def pandoc(binary, args, source):
     return proc.stdout
 
 
-def render(book, binary, pagination):
+def render(book, binary, pagination, sections=None):
     tex = book.prepare()
     base = book.base
     tikz_images = {base + "figures/" + name + ".svg"
@@ -145,17 +145,33 @@ def render(book, binary, pagination):
             if run:
                 blocks.append({"t": kind, "c": adapt(run)})
             return tuple(blocks)
-        if kind == "Header" and value[1][0] in book.labels and "unnumbered" not in value[1][1]:
-            number, _, level = book.labels[value[1][0]]
-            if number and level in ("chapter", "appendix", "section", "subsection", "subsubsection"):
-                prefix = f"{level.title()} {number}." if level in ("chapter", "appendix") else number
-                value[2][:0] = [{"t": "Str", "c": prefix}, {"t": "Space"}]
-        if kind == "Header" and 2 <= value[0] <= 6:
-            outline.append({"id": value[1][0], "title": plain(value[2]), "level": value[0]})
         if kind == "Header":
+            source_rank, attr, title = value
+            if "unnumbered" not in attr[1]:
+                number, _, kind_name = book.labels.get(attr[0], ("", "", ""))
+                # TeX numbers sections even without a label. Keep the original
+                # web anchor and check any explicit label against the print order.
+                if source_rank == 2 and chapter_sections is not None:
+                    if not chapter_sections:
+                        raise ValueError(f"Section missing from print contents: {plain(title)}")
+                    printed = chapter_sections.popleft()
+                    if number and number != printed:
+                        raise ValueError(f"Section {attr[0]} is {number} but print contents give {printed}")
+                    number, kind_name = printed, "section"
+                if number and kind_name in ("chapter", "appendix", "section", "subsection", "subsubsection"):
+                    prefix = f"{kind_name.title()} {number}." if kind_name in ("chapter", "appendix") else number
+                    title[:0] = [{"t": "Str", "c": prefix}, {"t": "Space"}]
+            # Tufte permits paragraph headings immediately under a subsection.
+            # Preserve source ancestry while omitting unused HTML heading ranks.
+            while heading_ranks and heading_ranks[-1] >= source_rank:
+                heading_ranks.pop()
+            heading_ranks.append(source_rank)
+            level = len(heading_ranks)
+            if source_rank > 1:
+                outline.append({"id": attr[0], "title": plain(title), "level": level})
             # An implicit Markdown slug can differ between renderers. Always publish TeX's anchor.
-            attrs = attributes(properties(value[1]))
-            return {"t": kind, "c": [value[0], ["", [], []], [*adapt(value[2]), raw("RawInline", " " + attrs)]]}
+            attrs = attributes(properties(attr))
+            return {"t": kind, "c": [level, ["", [], []], [*adapt(title), raw("RawInline", " " + attrs)]]}
         if kind in ("RawBlock", "RawInline") and value[0] in ("latex", "tex"):
             mark = re.fullmatch(r"\\xyzweb\{(\d+)\}", value[1].strip())
             if mark:
@@ -228,6 +244,9 @@ def render(book, binary, pagination):
     blocks = []
     bibliography = None
     outline = []
+    heading_ranks = []
+    remaining = {key: deque(numbers) for key, numbers in (sections or {}).items()}
+    chapter_sections = None
     note_number = note_group = 0
     for block in document["blocks"]:
         if block["t"] == "Div" and block["c"][0][0] == "refs":
@@ -236,6 +255,8 @@ def render(book, binary, pagination):
         if block["t"] == "Header" and block["c"][0] == 1:
             _, attr, title = block["c"]
             outline = []
+            number, _, level = book.labels.get(attr[0], ("", "", ""))
+            chapter_sections = remaining.get(f"{level}.{number}")
             blocks.append(marker("page", (attr[0], plain(title), outline)))
         notes = []
         blocks.extend(adapt([block]))
@@ -249,6 +270,9 @@ def render(book, binary, pagination):
                 content = pandoc(binary, MARKDOWN_WRITER, json.dumps({**document, "blocks": body})).strip()
                 blocks.append(raw("RawBlock", label + ": " + content.replace("\n", "\n    ")))
             blocks.append(marker("close", ""))
+    missing = [number for numbers in remaining.values() for number in numbers]
+    if missing:
+        raise ValueError(f"Printed sections missing from the web edition: {', '.join(missing)}")
     for i, block in enumerate(blocks):
         if block["t"] == "RawBlock" and block["c"][1].startswith("<!--xyz-web:"):
             index = int(re.search(r":(\d+)", block["c"][1])[1])

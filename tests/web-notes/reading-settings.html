@@ -63,6 +63,15 @@
     check(style(logo + " rect:nth-of-type(2)").fill === paper, "The header logo inset should match the paper");
   }
   try {
+    await goTo("/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/");
+    const hierarchy = ["article h1", "article h2", "article h3", "article h4", "article .result > p > strong"];
+    const headingSizes = hierarchy.map(selector => parseFloat(style(selector).fontSize));
+    check(headingSizes.every((size, i) => i === 0 || size < headingSizes[i - 1]),
+      "Each structural heading should be larger than the next level and mathematical result labels");
+    check(find("#norms-on-finite-dimensional-spaces").tagName === "H4", "Skipped heading levels should be compacted");
+    check(hierarchy.slice(0, -1).every(selector => style(selector).fontWeight === "700" &&
+      Math.abs(parseFloat(style(selector).lineHeight) / parseFloat(style(selector).fontSize) - 1.25) < 0.01),
+      "Structural headings should use consistent weight and compact line height");
     await openSettings("/notes/linear-algebra/linear-algebra-i/vector-spaces-and-bases/", "Reading settings");
     const panel = find('[data-slot="popover-content"]');
     const panelHeight = panel.offsetHeight;
@@ -86,7 +95,13 @@
     check(stepper.height >= 44 && appearance.height === stepper.height, "Size and appearance need matching touch targets");
     check(parseFloat(style('[aria-label="Decrease text size"] span').fontSize) <
       parseFloat(style('[aria-label="Increase text size"] span').fontSize), "Size controls should preview smaller and larger type");
-    const scalable = ["article", "article h1", "article p .katex", "article .katex-display .katex", "article figcaption"];
+    const exerciseTitle = "article .exercise > header > strong";
+    const resultTitle = "article .result > p > strong";
+    check(style(exerciseTitle).fontSize === style(resultTitle).fontSize &&
+      style(exerciseTitle).fontWeight === style(resultTitle).fontWeight &&
+      style(exerciseTitle).lineHeight === style(resultTitle).lineHeight,
+      "Exercise titles should match the labels of numbered mathematical results");
+    const scalable = ["article", "article h1", "article p .katex", "article .katex-display .katex", "article figcaption", exerciseTitle];
     const fixed = ["[data-site-header]", "[aria-label='Reading controls']", "#right-aside", "[role='dialog']"];
     const sizes = selectors => selectors.map(selector => parseFloat(style(selector).fontSize));
     const before = sizes(scalable);
@@ -138,10 +153,17 @@
     const state = frame.contentDocument.documentElement.dataset;
     check(state.readerFace === "mono" && state.readerLeading === "loose" && state.readerFlow === "tight" &&
       state.readerSize === "150" && state.readerTheme === "paper", "The next chapter lost reading settings");
+    const solutionToggle = "article .exercise details > summary";
+    const enlargedToggle = parseFloat(style(solutionToggle).fontSize);
+    check(enlargedToggle < parseFloat(style(exerciseTitle).fontSize) &&
+      parseFloat(style(solutionToggle).fontWeight) < parseFloat(style(exerciseTitle).fontWeight),
+      "Solution toggle labels should be smaller and lighter than exercise titles");
     await action("Customise");
     await action("Reset");
     check(state.readerSize === "100" && state.readerTheme === "original" && state.readerFace === "auto" &&
       state.readerLeading === "normal" && state.readerFlow === "normal", "Reset missed a setting");
+    check(Math.abs(enlargedToggle - 1.5 * parseFloat(style(solutionToggle).fontSize)) < 0.01,
+      "Solution toggle labels should scale with the manuscript");
     check(style("main").backgroundColor === toggled, "Reset should preserve the dark mode choice");
     await action("Done");
     await click('button[aria-label="Decrease text size"]');

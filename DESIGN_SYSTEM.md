@@ -4,13 +4,13 @@
 
 XYZ uses a **Web 1.0 hacker-academic aesthetic** with restrained **digital brutalism**. The interface should feel technical, institutional, archival, and highly credible—closer to a university research page, GNU documentation, an early personal website, or an open-source project homepage than a contemporary product site.
 
-> A Web 1.0 research-lab website with raw HTML structure, monochrome typography, blue underlined links, dense technical content and restrained digital brutalism, presented inside a dark rounded computer-display frame.
+> A Web 1.0 research-lab website with raw HTML structure, monochrome typography, blue underlined links, dense technical content and restrained digital brutalism on an edge-to-edge document canvas.
 
 ## Core traits
 
 - Document-first layout
 - Near-default semantic HTML styling
-- White document canvas on a black surround
+- White document canvas that fills the viewport
 - Dense text balanced by generous unused space
 - Inter navigation and controls, with a separate typeface choice for book text
 - Blue underlined manuscript references and purple visited references
@@ -18,7 +18,6 @@ XYZ uses a **Web 1.0 hacker-academic aesthetic** with restrained **digital bruta
 - Minimal imagery
 - Little animation or decoration
 - Hierarchy created through headings, lists, tables, and spacing
-- A rounded dark frame resembling an old terminal or computer display
 
 ## Foundations
 
@@ -38,7 +37,9 @@ Inline and display equations inherit the surrounding text’s font size, includi
 
 The reader scales manuscript text, headings, inline notes and equations from 80% to 150% in ten-point steps. Bold adds a 1.5× multiplier. The default 100% uses the book’s `leading-copy` line height of 1.618 and one text unit between paragraphs. The surrounding controls, navigation and separate margin rail keep their usual type sizes.
 
-Use the named `meta`, `lede`, `heading`, and `title` tokens to create hierarchy. Typography should remain matter-of-fact and readable rather than editorially decorative.
+Use a shared scale for document headings in the book reader and Problem of the Week. Chapter and page titles use `title`, sections use `heading`, subsections use `subsection`, and nested topics use `lede`. Deeper headings use `minor-heading`, with italics distinguishing the sixth level. All document headings are bold, with a compact line height of 1.25 and progressively smaller space above them as their rank deepens. The scale follows the reader's selected text size.
+
+Map the manuscript's section hierarchy to consecutive HTML heading levels. A LaTeX paragraph heading directly under a subsection becomes a fourth-level heading. Keep exercise labels, including those in the solutions appendices and Problem sets, bold at the body text size, matching the labels of definitions, propositions and theorems. These labels identify mathematical blocks and their anchors within the surrounding section.
 
 ### Color
 
@@ -46,7 +47,7 @@ Original in light appearance uses the following palette.
 
 - `canvas`: white document surface
 - `ink`: black text and icons
-- `frame`: near-black outer display
+- `frame`: near-black backdrop for overlays and the opening splash
 - `rule`: subdued page numbers, chevrons and the resize handle
 - `link`: classic hyperlink blue
 - `link-visited`: classic visited-link purple
@@ -63,7 +64,7 @@ Use smaller intervals inside text and controls, middle intervals between related
 
 ### Surfaces and framing
 
-Below the `lg` breakpoint (64rem), the reading surface fills the viewport edge to edge. On larger screens, leave a 10px dark gutter around the viewport and round the reading surface to the display radius (26px). A single pool starts near the upper-left corner and follows the gutter as the manuscript scrolls. A two-dimensional fluid simulation carries teal, cobalt, violet, coral and amber dye through the pool. A flick stirs counter-rotating eddies that fold the ribbons of dye. Run the simulation off the main thread and stop it once the wake settles. At rest, keep only the gentle 14-second breathing motion. Reduced motion shows a still pool.
+The reading surface fills the viewport edge to edge at every screen size. The document's spacing comes from its reading column, header and sidebar.
 
 Give popups and the exposed corners of floating drawers the panel radius (10px). Keep the header, sidebar, menus and controls free of borders and horizontal rules. Leave a short resize handle between the sidebar and manuscript.
 
@@ -77,6 +78,8 @@ Readers resize the sidebar by dragging its divider or focusing it and using the 
 
 Reader navigation uses plain ink text before and after a visit. Apply this to the overview, chapter directory, contents panels, reading tools, and links to exercises and solutions. Bold marks the current contents entry. Give navigation controls a subtle neutral background on hover and an ink outline on keyboard focus.
 
+Display each available exercise solution in its inline Solution toggle and each missing solution as an awaiting-solution notice. Set the toggle label in semibold interface type at the `meta` size so it sits below the exercise title in the visual hierarchy. Its size follows the manuscript's reading scale. Problem sets link to the exercise in its chapter, and the solutions appendix links each restatement to its original exercise.
+
 References in manuscript prose, including figures, theorems, and citations, use blue underlined text and turn purple after a visit.
 
 Use the control radius (6px) on buttons, selectors, menu items, and navigation highlights. Match the **Books** link’s padding of 2px vertically and 4px horizontally on toolbar controls. On touchscreens, centre a touch target of at least 44px around each toolbar button and the book selector, with space between adjacent targets.
@@ -89,7 +92,7 @@ Site links share one preview after a brief hover or keyboard focus. Show a short
 
 A bibliography preview gives the author and date, followed by the formatted reference and its DOI when available. Expand repeated-author dashes so each citation stands on its own. Links to a source within the References page show the same citation.
 
-Give controls immediate feedback. Use a 100ms ease-out for short movements such as switching settings panels. Crossfade the main content over 100ms during navigation and keep the surrounding frame steady. Readers who prefer reduced motion get an immediate swap.
+Give controls immediate feedback. Use a 100ms ease-out for short movements such as switching settings panels. Crossfade the main content over 100ms during navigation and keep the header and sidebar steady. Readers who prefer reduced motion get an immediate swap.
 
 ### Imagery
 
@@ -115,7 +118,10 @@ Use imagery sparingly. Appropriate assets include mathematical diagrams, archiva
 - Keep the view picker above the list inside the sidebar. On larger screens, the whole row opens the menu, with the active view at the left and its arrow at the right. On phones, leave room for Close at the right. Give the navigation region the active view’s accessible name. Fade the top and bottom edges of the list wherever more entries are available.
 - The sidebar menu marks **Book contents** or **Thumbnails** with a check and leaves a small gap before **Book overview**. The Thumbnails view shows numbered pages from the current published PDF, starting at the chapter’s print page. Selecting a thumbnail opens that page in the reading pane. Closing the preview or returning to Book contents restores the web edition at its previous position.
 - Keep every figure and its caption in manuscript order in the main reading column, including figures printed in the LaTeX margin. Place a figure after a displayed equation when it would otherwise separate the equation from its introduction.
+- Use the same table style throughout the site, including every book and Problem of the Week. Give tables strong horizontal rules above and below the data and a finer rule beneath the column headings. Keep the sides open and preserve the author's column alignment. Place captions above the table in meta type and set table numbers in bold. Use a faint alternating row tint and highlight the row under the pointer with the current theme's ink.
+- In narrow columns, reduce cell padding and keep individual formulas together. Let readers scroll wide tables sideways with touch or a keyboard while the caption stays in view.
 - Centre the manuscript and its numbered notes together. Give the notes a third of the reading pane up to 18rem, with a 26px gap between columns. In wide mode, let the manuscript fill the remaining width.
+- Start margin notes at 1 in each chapter, appendix and standalone reader page. Count notes in reading order, including those inside solutions. Keep the numbers fixed when readers open or close a solution.
 - Keep a standalone note number with the preceding paragraph when possible. Align each note with its reference and stack nearby notes so they stay readable. The manuscript and notes scroll together. Pages without text notes use the full reading pane.
 - Show the margin when the reading pane has at least 42rem of usable width. In narrower panes, show notes inline beside their source passages. Show the contents by default on tablets and larger screens. Preserve linked note numbers and return links in either layout.
 

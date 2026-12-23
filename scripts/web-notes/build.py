@@ -12,7 +12,7 @@ import tempfile
 
 from cover import preview_current, publication_lock, publish_preview, title_page
 from fragments import ARTWORK, MANIFEST, atomic_write, fragments, inventory, manifest, publish
-from manuscript import Manuscript, chapter_pages, instrument, notation, tex_labels
+from manuscript import Manuscript, instrument, notation, printed_contents, tex_labels
 from render import render
 
 HERE = Path(__file__).resolve().parent
@@ -137,7 +137,7 @@ def generate(book, files, binary, epoch, tool_env):
         # from the unmodified manuscript only after its pagination has settled.
         run(["latexmk", "-pdf", "-no-shell-escape", "-interaction=nonstopmode",
              "-halt-on-error", "main.tex"], work, env)
-        pagination = chapter_pages(work / "main.toc")
+        pagination, sections = printed_contents(work / "main.toc")
         pdf = (work / "main.pdf").read_bytes()
         cover = title_page(pdf)
         instrument(work)
@@ -147,7 +147,7 @@ def generate(book, files, binary, epoch, tool_env):
         date = datetime.fromtimestamp(epoch, timezone.utc)
         manuscript.year = str(date.year)
         manuscript.print_date = date.strftime("%B %Y")
-        pages = render(manuscript, binary, pagination)
+        pages = render(manuscript, binary, pagination, sections)
         figures = graphics(manuscript, work, env)
         return {"cover.png": cover, **fragments(pages, manuscript.problems.values(), figures)}, pdf
 

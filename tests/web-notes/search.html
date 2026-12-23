@@ -125,7 +125,8 @@
     filter("Exact phrase").click();
     const titles = filter("Title only");
     titles.click();
-    type("small changes in an input");
+    const passage = "evaluate a function at those approximations";
+    type(passage);
     await until(() => find("[cmdk-list]").ariaBusy === "true", "Title search did not begin");
     await until(() => find("[cmdk-empty]"), "Title search returned a body match");
     titles.click();
@@ -140,13 +141,13 @@
     await until(() => !preview() && input().offsetWidth, "Expected one column on a phone");
     check(find("[cmdk-root]").scrollWidth <= find("[cmdk-root]").clientWidth, "Search overflowed on a phone");
     press("Enter");
-    await until(() => find("p:target")?.textContent.includes("small changes in an input"),
+    await until(() => find("p:target")?.textContent.includes(passage),
       "Enter did not navigate to the matching paragraph");
     await until(() => !find("astro-island[ssr]"), "Reader did not hydrate");
     check(trigger === find('button[aria-label="Search"]'), "Astro replaced the search island during navigation");
     trigger.click();
     await until(() => input() === frame.contentDocument.activeElement, "Reader search did not open");
-    check(input().value === "small changes in an input" && selected()?.dataset.value === opened.url
+    check(input().value === passage && selected()?.dataset.value === opened.url
       && list().ariaBusy !== "true", "Navigation dropped the cached query or results");
     type("");
     await until(() => selected()?.dataset.value === frame.contentWindow.location.pathname

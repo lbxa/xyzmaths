@@ -1,11 +1,25 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createNoteRenderer } from "../src/lib/note-markdown.mjs";
+import { rankTitles } from "../src/lib/search/client";
 import { matchedBlocks } from "../src/lib/search/preview";
 import { indexDocument, searchSections, typesetSection } from "../src/lib/search/sections";
 import { correctSpelling, vocabulary } from "../src/lib/search/spelling";
 
 const page = { title: "Chapter", collection: "Book", url: "/chapter/" };
+
+test("a named theorem outranks an exercise whose title mentions it", () => {
+  const exercise = { ...page, title: "Solution · Exercise 4.3.11 (Applications of the rank-nullity theorem)" };
+  const theorem = { ...page, title: "Theorem 4.3.10 (Rank–nullity)" };
+  assert.equal(rankTitles([exercise, theorem], "rank nullity")[0], theorem);
+  assert.equal(rankTitles([theorem, exercise], "applications of the rank-nullity theorem")[0], exercise);
+});
+
+test("an exact section title outranks a definition with the same name", () => {
+  const section = { ...page, title: "5.4 Uniform continuity" };
+  const definition = { ...page, title: "Definition 5.4.1 (Uniform continuity)" };
+  assert.equal(rankTitles([definition, section], "uniform continuity")[0], section);
+});
 
 test("search links survive unrelated insertions and distinguish repeated passages", () => {
   const render = createNoteRenderer();
@@ -16,6 +30,18 @@ test("search links survive unrelated insertions and distinguish repeated passage
   assert.match(named.passages[0].id!, /^passage-/);
   assert.notEqual(named.passages[0].id, named.passages[1].id);
   assert.deepEqual(searchSections(page, render("Another paragraph.\n\n" + chapter)).slice(1), [named, unlabelled]);
+});
+
+test("reviewing a passage preserves its search target and named results", () => {
+  const render = createNoteRenderer();
+  const prose = "A first paragraph.\n\nA second paragraph.";
+  const theorem = ':::div{id="thm" class="result theorem"}\n\n**Theorem 1.** A statement.\n\n:::';
+  const chapter = prose + "\n\n" + theorem;
+  const pending = '::::div{class="pending-review"}\n\n' + chapter + "\n\n::::";
+  const approved = searchSections(page, render(chapter));
+  assert.match(approved[0].passages[1].id!, /^passage-/);
+  assert.equal(approved[1].url, "/chapter/#thm");
+  assert.deepEqual(searchSections(page, render(pending)), approved);
 });
 
 test("a proof belongs to its result and formula text occurs once", () => {
@@ -68,8 +94,10 @@ test("typeset titles and clipped excerpts preserve notation and escape adjacent 
 
 test("search avoids duplicate exercise statements and folded solutions", () => {
   const [, exercise, solution] = searchSections(page,
-    '<section class="exercise" id="ex:a"><h3>Exercise 1</h3><p>Question</p><details>Answer</details></section>' +
-    '<section class="exercise" id="sol:a"><h3>Exercise 1</h3><p>Question</p><div class="solution">Answer</div></section>');
+    '<section class="exercise" id="ex:a"><header><strong>Exercise 1</strong></header><p>Question</p><details>Answer</details></section>' +
+    '<section class="exercise" id="sol:a"><header><strong>Exercise 1</strong></header><p>Question</p><div class="solution">Answer</div></section>');
+  assert.equal(exercise.title, "Exercise 1");
+  assert.equal(solution.title, "Solution · Exercise 1");
   assert.deepEqual(exercise.passages, [{ id: undefined, text: "Question" }]);
   assert.deepEqual(solution.passages, [{ id: undefined, text: "Answer" }]);
   assert.equal(solution.url, "/chapter/#sol:a");

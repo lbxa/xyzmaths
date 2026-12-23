@@ -124,6 +124,15 @@ hides them with the solution. In a narrower pane, in print, or with JavaScript
 disabled, each note follows its source passage. The note number and return
 link work in both layouts. Pages without text notes use the full pane.
 
+The books align unnumbered margin notes with the relevant passage. The web
+reader adds linked numbers from 1 in each chapter and appendix. The problem
+sets page has its own sequence in handout order. Each solution reserves its
+numbers while closed, so opening it leaves later notes unchanged. The HTML,
+link previews and public Markdown use the same numbers for a given page.
+The manuscript export keeps book-wide note identifiers for links and return
+links. A note copied from the appendix can therefore keep its existing
+anchor while taking its place in the chapter’s sequence.
+
 In Analysis, paired portraits follow the left-to-right order in their shared
 caption, which links to the image credits. The subject index uses the manuscript’s
 index entries. Each print page number links to the corresponding passage online.
@@ -200,8 +209,11 @@ bundles these draft PDFs.
    checks the generated files against their SHA-256 hashes. A matching export
    skips conversion. With a complete local toolchain it also checks the
    installed versions. A website-only checkout uses the recorded versions.
-2. A clean latexmk build in a temporary copy supplies the sidebar’s printed
-   chapter and appendix page numbers from the finished table of contents.
+2. A clean latexmk build in a temporary copy supplies chapter and appendix
+   page numbers and the section numbers in each chapter and appendix.
+   The converter reads these from the finished table of contents, including
+   sections without explicit labels. It checks labelled sections against
+   the same list and reports missing or extra sections before publication.
    Poppler renders the title page from this same PDF before instrumentation.
    The subsequent draft pdfLaTeX pass supplies counters for unlabelled results
    and the lists of figures, tables and theorems. Active TeX inputs supply the

@@ -44,12 +44,11 @@ const bookPreviews: PreviewSource = async ({ add, fragments }) => {
         if (!chapter?.has(anchor)) throw new Error("Missing exercise target " + book.href + exercise.statementPage + "/#" + anchor);
         add(problemsPath, exercise.key, chapter.get(anchor)!);
         for (const [id, value] of fragments(entry.rendered?.html ?? "", title)) add(problemsPath, id, value);
-        // The index renders the same disclosure as the chapter. Discover its
-        // actual targets, including future embeds with their own anchor names.
+        // Solution notes have their own numbers in problem set order.
         const solution = renderToStaticMarkup(createElement(ExerciseSolution, {
           exercise, appendixPage: book.href + exercise.solutionPage + "/",
         }));
-        for (const [id, value] of fragments(solution, title)) add(problemsPath, id, chapter.get(id) ?? value);
+        for (const [id, value] of fragments(solution, title)) add(problemsPath, id, value);
       }
     }
     for (const [path, sections] of chapters) {

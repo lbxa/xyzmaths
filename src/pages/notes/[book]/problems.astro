@@ -16,12 +16,11 @@ const problemSets = await getBookProblemSets(book);
     {problems.map(async ({ entry, title }) => {
       const { key, number, statementPage, solutionPage } = entry.data;
       const { Content } = await render(entry);
-      return <section id={key} class="my-phi-3">
-        <h3>{title}</h3>
+      return <section id={key} class="exercise">
+        <header><strong>{title}</strong></header>
         <div class={manuscriptLinkStyles}><Content /></div>
         <ExerciseSolution exercise={entry.data} appendixPage={`${book.href}${solutionPage}/`} />
-        <p><a href={`${book.href}${statementPage}/#ex:${key}`} class={readerLinkStyle}>Exercise {number} in the chapter</a>
-          {" · "}<a href={`${book.href}${solutionPage}/#sol:${key}`} class={readerLinkStyle}>Appendix solution</a></p>
+        <p><a href={`${book.href}${statementPage}/#ex:${key}`} class={readerLinkStyle}>Exercise {number} in the chapter</a></p>
       </section>;
     })}
   </section>)}

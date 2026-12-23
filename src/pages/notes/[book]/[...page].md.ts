@@ -34,9 +34,10 @@ export const GET: APIRoute = async ({ params, props, site, url }) => {
     const problemSets = await getBookProblemSets(book);
     const sections = problemSets.map(({ title, problems }) => {
       const items = problems.map(({ title, entry }) => {
-        const { key, number, statementPage, solutionPage } = entry.data;
-        return [`### ${title}`, entry.body!.trimEnd(), inlineSolutionMarkdown(entry.data.solutionMarkdown),
-          `[Exercise ${number} in the chapter](${base}${statementPage}/#ex:${key}) · [Appendix solution](${base}${solutionPage}/#sol:${key})`].join("\n\n");
+        const { key, number, statementPage } = entry.data;
+        const chapterLink = `[Exercise ${number} in the chapter](${base}${statementPage}/#ex:${key})`;
+        return [`**${title}**`, entry.body!.trimEnd(), inlineSolutionMarkdown(entry.data.solutionMarkdown),
+          chapterLink].join("\n\n");
       });
       return [`## ${title}`, ...items].join("\n\n");
     });

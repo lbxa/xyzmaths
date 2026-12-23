@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Tables across site sections, themes and widths</title>
+<iframe width="1200" height="800" title="Site page"></iframe>
+<template>
+  <table>
+    <caption>Values of n squared</caption>
+    <thead><tr><th>n</th><th>Square</th></tr></thead>
+    <tbody><tr><td>2</td><td>4</td></tr><tr><td>3</td><td>9</td></tr></tbody>
+  </table>
+</template>
+<script type="module">
+  const frame = document.querySelector("iframe");
+  const style = element => frame.contentWindow.getComputedStyle(element);
+  function check(condition, message) {
+    if (!condition) throw new Error(message);
+  }
+  async function openPage(path) {
+    const loaded = new Promise(resolve => frame.addEventListener("load", resolve, { once: true }));
+    frame.src = path;
+    await loaded;
+    await frame.contentDocument.fonts.ready;
+    return frame.contentDocument;
+  }
+
+  function checkPalettes(table) {
+    const state = table.ownerDocument.documentElement.dataset;
+    check(style(table).display === "table", "The page overrode native table layout");
+    check(parseFloat(style(table.caption).fontSize) < parseFloat(style(table).fontSize), "Caption scale lost");
+    for (const theme of ["original", "quiet", "paper", "bold", "calm", "focus"]) {
+      state.readerTheme = theme;
+      const rules = new Set();
+      for (const mode of ["light", "dark"]) {
+        state.colorMode = mode;
+        const outer = style(table);
+        const header = style(table.tHead);
+        check(parseFloat(outer.borderTopWidth) > parseFloat(header.borderBottomWidth) &&
+          parseFloat(header.borderBottomWidth) > 0 && outer.borderBottomWidth === outer.borderTopWidth &&
+          outer.borderInlineStartWidth === "0px", "Missing table rules in " + theme + " " + mode);
+        const [first, second] = table.tBodies[0].rows;
+        check(style(first).backgroundColor !== style(second).backgroundColor,
+          "Missing alternating rows in " + theme + " " + mode);
+        rules.add(outer.borderTopColor);
+      }
+      check(rules.size === 2, "The table rules ignored the appearance in " + theme);
+    }
+  }
+
+  let result;
+  try {
+    // These pages have no published tables. Check plain HTML in their actual content columns.
+    for (const [path, selector] of [["/", "main"], ["/pow/k-tree/editorial/", "article > div"]]) {
+      const page = await openPage(path);
+      const sample = document.querySelector("template").content.firstElementChild.cloneNode(true);
+      page.querySelector(selector).prepend(sample);
+      checkPalettes(sample);
+      check(style(sample.querySelector("th")).textAlign === style(sample.querySelector("td")).textAlign,
+        "Unmarked column headings and data are misaligned");
+    }
+
+    const notation = await openPage("/notes/linear-algebra/appendices/notation/");
+    check(notation.querySelector("article table > colgroup > col[style]"), "Lost the authored column widths");
+    checkPalettes(notation.querySelector("article table"));
+    const doc = await openPage("/notes/maths-analysis/analysis-i/sets-and-foundations/");
+    const table = doc.getElementById("tab:analysis-i:number-systems").querySelector("table");
+    checkPalettes(table);
+    check(table.caption.querySelector("strong") && table.caption.querySelector(".katex"), "Lost the table label or caption maths");
+    const headings = [...table.tHead.rows[0].cells];
+    check(headings.every(cell => cell.scope === "col"), "Missing column header scope");
+    check(style(headings[0]).textAlign === "left" && style(headings[1]).textAlign === "center",
+      "Lost the manuscript's column alignment");
+
+    const state = doc.documentElement.dataset;
+    const desktopPadding = parseFloat(style(headings[0]).paddingLeft);
+    state.readerTheme = "bold";
+    state.readerSize = "150";
+    state.readerLeading = "tight";
+    const tight = parseFloat(style(table).lineHeight);
+    state.readerLeading = "loose";
+    check(parseFloat(style(table).lineHeight) > tight, "Table ignored the line spacing preference");
+    frame.width = "320";
+    await new Promise(resolve => requestAnimationFrame(resolve));
+    const main = doc.querySelector("main");
+    const scroller = table.parentElement;
+    check(parseFloat(style(headings[0]).paddingLeft) < desktopPadding, "Cell spacing did not adapt to the column");
+    check(main.scrollWidth <= main.clientWidth + 1, "The table widened the page");
+    check(scroller.tabIndex === 0 && style(scroller).overflowX === "auto", "Table scrolling is inaccessible");
+    check([...table.querySelectorAll("td .katex")].every(math => math.getClientRects().length === 1),
+      "An expression broke across rows");
+    const left = table.caption.getBoundingClientRect().left;
+    scroller.scrollLeft = scroller.scrollWidth;
+    check(scroller.scrollLeft > 0 && table.caption.offsetWidth <= scroller.clientWidth + 1 &&
+      Math.abs(table.caption.getBoundingClientRect().left - left) < 1, "The caption moved off screen");
+    result = "Site tables verified";
+  } catch (error) {
+    result = error.message;
+  }
+  await fetch("/fixture-result", { method: "POST", body: result });
+</script>
+</html>
