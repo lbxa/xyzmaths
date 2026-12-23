@@ -3,7 +3,7 @@ title: "References"
 group: "References"
 order: 15
 part: "Part I"
-page: "207"
+page: "233"
 ---
 
 # References {id="references" class="unnumbered"}
@@ -451,6 +451,12 @@ Simpson, Thomas. 1740. *Essays on Several Curious and Useful Subjects, in Specul
 :::div{id="ref-Smith1875" class="csl-entry"}
 
 Smith, Henry John Stephen. 1875. “On the Integration of Discontinuous Functions.” *Proc. London Math. Soc.* 6: 140–53. <https://doi.org/10.1112/plms/s1-6.1.140>.
+
+:::
+
+:::div{id="ref-Stone1948" class="csl-entry"}
+
+Stone, Marshall H. 1948. “The Generalized Weierstrass Approximation Theorem.” *Mathematics Magazine* 21 (4): 167–84. <https://doi.org/10.2307/3029750>.
 
 :::
 

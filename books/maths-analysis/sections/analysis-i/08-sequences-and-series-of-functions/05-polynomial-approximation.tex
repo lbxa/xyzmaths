@@ -1,77 +1,25 @@
 % !TEX root = ../../../main.tex
-% Source: images/LEC07/IMG_9425--IMG_9428. Subtopics within syllabus §8.6.
-\subsection{Analytic functions and the multiplicity of a zero}
-\label{sec:analysis-i:analytic-functions}
-
-\begin{definition}[Real analytic function]
-  \label{thm:analysis-i:analytic-function}
-  A function is \emph{analytic at $a$} if, on some neighbourhood of $a$,
-  it equals a convergent power series
-  \[
-    f(x)=\sum_{k=0}^{\infty}b_k(x-a)^k.
-  \]
-  It is analytic on an open interval if this holds at every point.
-\end{definition}
-A convergent power series can be differentiated term by term at every
-point strictly inside its radius of convergence by
-\autoref{thm:analysis-i:termwise-power-series}, after translating the
-centre to zero. Repeated application gives $b_k=f^{(k)}(a)/k!$, so an analytic function equals
-its Taylor series locally. Taylor's theorem alone does not assert this
-equality. Its remainder must tend to zero.
-
-Suppose $f(a)=0$ and its local series has a first nonzero coefficient
-$b_m$, where $m\ge1$. Factoring gives
-\[
-  f(x)=(x-a)^m g(x),\qquad
-  g(x)=\sum_{j=0}^{\infty}b_{m+j}(x-a)^j,\qquad g(a)=b_m\ne0.
-\]
-The shifted series converges on the same neighbourhood. Continuity
-makes $g$ nonzero sufficiently close to $a$, so $a$ is an isolated zero.
-The integer $m$ is its \emph{multiplicity}. If every coefficient
-vanishes, the function is zero on a neighbourhood and this argument
-does not assign a finite multiplicity.
-
-\begin{example}[A simple zero of an exponential difference]
-  The function $e^x$ never vanishes, but
-  \[
-    e^x-1=x\left(1+\frac{x}{2!}+\frac{x^2}{3!}+\cdots\right).
-  \]
-  The factor in parentheses is continuous and has value $1$ at zero.
-  Thus zero is a root of multiplicity one of $e^x-1$.
-\end{example}
-
-% Original prompt in IMG_9425: write out the analytical forms of sine and
-% cosine and derive Euler's identity. The working below completes it.
-\begin{example}[Trigonometric series and Euler's identity]
-  Taylor's theorem gives
-  \[
-    \cos x=\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n}}{(2n)!},\qquad
-    \sin x=\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n+1}}{(2n+1)!}.
-  \]
-  Indeed, successive derivatives cycle through sine and cosine with
-  signs, and have absolute value at most one. The remainder after
-  degree $N$ is bounded by $|x|^{N+1}/(N+1)!$, which tends to zero
-  for fixed $x$ by the ratio test.
-
-  Define $e^z=\sum_{k=0}^{\infty}z^k/k!$ for $z\in\C$.
-  The ratio test applied to absolute values proves convergence.
-  Its even and odd terms can therefore be separated. Since
-  $i^{2n}=(-1)^n$ and $i^{2n+1}=i(-1)^n$, the two displayed series give
-  \[
-    e^{ix}=\cos x+i\sin x.
-  \]
-  In particular $e^{i\pi}+1=0$. No complex differentiation is used.
-\end{example}
-
-
-\input{problems/ps08/01-trigonometric-series/problem}
-
-\subsection{Uniform polynomial approximation}
+% Source: images/LEC07/IMG_9425--IMG_9428.
+\section{Uniform polynomial approximation}
 \label{sec:analysis-i:polynomial-approximation}
 
 Taylor polynomials use derivatives at one point. Uniform polynomial
 approximation asks for small error on an entire interval and requires
 only continuity, even for a function with corners.
+\pendingreviewtext{For example, can a polynomial approximate $|x|$
+on $[-1,1]$ to within $1/1000$ everywhere, including at the corner?
+The highlighted condition in \autoref{fig:functions:pyramid-approximation}
+asks us to meet the same error bound at every point.}
+
+\begin{marginfigure}
+  \centering
+  \input{figures/function-sequences/convergence-pyramid-integration}
+  \caption[Uniform convergence of polynomial approximations.]{%
+    \pendingreviewtext{A sequence of approximating polynomials converges
+    uniformly when $\|P_n-f\|_\infty\to0$.}}
+  \label{fig:functions:pyramid-approximation}
+\end{marginfigure}
+
 \begin{theorem}[Weierstrass approximation theorem]
   \label{thm:analysis-i:weierstrass-approximation}
   If $f\in C[a,b]$ with $a<b$, then for every $\varepsilon>0$ there
@@ -255,34 +203,156 @@ $(P_n)$ for which $\|f-P_n\|_\infty\to0$. The space $\mathcal P$ of all
 polynomials is therefore dense in $C[a,b]$, much as the rationals and
 the irrationals are both dense in $\R$.
 
+Every polynomial can be generated from $1$ and the identity function
+$x\mapsto x$ using sums, scalar multiples and products.
+\pendingreviewtext{If we start with $x^2$ in place of $x$, can we
+still approximate every continuous function? On $[-1,1]$ we lose
+the ability to distinguish $-1$ from $1$. On $[0,1]$ we can still
+distinguish every pair of points.}
+
+\begin{pendingreview}
+  On the unit circle, can polynomials in the two coordinates
+  approximate every continuous real-valued function uniformly?
+  We can treat the interval and the circle together by working
+  on a compact metric space $(K,\rho)$.
+
+  Write $C(K,\R)$ for the space of all continuous functions
+  $f:K\to\R$. For $f,g\in C(K,\R)$ we measure the error as in
+  \autoref{thm:analysis-i:supremum-norm}, using
+  \[
+    \|f-g\|_\infty=\sup_{x\in K}|f(x)-g(x)|.
+  \]
+  To see why the supremum is finite, consider the sets
+  \[
+    U_n=\{x\in K\mid |f(x)-g(x)|<n\},\qquad n=1,2,\ldots.
+  \]
+  They are open by continuity and cover $K$. By compactness
+  (\autoref{thm:analysis-i:topological-compactness}), finitely many
+  suffice. The largest index in this subcover bounds the error
+  on all of $K$.
+\end{pendingreview}
+\marginnote{\pendingreviewtext{What can go wrong on an unbounded
+  interval? No polynomial approximates $\sin x$ on all of $\R$
+  with uniform error less than $1$. Every nonconstant polynomial is
+  unbounded there, and every constant differs from one of the two
+  values $-1$ and $1$ by at least $1$.}}
+
 \begin{definition}[Algebra and separation of points]
   \label{thm:analysis-i:function-algebra}
-  A real vector subspace $\mathcal A$ of $C[a,b]$ is an \emph{algebra}
-  if it is closed under pointwise multiplication. That is, if
-  $f,g\in\mathcal A$, then $fg\in\mathcal A$.
-  The algebra \emph{separates points} of $[a,b]$ if for every distinct
-  $s,t\in[a,b]$ there is an $f\in\mathcal A$ such that $f(s)\ne f(t)$.
+  A real vector subspace $\mathcal A$ of \pendingreviewtext{$C(K,\R)$}
+  is an \emph{algebra} if it is closed under pointwise multiplication.
+  That is, if $f,g\in\mathcal A$, then $fg\in\mathcal A$.
+  The algebra \emph{separates points} of \pendingreviewtext{$K$}
+  if for every distinct \pendingreviewtext{$s,t\in K$} there is an
+  $f\in\mathcal A$ such that $f(s)\ne f(t)$.
 \end{definition}
 
-Every polynomial can be generated from $1$ and the identity function
-$x\mapsto x$ using sums, scalar multiples and products. The constant
-$1$ allows all real constant functions by scalar multiplication, and
-the identity function separates any two distinct points of $[a,b]$.
-These are the properties behind the following generalisation of the
-polynomial approximation theorem.
-\marginnote{\pendingreviewtext{On $[-1,1]$, every polynomial in
-  $x^2$ takes the same value at the two endpoints. Could such
-  polynomials approximate $x$? Whatever common value you choose,
-  it lies at least one unit from $-1$ or from $1$. The uniform
-  error can never fall below one.}}
+\begin{pendingreview}
+  The separating function may depend on the pair. If $h(s)\ne h(t)$
+  and $\mathcal A$ contains $h$ and the constant function $1$, we can
+  even match any prescribed real values $a$ and $b$ at these points.
+  The function
+  \[
+    g(x)=a+(b-a)\frac{h(x)-h(s)}{h(t)-h(s)}
+  \]
+  belongs to $\mathcal A$ and satisfies $g(s)=a$ and $g(t)=b$.
+  Given a continuous $f$, can we choose one $g\in\mathcal A$ that
+  makes $|f(x)-g(x)|$ small at every point of $K$?
+\end{pendingreview}
 
-\begin{theorem}[Stone--Weierstrass theorem on an interval]
-  \label{thm:analysis-i:stone-weierstrass}
-  If a real algebra $\mathcal A\subseteq C[a,b]$ contains the constant
-  function $1$ and separates points, then $\mathcal A$ is dense in
-  $C[a,b]$ in the supremum norm.
-\end{theorem}
-This theorem is stated without proof. In
-\autoref{sec:analysis-i:trigonometric-polynomials}, we will consider the
-corresponding algebra generated by sine and cosine on a circle, whose
-elements are trigonometric polynomials.
+% The lectures give the interval case. The compact metric space version
+% also supplies the theorem used on the circle in the next chapter.
+\begin{pendingreview}
+  \begin{theorem}[Stone--Weierstrass theorem]
+    \label{thm:analysis-i:stone-weierstrass}
+    Under the hypotheses below, we can approximate any continuous
+    $f:K\to\R$ uniformly by functions in $\mathcal A$.
+
+    Let $(K,\rho)$ be a nonempty compact metric space. Suppose the real
+    algebra $\mathcal A\subseteq C(K,\R)$ contains the constant
+    function $1$ and separates points of $K$. Then for every
+    $f\in C(K,\R)$ and every $\varepsilon>0$ we can choose
+    $g\in\mathcal A$ such that
+    \[
+      \|f-g\|_\infty=\sup_{x\in K}|f(x)-g(x)|<\varepsilon.
+    \]
+  \end{theorem}
+\end{pendingreview}
+We state this theorem without proof.
+\pendingreviewtext{Fix $f$. For each $n\ge1$, choose $g_n\in\mathcal A$
+with $\|f-g_n\|_\infty<1/n$. Then $g_n\to f$ uniformly on $K$.
+Thus $\mathcal A$ is dense in $C(K,\R)$ in the supremum norm.
+The limit need not belong to $\mathcal A$. For instance, $|x|$ on
+$[-1,1]$ is a uniform limit of polynomials, yet its corner at $0$
+prevents it from being a polynomial.}
+\historynote{In his 1948 account of the generalised approximation
+  theorem~\cite{Stone1948}, Marshall Stone considers what makes a
+  family of functions rich enough for uniform approximation. The same
+  test works for polynomials on an interval and trigonometric
+  polynomials on a circle.}
+
+\begin{pendingreview}
+  \begin{example}[Which powers suffice on an interval?]
+    \label{ex:analysis-i:stone-weierstrass-interval}
+    Take $K=[a,b]$, which is compact by
+    \autoref{thm:analysis-i:heine-borel}. The polynomials contain $1$
+    and separate points because $x\mapsto x$ does. We recover
+    \autoref{thm:analysis-i:weierstrass-approximation}.
+
+    Now restrict the algebra to functions $x\mapsto P(x^2)$.
+    On $[0,1]$ the function $x\mapsto x^2$ is strictly increasing,
+    so these functions still separate points. Even powers alone
+    therefore suffice to approximate every continuous function on $[0,1]$.
+
+    On $[-1,1]$ both endpoint values equal $c=P(1)$. For the target
+    $f(x)=x$, the maximum endpoint error is at least $1$, since
+    \[
+      2=|1-(-1)|\le |1-c|+|-1-c|.
+    \]
+  \end{example}
+
+  \begin{example}[Polynomial approximation in the plane]
+    \label{ex:analysis-i:stone-weierstrass-plane}
+    Let $K$ be a nonempty compact subset of $\R^2$. The coordinate
+    $x$ alone cannot distinguish two points on a vertical line.
+    Together, $x$ and $y$ separate every pair of distinct points.
+    The polynomials in $x$ and $y$ form an algebra containing $1$.
+    By \autoref{thm:analysis-i:stone-weierstrass} they approximate
+    every continuous real-valued function on $K$ uniformly.
+    For example, to approximate the distance from the origin to
+    within $\varepsilon>0$, we can choose a polynomial $P$ with
+    \[
+      \sup_{(x,y)\in K}\left|\sqrt{x^2+y^2}-P(x,y)\right|<\varepsilon.
+    \]
+  \end{example}
+
+  \begin{remark}[Complex-valued functions]
+    \label{thm:analysis-i:complex-stone-weierstrass}
+    Let $K$ be as in \autoref{thm:analysis-i:stone-weierstrass}.
+    Suppose a complex algebra $\mathcal A\subseteq C(K,\C)$ contains
+    $1$ and separates points. If $\mathcal A$ is also closed under
+    complex conjugation, then it is uniformly dense in $C(K,\C)$.
+
+    Indeed, for each $h\in\mathcal A$ we have $\overline h\in\mathcal A$,
+    so the real and imaginary parts
+    \[
+      \frac{h+\overline h}{2},\qquad
+      \frac{h-\overline h}{2i}
+    \]
+    belong to $\mathcal A$. If $h$ distinguishes two points,
+    at least one of these parts distinguishes them. Hence the
+    real-valued members form a real algebra containing $1$ and
+    separating points. Apply \autoref{thm:analysis-i:stone-weierstrass}
+    to approximate the real and imaginary parts of any continuous
+    $f:K\to\C$ by $u$ and $v$, each with uniform error less than
+    $\varepsilon/2$. The triangle inequality gives
+    $\|f-(u+iv)\|_\infty<\varepsilon$.
+  \end{remark}
+
+  Take the unit circle as the compact set in
+  \autoref{ex:analysis-i:stone-weierstrass-plane}. Its coordinates
+  are $x=\cos t$ and $y=\sin t$, so every polynomial in the two
+  coordinates gives a periodic function $P(\cos t,\sin t)$.
+  This is the starting point for
+  \autoref{sec:analysis-i:trigonometric-polynomials}.
+\end{pendingreview}
