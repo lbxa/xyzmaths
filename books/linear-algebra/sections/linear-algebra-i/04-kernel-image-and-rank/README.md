@@ -2,6 +2,13 @@
 
 ## Changelog
 
+### 2026-12-21
+
+- Use the kernel for uniqueness in §4.1 and the image for existence in
+  §4.2. Keep the forward link to rank–nullity. Let the six examples
+  motivate the theorem in §4.3 and derive the sharper bound on nullity
+  after the proof.
+
 ### 2026-12-03
 
 - Redraw Figure 4.1 with the first-coordinate map from §3.2. The common

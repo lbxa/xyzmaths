@@ -41,16 +41,6 @@ The kernel of \(M\) is a subspace of \(\mathbb F^n\), so
   0\leq\operatorname{nullity}M\leq n.
 \]
 Here \(n\) is the number of columns, the dimension of the domain.
-The rank--nullity theorem (\autoref{thm:linear-algebra-i:rank-nullity})
-gives
-\[
-  \operatorname{nullity}M=n-\operatorname{rank}M.
-\]
-Combining this identity with the rank bound yields the sharper range
-\[
-  \max(0,n-m)\leq\operatorname{nullity}M\leq n.
-\]
-Thus rank and nullity cannot be chosen independently. Their sum is \(n\).
 
 Rank measures the non-degeneracy of a system of linear equations
 \(Mx=b\) by counting its independent output directions. The matrix
@@ -117,6 +107,7 @@ by the input and output dimensions.
 \subsection{Examples in Euclidean spaces}
 
 \begin{example}
+  \label{ex:linear-algebra-i:rank-plane-inclusion}
   The inclusion \(Z:\R^2\to\R^3\), \(Z(x,y)=(x,y,0)\), has matrix
   \[
     \begin{bmatrix}1&0\\0&1\\0&0\end{bmatrix}.
@@ -128,6 +119,7 @@ by the input and output dimensions.
 \end{example}
 
 \begin{example}
+  \label{ex:linear-algebra-i:rank-plane-to-line}
   For \(W:\R^2\to\R^3\), \(W(x,y)=(y,0,0)\), the matrix is
   \[
     \begin{bmatrix}0&1\\0&0\\0&0\end{bmatrix}.
@@ -138,6 +130,7 @@ by the input and output dimensions.
 \end{example}
 
 \begin{example}
+  \label{ex:linear-algebra-i:rank-zero-from-plane}
   The zero map \(U:\R^2\to\R^3\) has matrix
   \[
     \begin{bmatrix}0&0\\0&0\\0&0\end{bmatrix},
@@ -147,6 +140,7 @@ by the input and output dimensions.
 \end{example}
 
 \begin{example}
+  \label{ex:linear-algebra-i:rank-plane-projection}
   For \(U:\R^3\to\R^2\), \(U(x,y,z)=(y,z)\), the matrix is
   \[
     \begin{bmatrix}0&1&0\\0&0&1\end{bmatrix}.
@@ -156,6 +150,7 @@ by the input and output dimensions.
 \end{example}
 
 \begin{example}
+  \label{ex:linear-algebra-i:rank-space-to-line}
   For \(U:\R^3\to\R^2\), \(U(x,y,z)=(z,0)\), the matrix is
   \[
     \begin{bmatrix}0&0&1\\0&0&0\end{bmatrix}.
@@ -166,6 +161,7 @@ by the input and output dimensions.
 \end{example}
 
 \begin{example}
+  \label{ex:linear-algebra-i:rank-zero-to-plane}
   The zero map \(U:\R^3\to\R^2\) has matrix
   \[
     \begin{bmatrix}0&0&0\\0&0&0\end{bmatrix},
@@ -176,7 +172,9 @@ by the input and output dimensions.
 
 \subsection{Adapted bases and rank--nullity}
 
-The following lemma supplies a basis adapted to the kernel and image.
+\pendingreviewtext{In each of the six examples, the rank and nullity add
+up to the dimension of the domain. To see why, start with a basis of the
+kernel and extend it to a basis of the domain.}
 
 \begin{lemma}[A basis adapted to the kernel and image]
   \label{thm:linear-algebra-i:adapted-basis}
@@ -208,19 +206,13 @@ The following lemma supplies a basis adapted to the kernel and image.
 
   To prove independence, suppose
   \(\sum_{j=k+1}^m a_jL(e_j)=0\). Then
-  \(u=\sum_{j=k+1}^m a_j e_j\) belongs to \(\ker L\), so
-  \(u=\sum_{i=1}^k b_i e_i\) for some coefficients \(b_i\). Subtracting
-  these expressions for \(u\) yields
-  \[
-    \sum_{j=k+1}^m a_j e_j-\sum_{i=1}^k b_i e_i=0.
-  \]
-  Independence of the full basis gives \(a_j=0\) for every \(j>k\).
-  The surviving images are therefore independent and form a basis of
-  \(\operatorname{im}L\).
+  \(u=\sum_{j=k+1}^m a_j e_j\) lies in \(\ker L\), so it can be written
+  using only \(e_1,\ldots,e_k\). By uniqueness of coordinates in the
+  full basis, \(a_j=0\) for every \(j>k\). Thus the surviving images
+  form a basis of \(\operatorname{im}L\).
 
-  If \(k=0\), the same spanning and independence arguments apply to any
-  basis of \(V\). If \(k=m\), the surviving family is empty and is the
-  basis of the zero image, so this case is included as well.
+  If \(k=0\), the argument applies to any basis of \(V\). If \(k=m\),
+  the surviving family is the empty basis of the zero image.
 \end{proof}
 \end{pendingreview}
 
@@ -241,7 +233,23 @@ The following lemma supplies a basis adapted to the kernel and image.
   \]
 \end{proof}
 
-The following exercises apply these ideas.
+The independent output directions, counted by rank, and the input
+directions lost in the kernel, counted by nullity, together account for
+the dimension of the domain.
+
+\pendingreviewtext{For a matrix \(M\) with \(m\) rows and \(n\) columns,
+the domain has dimension \(n\), so} \autoref{thm:linear-algebra-i:rank-nullity}
+gives
+\[
+  \operatorname{nullity}M=n-\operatorname{rank}M.
+\]
+Combining this identity with the rank bound
+\pendingreviewtext{\(0\leq\operatorname{rank}M\leq\min(m,n)\)}
+yields the sharper range
+\[
+  \max(0,n-m)\leq\operatorname{nullity}M\leq n.
+\]
+Thus rank and nullity cannot be chosen independently. Their sum is \(n\).
 
 \input{problems/ps04/01-kernel-image-and-rank/problem}
 
@@ -341,9 +349,9 @@ ordering of the two bases produces these four blocks.
 \begin{figure}[ht]
   \centering
   \input{figures/adapted-basis-block-matrix}
-  \caption[Matrix adapted to the kernel and image]{Schematic of the adapted matrix \(D\).
-    The identity block carries the \(r\) surviving coordinates.
-    Block sizes are indicated by the labels, not drawn to scale.
+  \caption[Matrix adapted to the kernel and image]{The identity block
+    of \(D\) carries the \(r\) surviving coordinates. The labels give
+    the block sizes. The blocks are not drawn to scale.
     A coordinate group disappears from \(D\) when its dimension is zero.}
   \label{fig:linear-algebra-i:adapted-basis-blocks}
 \end{figure}
@@ -369,6 +377,7 @@ This makes nullity \(k\) and rank \(r\) directly visible.
 \end{samepage}
 
 \begin{example}
+  \label{ex:linear-algebra-i:rank-standard-bases}
   For the standard bases of \(\R^m\) and \(\R^n\), the prescription
   \[
     L(e_1)=\cdots=L(e_k)=0,\qquad L(e_{k+j})=f_j\quad(1\leq j\leq r)
