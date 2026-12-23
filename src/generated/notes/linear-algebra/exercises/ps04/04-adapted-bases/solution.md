@@ -73,14 +73,7 @@ $$
 
 [^53]
 
-**(v)** Applying $L$ to each column of $E$ gives
-
-$$
-L(E)=[\,0\ \ f_1\ \ f_2\,]
-        =\begin{pmatrix}0&1&1\\0&1&2\end{pmatrix}.
-$$
-
-On the other hand,
+**(v)** :span[The columns of $FM$ are precisely the three images in (iv), since]{class="pending-review"}
 
 $$
 \begin{aligned}
@@ -88,12 +81,13 @@ $$
         &=[\,f_1\ \ f_2\,]
           \begin{pmatrix}0&1&0\\0&0&1\end{pmatrix}\\
         &=[\,0\ \ f_1\ \ f_2\,]
-          =\begin{pmatrix}0&1&1\\0&1&2\end{pmatrix}.
+          =\begin{pmatrix}0&1&1\\0&1&2\end{pmatrix}
+          =L(E).
     
 \end{aligned}
 $$
 
-Thus $L(E)=FM$. ◻
+ ◻
 
 :::
 

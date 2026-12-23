@@ -24,17 +24,7 @@ Taking $x_3$ and $x_4$ as free variables, we obtain $x_2=-x_3-x_4$ and $x_1=2x_3
 $$
 x=
       x_3\begin{pmatrix}2\\-1\\1\\0\end{pmatrix}
-      +x_4\begin{pmatrix}1\\-1\\0\\1\end{pmatrix},
-$$
-
-and
-
-$$
-\ker T=
-      \operatorname{span}\left\{
-        \begin{pmatrix}2\\-1\\1\\0\end{pmatrix},
-        \begin{pmatrix}1\\-1\\0\\1\end{pmatrix}
-      \right\}.
+      +x_4\begin{pmatrix}1\\-1\\0\\1\end{pmatrix}.
 $$
 
 These two vectors span the kernel. The third and fourth coordinates of a linear combination are its two coefficients, so a combination equal to zero forces both coefficients to be zero. Hence the vectors are linearly independent and form a basis of $\ker T$.
@@ -71,15 +61,7 @@ $$
       \right\}.
 $$
 
-To check linear independence, suppose $ac_1+bc_3=0$. Then
-
-$$
-a\begin{pmatrix}1\\0\\1\end{pmatrix}
-      +b\begin{pmatrix}0\\1\\1\end{pmatrix}
-      =\begin{pmatrix}a\\b\\a+b\end{pmatrix}=0,
-$$
-
-which gives $a=b=0$. Thus $(c_1,c_3)$ is a basis of $\operatorname{im}T$. [^51]
+:span[The first two coordinates of $ac_1+bc_3$ are $a$ and $b$, so only the trivial combination is zero.]{class="pending-review"} Thus $(c_1,c_3)$ is a basis of $\operatorname{im}T$. [^51]
 
 **(iii)** Both bases have two vectors, so
 

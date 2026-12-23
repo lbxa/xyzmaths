@@ -1,18 +1,12 @@
 :::div{class="proof"}
 
-*Solution.* First let $A$ and $B$ be symmetric matrices of the same size. Suppose $AB=BA$. Transposing both sides and using $A^T=A$ and $B^T=B$, we obtain
+*Solution.* First let $A$ and $B$ be symmetric matrices of the same size. :span[Transposing the product reverses the order, so]{class="pending-review"}
 
 $$
-(AB)^T=(BA)^T=A^TB^T=AB.
+(AB)^T=B^TA^T=BA.
 $$
 
-Thus $AB$ is symmetric. Conversely, if $AB$ is symmetric, then
-
-$$
-AB=(AB)^T=B^TA^T=BA.
-$$
-
-The product is therefore symmetric exactly when the factors commute.
+:span[If the factors commute, this equals $AB$, so $AB$ is symmetric. Conversely, symmetry gives $AB=(AB)^T=BA$.]{class="pending-review"}
 
 To find a pair that fails this test, take
 
