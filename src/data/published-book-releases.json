@@ -61,6 +61,25 @@
     ]
   },
   {
+    "tag_name": "linear-algebra-v5",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-23T06:18:17Z",
+    "body": "## Changes\n\n- [Connect orthogonal projections to singular vectors and least squares](https://github.com/lbxa/xyzmaths/commit/74159884c8bf6ef3b0f3c35cfb269f9fb71f26f2) by @lbxa\n- [Clarify determinant arguments and eigenvalue multiplicities](https://github.com/lbxa/xyzmaths/commit/49e51aae16c37d196f6a1b6251818a123ba19109) by @lbxa\n- [Derive rank–nullity by extending a basis of the kernel](https://github.com/lbxa/xyzmaths/commit/32ffb3978bbf31ad1988548025a0217843f8bb63) by @lbxa\n- [Shorten the matrix calculations in five worked solutions](https://github.com/lbxa/xyzmaths/commit/0375ea926e7c9a85eb7a758e6429626d67a278eb) by @lbxa\n- [Give Linear Algebra exercises descriptive titles](https://github.com/lbxa/xyzmaths/commit/9dc71b64b930e298fe69074fe3c34f7dc6a7fb8e) by @lbxa\n- [Match Linear Algebra exercise and solution links to their problem sets](https://github.com/lbxa/xyzmaths/commit/f8b5fb50c0bb33af67baf7edaf6eee9342b9988c) by @lbxa\n\nBuilt from commit 98a8eb40a30b4034d58f04771bc624936033bf61 on main.\n\n<!-- xyzmaths-inputs-v1: 2e904b99add314bbd19a36274a7a08877371930315f522dac718092f5e4b60a7 -->\n",
+    "assets": [
+      {
+        "name": "linear-algebra-v5.pdf",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/lbxa/xyzmaths/releases/download/linear-algebra-v5/linear-algebra-v5.pdf"
+      },
+      {
+        "name": "linear-algebra-v5.png",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/lbxa/xyzmaths/releases/download/linear-algebra-v5/linear-algebra-v5.png"
+      }
+    ]
+  },
+  {
     "tag_name": "maths-analysis-v1",
     "draft": false,
     "prerelease": false,
@@ -137,6 +156,44 @@
         "name": "mathematical-analysis-v5.png",
         "state": "uploaded",
         "browser_download_url": "https://github.com/lbxa/xyzmaths/releases/download/maths-analysis-v5/mathematical-analysis-v5.png"
+      }
+    ]
+  },
+  {
+    "tag_name": "maths-analysis-v6",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-18T22:34:50Z",
+    "body": "## Changes\n\n- [Add 42 exercises from Problem Sets 8–13 and solutions for Set 8](https://github.com/lbxa/xyzmaths/commit/6843e44f33e5ab17e48b6616fa24a66bd4e17367) by @lbxa\n- [Derive Fourier coefficients by projection and study mean-square convergence](https://github.com/lbxa/xyzmaths/commit/285277b608dd4d1569da7c04da60129c05f88d3f) by @lbxa\n- [Compare function norms and approximate continuous functions with polynomials](https://github.com/lbxa/xyzmaths/commit/c78caea00a54398009e55b87e21f70550a8a662e) by @lbxa\n- [Develop the Riemann integral from partitions to improper integrals](https://github.com/lbxa/xyzmaths/commit/428c695bd4cead935dd628d7f778edfd3d315716) by @lbxa\n- [Prove the Dirichlet test and locate where the zeta series converges](https://github.com/lbxa/xyzmaths/commit/a7981eaaf549cdf6f08a490e69e5ccf275d858df) by @lbxa\n- [Connect compactness and continuity through open sets and sequences](https://github.com/lbxa/xyzmaths/commit/99b5e66a9b57ed5f245d1bd67f0b6707a0442297) by @lbxa\n- [Illustrate countability, limits and derivatives in the margins](https://github.com/lbxa/xyzmaths/commit/ac6619a41c2348de17c929e7d6d80c0effe08bf9) by @lbxa\n\nBuilt from commit 856bc3db35c3bdf7778bffc4bc21f7bed5b4c3e5 on main.\n\n<!-- xyzmaths-inputs-v1: ea1fde74338d437c4a7be3a8ad253db903be0faee2582b5038175ba0f6531829 -->\n",
+    "assets": [
+      {
+        "name": "mathematical-analysis-v6.pdf",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/lbxa/xyzmaths/releases/download/maths-analysis-v6/mathematical-analysis-v6.pdf"
+      },
+      {
+        "name": "mathematical-analysis-v6.png",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/lbxa/xyzmaths/releases/download/maths-analysis-v6/mathematical-analysis-v6.png"
+      }
+    ]
+  },
+  {
+    "tag_name": "maths-analysis-v7",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-23T06:20:51Z",
+    "body": "## Changes\n\n- [Align the solutions appendix with the chapter order of 104 exercises](https://github.com/lbxa/xyzmaths/commit/0c2ef2a769f6bd02864ea5fb71713e4401e532cd) by @lbxa\n- [Build a two-page exam guide around Problem Sets 1–12](https://github.com/lbxa/xyzmaths/commit/314b225668217fc8e936b895f6913f4145559e09) by @lbxa\n- [Derive trigonometric approximation on the circle and use Parseval for the Basel sum](https://github.com/lbxa/xyzmaths/commit/2e83402235728e4bb37b1da0581f96e412cddccf) by @lbxa\n- [State Stone–Weierstrass for compact metric spaces](https://github.com/lbxa/xyzmaths/commit/b095eeab8adf630df5da313c60bf765afd732758) by @lbxa\n- [Test power series at each endpoint and extend the zeta series to complex exponents](https://github.com/lbxa/xyzmaths/commit/8c7cbda1ce2a3e6dcbb2f41e435d9dabd6ccc9af) by @lbxa\n- [Use the supremum norm to explain uniform convergence](https://github.com/lbxa/xyzmaths/commit/8534b48a5439f60b14c90eef58e42ca2d721f160) by @lbxa\n- [Build integral inequalities from Riemann sums and isolate improper integrals](https://github.com/lbxa/xyzmaths/commit/221e33fb30dc907618034992bafad7b6a651848e) by @lbxa\n- [Derive inverse and power derivatives before the mean value and Taylor theorems](https://github.com/lbxa/xyzmaths/commit/15cbfc40e5f813f85618b7f498991ad96522e9fa) by @lbxa\n- [Extend the ordinary and alternating p-series tests to real exponents](https://github.com/lbxa/xyzmaths/commit/4a05ca3c8abbcdfac8dd9aea9b8133324d514618) by @lbxa\n- [Develop subsequences before upper and lower limits](https://github.com/lbxa/xyzmaths/commit/2277486abe778c554b7afbd264e9ead92feb64a3) by @lbxa\n- [Compare number systems through counting, density and completeness](https://github.com/lbxa/xyzmaths/commit/5ff8b95dc50d98b40327e342d6ab4f0c24471570) by @lbxa\n- [Simplify twelve worked solutions from sets through differentiation](https://github.com/lbxa/xyzmaths/commit/c9e05421708f2bf7751ca3a057ea66e881763b66) by @lbxa\n- [Give Mathematical Analysis exercises descriptive titles](https://github.com/lbxa/xyzmaths/commit/8319983484ae04425c507d9f38199b8c27a973be) by @lbxa\n\nBuilt from commit 98a8eb40a30b4034d58f04771bc624936033bf61 on main.\n\n<!-- xyzmaths-inputs-v1: 2d1eb8ca322db9af88c96274edc7cc42087065efa800cbe1bdb795c8c079920c -->\n",
+    "assets": [
+      {
+        "name": "mathematical-analysis-v7.pdf",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/lbxa/xyzmaths/releases/download/maths-analysis-v7/mathematical-analysis-v7.pdf"
+      },
+      {
+        "name": "mathematical-analysis-v7.png",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/lbxa/xyzmaths/releases/download/maths-analysis-v7/mathematical-analysis-v7.png"
       }
     ]
   }
