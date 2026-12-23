@@ -2,6 +2,9 @@
 \ProvidesClass{courant-exam}[2026/12/18 MA-GY 6213 practice exams]
 \LoadClass[11pt,letterpaper,twoside]{amsart}
 \RequirePackage{amssymb}
+\ifdefined\examanswers
+  \RequirePackage{xcolor}
+\fi
 
 % Keep the PDF sheet at US Letter even on installations that default to A4.
 \ifdefined\pdfpagewidth
@@ -66,6 +69,34 @@
 }
 \ExplSyntaxOff
 
+% Answer-key roots supply one entry per statement and writing slot.
+\ExplSyntaxOn
+\seq_new:N \g_exam_truth_seq
+\seq_new:N \g_exam_answers_seq
+\NewDocumentCommand{\TruthAnswers}{m}{
+  \seq_gset_from_clist:Nn \g_exam_truth_seq {#1}
+}
+\NewDocumentCommand{\Answer}{+m}{
+  \seq_gput_right:Nn \g_exam_answers_seq {#1}
+}
+\cs_new_protected:Npn \exam_take_answer:N #1 {
+  \seq_if_empty:NTF #1
+    {\ClassError{courant-exam}{Missing~answer}{Check~the~answer~key.}}
+    {\seq_gpop_left:NN #1 \l_tmpa_tl \tl_use:N \l_tmpa_tl}
+}
+\newcommand{\truthanswer}{\exam_take_answer:N \g_exam_truth_seq}
+\newcommand{\writtenanswer}{\exam_take_answer:N \g_exam_answers_seq}
+\ifdefined\examanswers
+  \examanswers
+  \AtEndDocument{
+    \seq_if_empty:NF \g_exam_truth_seq
+      {\ClassError{courant-exam}{Unused~true/false~answers}{Check~the~answer~key.}}
+    \seq_if_empty:NF \g_exam_answers_seq
+      {\ClassError{courant-exam}{Unused~written~answers}{Check~the~answer~key.}}
+  }
+\fi
+\ExplSyntaxOff
+
 % The score table and every printed part are checked against one another.
 \newcommand{\possible}[1]{\ifcase#1\or14\or12\or14\or16\or16\or14\or14\fi}
 \newcounter{problem}
@@ -111,7 +142,8 @@
   \slot{87pt}{\centering\large
     {\Large\sffamily Courant Institute, New York University}\\
     {\Large\scshape Mathematical Analysis I MA-GY 6213}\\
-    \textsc{Final Exam (Practice Version #1)}\\
+    \textsc{Final Exam (Practice Version #1)}%
+    \ifdefined\examanswers\enspace{\color{red}\textsc{Answer Key}}\fi\\
     \textsc{December 22, 2026}}%
   \slot{180pt}{\centering
     \fbox{\begin{minipage}{4.5in}
@@ -163,7 +195,11 @@
 \newcommand{\statement}[1]{%
   \stepcounter{examPart}\stepcounter{points}%
   \vskip 13pt
-  \examrow{38pt}{\lettered}{#1\hspace*{1.5em}}%
+  \examrow{38pt}{%
+    \ifdefined\examanswers
+      \llap{\textcolor{red}{\bfseries\truthanswer}\hspace{6pt}}%
+    \fi
+    \lettered}{#1\hspace*{1.5em}}%
 }
 
 % \room{n} reserves at least n handwriting lines at 19pt per line. Divide
@@ -221,5 +257,15 @@
 }
 \newcommand{\room}[1]{%
   \stepcounter{responses}%
-  \vskip \dimexpr 19pt*#1\relax plus #1fil\relax
+  \ifdefined\examanswers
+    \nointerlineskip
+    \vbox to \dimexpr 19pt*#1\relax{%
+      \vskip 8pt
+      \leftskip=\ifnum\value{bookitem}>0 62pt\else 38pt\fi
+      \color{red}\writtenanswer\par\vfil
+    }%
+    \vskip 0pt plus #1fil\relax
+  \else
+    \vskip \dimexpr 19pt*#1\relax plus #1fil\relax
+  \fi
 }

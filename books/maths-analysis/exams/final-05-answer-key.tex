@@ -1,0 +1,111 @@
+% !TEX program = pdflatex
+\def\examanswers{%
+  \TruthAnswers{T,T,T,F,F,T,F,T,F,F,F,T,T,T}
+
+  % Problem 2
+  \Answer{$\mathcal P(\varnothing)=\{\varnothing\}$, so
+    \[
+      \mathcal P(\mathcal P(\varnothing))
+      =\{\varnothing,\{\varnothing\}\}.
+    \]
+    Its cardinality is $2=2^{|\mathcal P(\varnothing)|}=2^1$.}
+  \Answer{Let $a=f(1)$. Additivity gives $f(0)=0$ and
+    $f(-x)=-f(x)$. Induction then yields $f(m)=ma$ for every integer $m$.
+    For a rational $m/n$ with $n>0$,
+    $n f(m/n)=f(m)=ma$, so $f(m/n)=a(m/n)$.
+    For any $x\in\R$ choose rational $q_j\to x$.
+    By continuity, $f(x)=\lim_j f(q_j)=ax$.}
+
+  % Problem 3
+  \Answer{Every Riemann sum for $f$ is nonnegative because
+    $f\ge0$, so its limit $\int_a^b f(x)\,dx$ is nonnegative.}
+  \Answer{By additivity of integrals,
+    $\int_a^b f=\int_a^c f+\int_c^d f+\int_d^b f$.
+    Both outside integrals are nonnegative, proving the inequality.}
+  \Answer{If $f(x_0)>0$, continuity gives a subinterval
+    $[c,d]\subseteq[a,b]$ of positive length on which
+    $f(x)\ge f(x_0)/2$. Then
+    \[
+      \int_a^b f(x)\,dx\ge\int_c^d f(x)\,dx
+      \ge(d-c)f(x_0)/2>0,
+    \]
+    a contradiction. Hence $f=0$ everywhere.}
+
+  % Problem 4
+  \Answer{The recurrence and initial values show $F_n\ge0$ for all $n$.
+    For $n\ge2$, $F_n-F_{n-1}=F_{n-2}\ge0$, and $F_1>F_0$.
+    Hence the sequence is nondecreasing.}
+  \Answer{For $n\ge3$, $F_n-F_{n-1}=F_{n-2}\ge1$.
+    Summing these increments shows that $F_n\ge n-1$ for $n\ge2$,
+    so the sequence is unbounded.}
+  \Answer{By monotonicity and positivity, $r_n\ge1$ for $n\ge2$.
+    Also $r_n=1+1/r_{n-1}\le2$ for $n\ge3$, and $r_2=1$.
+    Thus $1\le r_n\le2$.}
+  \Answer{If $r_n\to r$, the recurrence $r_n=1+1/r_{n-1}$ gives
+    $r=1+1/r$. Hence $r^2-r-1=0$. Since $r\ge1$,
+    the limit is $(1+\sqrt5)/2$.}
+
+  % Problem 5
+  \Answer{Let $S_n=\sum_{k=0}^n(-1)^ka_k$. For $m>n$, the
+    alternating tail satisfies
+    \[
+      |S_m-S_n|\le a_{n+1}.
+    \]
+    Indeed, after factoring out its initial sign, pairing successive
+    decreasing terms from the beginning gives a nonnegative sum,
+    and pairing from the second term bounds that sum above by $a_{n+1}$.
+    Since $a_{n+1}\to0$, the partial sums are Cauchy and converge in $\R$.}
+  \Answer{By uniform convergence,
+    \[
+      \left|\int_a^b f_n(x)\,dx-\int_a^b f(x)\,dx\right|
+      \le(b-a)\sup_{[a,b]}|f_n-f|\longrightarrow0.
+    \]
+    This gives both equalities.}
+  \Answer{Choose $r<R$ with $\max(|a|,|b|)<r$. The partial sums
+    $S_N(x)=\sum_{n=1}^N a_nx^n$ converge uniformly on $[a,b]$
+    by the comparison with $\sum |a_n|r^n$. The uniform-limit
+    integration theorem gives
+    $\int_a^b S=\lim_N\int_a^b S_N=\sum_{n=1}^\infty\int_a^b a_nx^n\,dx$.}
+
+  % Problem 6
+  \Answer{Let $s=\sum_{i=1}^n p_ix_i\in I$. Since $f''\ge0$,
+    $f'$ is nondecreasing. The mean value theorem then implies
+    $f(x_i)\ge f(s)+f'(s)(x_i-s)$ for each $i$.
+    Multiply by $p_i$ and sum to obtain
+    \[
+      \sum_{i=1}^n p_if(x_i)\ge
+      f(s)+f'(s)\left(\sum_{i=1}^n p_ix_i-s\right)=f(s).
+    \]}
+  \Answer{Apply Jensen's inequality to the convex function $e^s$,
+    with weights $1/p_i$ (which sum to one) and arguments
+    $s_i=p_i\ln x_i$. This yields
+    \[
+      x_1\cdots x_n=\exp\left(\sum_{i=1}^n\frac{s_i}{p_i}\right)
+      \le\sum_{i=1}^n\frac{e^{s_i}}{p_i}
+      =\sum_{i=1}^n\frac{x_i^{p_i}}{p_i}.
+    \]}
+
+  % Problem 7
+  \Answer{Put $M=\max(|a|,|b|)$. For $x\in[a,b]$,
+    $|x^k/k!|\le M^k/k!$. The majorant series converges by the
+    ratio test (the ratio tends to zero). The Weierstrass M-test
+    gives absolute and uniform convergence on $[a,b]$.}
+  \Answer{Each $E_n$ is a polynomial and hence continuous. The
+    uniform limit on every finite closed interval is continuous
+    there, so $E$ is continuous on $\R$.}
+  \Answer{The exponential is continuous, strictly increasing and maps
+    $\R$ bijectively onto $(0,\infty)$. Its inverse $\ln x$ is
+    therefore continuous on $(0,\infty)$.}
+  \Answer{On $[1,T]$, substituting $y=1/x$ gives
+    \[
+      \int_1^T\frac{dx}{1+x^2}
+      =\int_{1/T}^1\frac{dy}{1+y^2}.
+    \]
+    As $T\to\infty$ the right side tends to $J$ by continuity of its
+    integrand on $[0,1]$.}
+  \Answer{By evenness the full improper integral is
+    $2\int_0^\infty (1+x^2)^{-1}\,dx$.
+    Splitting at $1$ and using (i) gives $2(J+J)=4J$.
+    In particular $J=\arctan(1)=\pi/4$, and the full integral equals $\pi$.}
+}
+\input{final-05.tex}
