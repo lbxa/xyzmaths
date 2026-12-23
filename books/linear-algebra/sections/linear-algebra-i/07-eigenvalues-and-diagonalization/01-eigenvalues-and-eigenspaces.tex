@@ -115,8 +115,6 @@ of an eigenvector is another eigenvector for the same eigenvalue.
   \(v=0\).
 \end{proof}
 
-\input{problems/ps06/04-sums-of-eigenvectors/problem}
-
 \subsection{Matrices and coordinates}
 
 For \(M\in\mathbb F^{n\times n}\), a nonzero column \(a\in\mathbb F^n\)
@@ -140,13 +138,16 @@ therefore gives
 Thus a nonzero vector is an eigenvector of \(L\) precisely when its
 coordinate column is an eigenvector of the representing matrix.
 
+\input{problems/ps06/04-sums-of-eigenvectors/problem}
+
 \subsection{A motivating quotient}
 
 % IMG_9267 also asserts that critical points are eigenvectors without a
 % symmetry hypothesis. On October 22 Lucas asked to leave that claim flagged.
 % Retain the supplied quotient, but do not assert the critical-point claim
 % or identify its supremum with an eigenvalue until the hypothesis is clarified.
-For a real matrix \(M\) and a nonzero vector \(v\in\R^n\), the quotient
+For a real \(n\)-by-\(n\) matrix \(M\) and a nonzero vector
+\(v\in\R^n\), the quotient
 \[
   \frac{v\cdot Mv}{v\cdot v}
     =\frac{\displaystyle\sum_{j,k=1}^n v^jM^j_kv^k}
@@ -158,3 +159,10 @@ The associated optimization problem is to consider
   E(M)=\sup_{v\in\R^n\setminus\{0\}}
     \frac{v\cdot Mv}{v\cdot v}.
 \]
+\pendingreviewtext{In \autoref{sec:linear-algebra-i:rayleigh-quotient}
+we study this quotient for symmetric matrices. At an eigenvector the
+quotient gives the corresponding eigenvalue.}
+
+\pendingreviewtext{For a general square matrix, we can find the eigenvalues
+by solving \(\det(M-\lambda I)=0\). The next section studies this
+determinant as a polynomial in \(\lambda\).}

@@ -40,8 +40,8 @@ through zero in a plane are not transversal, as illustrated in
 \begin{marginfigure}[3\baselineskip]
   \centering
   \input{figures/three-lines-not-transversal}
-  \caption[Three lines and transversality]{A real-plane schematic.
-    Each pair of distinct lines meets only at zero, but any two span the
+  \caption[Three lines and transversality]{Each pair of lines
+    meets only at zero, but any two span the
     plane. Thus \(S_3\cap(S_1+S_2)=S_3\ne\{0\}\).}
   \label{fig:linear-algebra-i:three-lines-not-transversal}
 \end{marginfigure}
@@ -89,9 +89,9 @@ on each line, as in \autoref{fig:linear-algebra-i:direct-sum-components}.
 \begin{marginfigure}
   \centering
   \input{figures/direct-sum-components}
-  \caption[Components in a direct sum]{A real-plane schematic of
-    \(V=S\oplus T\). The decomposition \(v=s+t\), with \(s\in S\)
-    and \(t\in T\), is unique. The summands need not be perpendicular.}
+  \caption[Components in a direct sum]{Since \(V=S\oplus T\), the
+    decomposition \(v=s+t\), with \(s\in S\) and \(t\in T\), is unique.
+    The summands need not be perpendicular.}
   \label{fig:linear-algebra-i:direct-sum-components}
 \end{marginfigure}
 
@@ -275,42 +275,30 @@ arbitrarily closely, entry by entry, by matrices diagonalizable over
   \]
   This matrix is upper triangular, completing the induction.
 
-  Fix \(M=HTH^{-1}\) in this form, and let \(\varepsilon>0\)
-  be an arbitrary prescribed error in each entry. The number
+  Fix \(M=HTH^{-1}\) in this form and let \(\varepsilon>0\).
+  We will change only the diagonal entries of \(T\). To control
+  the error after changing back to the original basis, set
   \[
     K=\max_{1\le i,j\le n}
-      \sum_{k=1}^n |H^i_k|\,|(H^{-1})^k_j|
+      \sum_{k=1}^n |H^i_k|\,|(H^{-1})^k_j|,
+    \qquad \delta=\frac{\varepsilon}{K+1}.
   \]
-  is finite and nonnegative. Put \(\delta=\varepsilon/(K+1)>0\).
   Write the diagonal entries of \(T\) as \(\mu_1,\ldots,\mu_n\).
-  Choose real numbers \(\eta_1,\ldots,\eta_n\), each with
-  \(0<\eta_j<\delta\), so that the numbers \(\mu_j+\eta_j\)
-  are all distinct. This can be done successively. At step \(j\),
-  equality with one of the previous \(j-1\) values forbids at most
-  \(j-1\) choices for \(\eta_j\). The \(n\) candidates
-  \[
-    \frac{\delta}{n+1},\frac{2\delta}{n+1},\ldots,
-      \frac{n\delta}{n+1}
-  \]
-  all lie in \((0,\delta)\), so at least one candidate is permitted.
+  Choose \(\eta_j\in(0,\delta)\) successively so that the
+  \(\mu_j+\eta_j\) are distinct. Each earlier value rules out at
+  most one choice of \(\eta_j\), leaving infinitely many available.
 
   Define
   \[
     \Delta=\operatorname{diag}(\eta_1,\ldots,\eta_n),
     \qquad T_\delta=T+\Delta.
   \]
-  This is upper triangular with distinct diagonal entries. In the
-  permutation expansion of \(\det(T_\delta-xI)\), a nonzero term
-  requires \(\sigma(j)\le j\) for every column \(j\). This forces
-  \(\sigma(1)=1\), then \(\sigma(2)=2\), and successively
-  \(\sigma(j)=j\) for all \(j\). Thus only the identity permutation
-  contributes, and the characteristic polynomial is
-  \(\prod_{j=1}^n(\mu_j+\eta_j-x)\). Thus \(T_\delta\) has
-  \(n\) distinct eigenvalues. By
-  \autoref{thm:linear-algebra-i:distinct-eigenvalues-diagonalizable},
-  \(T_\delta\) is diagonalizable. Therefore \(N=HT_\delta H^{-1}\) is also
-  diagonalizable. Indeed, if \(T_\delta=SDS^{-1}\), then
-  \(N=(HS)D(HS)^{-1}\).
+  Since \(T_\delta\) is upper triangular, its eigenvalues are its
+  diagonal entries by \autoref{sec:linear-algebra-i:computing-eigenspaces}.
+  They are distinct, so
+  \autoref{thm:linear-algebra-i:distinct-eigenvalues-diagonalizable}
+  gives \(T_\delta=SDS^{-1}\) with \(D\) diagonal. Hence
+  \(N=HT_\delta H^{-1}=(HS)D(HS)^{-1}\) is diagonalizable.
 
   Finally, \(N-M=H\Delta H^{-1}\). For every pair of indices,
   \[

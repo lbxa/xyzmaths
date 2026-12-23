@@ -21,6 +21,11 @@ maps every source page, including the LEC06 eigenvalue material placed in Chapte
 
 ## Changelog
 
+### 2026-12-21
+
+- Link the singularity calculation in §6.3 to the image-first normal
+  form in §4.3. Its identity block comes first, as in the calculation.
+
 ### 2026-12-17
 
 - Open with the change of basis question from the matrix perspective

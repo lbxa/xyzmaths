@@ -28,11 +28,11 @@ $$
 
 ::::figure{id="fig:linear-algebra-i:determinant-parallelogram"}
 
-[![A parallelogram spanned by v\_1,v\_2, shown schematically. The interior point has the form av\_1+bv\_2.](/notes/linear-algebra/figures/determinant-parallelogram.svg){.tikz-diagram}](/notes/linear-algebra/figures/determinant-parallelogram.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![The marked point av\_1+bv\_2 lies inside the parallelogram spanned by v\_1 and v\_2.](/notes/linear-algebra/figures/determinant-parallelogram.svg){.tikz-diagram}](/notes/linear-algebra/figures/determinant-parallelogram.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure 5.1. A parallelogram spanned by $v_1,v_2$, shown schematically. The interior point has the form $av_1+bv_2$.
+Figure 5.1. The marked point $av_1+bv_2$ lies inside the parallelogram spanned by $v_1$ and $v_2$.
 
 :::
 
@@ -56,11 +56,11 @@ For $h>0$, this is $hw$. For $h<0$, the parallelogram lies on the negative $e_2$
 
 ::::figure{id="fig:linear-algebra-i:determinant-signed-height"}
 
-[![Positive and negative height coefficients relative to the ordered basis, shown schematically. Ordinary area is \|h\|w. The oriented area A(v\_1,v\_2)=-hw changes sign.](/notes/linear-algebra/figures/determinant-signed-height.svg){.tikz-diagram}](/notes/linear-algebra/figures/determinant-signed-height.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![Changing the sign of the height coefficient h leaves the ordinary area \|h\|w unchanged and reverses the sign of the oriented area A(v\_1,v\_2)=-hw.](/notes/linear-algebra/figures/determinant-signed-height.svg){.tikz-diagram}](/notes/linear-algebra/figures/determinant-signed-height.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure 5.2. Positive and negative height coefficients relative to the ordered basis, shown schematically. Ordinary area is $|h|w$. The oriented area $A(v_1,v_2)=-hw$ changes sign.
+Figure 5.2. Changing the sign of the height coefficient $h$ leaves the ordinary area $|h|w$ unchanged and reverses the sign of the oriented area $A(v_1,v_2)=-hw$.
 
 :::
 
@@ -126,11 +126,11 @@ $$
 
 ::::figure{id="fig:linear-algebra-i:determinant-area-addition"}
 
-[![Addition with a common base w, shown schematically. The two input vectors lie on the same side of the base on the left, and on opposite sides on the right. Dashed sides represent v\_1+v\_2. The signed areas add in both cases.](/notes/linear-algebra/figures/determinant-area-addition.svg){.tikz-diagram}](/notes/linear-algebra/figures/determinant-area-addition.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![The two input vectors lie on the same side of the base w on the left and on opposite sides on the right. Dashed sides represent v\_1+v\_2. The signed areas add in both cases.](/notes/linear-algebra/figures/determinant-area-addition.svg){.tikz-diagram}](/notes/linear-algebra/figures/determinant-area-addition.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure 5.3. Addition with a common base $w$, shown schematically. The two input vectors lie on the same side of the base on the left, and on opposite sides on the right. Dashed sides represent $v_1+v_2$. The signed areas add in both cases.
+Figure 5.3. The two input vectors lie on the same side of the base $w$ on the left and on opposite sides on the right. Dashed sides represent $v_1+v_2$. The signed areas add in both cases.
 
 :::
 
@@ -144,19 +144,23 @@ $$
 
 ::::figure{id="fig:linear-algebra-i:determinant-area-scaling"}
 
-[![Rescaling and reflection of a parallelogram, shown schematically with c\>1. The identities are A(cv,w)=cA(v,w) and A(-v,w)=-A(v,w).](/notes/linear-algebra/figures/determinant-area-scaling.svg){.tikz-diagram}](/notes/linear-algebra/figures/determinant-area-scaling.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![Stretching v by c\>1 gives A(cv,w)=cA(v,w). Reversing v changes the sign, so A(-v,w)=-A(v,w).](/notes/linear-algebra/figures/determinant-area-scaling.svg){.tikz-diagram}](/notes/linear-algebra/figures/determinant-area-scaling.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure 5.4. Rescaling and reflection of a parallelogram, shown schematically with $c>1$. The identities are $A(cv,w)=cA(v,w)$ and $A(-v,w)=-A(v,w)$.
+Figure 5.4. Stretching $v$ by $c>1$ gives $A(cv,w)=cA(v,w)$. Reversing $v$ changes the sign, so $A(-v,w)=-A(v,w)$.
 
 :::
 
 ::::
 
+:span[What happens when we interchange the two vectors? A bilinear function $A$ is *antisymmetric* if $A(w,v)=-A(v,w)$ for all $v,w$. The next exercise derives this sign change from the condition $A(v,v)=0$ for every $v$.]{class="pending-review"}
+
+::statement{key="ps05:bilinear-antisymmetry"}
+
 :::div{id="thm:linear-algebra-i:oriented-area-properties" class="result proposition"}
 
-**Proposition 5.1.2 (Further properties of oriented area).** The oriented area function vanishes on equal inputs and is antisymmetric. For all $v,w\in V$,
+**Proposition 5.1.3 (Further properties of oriented area).** The oriented area function vanishes on equal inputs and is antisymmetric. For all $v,w\in V$,
 
 $$
 A(v,v)=0,\qquad A(w,v)=-A(v,w).
@@ -168,17 +172,13 @@ $$
 
 :::div{class="proof"}
 
-*Proof.* The parallelogram generated by $v,v$ collapses to a line segment, so $A(v,v)=0$ for every $v\in V$. The function $A$ is also bilinear. The [shared solution](/notes/linear-algebra/appendices/exercise-solutions/#sol:ps05:bilinear-antisymmetry) of [Exercise 5.1.3](/notes/linear-algebra/linear-algebra-i/determinants/#ex:ps05:bilinear-antisymmetry) proves that every real bilinear function vanishing on equal inputs is antisymmetric. Applying that argument to $A$ gives $A(w,v)=-A(v,w)$ for all $v,w\in V$, as required. ◻
+*Proof.* The parallelogram generated by $v,v$ collapses to a line segment, so $A(v,v)=0$ for every $v\in V$. The function $A$ is also bilinear. The [shared solution](/notes/linear-algebra/appendices/exercise-solutions/#sol:ps05:bilinear-antisymmetry) of [Exercise 5.1.2](/notes/linear-algebra/linear-algebra-i/determinants/#ex:ps05:bilinear-antisymmetry) proves that every real bilinear function vanishing on equal inputs is antisymmetric. Applying that argument to $A$ gives $A(w,v)=-A(v,w)$ for all $v,w\in V$, as required. ◻
 
 :::
 
 ::::
 
 These are additional properties of oriented area, rather than conditions in the definition of bilinearity. The area function is an antisymmetric bilinear tensor.
-
-The following exercise asks for the antisymmetry argument.
-
-::statement{key="ps05:bilinear-antisymmetry"}
 
 ### The determinant of a two-by-two matrix {id="the-determinant-of-a-two-by-two-matrix"}
 
@@ -188,11 +188,11 @@ Write $v=ae_1+ce_2$ and $w=be_1+de_2$. [Figure 5.5](/notes/linear-algebra/linear
 
 ::::figure{id="fig:linear-algebra-i:determinant-two-by-two-area"}
 
-[![Basis-coordinate schematic for v=ae\_1+ce\_2 and w=be\_1+de\_2. The shaded parallelogram has oriented area ad-bc, positive in the pictured configuration.](/notes/linear-algebra/figures/determinant-two-by-two-area.svg){.tikz-diagram}](/notes/linear-algebra/figures/determinant-two-by-two-area.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![The vectors v=ae\_1+ce\_2 and w=be\_1+de\_2 span the shaded parallelogram. Its oriented area ad-bc is positive here.](/notes/linear-algebra/figures/determinant-two-by-two-area.svg){.tikz-diagram}](/notes/linear-algebra/figures/determinant-two-by-two-area.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure 5.5. Basis-coordinate schematic for $v=ae_1+ce_2$ and $w=be_1+de_2$. The shaded parallelogram has oriented area $ad-bc$, positive in the pictured configuration.
+Figure 5.5. The vectors $v=ae_1+ce_2$ and $w=be_1+de_2$ span the shaded parallelogram. Its oriented area $ad-bc$ is positive here.
 
 :::
 
@@ -381,21 +381,21 @@ The identity is the composition of zero transpositions.
 
 :::div{class="proof"}
 
-*Proof.* The identity already has the required empty decomposition. For a permutation $\sigma$ that is not the identity, choose $r$ with $\sigma(r)\ne r$, and put $s=\sigma(r)$. Compose on the left with $\tau_{rs}$. The new permutation fixes $r$, because
+*Proof.* The identity needs no transpositions. Otherwise, choose $r$ with $s=\sigma(r)\ne r$. Composing on the left with $\tau_{rs}$ fixes $r$, since
 
 $$
 (\tau_{rs}\circ\sigma)(r)=\tau_{rs}(s)=r.
 $$
 
-It also preserves every index previously fixed by $\sigma$. Such an index cannot be $r$, and it cannot be $s$, since $\sigma(s)=s=\sigma(r)$ would contradict injectivity. The transposition therefore leaves each previously fixed value unchanged.
+Neither $r$ nor $s$ was fixed before the swap, since $\sigma(s)=s=\sigma(r)$ would contradict injectivity. Thus every previously fixed index stays fixed.
 
-Repeating this operation increases the number of fixed indices at each step, so after at most $n$ steps it produces the identity. Every transposition is its own inverse. Undoing these successive compositions consequently expresses the original $\sigma$ as a composition of transpositions. ◻
+Each step adds at least one fixed index, so we reach the identity in at most $n$ steps. Since each transposition is its own inverse, undoing the steps expresses $\sigma$ as a composition of transpositions. ◻
 
 :::
 
 ::::
 
-::::::div{id="web:sections/linear-algebra-i/05-multilinear-algebra-and-determinants/02-permutations:3569" class="result example"}
+::::::div{id="web:sections/linear-algebra-i/05-multilinear-algebra-and-determinants/02-permutations:3276" class="result example"}
 
 **Example 5.2.5.** The permutation $\sigma\in S_3$ given by
 
@@ -450,28 +450,20 @@ $$
 \Delta(a_1,\ldots,a_n)=\prod_{1\leq i<j\leq n}(a_j-a_i).
 $$
 
-An empty product is $1$. We first show that exchanging any two entries changes the sign of $\Delta$. Suppose their positions are $r<s$. The factor $a_s-a_r$ changes sign. For each index outside the interval from $r$ to $s$, the two factors involving that index and $r,s$ simply exchange places, leaving their product unchanged. For $r<j<s$, the two affected factors have product
+An empty product is $1$. Exchanging entries $a_r,a_s$ with $r<s$ negates the factor $a_s-a_r$. The other affected factors come in pairs, one pair for each $j\ne r,s$. For $j<r$ or $j>s$ the factors simply exchange places. For $r<j<s$ they exchange places and both change sign. Their product is unchanged because
 
 $$
-(a_j-a_r)(a_s-a_j).
+(a_j-a_s)(a_r-a_j)=(a_j-a_r)(a_s-a_j).
 $$
 
-After the exchange, their product is
-
-$$
-(a_j-a_s)(a_r-a_j)=(a_s-a_j)(a_j-a_r),
-$$
-
-which is the same scalar. Every other factor is unchanged. Only the factor belonging to $r,s$ contributes a minus sign, proving the claim.
-
-Now start with the list $(1,\ldots,n)$ and build $\sigma$ by composing transpositions on the left. At each stage, a transposition interchanges the two occurrences of its moved values in the current permutation list. The preceding calculation therefore shows that a decomposition with $k$ transpositions gives
+Start with the list $(1,\ldots,n)$. Each transposition composed on the left swaps two values in the current list and hence negates $\Delta$. A decomposition of $\sigma$ into $k$ transpositions therefore gives
 
 $$
 \Delta(\sigma(1),\ldots,\sigma(n))
       =(-1)^k\Delta(1,\ldots,n).
 $$
 
-The number $\Delta(1,\ldots,n)$ is nonzero, since every factor $j-i$ is positive. Thus $(-1)^k$ is determined by $\sigma$ itself. Any second decomposition must have the same parity, so an even decomposition and an odd decomposition cannot represent the same permutation. ◻
+Since every factor $j-i$ is positive, $\Delta(1,\ldots,n)\ne0$. Thus $\sigma$ determines $(-1)^k$, and hence the parity of $k$. ◻
 
 :::
 
@@ -479,7 +471,7 @@ The number $\Delta(1,\ldots,n)$ is nonzero, since every factor $j-i$ is positive
 
 Consequently, the following definition does not depend on the chosen transposition decomposition. Different decompositions may have different lengths, but those lengths have the same parity.
 
-:::div{id="web:sections/linear-algebra-i/05-multilinear-algebra-and-determinants/02-permutations:6458" class="result definition"}
+:::div{id="web:sections/linear-algebra-i/05-multilinear-algebra-and-determinants/02-permutations:5631" class="result definition"}
 
 **Definition 5.2.7 (Sign of a permutation).** The sign, or parity, of a permutation is the function $\varepsilon:S_n\to\{-1,1\}$. For a decomposition $\sigma=\tau_k\circ\cdots\circ\tau_1$ into transpositions,
 
@@ -716,9 +708,9 @@ $$
 
 :::div{class="proof"}
 
-*Proof.* If $n=0$, there is only the empty input tuple. Assigning it the value $c$ gives the unique function, and multilinearity and antisymmetry have no input positions to check. Assume henceforth that $n\geq1$.
+*Proof.* If $n=0$, assigning $c$ to the empty tuple determines the function. There are no inputs to check for multilinearity or antisymmetry.
 
-For each $v_j$, write its unique basis expansion as $v_j=\sum_{i=1}^n b^i_j e_i$, and define
+For $n\geq1$, write $v_j=\sum_{i=1}^n b^i_j e_i$. By [Equation 5.3](/notes/linear-algebra/linear-algebra-i/determinants/#eq:linear-algebra-i:antisymmetric-basis-expansion), the only possible formula is
 
 $$
 A(v_1,\ldots,v_n)
@@ -726,7 +718,7 @@ A(v_1,\ldots,v_n)
         \prod_{j=1}^n b^{\sigma(j)}_j.
 $$
 
-The coordinate functions of $v_j$ are linear, because addition and scalar multiplication act on its basis coefficients. Every product in the sum contains exactly one coordinate from each input. With all other inputs fixed, that product is therefore linear in the remaining input. The finite sum is consequently multilinear.
+We verify that it works. Addition and scalar multiplication act on basis coefficients, so each coordinate depends linearly on its input. Each product uses just one coordinate from each input, making the product and hence the sum multilinear.
 
 To check antisymmetry, exchange input positions $r,s$, and let $\tau=\tau_{rs}$. The new coordinate array has entries $\widetilde b^i_j=b^i_{\tau(j)}$. Reordering the scalar factors gives
 
@@ -740,9 +732,7 @@ $$
 
 The substitution $\rho=\sigma\circ\tau$ is a bijection of $S_n$, and the sign identities give $\varepsilon(\rho)=-\varepsilon(\sigma)$. Thus the sum defining the value on the exchanged inputs is $-A(v_1,\ldots,v_n)$. For $n=1$, there are no two positions to exchange, so this condition is vacuous.
 
-On the input $(e_1,\ldots,e_n)$, the coordinate in row $i$, column $j$ is $1$ when $i=j$ and $0$ otherwise. All terms in the defining sum vanish except the identity permutation’s term, whose coordinate product and sign are both $1$. Hence $A(e_1,\ldots,e_n)=c$, proving existence.
-
-Finally, [Equation 5.3](/notes/linear-algebra/linear-algebra-i/determinants/#eq:linear-algebra-i:antisymmetric-basis-expansion) shows that any antisymmetric multilinear function with this basis value must have exactly the displayed formula. The constructed function is therefore unique. ◻
+On $(e_1,\ldots,e_n)$ the coordinate matrix is the identity. Only the identity permutation selects a nonzero entry in every column. Its product and sign are both $1$, so $A(e_1,\ldots,e_n)=c$. This proves existence and uniqueness. ◻
 
 :::
 

@@ -130,8 +130,6 @@ $$
 
 :::
 
-::statement{key="ps06:sums-of-eigenvectors"}
-
 ### Matrices and coordinates {id="matrices-and-coordinates"}
 
 For $M\in\mathbb F^{n\times n}$, a nonzero column $a\in\mathbb F^n$ is an eigenvector with eigenvalue $\lambda$ if $Ma=\lambda a$. The eigenspace is $E_\lambda(M)=\ker(M-\lambda I)$, and the eigenvalue criterion is $\det(M-\lambda I)=0$.
@@ -155,9 +153,11 @@ $$
 
 Thus a nonzero vector is an eigenvector of $L$ precisely when its coordinate column is an eigenvector of the representing matrix.
 
+::statement{key="ps06:sums-of-eigenvectors"}
+
 ### A motivating quotient {id="a-motivating-quotient"}
 
-For a real matrix $M$ and a nonzero vector $v\in\mathbb{R}^n$, the quotient
+For a real $n$-by-$n$ matrix $M$ and a nonzero vector $v\in\mathbb{R}^n$, the quotient
 
 $$
 \frac{v\cdot Mv}{v\cdot v}
@@ -171,6 +171,10 @@ $$
 E(M)=\sup_{v\in\mathbb{R}^n\setminus\{0\}}
     \frac{v\cdot Mv}{v\cdot v}.
 $$
+
+:span[In [§ 11.3](/notes/linear-algebra/linear-algebra-i/real-spectral-theorem/#sec:linear-algebra-i:rayleigh-quotient) we study this quotient for symmetric matrices. At an eigenvector the quotient gives the corresponding eigenvalue.]{class="pending-review"}
+
+:span[For a general square matrix, we can find the eigenvalues by solving $\det(M-\lambda I)=0$. The next section studies this determinant as a polynomial in $\lambda$.]{class="pending-review"}
 
 ## 7.2 Characteristic polynomials and similarity {id="sec:linear-algebra-i:characteristic-polynomials-and-similarity"}
 
@@ -490,11 +494,11 @@ A complex number has the form $z=x+iy$, with $x,y\in\mathbb{R}$ and $i^2=-1$. It
 
 ::::figure{id="fig:linear-algebra-i:complex-conjugation"}
 
-[![A schematic for x,y\>0. Conjugation reflects a point across the real axis. The distance from zero is \\lvert z\\rvert=\\sqrt\{x^2+y^2\} for both points.](/notes/linear-algebra/figures/complex-conjugation.svg){.tikz-diagram}](/notes/linear-algebra/figures/complex-conjugation.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![Conjugation reflects z=x+iy across the real axis. Here x,y\>0. The distance from zero is \\lvert z\\rvert=\\sqrt\{x^2+y^2\} for both points.](/notes/linear-algebra/figures/complex-conjugation.svg){.tikz-diagram}](/notes/linear-algebra/figures/complex-conjugation.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure 7.4. A schematic for $x,y>0$. Conjugation reflects a point across the real axis. The distance from zero is $\lvert z\rvert=\sqrt{x^2+y^2}$ for both points.
+Figure 7.4. Conjugation reflects $z=x+iy$ across the real axis. Here $x,y>0$. The distance from zero is $\lvert z\rvert=\sqrt{x^2+y^2}$ for both points.
 
 :::
 
@@ -575,19 +579,13 @@ The proof uses elementary real-analysis facts. Polynomials and their moduli are 
 
 :::div{class="proof"}
 
-*Proof.* We first prove that every nonconstant complex polynomial has a root. Write $C=\sum_{j=0}^{n-1}|a_j|$. For $|z|\ge1$, the triangle inequality gives
+*Proof.* We will show that the minimum of $|p|$ is zero. Put $C=\sum_{j=0}^{n-1}|a_j|$. For $|z|\ge1$, the sum of the moduli of the lower-degree terms is at most $C|z|^{n-1}$. If also $|z|\ge 2C/|a_n|$, the triangle inequality gives
 
 $$
-|p(z)|\ge |a_n||z|^n-C|z|^{n-1}.
+|p(z)|\ge |a_n||z|^n-C|z|^{n-1}\ge \tfrac12|a_n||z|^n.
 $$
 
-If also $|z|\ge 2C/|a_n|$, then
-
-$$
-|p(z)|\ge \tfrac12|a_n||z|^n.
-$$
-
-Consequently, $|p(z)|$ tends to infinity as $|z|$ tends to infinity. Choose $R$ large enough that $|p(z)|>|p(0)|$ whenever $|z|>R$. On the closed disc $|z|\le R$, continuity gives a point $z_0$ where $|p|$ attains its minimum. This minimum is at most $|p(0)|$, so no point outside the disc has a smaller value. Thus $z_0$ is a global minimum of $|p|$.
+This bound tends to infinity, so choose $R>0$ with $|p(z)|>|p(0)|$ for $|z|>R$. By continuity, $|p|$ attains a minimum at some $z_0$ on the closed disc $|z|\le R$. Since $|p(z_0)|\le|p(0)|$, this minimum is global.
 
 Suppose $c=p(z_0)\ne0$. Expanding the polynomial around $z_0$ and dividing by $c$, write
 
@@ -623,9 +621,9 @@ $$
     \end{aligned}
 $$
 
-Hence $|p(z_0+tu)|<|c|=|p(z_0)|$, contradicting the global minimality of $z_0$. Therefore $p(z_0)=0$, proving that a root exists.
+Hence $|p(z_0+tu)|<|c|=|p(z_0)|$, contradicting the global minimality of $z_0$. Therefore $p(z_0)=0$.
 
-Let $\lambda_1$ be a root. The identity
+Set $\lambda_1=z_0$. The identity
 
 $$
 z^j-\lambda_1^j
@@ -633,7 +631,7 @@ z^j-\lambda_1^j
         (z^{j-1}+z^{j-2}\lambda_1+\cdots+\lambda_1^{j-1})
 $$
 
-shows that $p(z)=p(z)-p(\lambda_1)$ is divisible by $z-\lambda_1$. The quotient has degree $n-1$ and leading coefficient $a_n$. If it is nonconstant, apply the root argument to the quotient and factor again. Repeating reduces the degree by one at each step and leaves the constant $a_n$. This gives
+shows that $p(z)=p(z)-p(\lambda_1)$ is divisible by $z-\lambda_1$. The quotient has degree $n-1$ and leading coefficient $a_n$. Repeating the argument on each nonconstant quotient lowers the degree by one at each step, giving
 
 $$
 p(z)=a_n(z-\lambda_1)\cdots(z-\lambda_n).
@@ -647,7 +645,7 @@ The same root may occur at more than one step, so repetitions are allowed. ◻
 
 The characteristic polynomial of an $n$-by-$n$ complex matrix therefore has $n$ roots counted with multiplicity. The multiplicity of $\lambda$ is the number of factors equal to $(z-\lambda)$. The $n$ eigenvalues need not be distinct. Since the convention here is $p_M(z)=\det(M-zI)$, its factorization has leading coefficient $(-1)^n$.
 
-:::div{id="web:sections/linear-algebra-i/07-eigenvalues-and-diagonalization/04-complex-eigenvalues:5997" class="result example"}
+:::div{id="web:sections/linear-algebra-i/07-eigenvalues-and-diagonalization/04-complex-eigenvalues:5752" class="result example"}
 
 **Example 7.4.5.** For the identity matrix on $\mathbb F^2$,
 
@@ -708,24 +706,9 @@ $$
 
 :::div{class="proof"}
 
-*Proof.* Let $M$ be the given $n$-by-$n$ matrix, and write $r=\dim E_\lambda(M)$. Since $\lambda$ is an eigenvalue, its eigenspace contains a nonzero vector, so $r\ge1$. Choose a basis $(v_1,\ldots,v_r)$ of this eigenspace and extend it to a basis of $\mathbb{C}^n$, using [Proposition 1.2.6](/notes/linear-algebra/linear-algebra-i/vector-spaces-and-bases/#thm:linear-algebra-i:basis-extension). The matrix in this new basis has the same characteristic polynomial as $M$, since similarity preserves characteristic polynomials.
+*Proof.* Let $M$ be the given $n$-by-$n$ matrix, and write $r=\dim E_\lambda(M)$. Since $\lambda$ is an eigenvalue, its eigenspace contains a nonzero vector, so $r\ge1$. Choose a basis $(v_1,\ldots,v_r)$ of this eigenspace and extend it to a basis of $\mathbb{C}^n$, using [Proposition 1.2.6](/notes/linear-algebra/linear-algebra-i/vector-spaces-and-bases/#thm:linear-algebra-i:basis-extension). Let $T$ represent the map in this basis. Similarity gives $p_M(x)=\det(T-xI)$.
 
-If $r=n$, every vector of this basis is multiplied by $\lambda$. The representing matrix is $\lambda I_n$, so its characteristic polynomial is $(\lambda-x)^n$. Thus $m_\lambda=n=r$.
-
-Suppose $r<n$. Since $Mv_j=\lambda v_j$ for $j\le r$, the matrix in the extended basis has the form
-
-$$
-T=\begin{bmatrix}\lambda I_r&B\\0&C\end{bmatrix},
-    \qquad C\in\mathrm M_{(n-r)\times(n-r)}(\mathbb{C}).
-$$
-
-In the permutation expansion of $\det(T-xI)$ from [Equation 5.4](/notes/linear-algebra/linear-algebra-i/determinants/#eq:linear-algebra-i:determinant-permutation-formula), column $j\le r$ has only one possibly nonzero entry, in row $j$. Every contributing permutation must therefore fix those first $r$ indices. The remaining factors select one entry from each row and column of $C-xI$. Their permutation has the same sign as the full permutation, since a decomposition into transpositions of the last $n-r$ indices also decomposes the full permutation. Consequently,
-
-$$
-p_M(x)=p_T(x)=(\lambda-x)^r\det(C-xI).
-$$
-
-The factor $(\lambda-x)^r=(-1)^r(x-\lambda)^r$ shows that $\lambda$ has root multiplicity at least $r$. Hence $1\le\dim E_\lambda(M)\le m_\lambda$, as claimed. ◻
+For $j\le r$, we have $Mv_j=\lambda v_j$, so column $j$ of $T-xI$ has $\lambda-x$ in row $j$ and zeros elsewhere. Each term in [Equation 5.4](/notes/linear-algebra/linear-algebra-i/determinants/#eq:linear-algebra-i:determinant-permutation-formula) selects one entry from every column. Thus every nonzero term contains a factor $\lambda-x$ from each of the first $r$ columns, even when $r=n$. Their sum $p_M(x)$ is divisible by $(\lambda-x)^r=(-1)^r(x-\lambda)^r$, so $m_\lambda\ge r$. ◻
 
 :::
 
@@ -876,11 +859,11 @@ The coordinate axes are transversal. In contrast, three distinct lines through z
 
 ::::figure{id="fig:linear-algebra-i:three-lines-not-transversal"}
 
-[![A real-plane schematic. Each pair of distinct lines meets only at zero, but any two span the plane. Thus S\_3\\cap(S\_1+S\_2)=S\_3\\ne\\\{0\\\}.](/notes/linear-algebra/figures/three-lines-not-transversal.svg){.tikz-diagram}](/notes/linear-algebra/figures/three-lines-not-transversal.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![Each pair of lines meets only at zero, but any two span the plane. Thus S\_3\\cap(S\_1+S\_2)=S\_3\\ne\\\{0\\\}.](/notes/linear-algebra/figures/three-lines-not-transversal.svg){.tikz-diagram}](/notes/linear-algebra/figures/three-lines-not-transversal.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure 7.7. A real-plane schematic. Each pair of distinct lines meets only at zero, but any two span the plane. Thus $S_3\cap(S_1+S_2)=S_3\ne\{0\}$.
+Figure 7.7. Each pair of lines meets only at zero, but any two span the plane. Thus $S_3\cap(S_1+S_2)=S_3\ne\{0\}$.
 
 :::
 
@@ -909,7 +892,7 @@ For two equal sums, subtract them. Each $s_j-t_j$ belongs to $S_j$, and their su
 
 :::
 
-:::div{id="web:sections/linear-algebra-i/07-eigenvalues-and-diagonalization/06-direct-sums:2292" class="result definition"}
+:::div{id="web:sections/linear-algebra-i/07-eigenvalues-and-diagonalization/06-direct-sums:2259" class="result definition"}
 
 **Definition 7.6.4 (Direct sum).** If $S_1,\ldots,S_k$ are transversal and $S_1+\cdots+S_k=V$, then $V$ is their direct sum, written
 
@@ -929,11 +912,11 @@ For two complementary lines in $\mathbb{R}^2$, each vector has one component on 
 
 ::::figure{id="fig:linear-algebra-i:direct-sum-components"}
 
-[![A real-plane schematic of V=S\\oplus T. The decomposition v=s+t, with s\\in S and t\\in T, is unique. The summands need not be perpendicular.](/notes/linear-algebra/figures/direct-sum-components.svg){.tikz-diagram}](/notes/linear-algebra/figures/direct-sum-components.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![Since V=S\\oplus T, the decomposition v=s+t, with s\\in S and t\\in T, is unique. The summands need not be perpendicular.](/notes/linear-algebra/figures/direct-sum-components.svg){.tikz-diagram}](/notes/linear-algebra/figures/direct-sum-components.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure 7.8. A real-plane schematic of $V=S\oplus T$. The decomposition $v=s+t$, with $s\in S$ and $t\in T$, is unique. The summands need not be perpendicular.
+Figure 7.8. Since $V=S\oplus T$, the decomposition $v=s+t$, with $s\in S$ and $t\in T$, is unique. The summands need not be perpendicular.
 
 :::
 
@@ -1087,21 +1070,15 @@ $$
 
 This matrix is upper triangular, completing the induction.
 
-Fix $M=HTH^{-1}$ in this form, and let $\varepsilon>0$ be an arbitrary prescribed error in each entry. The number
+Fix $M=HTH^{-1}$ in this form and let $\varepsilon>0$. We will change only the diagonal entries of $T$. To control the error after changing back to the original basis, set
 
 $$
 K=\max_{1\le i,j\le n}
-      \sum_{k=1}^n |H^i_k|\,|(H^{-1})^k_j|
+      \sum_{k=1}^n |H^i_k|\,|(H^{-1})^k_j|,
+    \qquad \delta=\frac{\varepsilon}{K+1}.
 $$
 
-is finite and nonnegative. Put $\delta=\varepsilon/(K+1)>0$. Write the diagonal entries of $T$ as $\mu_1,\ldots,\mu_n$. Choose real numbers $\eta_1,\ldots,\eta_n$, each with $0<\eta_j<\delta$, so that the numbers $\mu_j+\eta_j$ are all distinct. This can be done successively. At step $j$, equality with one of the previous $j-1$ values forbids at most $j-1$ choices for $\eta_j$. The $n$ candidates
-
-$$
-\frac{\delta}{n+1},\frac{2\delta}{n+1},\ldots,
-      \frac{n\delta}{n+1}
-$$
-
-all lie in $(0,\delta)$, so at least one candidate is permitted.
+Write the diagonal entries of $T$ as $\mu_1,\ldots,\mu_n$. Choose $\eta_j\in(0,\delta)$ successively so that the $\mu_j+\eta_j$ are distinct. Each earlier value rules out at most one choice of $\eta_j$, leaving infinitely many available.
 
 Define
 
@@ -1110,7 +1087,7 @@ $$
     \qquad T_\delta=T+\Delta.
 $$
 
-This is upper triangular with distinct diagonal entries. In the permutation expansion of $\det(T_\delta-xI)$, a nonzero term requires $\sigma(j)\le j$ for every column $j$. This forces $\sigma(1)=1$, then $\sigma(2)=2$, and successively $\sigma(j)=j$ for all $j$. Thus only the identity permutation contributes, and the characteristic polynomial is $\prod_{j=1}^n(\mu_j+\eta_j-x)$. Thus $T_\delta$ has $n$ distinct eigenvalues. By [Corollary 7.6.8](/notes/linear-algebra/linear-algebra-i/eigenvalues-and-diagonalization/#thm:linear-algebra-i:distinct-eigenvalues-diagonalizable), $T_\delta$ is diagonalizable. Therefore $N=HT_\delta H^{-1}$ is also diagonalizable. Indeed, if $T_\delta=SDS^{-1}$, then $N=(HS)D(HS)^{-1}$.
+Since $T_\delta$ is upper triangular, its eigenvalues are its diagonal entries by [§ 7.3](/notes/linear-algebra/linear-algebra-i/eigenvalues-and-diagonalization/#sec:linear-algebra-i:computing-eigenspaces). They are distinct, so [Corollary 7.6.8](/notes/linear-algebra/linear-algebra-i/eigenvalues-and-diagonalization/#thm:linear-algebra-i:distinct-eigenvalues-diagonalizable) gives $T_\delta=SDS^{-1}$ with $D$ diagonal. Hence $N=HT_\delta H^{-1}=(HS)D(HS)^{-1}$ is diagonalizable.
 
 Finally, $N-M=H\Delta H^{-1}$. For every pair of indices,
 

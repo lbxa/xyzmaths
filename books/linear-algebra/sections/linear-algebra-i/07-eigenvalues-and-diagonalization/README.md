@@ -7,6 +7,7 @@ for every photo and PDF page.
 
 - [Eigenvalues and eigenspaces](01-eigenvalues-and-eigenspaces.tex)
   includes the supplied subspace and intersection proofs and coordinate correspondence.
+  Set 6 Problem 4 follows the matrix form of the eigenvector equation.
 - [Characteristic polynomials and similarity](02-characteristic-polynomials-and-similarity.tex)
   preserves p(x)=det(M-xI), the change-of-basis convention F=EH, and the
   zero/nilpotent counterexample to the converse of polynomial invariance.
@@ -22,6 +23,12 @@ for every photo and PDF page.
   transversality, and spanning-eigenspaces arguments.
 
 ## Changelog
+
+### 2026-12-21
+
+- Point from the quotient in §7.1 to its symmetric case in §11.3.
+  Return to the determinant criterion before characteristic polynomials.
+  Keep the unrestricted critical-point claim flagged.
 
 ### 2026-11-11
 

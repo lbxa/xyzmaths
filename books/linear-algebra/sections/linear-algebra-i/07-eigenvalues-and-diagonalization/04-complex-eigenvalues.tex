@@ -14,8 +14,8 @@ A complex number has the form \(z=x+iy\), with \(x,y\in\R\) and
 \begin{marginfigure}
   \centering
   \input{figures/complex-conjugation}
-  \caption[Conjugation in the complex plane]{A schematic for \(x,y>0\).
-    Conjugation reflects a point across the real axis. The distance from
+  \caption[Conjugation in the complex plane]{Conjugation reflects
+    \(z=x+iy\) across the real axis. Here \(x,y>0\). The distance from
     zero is \(\lvert z\rvert=\sqrt{x^2+y^2}\) for both points.}
   \label{fig:linear-algebra-i:complex-conjugation}
 \end{marginfigure}
@@ -85,23 +85,17 @@ disc in \(\R^2\) attains its minimum. We also use the polar description
 of a nonzero complex number and the trigonometric angle-addition formulas.
 
 \begin{proof}
-  We first prove that every nonconstant complex polynomial has a root.
-  Write \(C=\sum_{j=0}^{n-1}|a_j|\). For \(|z|\ge1\), the triangle
-  inequality gives
+  We will show that the minimum of \(|p|\) is zero.
+  Put \(C=\sum_{j=0}^{n-1}|a_j|\). For \(|z|\ge1\), the sum of the
+  moduli of the lower-degree terms is at most \(C|z|^{n-1}\). If also
+  \(|z|\ge 2C/|a_n|\), the triangle inequality gives
   \[
-    |p(z)|\ge |a_n||z|^n-C|z|^{n-1}.
+    |p(z)|\ge |a_n||z|^n-C|z|^{n-1}\ge \tfrac12|a_n||z|^n.
   \]
-  If also \(|z|\ge 2C/|a_n|\), then
-  \[
-    |p(z)|\ge \tfrac12|a_n||z|^n.
-  \]
-  Consequently, \(|p(z)|\) tends to infinity as \(|z|\) tends to
-  infinity. Choose \(R\) large enough that
-  \(|p(z)|>|p(0)|\) whenever \(|z|>R\). On the closed disc
-  \(|z|\le R\), continuity gives a point \(z_0\) where \(|p|\)
-  attains its minimum. This minimum is at most \(|p(0)|\), so no point
-  outside the disc has a smaller value. Thus \(z_0\) is a global
-  minimum of \(|p|\).
+  This bound tends to infinity, so choose \(R>0\) with
+  \(|p(z)|>|p(0)|\) for \(|z|>R\). By continuity, \(|p|\) attains
+  a minimum at some \(z_0\) on the closed disc \(|z|\le R\).
+  Since \(|p(z_0)|\le|p(0)|\), this minimum is global.
 
   Suppose \(c=p(z_0)\ne0\). Expanding the polynomial around \(z_0\)
   and dividing by \(c\), write
@@ -142,10 +136,9 @@ of a nonzero complex number and the trigonometric angle-addition formulas.
     \end{aligned}
   \]
   Hence \(|p(z_0+tu)|<|c|=|p(z_0)|\), contradicting the global
-  minimality of \(z_0\). Therefore \(p(z_0)=0\), proving that a root
-  exists.
+  minimality of \(z_0\). Therefore \(p(z_0)=0\).
 
-  Let \(\lambda_1\) be a root. The identity
+  Set \(\lambda_1=z_0\). The identity
   \[
     z^j-\lambda_1^j
       =(z-\lambda_1)
@@ -153,9 +146,8 @@ of a nonzero complex number and the trigonometric angle-addition formulas.
   \]
   shows that \(p(z)=p(z)-p(\lambda_1)\) is divisible by
   \(z-\lambda_1\). The quotient has degree \(n-1\) and leading
-  coefficient \(a_n\). If it is nonconstant, apply the root argument
-  to the quotient and factor again. Repeating reduces the degree by one
-  at each step and leaves the constant \(a_n\). This gives
+  coefficient \(a_n\). Repeating the argument on each nonconstant
+  quotient lowers the degree by one at each step, giving
   \[
     p(z)=a_n(z-\lambda_1)\cdots(z-\lambda_n).
   \]
@@ -231,34 +223,16 @@ vectors that the shear fixes.
   Choose a basis \((v_1,\ldots,v_r)\) of this eigenspace and extend it
   to a basis of \(\C^n\), using
   \autoref{thm:linear-algebra-i:basis-extension}.
-  The matrix in this new basis has the same characteristic polynomial
-  as \(M\), since similarity preserves characteristic polynomials.
+  Let \(T\) represent the map in this basis. Similarity gives
+  \(p_M(x)=\det(T-xI)\).
 
-  If \(r=n\), every vector of this basis is multiplied by \(\lambda\).
-  The representing matrix is \(\lambda I_n\), so its characteristic
-  polynomial is \((\lambda-x)^n\). Thus \(m_\lambda=n=r\).
-
-  Suppose \(r<n\). Since \(Mv_j=\lambda v_j\) for \(j\le r\),
-  the matrix in the extended basis has the form
-  \[
-    T=\begin{bmatrix}\lambda I_r&B\\0&C\end{bmatrix},
-    \qquad C\in\mathrm M_{(n-r)\times(n-r)}(\C).
-  \]
-  In the permutation expansion of \(\det(T-xI)\) from
-  \autoref{eq:linear-algebra-i:determinant-permutation-formula},
-  column \(j\le r\) has only one
-  possibly nonzero entry, in row \(j\). Every contributing permutation
-  must therefore fix those first \(r\) indices. The remaining factors
-  select one entry from each row and column of \(C-xI\). Their
-  permutation has the same sign as the full permutation, since a
-  decomposition into transpositions of the last \(n-r\) indices also
-  decomposes the full permutation. Consequently,
-  \[
-    p_M(x)=p_T(x)=(\lambda-x)^r\det(C-xI).
-  \]
-  The factor \((\lambda-x)^r=(-1)^r(x-\lambda)^r\) shows that
-  \(\lambda\) has root multiplicity at least \(r\). Hence
-  \(1\le\dim E_\lambda(M)\le m_\lambda\), as claimed.
+  For \(j\le r\), we have \(Mv_j=\lambda v_j\), so column \(j\) of
+  \(T-xI\) has \(\lambda-x\) in row \(j\) and zeros elsewhere.
+  Each term in \autoref{eq:linear-algebra-i:determinant-permutation-formula}
+  selects one entry from every column. Thus every nonzero term contains
+  a factor \(\lambda-x\) from each of the first \(r\) columns, even
+  when \(r=n\). Their sum \(p_M(x)\) is divisible by
+  \((\lambda-x)^r=(-1)^r(x-\lambda)^r\), so \(m_\lambda\ge r\).
 \end{proof}
 \end{pendingreview}
 

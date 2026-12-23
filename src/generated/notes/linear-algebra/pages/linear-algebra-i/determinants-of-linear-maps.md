@@ -124,11 +124,11 @@ The real two-dimensional case is visualized in [Figure 6.2](/notes/linear-algebr
 
 ::::figure{id="fig:linear-algebra-i:determinant-linear-map"}
 
-[![A real-plane schematic. Applying L to both edges multiplies their oriented area by \\det L. The drawing shows positive areas. A negative determinant reverses orientation.](/notes/linear-algebra/figures/determinant-linear-map.svg){.tikz-diagram}](/notes/linear-algebra/figures/determinant-linear-map.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![In the plane, applying L to both edges multiplies their oriented area by \\det L. The drawing shows positive areas. A negative determinant reverses orientation.](/notes/linear-algebra/figures/determinant-linear-map.svg){.tikz-diagram}](/notes/linear-algebra/figures/determinant-linear-map.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure 6.2. A real-plane schematic. Applying $L$ to both edges multiplies their oriented area by $\det L$. The drawing shows positive areas. A negative determinant reverses orientation.
+Figure 6.2. In the plane, applying $L$ to both edges multiplies their oriented area by $\det L$. The drawing shows positive areas. A negative determinant reverses orientation.
 
 :::
 
@@ -379,7 +379,7 @@ $$
   M\text{ is singular}.
 $$
 
-There is also a direct calculation using the adapted bases of [Equation 4.1](/notes/linear-algebra/linear-algebra-i/kernel-image-and-rank/#eq:linear-algebra-i:kernel-first-normal-form). Writing $r=\operatorname{rank}M$, place the domain basis vectors with independent nonzero images first. Suitable invertible basis matrices $E,F$ then satisfy
+:span[For a direct calculation, use the image-first normal form of [Proposition 4.3.17](/notes/linear-algebra/linear-algebra-i/kernel-image-and-rank/#thm:linear-algebra-i:image-first-normal-form).]{class="pending-review"} Writing $r=\operatorname{rank}M$, place the domain basis vectors with independent nonzero images first. Suitable invertible basis matrices $E,F$ then satisfy
 
 $$
 ME=FJ_r,\qquad M=FJ_rE^{-1},
@@ -480,11 +480,11 @@ Thus a singular square system over $\mathbb{R}$ has either no solution or infini
 
 ::::figure{id="fig:linear-algebra-i:affine-solution-fiber"}
 
-[![A real-plane schematic for a nonempty singular system. Moving from x\_0 by any kernel vector v gives another solution x\_0+v. The two lines are parallel.](/notes/linear-algebra/figures/affine-solution-fiber.svg){.tikz-diagram}](/notes/linear-algebra/figures/affine-solution-fiber.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![Here \\ker A is a line in \\mathbb\{R\}^2. Translating it by a solution x\_0 gives the parallel line of all solutions x\_0+v, with v\\in\\ker A.](/notes/linear-algebra/figures/affine-solution-fiber.svg){.tikz-diagram}](/notes/linear-algebra/figures/affine-solution-fiber.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure 6.3. A real-plane schematic for a nonempty singular system. Moving from $x_0$ by any kernel vector $v$ gives another solution $x_0+v$. The two lines are parallel.
+Figure 6.3. Here $\ker A$ is a line in $\mathbb{R}^2$. Translating it by a solution $x_0$ gives the parallel line of all solutions $x_0+v$, with $v\in\ker A$.
 
 :::
 
