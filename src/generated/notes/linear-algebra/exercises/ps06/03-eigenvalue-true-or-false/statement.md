@@ -1,7 +1,7 @@
 ---
 key: "ps06:eigenvalue-true-or-false"
 source: "problems/ps06/03-eigenvalue-true-or-false/problem"
-title: "Exercise"
+title: "True or false on eigenvalues and similarity"
 number: "7.4.7"
 assignment: "ps06"
 question: 3

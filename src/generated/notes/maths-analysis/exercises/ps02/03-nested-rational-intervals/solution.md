@@ -15,17 +15,17 @@ $$
 a_n<\sqrt2<b_n,\qquad b_n-a_n=10^{-n}.
 $$
 
-[Figure C.12](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps02:rational-nested-intervals) illustrates these rational intervals around the excluded point $\sqrt2$.
+[Figure C.13](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps02:rational-nested-intervals) illustrates these rational intervals around the excluded point $\sqrt2$.
 
 :::::div{class="margin-figure"}
 
 ::::figure{id="fig:ps02:rational-nested-intervals"}
 
-[![Schematic intervals \[a\_n,b\_n\]\\cap\\mathbb\{Q\}. Hollow markers indicate that \\sqrt2\\notin\\mathbb\{Q\}; all endpoints are rational.](/notes/maths-analysis/figures/rational-nested-intervals.svg){.tikz-diagram}](/notes/maths-analysis/figures/rational-nested-intervals.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![Each \[a\_n,b\_n\]\\cap\\mathbb\{Q\} contains both rational endpoints. The hollow circles mark the excluded irrational number \\sqrt2. The widths are not to scale.](/notes/maths-analysis/figures/rational-nested-intervals.svg){.tikz-diagram}](/notes/maths-analysis/figures/rational-nested-intervals.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure C.12. Schematic intervals $[a_n,b_n]\cap\mathbb{Q}$. Hollow markers indicate that $\sqrt2\notin\mathbb{Q}$; all endpoints are rational.
+Figure C.13. Each $[a_n,b_n]\cap\mathbb{Q}$ contains both rational endpoints. The hollow circles mark the excluded irrational number $\sqrt2$. The widths are not to scale.
 
 :::
 
@@ -66,7 +66,7 @@ What fails is the *completeness of $\mathbb{Q}$*. The corresponding closed inter
 
 ::::::
 
-:::notes{id="footnotes-109"}
+:::notes{id="footnotes-110"}
 
 [^111]: *Squeeze theorem.* If $u_n\leq v_n\leq w_n$ and $u_n,w_n\to\ell$, then $v_n\to\ell$.
 

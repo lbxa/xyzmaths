@@ -23,6 +23,12 @@ notation, bibliography, and source records with the book.
 
 ### Shared book conventions
 
+Each LaTeX manuscript is the source of truth for its text, mathematics,
+reading order, numbering and cross-references. Make editorial changes there
+and regenerate the web edition. Keep web adaptations to presentation and
+navigation, including solution toggles and links to margin notes. Leave
+printed margin notes unnumbered.
+
 Work in the smallest relevant topic file. Use two-space indentation, numbered
 lowercase hyphenated filenames, explicit `\input` lists, and stable labels
 independent of the filenames. Each book's `main.tex` selects its parts,
@@ -61,6 +67,8 @@ previews and Markdown editions. A numbered **Problem Set 3** contains
 **Problem 1**, **Problem 2** and so on in source order. In handouts,
 `\problemset{3}` sets the title, running heads and local numbering.
 Exercises outside a numbered set appear under **Additional exercises**.
+Give each shared exercise a concise descriptive optional title for the
+printed heading and the web reader's contents menu.
 
 In the main text, references and solutions appendix, use **Exercise** with
 the book number. Use `\autoref{ex:psNN:topic}` in shared text so the same
@@ -88,8 +96,8 @@ numbers, labels, and destinations. Keep a pending notice for missing solutions.
 
 ### Review and delivery
 
-Use imperative commit subjects and keep contributions focused. Record book
-contributions in the relevant `sections/front-matter/acknowledgements.tex`.
+Use imperative commit subjects and keep contributions focused. Lucas maintains
+the acknowledgements in both books. Leave those files to him.
 In pull requests, identify the topics, sources, build results, and related
 issues. Include page screenshots for layout changes.
 
@@ -145,15 +153,15 @@ Build toward a Web 1.0 hacker-academic aesthetic with restrained digital brutali
 
 - Favor document-first, raw-HTML-like structure over card-heavy application UI.
 - Leave unstyled content in the browser's generic `serif` family. Do not substitute Tailwind's `ui-serif` preset or a named serif stack. Use the monospace token selectively for code, metadata, terminal-like labels, and technical navigation.
-- Use a white document canvas with black text, set against black when a surrounding page or display frame is present.
+- Use a white document canvas with black text that fills the viewport edge to edge.
 - Keep links recognizably Web 1.0: blue, underlined, and purple when visited unless usability requires a different state.
 - Create hierarchy with semantic headings, paragraphs, lists, tables, and horizontal rules rather than ornamental components.
 - Prefer dense, credible technical content with generous unused space around the document.
 - Keep navigation narrow and list-like. Use minimal imagery, animation, gradients, shadows, and decoration.
-- Frame the plain manuscript with a rounded dark surround. Use the shared `control` radius for interactive elements and the `panel` radius for floating menus and drawers.
+- Use the shared `control` radius for interactive elements and the `panel` radius for floating menus and drawers.
 - Aim for technical, institutional, archival, and highly credible—not polished SaaS, playful consumer UI, or glossy futurism.
 
-Concise design prompt: "A Web 1.0 research-lab website with raw HTML structure, monochrome typography, blue underlined links, dense technical content and restrained digital brutalism, presented inside a dark rounded computer-display frame."
+Concise design prompt: "A Web 1.0 research-lab website with raw HTML structure, monochrome typography, blue underlined links, dense technical content and restrained digital brutalism on an edge-to-edge document canvas."
 
 ## Development
 

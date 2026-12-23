@@ -1,7 +1,7 @@
 ---
 key: "ps03:continuous-functions-infinite-dimension"
 source: "problems/ps03/02-continuous-functions-infinite-dimension/problem"
-title: "Exercise"
+title: "Infinite dimension of continuous functions"
 number: "1.2.22"
 assignment: "ps03"
 question: 2

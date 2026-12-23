@@ -1,43 +1,26 @@
-:::div{class="proof"}
+::::div{class="proof"}
 
-*Solution.* Let $m>n\ge0$ and consider the following partial sums.
-
-$$
-S_n=\sum_{k=0}^{n}(-1)^k a_k,\quad
-    S_m=\sum_{k=0}^{m}(-1)^k a_k.
-$$
-
-To prove $(S_n)$ converges we need to show that it satisfies the Cauchy convergence criterion. For every $\varepsilon>0$ we need to find $N\in\mathbb{N}$ such that for $m,n\ge N$,
+*Solution.* :span[We apply the Cauchy criterion to the partial sums]{class="pending-review"}
 
 $$
-|S_m-S_n|<\varepsilon.
+S_n=\sum_{k=0}^{n}(-1)^k a_k,\qquad n\ge0.
 $$
 
-There are $\ell=m-n$ terms in the finite tail. Put
+:::div{class="pending-review"}
+
+For $m>n$, the tail has $\ell=m-n$ terms. Setting $k=n+j$ and factoring out the sign of the first term gives
 
 $$
-T=\sum_{j=1}^{\ell}(-1)^{j-1}a_{n+j}.
+S_m-S_n=\sum_{k=n+1}^{m}(-1)^k a_k=(-1)^{n+1}T,
+      \qquad
+      T=\sum_{j=1}^{\ell}(-1)^{j-1}a_{n+j}.
 $$
 
-Its first term is $a_{n+1}$ and its last is $(-1)^{\ell-1}a_m$. This notation keeps the final term explicit, including for short tails.
+Thus $|S_m-S_n|=|T|$. We will bound $T$ from below and above by pairing its terms in two ways.
 
-We start by understanding the nature of the sequence.
+:::
 
-$$
-\begin{aligned}
-    |S_m-S_n|
-      &=\left|\sum_{k=0}^{m}(-1)^k a_k-\sum_{k=0}^{n}(-1)^k a_k\right|\\
-      &=\left|\sum_{k=n+1}^{m}(-1)^k a_k\right|\\
-      &=\left|(-1)^{n+1}T\right|\\
-      &=\left|(-1)^{n+1}\right||T|\\
-      &=|T|.
-  
-\end{aligned}
-$$
-
-The third equality uses $k=n+j$, so $(-1)^k=(-1)^{n+1}(-1)^{j-1}$. Grouping by the following pairs requires accounting for the parity of the tail.
-
-An empty sum below is zero. If $\ell=2r$ with $r\ge1$, every term is paired. If $\ell=2r+1$ with $r\ge0$, the last term is positive and remains unpaired. Thus
+An empty sum below is zero. If $\ell=2r$ with $r\ge1$, every term is paired. If $\ell=2r+1$ with $r\ge0$, the last term :span[$a_m$]{class="pending-review"} remains unpaired. Thus
 
 $$
 \begin{aligned}
@@ -49,7 +32,7 @@ $$
 \end{aligned}
 $$
 
-Since $a_n\ge a_{n+1}$, each pair $(a_n-a_{n+1})\ge0$, and any unpaired $a_m$ is also nonnegative. Thus the alternating tail is nonnegative in the sense that $T\ge0$. Now consider a different arrangement of pairs.
+:span[Each difference is nonnegative since $(a_n)$ is nonincreasing. Any unpaired $a_m$ is also nonnegative, so $T\ge0$.]{class="pending-review"}
 
 Leaving the first term alone and pairing from the second gives
 
@@ -65,15 +48,7 @@ $$
 
 The last term is subtracted in the even case. In the odd case, every term after the first is paired. This includes $\ell=1$, when $r=0$ and $T=a_{n+1}$.
 
-Similarly, each pair $(a_n-a_{n+1})\ge0$, and $a_m\ge0$, so $T\le a_{n+1}$. Since $T\ge0$, we have $|T|=T$. Therefore $|S_m-S_n|$ can be at most $|a_{n+1}|$.
-
-$$
-\begin{aligned}
-    |S_m-S_n|&\le|a_{n+1}|,\\
-    |S_m-S_n|&\le a_{n+1},\quad a_n\ge0.
-  
-\end{aligned}
-$$
+:span[Every quantity subtracted from $a_{n+1}$ is nonnegative. Combining the two bounds gives $|S_m-S_n|=|T|=T\le a_{n+1}$.]{class="pending-review"}
 
 Since $\lim_{n\to\infty}a_n=0$, for every $\varepsilon>0$ there exists $N\in\mathbb{N}$ such that $a_n<\varepsilon$ for all $n\ge N$.
 
@@ -83,14 +58,6 @@ $$
 |S_m-S_n|\le a_{n+1}\le a_n<\varepsilon.
 $$
 
-Swapping the indices preserves the absolute difference, and equal indices give zero. Hence the same $\varepsilon$ bound holds for every pair $m,n\ge N$.
+Swapping the indices preserves the absolute difference, and equal indices give zero. :span[Thus $(S_n)$ is Cauchy and converges by completeness of $\mathbb{R}$. Hence the alternating series converges.]{class="pending-review"} ◻
 
-Hence $(S_n)$ satisfies the Cauchy convergence criterion and therefore converges in $\mathbb{R}$. Consequently, the alternating series
-
-$$
-\sum_{n=0}^{\infty}(-1)^n a_n
-$$
-
-converges. ◻
-
-:::
+::::

@@ -1,7 +1,7 @@
 ---
 key: "ps07:disjoint-subspaces-independence"
 source: "problems/ps07/03-disjoint-subspaces-independence/problem"
-title: "Exercise"
+title: "Linear independence from a trivial intersection"
 number: "7.6.1"
 assignment: "ps07"
 question: 3

@@ -11,7 +11,7 @@ $$
 \end{aligned}
 $$
 
-The reciprocals tend to zero, so these three subsequences converge to $0$, $h$, and $-h$, respectively. Each of these numbers is therefore a limit point. [Figure C.11](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps03:oscillating-sequence) shows the three groups of terms approaching their limits.
+The reciprocals tend to zero, so these three subsequences converge to $0$, $h$, and $-h$, respectively. Each of these numbers is therefore a limit point. [Figure C.20](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps03:oscillating-sequence) shows the three groups of terms approaching their limits.
 
 :::::div{class="margin-figure"}
 
@@ -21,7 +21,7 @@ The reciprocals tend to zero, so these three subsequences converge to $0$, $h$, 
 
 :::figcaption
 
-Figure C.11. The first eighteen terms. The dashed lines mark $\pm\sqrt{3}/2$; the horizontal axis marks the third limit, $0$.
+Figure C.20. The first eighteen terms. The dashed lines mark $\pm\sqrt{3}/2$; the horizontal axis marks the third limit, $0$.
 
 :::
 

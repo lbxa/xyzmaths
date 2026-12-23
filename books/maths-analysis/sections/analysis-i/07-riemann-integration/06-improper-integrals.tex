@@ -1,0 +1,353 @@
+% !TEX root = ../../../main.tex
+% LEC09 IMG_9621; LEC10 IMG_9638--IMG_9639, IMG_9642--IMG_9644.
+% LEC11 IMG_9651 (lower half), IMG_9652, IMG_9653 (upper half).
+\section{Improper integrals}
+\label{sec:analysis-i:improper-integrals}
+
+\pendingreviewtext{For $R>1$ the fundamental theorem gives
+$\int_1^R x^{-2}\,dx=1-1/R$. As $R$ grows, the area approaches $1$.
+Can we give a meaning to the integral all the way to infinity?}
+The Riemann integral so far has been defined for finite closed intervals.
+An improper integral extends the construction through a second limit,
+in which an endpoint of the interval approaches infinity or a singularity
+of the integrand.
+
+\begin{definition}[Improper integral]
+  \label{thm:analysis-i:improper-integral}
+  Suppose $f$ is Riemann integrable on $[a,A]$ for every $A>a$.
+  If the finite limit exists, define
+  \[
+    \int_a^\infty f(x)\,dx=\lim_{A\to\infty}\int_a^A f(x)\,dx.
+  \]
+  If $f$ is Riemann integrable on $[-B,a]$ for all sufficiently
+  large $B$, define the integral to $a$ from $-\infty$ analogously.
+  The integral on the whole real line is
+  \[
+    \int_{-\infty}^\infty f(x)\,dx
+      =\int_{-\infty}^a f(x)\,dx+\int_a^\infty f(x)\,dx,
+  \]
+  provided both one-sided limits exist separately and are finite.
+
+  For a function defined on $(a,b]$ and integrable on each
+  $[a+\varepsilon,b]$, define the improper integral at $a$ by
+  \[
+    \int_a^b f(x)\,dx=\lim_{\varepsilon\to0^+}
+                       \int_{a+\varepsilon}^b f(x)\,dx
+  \]
+  when the limit exists and is finite. A singularity at the right
+  endpoint is handled with a limit from the left.
+\end{definition}
+An infinite limit indicates divergence. On the whole real line it
+is also possible to consider the symmetric limit
+\[
+  \operatorname{PV}\int_{-\infty}^\infty f(x)\,dx
+    =\lim_{A\to\infty}\int_{-A}^A f(x)\,dx,
+\]
+called the Cauchy principal value (when it exists). Requiring the
+endpoints to move symmetrically is an extra constraint that can cancel
+positive and negative contributions that diverge separately.
+
+\begin{example}[Symmetric cancellation]
+  \label{ex:analysis-i:symmetric-cancellation}
+  The improper integral of $x$ over $\R$ does not converge. For any
+  fixed $a\in\R$,
+  \begin{align*}
+    \lim_{A\to\infty}\int_a^A x\,dx
+      &=\lim_{A\to\infty}\frac{A^2-a^2}{2}=+\infty,\\
+    \lim_{B\to\infty}\int_{-B}^a x\,dx
+      &=\lim_{B\to\infty}\frac{a^2-B^2}{2}=-\infty.
+  \end{align*}
+  Their sum is undefined. The Cauchy principal value nevertheless
+  exists, since $\int_{-A}^A x\,dx=0$ for every $A>0$.
+  \pendingreviewtext{Moving the left endpoint twice as fast changes
+  the result. In \autoref{fig:integration:principal-value} the negative
+  triangle then has four times the area of the positive one.}
+  % IMG_9638 writes an equality between the divergent integral and
+  % its principal value. This example records their distinct meanings.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/integration/principal-value}
+  \caption[Two ways of letting the endpoints recede.]{%
+    \pendingreviewtext{Both intervals eventually contain any fixed
+    real number as $A\to\infty$. Only the symmetric choice makes
+    the signed areas under $y=x$ cancel.}}
+  \label{fig:integration:principal-value}
+\end{figure}
+
+\begin{example}[A power singularity]
+  \label{ex:analysis-i:power-singularity}
+  Take $p>0$ in $\int_0^1 x^{-p}\,dx$. On a truncated interval
+  $[\varepsilon,1]$ with $0<\varepsilon<1$, the fundamental theorem
+  gives
+  \[
+    \int_\varepsilon^1\frac1{x^p}\,dx
+      =\begin{cases}
+        -\ln\varepsilon,&p=1,\\[2pt]
+        \dfrac{1-\varepsilon^{1-p}}{1-p},&p\ne1.
+      \end{cases}
+  \]
+  If $p=1$ or $p>1$, the corresponding expression tends to $+\infty$
+  as $\varepsilon\to0^+$. If $0<p<1$, the power
+  $\varepsilon^{1-p}\to0$. Hence the integral converges precisely
+  when $0<p<1$ and then
+  \[
+    \int_0^1\frac1{x^p}\,dx=\frac1{1-p}.
+  \]
+  Even in this range, the function remains unbounded near zero,
+  unlike a Riemann integrable function on $[0,1]$.
+\end{example}
+
+% IMG_9621 mentions ln(x) after the unbounded power examples without
+% evaluating its integral. The short calculation applies integration by parts.
+\begin{pendingreview}
+\begin{example}[A logarithmic singularity]
+  \label{ex:analysis-i:logarithmic-singularity}
+  The logarithm is unbounded at zero, but integration by parts
+  evaluates its improper integral on $(0,1]$. For $0<\varepsilon<1$,
+  \begin{align*}
+    \int_\varepsilon^1\ln x\,dx
+      &=\bigl[x\ln x-x\bigr]_\varepsilon^1\\
+      &=-1-\varepsilon\ln\varepsilon+\varepsilon.
+  \end{align*}
+  As $\varepsilon\to0^+$, both $-\ln\varepsilon$ and $1/\varepsilon$
+  tend to $+\infty$. Their derivatives have ratio $\varepsilon$.
+  By L'H\^opital's rule in \autoref{sec:analysis-i:lhopital-rules},
+  $-\varepsilon\ln\varepsilon\to0$. Thus $\int_0^1\ln x\,dx=-1$.
+\end{example}
+\end{pendingreview}
+
+\begin{example}[Integrating the exponential tail]
+  \label{ex:analysis-i:exponential-tail}
+  Another example is
+  \begin{align*}
+    \int_0^\infty e^{-x}\,dx
+      &=\lim_{A\to\infty}\int_0^A e^{-x}\,dx\\
+      &=\lim_{A\to\infty}(1-e^{-A})=1.
+  \end{align*}
+\end{example}
+
+\subsection{Comparing improper integrals}
+
+\pendingreviewtext{The preceding examples have explicit antiderivatives.
+To decide whether an integral converges without finding one, we can
+compare tails, just as we did for series.}
+
+\begin{theorem}[Comparison test for improper integrals]
+  \label{thm:analysis-i:improper-integral-comparison}
+  Suppose $f$ and $g$ are Riemann integrable on every finite
+  subinterval $[a,A]\subseteq[a,\infty)$ and $|f(x)|\le g(x)$
+  throughout this domain. If $\int_a^\infty g(x)\,dx$ is finite,
+  then $\int_a^\infty f(x)\,dx$ converges.
+\end{theorem}
+\begin{proof}
+  For any $a<A<B$, the integral triangle inequality and order
+  preservation give
+  \[
+    \left|\int_A^B f(x)\,dx\right|\le\int_A^B g(x)\,dx.
+  \]
+  But the right-hand side is the difference between the two
+  truncated integrals of $g$ with endpoints $B$ and $A$. It tends to
+  zero as $A,B\to\infty$, since both truncated integrals tend to
+  the same finite limit. Therefore
+  \[
+    \left|\int_a^B f(x)\,dx-\int_a^A f(x)\,dx\right|\to0.
+  \]
+  \pendingreviewtext{In particular, the truncated integrals with integer
+  endpoints $n>a$ form a Cauchy sequence, so they have a finite limit.
+  For any real $B$ tending to infinity, take $A=\lfloor B\rfloor$.
+  The same estimate shows that the difference between the truncations
+  at $B$ and $A$ tends to zero. Thus all the truncated integrals tend
+  to that same limit.}
+\end{proof}
+In particular, convergence of the integral of $|f|$ at infinity
+implies convergence of the integral of $f$. An analogous comparison
+holds at a singular finite endpoint.
+\pendingreviewtext{When the integral of $|f|$ converges, we say that
+the integral of $f$ converges \emph{absolutely}. If the integral of
+$f$ converges while that of $|f|$ diverges, the convergence is
+\emph{conditional}.}
+\marginnote{\pendingreviewtext{Here is Gabriel's horn from
+  \autoref{sec:analysis-i:comparison-tests}. Rotate $y=1/x$ for
+  $x\ge1$ about the $x$-axis. The disks give volume
+  $\pi\int_1^\infty x^{-2}\,dx=\pi$. A ring of the surface has
+  circumference $2\pi/x$ and slant width
+  $ds=\sqrt{1+x^{-4}}\,dx\ge dx$. The area up to $R$ is at least
+  $2\pi\int_1^R dx/x=2\pi\ln R$, which grows without bound.}}
+
+\input{problems/ps11/01-reciprocal-substitution/problem}
+\input{problems/ps11/02-improper-power-integral/problem}
+
+\subsection{Oscillatory integrals}
+
+\pendingreviewtext{When the integral of $|f|$ diverges, comparison by
+magnitude can miss cancellation. Recall how summation by parts
+exploited bounded partial sums in \autoref{sec:analysis-i:dirichlet-test}.
+For an integral, the corresponding quantity is the accumulated integral
+of the oscillating factor.}
+
+% The proof recorded out of order in IMG_9651--IMG_9652 supplies the
+% added regularity hypotheses and integration-by-parts argument for
+% the convergence preview on IMG_9644.
+\begin{theorem}[Dirichlet's test for improper integrals]
+  \label{thm:analysis-i:dirichlet-integral-test}
+  Let $f,g$ be continuously differentiable on $[a,\infty)$. Suppose
+  $F(x)=\int_a^x f(t)\,dt$ is bounded and that
+  \[
+    \int_a^\infty |g'(x)|\,dx<\infty,
+    \qquad \lim_{x\to\infty}g(x)=0.
+  \]
+  Then $\int_a^\infty f(x)g(x)\,dx$ converges.
+\end{theorem}
+\begin{proof}
+  On a finite interval $[a,R]$, the fundamental theorem gives $F'=f$.
+  Integration by parts therefore yields
+  \begin{align*}
+    \int_a^R f(x)g(x)\,dx
+      &=F(R)g(R)-F(a)g(a)\\
+      &\quad-\int_a^R F(x)g'(x)\,dx.
+  \end{align*}
+  Since $F$ is bounded and $g(R)\to0$, the product $F(R)g(R)\to0$.
+  Moreover, with a bound $C>0$ such that $|F(x)|\le C$,
+  \[
+    \int_a^R |F(x)g'(x)|\,dx\le C\int_a^R|g'(x)|\,dx.
+  \]
+  The right-hand integral converges as $R\to\infty$ by assumption.
+  The comparison test shows that the integral of $Fg'$ converges.
+  Thus each term of the integration-by-parts identity has a finite
+  limit as $R\to\infty$, proving the assertion.
+\end{proof}
+
+\begin{corollary}[Sine and cosine with a decreasing amplitude]
+  \label{thm:analysis-i:decreasing-oscillatory-integrals}
+  If $g$ is nonnegative, continuously differentiable, nonincreasing
+  on $[a,\infty)$, and $g(x)\to0$ as $x\to\infty$, then both
+  \[
+    \int_a^\infty g(x)\sin x\,dx,
+    \qquad\int_a^\infty g(x)\cos x\,dx
+  \]
+  converge.
+\end{corollary}
+\begin{proof}
+  The accumulated integrals of $\sin x$ and $\cos x$ from $a$ to
+  a variable endpoint are bounded. By monotonicity, $g'\le0$, so
+  \begin{align*}
+    \int_a^\infty |g'(x)|\,dx
+      &=-\lim_{R\to\infty}\int_a^R g'(x)\,dx\\
+      &=-\lim_{R\to\infty}(g(R)-g(a))=g(a).
+  \end{align*}
+  All the hypotheses of \autoref{thm:analysis-i:dirichlet-integral-test}
+  hold for $f(x)=\sin x$ and for $f(x)=\cos x$.
+\end{proof}
+The same convergence assertion holds for a finite-valued nonnegative
+nonincreasing amplitude tending to zero without the differentiability
+assumption. We state this more general version without proof.
+
+\begin{example}[The Dirichlet integral]
+  \label{ex:analysis-i:dirichlet-integral}
+  Take $f(t)=\sin t$ and $g(t)=1/t$ on $[1,\infty)$. The integral
+  $F(x)=\int_1^x\sin t\,dt=\cos1-\cos x$ is bounded. Moreover,
+  $g(t)\to0$ and
+  \[
+    \int_1^\infty|g'(t)|\,dt=\int_1^\infty\frac1{t^2}\,dt=1.
+  \]
+  Therefore $\int_1^\infty(\sin t)/t\,dt$ converges. Near zero,
+  $\sin t/t\to1$, so the integrand can be continuously extended to
+  zero and the complete integral from zero to infinity converges.
+  Its exact value, which we state without proof, is
+  \[
+    \int_0^\infty\frac{\sin x}{x}\,dx=\frac\pi2.
+  \]
+  \begin{pendingreview}
+    To test absolute convergence, split the tail at the zeros of
+    the sine function. On each interval $[k\pi,(k+1)\pi]$ with
+    $k\ge1$, the sine has constant sign in the interior, so
+    \begin{align*}
+      \int_{k\pi}^{(k+1)\pi}\frac{|\sin x|}{x}\,dx
+        &\ge\frac1{(k+1)\pi}\int_{k\pi}^{(k+1)\pi}|\sin x|\,dx\\
+        &=\frac2{(k+1)\pi}.
+    \end{align*}
+    The harmonic series diverges, so these lower bounds give
+    \[
+      \int_0^\infty\frac{|\sin x|}{x}\,dx=+\infty.
+    \]
+    The Dirichlet integral therefore converges conditionally.
+  \end{pendingreview}
+  The oscillation of the sine function produces cancellation in the
+  convergent integral. \pendingreviewtext{In
+  \autoref{fig:integration:dirichlet-lobes}, the darker lobes change
+  sign when we take the absolute value. Their areas now add to those
+  of the lighter lobes.}
+  On the cosine side, the same theorem gives
+  convergence of $\int_1^\infty(\cos t)/t\,dt$.
+  \pendingreviewtext{The integral $\int_0^\infty(\cos t)/t\,dt$
+  diverges, however, because $\cos t\ge1/2$ for sufficiently small
+  positive $t$, and the integral of $1/(2t)$ diverges at zero.}
+  % IMG_9651 writes both integrals from zero but tests their tails
+  % from 1. It also omits the constant cos 1 in F and the absolute
+  % value of g' in its integral.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/integration/dirichlet-lobes}
+  \caption[Cancellation in the Dirichlet integral.]{%
+    \pendingreviewtext{The two tails start at $\pi$. On successive
+    intervals of length $\pi$ the numerator repeats in magnitude,
+    while the denominator grows. Each lobe has less area than
+    the preceding one.}}
+  \label{fig:integration:dirichlet-lobes}
+\end{figure}
+
+\begin{example}[A Fresnel integral]
+  \label{ex:analysis-i:fresnel-integral}
+  % Original prompt in IMG_9653: study the convergence of the integral
+  % of cos(u^2) from 1 to infinity.
+  For $R>1$, let $I(R)=\int_1^R\cos(u^2)\,du$. The substitution
+  $x=u^2$ gives $dx=2u\,du$ and $du=dx/(2\sqrt{x})$, so
+  \[
+    I(R)=\int_1^{R^2}\frac{\cos x}{2\sqrt{x}}\,dx.
+  \]
+  The amplitude $g(x)=1/(2\sqrt{x})$ is positive, continuously
+  differentiable and decreasing to zero on $[1,\infty)$. By
+  \autoref{thm:analysis-i:decreasing-oscillatory-integrals}, the
+  right-hand integral has a limit as $R^2\to\infty$. Hence
+  $\int_1^\infty\cos(u^2)\,du$ converges.
+\end{example}
+\marginnote{\pendingreviewtext{The peaks of $\cos(u^2)$ keep
+  reaching one. What shrinks is the distance between them. Two
+  successive peaks at $u$ and $v$ satisfy $v^2-u^2=2\pi$, so
+  $v-u=2\pi/(v+u)$. The substitution makes these peaks equally
+  spaced and transfers the shrinking widths to the amplitude.}}
+
+\input{problems/ps10/08-exponential-oscillatory-integral/problem}
+\input{problems/ps11/04-cubic-oscillatory-integral/problem}
+
+\subsection{Special functions and integrals}
+\label{sec:analysis-i:special-integrals}
+
+The Gaussian integral is an important example of an absolutely
+convergent improper integral whose value is
+\[
+  \int_{-\infty}^\infty e^{-t^2}\,dt=\sqrt{\pi}.
+\]
+The evaluation is stated here without proof. Integration also defines
+special functions. The sine integral, arising in applications in
+engineering and physics, is given by
+\[
+  \operatorname{Si}(t)=\int_0^t\frac{\sin x}{x}\,dx.
+\]
+The gamma function is defined for $x>0$ by the convergent improper
+integral
+\[
+  \Gamma(x)=\int_0^\infty t^{x-1}e^{-t}\,dt.
+\]
+% IMG_9644 states the gamma function integral without proving convergence.
+\marginnote{\pendingreviewtext{What might half a factorial mean?
+  Integration by parts gives $\Gamma(x+1)=x\Gamma(x)$ for $x>0$,
+  and $\Gamma(1)=1$, so $\Gamma(n+1)=n!$. With $t=u^2$ the
+  Gaussian integral gives $\Gamma(1/2)=\sqrt{\pi}$. This extension
+  assigns $(1/2)!$ the value $\sqrt{\pi}/2$.}}
+
+\input{problems/ps11/03-gaussian-tail/problem}

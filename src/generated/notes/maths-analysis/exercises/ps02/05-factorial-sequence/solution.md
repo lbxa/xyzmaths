@@ -60,7 +60,7 @@
 
 ::::
 
-:::notes{id="footnotes-110"}
+:::notes{id="footnotes-111"}
 
 [^112]: *Monotone convergence theorem.* Every increasing real sequence that is bounded above converges.
 

@@ -28,6 +28,12 @@ on October 30 and are shared by the appendix and handout.
 
 ## Changelog
 
+### 2026-12-21
+
+- Place the complete minimization problem after the induced norm in
+  §8.4. Its squared inequality now precedes the Cauchy–Schwarz proof
+  that uses it.
+
 ### 2026-12-17
 
 - Pair [review Problems 1 and 2](../../../README.md#review-exercise-placement-map)

@@ -32,7 +32,7 @@ Within each finite set $F_n$, list the roots in increasing order. Read these fin
 
 :::figcaption
 
-Figure C.8. CH excludes intermediate cardinalities. Since $\mathbb{T}$ is uncountable and contained in $\mathbb{R}$, its cardinality must equal $\aleph$.
+Figure C.19. CH excludes intermediate cardinalities. Since $\mathbb{T}$ is uncountable and contained in $\mathbb{R}$, its cardinality must equal $\aleph$.
 
 :::
 
@@ -46,7 +46,7 @@ $$
 \aleph_0<|\mathbb{T}|\le|\mathbb{R}|=\aleph.
 $$
 
-By CH there is no cardinality strictly between $\aleph_0$ and $\aleph$, as illustrated in [Figure C.8](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps01:continuum-gap). The lower endpoint is already excluded, so the only possibility is
+By CH there is no cardinality strictly between $\aleph_0$ and $\aleph$, as illustrated in [Figure C.19](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps01:continuum-gap). The lower endpoint is already excluded, so the only possibility is
 
 $$
 |\mathbb{T}|=\aleph.

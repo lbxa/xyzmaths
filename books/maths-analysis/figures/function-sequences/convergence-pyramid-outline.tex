@@ -1,0 +1,13 @@
+% The enclosing picture supplies the list of tiers to outline.
+% Draw the context first so the selected boundaries remain clearly visible.
+\foreach \tiername/\upper/\lower/\tone/\labely/\shortlabel in \pyramidtiers {
+  \draw[black!35] \pyramidband{\upper}{\lower};
+  \node[tier,text=black!75] at (0,\labely) {\shortlabel};
+}
+\foreach \focus in \pyramidfocus {
+  \foreach \tiername/\upper/\lower/\tone/\labely/\shortlabel in \pyramidtiers {
+    \ifx\focus\tiername
+      \draw \pyramidband{\upper}{\lower};
+    \fi
+  }
+}

@@ -19,6 +19,12 @@ maps every photo and PDF page, including source issues and proof gaps.
 
 ## Changelog
 
+### 2026-12-21
+
+- Introduce the sign change under interchange of inputs, then place
+  Problem Set 5, Problem 1 before the oriented-area proposition in §5.1.
+  The proposition uses the proof from the shared solution.
+
 ### 2026-12-17
 
 - Lucas requested an introduction to determinant properties. Keep the
@@ -81,7 +87,7 @@ maps every photo and PDF page, including source issues and proof gaps.
   Keep the complete statement and proof together on a fresh page in the
   appendix and handout, with these layout breaks outside the shared source.
 - Use Lucas's supplied expansion of A(v+w,v+w) for Homework 5 Problem 1,
-  Exercise 5.1.3, retaining the diagonal-term cancellation and antisymmetry
+  retaining the diagonal-term cancellation and antisymmetry
   conclusion in the shared solution. This supplies the bilinear implication
   missing from the lecture sources; the general multilinear converse remains
   without a supplied proof.

@@ -1,8 +1,8 @@
 ---
 key: "ps01:interval-to-reals"
 source: "problems/ps01/04-interval-to-reals/problem"
-title: "Exercise"
-number: "1.3.7"
+title: "Bijection from an interval to the real line"
+number: "1.11.7"
 assignment: "ps01"
 question: 4
 statement-page: "analysis-i/sets-and-foundations"

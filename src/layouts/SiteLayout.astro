@@ -4,7 +4,6 @@ import { ClientRouter, fade } from "astro:transitions";
 import HeaderLogo from "../../public/favicon.svg";
 import BookSelector from "../components/BookSelector";
 import BrandText from "../components/BrandText";
-import DisplayFrame from "../components/DisplayFrame.astro";
 import ReadingSettings from "../components/ReadingSettings";
 import SidebarToggle from "../components/SidebarToggle";
 import SiteMenu from "../components/SiteMenu";
@@ -14,6 +13,7 @@ import SectionPreview from "../components/SectionPreview.astro";
 import { touchTarget } from "@/components/ui/touch-target";
 import { books } from "../lib/books";
 import { brandType, readerTitleType, siteTitleType } from "../lib/brand";
+import { documentTableStyles } from "../lib/document-tables";
 import { readerLinkStyle } from "../lib/reader-links";
 import { siteSections } from "../lib/site-navigation";
 import { contentsHiddenStorageKey, contentsWidthProperty, contentsWidthStorageKey } from "../lib/contents-width";
@@ -105,7 +105,10 @@ const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${tit
     />
     <ClientRouter />
   </head>
-  <body class="flex h-dvh overflow-clip bg-canvas font-serif text-ink lg:bg-frame lg:p-phi-1 print:block print:h-auto print:overflow-visible print:bg-canvas print:p-0 [&_nav]:font-interface">
+  <body class:list={[
+    "flex h-dvh overflow-clip bg-canvas font-serif text-ink print:block print:h-auto print:overflow-visible print:bg-canvas print:p-0 [&_nav]:font-interface",
+    documentTableStyles,
+  ]}>
     <div
       data-brand-intro
       aria-hidden="true"
@@ -130,7 +133,7 @@ const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${tit
       }
     </script>
     <a href="#main-content" class:list={[readerLinkStyle, "sr-only font-interface focus:fixed focus:start-phi-2 focus:top-phi-2 focus:z-50 focus:not-sr-only focus:bg-canvas focus:px-phi-tight focus:py-phi-fine"]}>Skip to content</a>
-    <DisplayFrame>
+    <div data-site-shell class="relative isolate flex min-h-0 w-full flex-col overflow-hidden bg-canvas print:block print:overflow-visible">
       <header data-site-header class:list={[
         "flex min-h-phi-4 shrink-0 items-center px-phi-2 font-interface sm:px-phi-3 print:hidden",
         hasContents && "max-[27rem]:px-phi-1",
@@ -238,7 +241,7 @@ const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${tit
           </footer>}
         </main>
       </div>
-    </DisplayFrame>
+    </div>
 
     <SectionPreview />
     <script>
@@ -268,7 +271,6 @@ const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${tit
         attributes: true, attributeFilter: ["data-color-mode", "data-reader-theme"],
       });
       window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncBrowserChrome);
-      window.matchMedia("(min-width: 64rem)").addEventListener("change", syncBrowserChrome);
       document.addEventListener("astro:before-swap", (event) => {
         event.newDocument.documentElement.style.setProperty(contentsWidthProperty,
           document.documentElement.style.getPropertyValue(contentsWidthProperty));

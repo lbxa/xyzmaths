@@ -1,7 +1,7 @@
 ---
 key: "ps02:matrix-product-bilinearity"
 source: "problems/ps02/05-matrix-product-bilinearity/problem"
-title: "Exercise"
+title: "Bilinearity of matrix multiplication"
 number: "3.2.5"
 assignment: "ps02"
 question: 5

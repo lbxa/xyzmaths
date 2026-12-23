@@ -1,14 +1,37 @@
 # Differentiation and its applications
 
-This chapter follows the six syllabus sections. The current eight photographs
+The chapter keeps all six syllabus topics and introduces the inverse
+function theorem immediately after differentiation. The current eight photographs
 `images/LEC06/IMG_9411`--`IMG_9418` rephotograph the differentiation pages
 previously supplied as `IMG_9350`--`IMG_9357`. The first page is headed
 Lecture 7. The nine LEC07 pages are headed Lecture 08 and continue with a
 Taylor proof, convexity, inequalities, analytic functions, and polynomial
-approximation. The latter two topics belong in §8.6. Keep these source
+approximation. The latter two topics belong in §§8.4–8.5. Keep these source
 identities separate from the book's chapter and section numbering.
 
 ## Changelog
+
+### 2026-12-23
+
+- Lucas approved the text, proofs, figures and margin notes in all
+  six sections of Chapter 6. The problem sets and their solutions
+  retain their separate review status.
+
+### 2026-12-21
+
+- Use the construction of the exponential, logarithm and real powers in
+  §5.5. Prove the inverse derivative rule in §6.2 before differentiating
+  roots and logarithms. Place PS07 Q9 after the derivative examples and
+  finish the section with the optional Jacobian conjecture from Chapter 1.
+- Introduce stationary points and interior extrema just before Rolle's
+  theorem in §6.3. Prove both mean value theorems before applying derivative
+  signs to monotonicity. The average-slope sketch now follows the fundamental
+  theorem of calculus in §7.5.
+- Follow the Taylor error estimates with PS08 Q3 and Q2 in §6.4. Keep
+  finite convexity inequalities in §6.5 and move the integral form of
+  Jensen's inequality to §7.4, where linearity and order are available.
+- Place PS07 Q6 with the other power limits in §6.6 so readers can
+  establish the limit as well as monotonicity.
 
 ### 2026-12-18
 

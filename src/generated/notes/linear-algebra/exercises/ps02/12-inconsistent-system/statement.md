@@ -1,7 +1,7 @@
 ---
 key: "ps02:inconsistent-system"
 source: "problems/ps02/12-inconsistent-system/problem"
-title: "Exercise"
+title: "Solvability of an overdetermined system"
 number: "3.1.5"
 assignment: "ps02"
 question: 12

@@ -1,8 +1,8 @@
 ---
 key: "ps07:power-sequence-limits"
 source: "problems/ps07/08-power-sequence-limits/problem"
-title: "Exercise"
-number: "6.5.6"
+title: "Exponential limits of sequences"
+number: "6.6.7"
 assignment: "ps07"
 question: 8
 statement-page: "analysis-i/differentiation-and-applications"

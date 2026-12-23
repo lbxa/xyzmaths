@@ -1,0 +1,107 @@
+% !TEX program = pdflatex
+\def\examanswers{%
+  \TruthAnswers{T,F,F,T,T,F,T,F,F,T,F,F,T,T}
+
+  % Problem 2
+  \Answer{Enumerate $A_n=\{a_{n,1},a_{n,2},\ldots\}$. Listing the
+    pairs $(n,k)\in\N^2$ along diagonals and deleting repeated elements
+    enumerates $\bigcup_n A_n$. This union is infinite since it contains
+    $A_1$, so its cardinality is $\aleph_0$.}
+  \Answer{There are countably many nonzero polynomials with integer
+    coefficients, each with finitely many real roots. Hence the algebraic
+    reals form a countable set. If $\mathbb{T}$ were countable, then
+    $\R$ would be countable as the union of the algebraic and transcendental
+    reals, a contradiction. Thus $\aleph_0<|\mathbb{T}|\le\aleph$.
+    By CH, $|\mathbb{T}|=\aleph$.}
+
+  % Problem 3
+  \Answer{For $k\ge1$, $f^{(k)}(x)=(-1)^{k-1}(k-1)!/(1+x)^k$.
+    Therefore
+    \[
+      P_n(x)=\sum_{k=1}^n\frac{(-1)^{k-1}x^k}{k},\qquad
+      R_n(x)=\frac{(-1)^n x^{n+1}}{(n+1)(1+\xi)^{n+1}},
+    \]
+    where $\xi$ lies between $0$ and $x$.}
+  \Answer{Integrating the finite geometric expansion of $1/(1+t)$ gives
+    \[
+      f(x)-P_n(x)=(-1)^n\int_0^x\frac{t^n}{1+t}\,dt.
+    \]
+    For $-1<x<1$, its magnitude is at most
+    $|x|^{n+1}/((n+1)\min(1,1+x))\to0$. At $x=1$ the error is
+    at most $1/(n+1)$. For $x>1$ the series terms do not tend to zero.
+    The interval is $(-1,1]$.}
+  \Answer{Substituting $x-1$ gives
+    $\displaystyle \ln x=\sum_{k=1}^\infty
+      \frac{(-1)^{k-1}(x-1)^k}{k}$ for $0<x\le2$.}
+
+  % Problem 4
+  \Answer{The exponential is continuous and strictly increasing from
+    $\R$ onto $(0,\infty)$, so $b=\ln a$ exists uniquely.
+    The function $e^{bx}$ increases for $a>1$, decreases for $0<a<1$,
+    and equals $1$ identically for $a=1$.}
+  \Answer{For $n$ congruent to $0,1,2$ modulo $3$, the sine term is
+    respectively $0,\sqrt3/2,-\sqrt3/2$. Since $1/n\to0$, these are
+    exactly the three limit points. Thus $\liminf a_n=-\sqrt3/2$
+    and $\limsup a_n=\sqrt3/2$.}
+  \Answer{Choose an integer $m>p$. For $x>0$, the exponential series
+    gives $e^x\ge x^m/m!$. Therefore
+    $0\le x^pe^{-x}\le m!x^{p-m}\to0$.}
+  \Answer{For $n\ge1$, $1\le5n^3-2n+100\le105n^3$.
+    Taking $n$th roots, the upper bound tends to $1$ since
+    $(\ln105+3\ln n)/n\to0$. The squeeze theorem gives the limit $1$.}
+
+  % Problem 5
+  \Answer{The difference is $(a-1)x/((1+x)(1+ax))$. For $x>0$,
+    divide numerator and denominator by $x$ and use
+    $1/x+ax\ge2\sqrt a$. The resulting bound is
+    $(a-1)/(1+a+2\sqrt a)=(\sqrt a-1)/(\sqrt a+1)$.
+    Equality requires $x=1/\sqrt a$. At $x=0$ the difference is zero.}
+  \Answer{The expression is
+    $\frac1n\sum_{k=1}^n f(k/n)+f(0)/n$. The right-endpoint Riemann
+    sum converges by integrability, and the second term tends to zero.}
+  \Answer{The limit is $\displaystyle\int_0^1 f(x)\,dx$.}
+  \Answer{Set $u=e^x$, so the integral becomes
+    \[
+      \int_1^\infty\frac{\ln u}{u}\sin u\,du.
+    \]
+    For $u\ge e$, $\ln u/u$ decreases to zero, since its derivative
+    is $(1-\ln u)/u^2$. The given theorem gives convergence on
+    $[e,\infty)$, and the integral on $[1,e]$ is finite.}
+
+  % Problem 6
+  \Answer{By the mean value theorem,
+    $|f(x)-f(y)|\le L|x-y|$, where $L>0$ is any bound for $|f'|$.}
+  \Answer{For $x_{n+1}=f(x_n)$,
+    $|x_{n+1}-x_n|\le L^n|x_1-x_0|$. Hence, for $m>n$,
+    \[
+      |x_m-x_n|\le\frac{L^n}{1-L}|x_1-x_0|\longrightarrow0.
+    \]
+    The sequence is Cauchy in $\R$ and converges to $x^*$.
+    Continuity yields $x^*=f(x^*)$.}
+  \Answer{If $x^*,y^*$ are fixed points, then
+    $|x^*-y^*|\le L|x^*-y^*|$. Since $L<1$, they are equal.}
+  \Answer{At $x=0,1$ the sequence is zero. For $0<x<1$,
+    put $c=-\ln(1-x)>0$. Then $nx(1-x)^n=nx e^{-cn}\to0$
+    by exponential decay.}
+  \Answer{Taking $x_n=1/(n+1)$ gives
+    \[
+      f_n(x_n)=\left(\frac{n}{n+1}\right)^{n+1}\longrightarrow e^{-1}.
+    \]
+    Thus the supremum of $|f_n|$ does not tend to zero.}
+
+  % Problem 7
+  \Answer{Let trigonometric polynomials $p_n$ converge uniformly to $f$
+    by Stone--Weierstrass on the circle. By the given orthogonality,
+    $\int_0^{2\pi}fp_n=0$ for every $n$. Also,
+    \[
+      \left|\int_0^{2\pi}f(f-p_n)\,dt\right|
+      \le2\pi\|f\|_\infty\|f-p_n\|_\infty\to0.
+    \]
+    Hence $\int_0^{2\pi} f^2=0$, so continuity and nonnegativity
+    imply $f=0$ everywhere.}
+  \Answer{The substitution $t=\pi/2-x$ in the first integral yields
+    the second. In the integral over $[\pi/2,\pi]$, substitute
+    $t=\pi-x$. Since $\sin(\pi-t)=\sin t$, this equals the integral
+    over $[0,\pi/2]$. The full integral is twice that value.}
+}
+\input{final-02.tex}

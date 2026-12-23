@@ -8,6 +8,18 @@
 A series of functions is studied through its partial sums, just as a
 series of numbers is. The input remains a variable throughout the
 argument.
+\pendingreviewtext{\autoref{fig:functions:pyramid-series} outlines the
+first stages of our study of series, from defining the partial sums to
+distinguishing pointwise and uniform convergence.}
+
+\begin{marginfigure}
+  \centering
+  \input{figures/function-sequences/convergence-pyramid-series}
+  \caption[Function series and their first convergence conditions.]{%
+    \pendingreviewtext{The three lower tiers of
+    \autoref{fig:functions:convergence-pyramid}.}}
+  \label{fig:functions:pyramid-series}
+\end{marginfigure}
 
 \begin{definition}[Series of functions]
   \label{thm:analysis-i:function-series}
@@ -21,24 +33,25 @@ argument.
   $\sum_{n=0}^{\infty}|f_n(x)|<\infty$.
 \end{definition}
 
-Uniform convergence of the series means uniform convergence of the
-sequence $(S_N)$, using the definition in
-\autoref{sec:analysis-i:uniform-convergence}. Its error is the entire
-remaining tail,
-\[
-  S(x)-S_N(x)=\sum_{n=N+1}^{\infty}f_n(x).
-\]
-Uniform convergence of the individual terms $f_n$ to zero is necessary
-for uniform convergence of the series, but is insufficient by itself.
-Indeed, if $S_N\to S$ uniformly, then for $N\ge1$,
-\[
-  |f_N(x)|\le |S_N(x)-S(x)|+|S_{N-1}(x)-S(x)|,
-\]
-and both errors become uniformly small.
-For example, the constant functions $f_n(x)=1/(n+1)$ tend uniformly to
-zero on every nonempty domain, whereas their series is harmonic and
-diverges at every input.
+The pointwise tier of \autoref{fig:functions:convergence-pyramid}
+contains the series with terms $f_n(x)=(1-x)x^n$ on $[0,1]$.
+Its partial sums are $S_N(x)=1-x^{N+1}$, so its pointwise limit is
+discontinuous at $1$, just as in the chapter introduction. The terms
+are nonnegative on $[0,1]$, so the series converges absolutely at every
+input.
 
-The uniform Cauchy criterion and the majorant test in
-\autoref{sec:analysis-i:cauchy-criterion-for-uniform-convergence} will
-control these tails without requiring an explicit formula for $S$.
+\begin{pendingreview}
+  Can a single partial sum approximate the function to a prescribed
+  accuracy throughout $[0,1]$? Here the error is
+  \[
+    S(x)-S_N(x)=
+    \begin{cases}
+      x^{N+1},&0\le x<1,\\
+      0,&x=1.
+    \end{cases}
+  \]
+  For every $N$ the error can be made arbitrarily close to one by
+  taking $x$ sufficiently close to one from below. The next section
+  makes this distinction between a fixed input and an entire interval
+  precise.
+\end{pendingreview}

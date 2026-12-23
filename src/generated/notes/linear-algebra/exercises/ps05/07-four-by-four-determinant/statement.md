@@ -1,7 +1,7 @@
 ---
 key: "ps05:four-by-four-determinant"
 source: "problems/ps05/07-four-by-four-determinant/problem"
-title: "Exercise"
+title: "Computing a four-by-four determinant"
 number: "5.4.5"
 assignment: "ps05"
 question: 7

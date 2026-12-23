@@ -71,74 +71,12 @@ for all possible sample sums can be made arbitrarily small.
 \end{proof}
 \end{pendingreview}
 
-\subsection{Two functions discontinuous at every rational point}
-
-\historynote{Riemann built an integrable function that jumps at
-  every rational with an even denominator in lowest terms
-  ~\cite[\S6]{Riemann1867}. Every interval contains infinitely many
-  of its jumps. On a bounded interval only finitely many exceed any
-  fixed positive height. The same idea of isolating the large
-  exceptions will work for Thomae's function.}
-
-\begin{example}[Nonintegrability of the Dirichlet function]
-  The function $D$ from \autoref{thm:analysis-i:dirichlet-function}
-  has $D(x)=1$ for rational $x$ and $D(x)=0$ for irrational $x$.
-  Every subinterval of positive length contains both kinds of numbers
-  by their density in $\R$. Thus every subinterval has $m_i=0$ and
-  $M_i=1$. In particular, on $[0,1]$ every partition satisfies
-  $L(D,\Gamma)=0$ and $U(D,\Gamma)=1$, so
-  \[
-    \underline{\int_0^1} D(x)\,dx=0,
-    \qquad \overline{\int_0^1} D(x)\,dx=1.
-  \]
-  The unequal integrals show that $D$ is not Riemann integrable.
-\end{example}
-
-\begin{example}[Integrability of Thomae's function]
-  \label{thm:analysis-i:thomae-integrability}
-  Recall from \autoref{thm:analysis-i:thomae-function} that, if $x=m/n$
-  is in lowest terms with $n>0$, then $T(x)=1/n$. At an irrational point
-  $x$, we have $T(x)=0$. Although discontinuous at every rational point,
-  Thomae's function is Riemann integrable on every bounded closed
-  interval and its integral is zero.
-
-  % IMG_9623 states the example without its working. The following
-  % estimate is a supporting completion using the denominator argument
-  % already employed in the earlier continuity example.
-  \begin{pendingreview}
-    Each lower sum is zero because every subinterval contains an
-    irrational number. Choose an integer $N$ such that
-    $(b-a)/N<\varepsilon/2$. Only finitely many rational points in
-    $[a,b]$ have denominators at most $N$ when written in lowest terms.
-    Let $K$ be their number. All subintervals containing none of these
-    points satisfy $M_i\le1/N$. The remaining subintervals number
-    at most $2K$, because a partition point belongs to at most two
-    subintervals. In \autoref{fig:integration:thomae-cover}, the same
-    five points give narrower exceptional strips as the mesh decreases.
-    Since $0\le T(x)\le1$, their upper sum contribution
-    is bounded by $2K|\Gamma|$. Consequently,
-    \[
-      0\le U(T,\Gamma)\le\frac{b-a}{N}+2K|\Gamma|.
-    \]
-    Choose the mesh small enough that $2K|\Gamma|<\varepsilon/2$
-    (if $K=0$, this holds for any mesh). The right side is then
-    less than $\varepsilon$, so \autoref{thm:analysis-i:riemann-criterion}
-    gives integrability and integral zero.
-  \end{pendingreview}
-\end{example}
-
-\begin{marginfigure}
-  \centering
-  \input{figures/integration/thomae-cover}
-  \caption[Controlling the large values of Thomae's function.]{%
-    \pendingreviewtext{The dots mark $T(x)$ at the five rationals in
-    $[0,1]$ with denominator at most $3$ in lowest terms. Dark strips cover all
-    mesh intervals touching these points. Elsewhere the light band
-    bounds every value of $T$.}}
-  \label{fig:integration:thomae-cover}
-\end{marginfigure}
-
 \subsection{Continuous and monotone functions}
+
+\pendingreviewtext{The gap between the sums is the sum of the
+oscillations $M_i-m_i$ multiplied by the corresponding widths.
+Uniform continuity makes every oscillation small at once. Monotonicity
+gives another way to control the total, even when there are jumps.}
 
 \begin{theorem}[Integrability of continuous functions]
   \label{thm:analysis-i:continuous-integrability}
@@ -194,3 +132,74 @@ for all possible sample sums can be made arbitrarily small.
 We state this third criterion without proof. Boundedness is essential,
 as the unbounded example $x\mapsto1/x$ extended by zero at $x=0$
 illustrates.
+
+\subsection{Two functions discontinuous at every rational point}
+
+\pendingreviewtext{What if the discontinuities are dense? Both examples
+below have lower sums equal to zero. The difference lies in what
+happens to their upper sums as we refine the partition.}
+
+\historynote{Riemann built an integrable function that jumps at
+  every rational with an even denominator in lowest terms
+  ~\cite[\S6]{Riemann1867}. Every interval contains infinitely many
+  of its jumps. On a bounded interval only finitely many exceed any
+  fixed positive height. The same idea of isolating the large
+  exceptions will work for Thomae's function.}
+
+\begin{example}[Nonintegrability of the Dirichlet function]
+  The function $D$ from \autoref{thm:analysis-i:dirichlet-function}
+  has $D(x)=1$ for rational $x$ and $D(x)=0$ for irrational $x$.
+  Every subinterval of positive length contains both kinds of numbers
+  by their density in $\R$. Thus every subinterval has $m_i=0$ and
+  $M_i=1$. In particular, on $[0,1]$ every partition satisfies
+  $L(D,\Gamma)=0$ and $U(D,\Gamma)=1$, so
+  \[
+    \underline{\int_0^1} D(x)\,dx=0,
+    \qquad \overline{\int_0^1} D(x)\,dx=1.
+  \]
+  The unequal integrals show that $D$ is not Riemann integrable.
+\end{example}
+
+\begin{example}[Integrability of Thomae's function]
+  \label{thm:analysis-i:thomae-integrability}
+  Recall from \autoref{thm:analysis-i:thomae-function} that, if $x=m/n$
+  is in lowest terms with $n>0$, then $T(x)=1/n$. At an irrational point
+  $x$, we have $T(x)=0$. Although discontinuous at every rational point,
+  Thomae's function is Riemann integrable on every bounded closed
+  interval and its integral is zero.
+
+  % IMG_9623 states the example without its working. The following
+  % estimate is a supporting completion using the denominator argument
+  % already employed in the earlier continuity example.
+  \begin{pendingreview}
+    Each lower sum is zero because every subinterval contains an
+    irrational number. Given $\varepsilon>0$, choose an integer $N$ such that
+    $(b-a)/N<\varepsilon/2$. Only finitely many rational points in
+    $[a,b]$ have denominators at most $N$ when written in lowest terms.
+    Let $K$ be their number. All subintervals containing none of these
+    points satisfy $M_i\le1/N$. The remaining subintervals number
+    at most $2K$, because a partition point belongs to at most two
+    subintervals. In \autoref{fig:integration:thomae-cover}, the same
+    five points give narrower exceptional strips as the mesh decreases.
+    Since $0\le T(x)\le1$, their upper sum contribution
+    is bounded by $2K|\Gamma|$. Consequently,
+    \[
+      0\le U(T,\Gamma)\le\frac{b-a}{N}+2K|\Gamma|.
+    \]
+    Choose the mesh small enough that $2K|\Gamma|<\varepsilon/2$
+    (if $K=0$, this holds for any mesh). The right side is then
+    less than $\varepsilon$, so \autoref{thm:analysis-i:riemann-criterion}
+    gives integrability and integral zero.
+  \end{pendingreview}
+\end{example}
+
+\begin{marginfigure}
+  \centering
+  \input{figures/integration/thomae-cover}
+  \caption[Controlling the large values of Thomae's function.]{%
+    \pendingreviewtext{The dots mark $T(x)$ at the five rationals in
+    $[0,1]$ with denominator at most $3$ in lowest terms. Dark strips cover all
+    mesh intervals touching these points. Elsewhere the light band
+    bounds every value of $T$.}}
+  \label{fig:integration:thomae-cover}
+\end{marginfigure}

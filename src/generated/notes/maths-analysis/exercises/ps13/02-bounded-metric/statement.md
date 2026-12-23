@@ -2,7 +2,7 @@
 key: "ps13:bounded-metric"
 source: "problems/ps13/02-bounded-metric/problem"
 title: "Construction of a bounded metric"
-number: "2.1.7"
+number: "2.1.6"
 assignment: "ps13"
 question: 2
 statement-page: "analysis-i/metric-spaces-and-topology"

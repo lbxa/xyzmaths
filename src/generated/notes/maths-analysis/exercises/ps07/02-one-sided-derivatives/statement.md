@@ -1,7 +1,7 @@
 ---
 key: "ps07:one-sided-derivatives"
 source: "problems/ps07/02-one-sided-derivatives/problem"
-title: "Exercise"
+title: "Continuity and one-sided derivatives"
 number: "6.1.6"
 assignment: "ps07"
 question: 2

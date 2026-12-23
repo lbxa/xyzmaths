@@ -7,6 +7,9 @@
 % IMG_9215 supplies the whiteboard continuation with common subsequence indices.
 % The source recalls pointwise continuity without writing uniform quantifiers.
 
+\pendingreviewtext{Suppose we want to sample a continuous function
+at equally spaced points. How fine must the spacing be to keep the
+variation in every gap below $\varepsilon$?}
 For continuity at a single point $c$, the choice of $\delta$ may depend
 on $c$ as well as $\varepsilon$. Uniform continuity asks for one
 $\delta$ that works throughout the domain.
@@ -57,6 +60,10 @@ $n>1/\delta$ gives inputs closer than $\delta$ whose outputs are more
 than $1$ apart. This is the failure of uniform continuity. Continuity
 at each point allows the input tolerance to shrink as the point moves.
 
+\pendingreviewtext{In this example the pairs escape to infinity.
+On a closed bounded interval every sequence of such pairs has a
+subsequence whose two coordinates converge in the interval. If the
+gaps shrink to zero the two limits must coincide.}
 
 \begin{theorem}[Heine--Cantor]
   \label{thm:analysis-i:heine-cantor}
@@ -83,10 +90,10 @@ at each point allows the input tolerance to shrink as the point moves.
   \begin{marginfigure}
     \centering
     \input{figures/continuity/paired-subsequences}
-    \caption[Paired subsequences approach the same point.]{Schematic pairs selected with common indices.
-      Their separation tends to zero. Once both subsequences converge,
-      their limits must coincide. The selection continues beyond the
-      three pairs drawn.}
+    \caption[Paired subsequences approach the same point.]{Each row
+      pairs terms with the same index. Their separation tends to zero,
+      so the two convergent subsequences have the same limit.
+      The selection continues beyond the three pairs drawn.}
     \label{fig:continuity:paired-subsequences}
   \end{marginfigure}
   Both limits belong to $[a,b]$, since every selected term lies between
@@ -121,24 +128,13 @@ forces the same limit, as \autoref{fig:continuity:paired-subsequences}
 illustrates.
 
 
-\subsection{Exercises on uniform continuity}
-
-\input{problems/ps05/02-uniform-continuity-boundedness/problem}
-\input{problems/ps05/07-square-not-uniformly-continuous/problem}
-\historynote*{Lipschitz's 1864 study of trigonometric expansions
-uses a quantitative condition on changes in function values
-~\cite{Lipschitz1864}. The linear bound in the following exercise
-is a particularly useful regularity condition. It supplies an
-explicit uniform-continuity estimate and later controls uniqueness
-and stability questions for differential equations. See \autoref{fig:portrait:lipschitz}.}
-\historyportrait*{lipschitz}{Rudolf Lipschitz}{PortraitLipschitz}
-
-\input{problems/ps05/08-lipschitz-continuity/problem}
-
 % LEC05 IMG_9258--IMG_9259. The approximation is stated in the source;
 % its uniform-continuity proof below is an editorial addition.
 \subsection{Piecewise linear approximation}
 
+\pendingreviewtext{We can now choose a single spacing for the entire
+interval. Joining the sampled points gives a graph whose error we can
+control even between samples.}
 Partition $[a,b]$ into
 \[
   a=x_0<x_1<\cdots<x_n=b.
@@ -207,6 +203,10 @@ segments are shown in \autoref{fig:continuity:polygonal-approximation}.
 \end{proof}
 
 
+\pendingreviewtext{The segment slopes $m_k$ suggest a further question.
+If we fix one endpoint and bring the other towards it, do the slopes
+approach a limit? This is the question of differentiability in
+\autoref{sec:analysis-i:differentiation}.}
 The construction also motivates integration. A piecewise linear function
 can be treated one segment at a time, turning its integral into a finite
 sum. We return to this idea in
@@ -216,3 +216,22 @@ sum. We return to this idea in
   If the elevation varies by less than a metre over every stretch
   shorter than $\delta$, a spacing below $\delta$ keeps the entire
   elevation profile within a metre of the true one.}}
+
+\subsection{Exercises on uniform continuity}
+
+\pendingreviewtext{Which conclusions survive if we remove an
+endpoint, or allow the interval to be unbounded? In the first
+exercise, a common spacing still lets us cross the interval in a
+bounded number of steps.}
+
+\input{problems/ps05/02-uniform-continuity-boundedness/problem}
+\input{problems/ps05/07-square-not-uniformly-continuous/problem}
+\historynote*{Lipschitz's 1864 study of trigonometric expansions
+uses a quantitative condition on changes in function values
+~\cite{Lipschitz1864}. The linear bound in the following exercise
+is a particularly useful regularity condition. It supplies an
+explicit uniform-continuity estimate and later controls uniqueness
+and stability questions for differential equations. See \autoref{fig:portrait:lipschitz}.}
+\historyportrait*{lipschitz}{Rudolf Lipschitz}{PortraitLipschitz}
+
+\input{problems/ps05/08-lipschitz-continuity/problem}

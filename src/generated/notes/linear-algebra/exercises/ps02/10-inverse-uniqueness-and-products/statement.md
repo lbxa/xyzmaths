@@ -1,7 +1,7 @@
 ---
 key: "ps02:inverse-uniqueness-and-products"
 source: "problems/ps02/10-inverse-uniqueness-and-products/problem"
-title: "Exercise"
+title: "Uniqueness and products of inverses"
 number: "3.3.8"
 assignment: "ps02"
 question: 10

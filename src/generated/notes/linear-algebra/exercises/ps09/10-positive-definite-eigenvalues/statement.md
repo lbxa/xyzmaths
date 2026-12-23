@@ -1,7 +1,7 @@
 ---
 key: "ps09:positive-definite-eigenvalues"
 source: "problems/ps09/10-positive-definite-eigenvalues/problem"
-title: "Exercise"
+title: "Positive definiteness and eigenvalues"
 number: "12.1.1"
 assignment: "ps09"
 question: 10

@@ -76,11 +76,11 @@ The solution sets in these examples are visualized in [Figure 3.1](/notes/linear
 
 ::::figure{id="fig:linear-algebra-i:linear-system-solution-sets"}
 
-[![Real-plane schematics of the preceding systems. The equations x=a, y=b meet at one point. The equation x=b leaves a whole line of solutions, while x=0, x=1 have no common point. Arrows indicate that the lines continue.](/notes/linear-algebra/figures/linear-system-solution-sets.svg){.tikz-diagram}](/notes/linear-algebra/figures/linear-system-solution-sets.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![In the real plane, the lines x=a and y=b meet at one point. The equation x=b alone gives a whole line of solutions. The lines x=0 and x=1 have no common point. Arrows indicate that the lines continue.](/notes/linear-algebra/figures/linear-system-solution-sets.svg){.tikz-diagram}](/notes/linear-algebra/figures/linear-system-solution-sets.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure 3.1. Real-plane schematics of the preceding systems. The equations $x=a$, $y=b$ meet at one point. The equation $x=b$ leaves a whole line of solutions, while $x=0$, $x=1$ have no common point. Arrows indicate that the lines continue.
+Figure 3.1. In the real plane, the lines $x=a$ and $y=b$ meet at one point. The equation $x=b$ alone gives a whole line of solutions. The lines $x=0$ and $x=1$ have no common point. Arrows indicate that the lines continue.
 
 :::
 
@@ -100,7 +100,7 @@ The final coordinate here is fixed at $-1$.
 
 The elementary row operations exchange two rows, multiply a row by a nonzero scalar, or add a multiple of one row to another. Apply an operation to the entire augmented row, including its right-hand side. Reordering variables corresponds to reordering the columns of $A$.
 
-:::div{id="web:sections/linear-algebra-i/03-linear-equations-and-maps/01-systems-of-linear-equations:2783" class="result example"}
+:::div{id="web:sections/linear-algebra-i/03-linear-equations-and-maps/01-systems-of-linear-equations:2765" class="result example"}
 
 **Example 3.1.2.** Consider
 
@@ -122,7 +122,7 @@ $$
 
 :::
 
-:::div{id="web:sections/linear-algebra-i/03-linear-equations-and-maps/01-systems-of-linear-equations:3252" class="result example"}
+:::div{id="web:sections/linear-algebra-i/03-linear-equations-and-maps/01-systems-of-linear-equations:3234" class="result example"}
 
 **Example 3.1.3.** The system
 
@@ -168,7 +168,7 @@ $$
 
 ### Triangular systems and factorization {id="triangular-systems-and-factorization"}
 
-:::div{id="web:sections/linear-algebra-i/03-linear-equations-and-maps/01-systems-of-linear-equations:4130" class="result example"}
+:::div{id="web:sections/linear-algebra-i/03-linear-equations-and-maps/01-systems-of-linear-equations:4112" class="result example"}
 
 **Example 3.1.4.** Consider the upper triangular system
 
@@ -260,7 +260,7 @@ The reduced equations reveal both the consistency conditions on the right-hand s
 
 ### Linearity and linear functionals {id="linearity-and-linear-functionals"}
 
-The grid picture of [Subsection\* 1.2](/notes/linear-algebra/linear-algebra-i/vector-spaces-and-bases/#sec:linear-algebra-i:bases-to-transformations) is an instance of a general principle. A linear map respects addition and scaling in the domain, even when its inputs are functions or matrices rather than points of a plane. The following definition states that principle without depending on coordinates.
+The grid picture of [§ 1.2](/notes/linear-algebra/linear-algebra-i/vector-spaces-and-bases/#sec:linear-algebra-i:bases-to-transformations) is an instance of a general principle. A linear map respects addition and scaling in the domain, even when its inputs are functions or matrices rather than points of a plane. The following definition states that principle without depending on coordinates.
 
 :::div{id="web:sections/linear-algebra-i/03-linear-equations-and-maps/02-linear-functions-and-maps:472" class="result definition"}
 
@@ -286,17 +286,17 @@ The addition identity is pictured in [Figure 3.2](/notes/linear-algebra/linear-a
 
 ::::figure{id="fig:linear-algebra-i:linearity-parallelograms"}
 
-[![A real-plane schematic of L(v+w)=L(v)+L(w). The image of the diagonal is the sum of the images of the two sides.](/notes/linear-algebra/figures/linearity-parallelograms.svg){.tikz-diagram}](/notes/linear-algebra/figures/linearity-parallelograms.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![The image of the diagonal is the sum of the images of the two sides, L(v+w)=L(v)+L(w).](/notes/linear-algebra/figures/linearity-parallelograms.svg){.tikz-diagram}](/notes/linear-algebra/figures/linearity-parallelograms.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure 3.2. A real-plane schematic of $L(v+w)=L(v)+L(w)$. The image of the diagonal is the sum of the images of the two sides.
+Figure 3.2. The image of the diagonal is the sum of the images of the two sides, $L(v+w)=L(v)+L(w)$.
 
 :::
 
 ::::
 
-:::div{id="web:sections/linear-algebra-i/03-linear-equations-and-maps/02-linear-functions-and-maps:1640" class="result example"}
+:::div{id="web:sections/linear-algebra-i/03-linear-equations-and-maps/02-linear-functions-and-maps:1614" class="result example"}
 
 **Example 3.2.2.** If $E=(e_1,e_2)$ is a basis of $V$, write $a_1=L(e_1)$, $a_2=L(e_2)$ for a linear functional $L$. For $v=c_1e_1+c_2e_2$,
 
@@ -328,11 +328,11 @@ Parallel lines alone do not capture this condition. [Figure 3.3](/notes/linear-a
 
 ::::figure{id="fig:linear-algebra-i:unequal-grid-steps"}
 
-[![Schematic of a failure of linearity. The three marked input points are equally spaced on a line, but their three images are not. Parallel grid lines and a fixed origin do not repair the unequal steps.](/notes/linear-algebra/figures/unequal-grid-steps.svg){.tikz-diagram}](/notes/linear-algebra/figures/unequal-grid-steps.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![The three equally spaced input points have unequally spaced images. This rules out linearity even though the grid lines remain parallel and the origin stays fixed.](/notes/linear-algebra/figures/unequal-grid-steps.svg){.tikz-diagram}](/notes/linear-algebra/figures/unequal-grid-steps.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure 3.3. Schematic of a failure of linearity. The three marked input points are equally spaced on a line, but their three images are not. Parallel grid lines and a fixed origin do not repair the unequal steps.
+Figure 3.3. The three equally spaced input points have unequally spaced images. This rules out linearity even though the grid lines remain parallel and the origin stays fixed.
 
 :::
 
@@ -348,11 +348,11 @@ The output retains the first coefficient, while every change in the second coeff
 
 ::::figure{id="fig:linear-algebra-i:collapsed-grid"}
 
-[![Schematic with L(e\_1)=u\\ne0 and L(e\_2)=0. Every point on the dashed line e\_1+t e\_2 maps to u. Equal horizontal steps give equal steps along the image line.](/notes/linear-algebra/figures/collapsed-grid.svg){.tikz-diagram}](/notes/linear-algebra/figures/collapsed-grid.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![Since L(e\_1)=u\\ne0 and L(e\_2)=0, every point on the dashed line e\_1+t e\_2 maps to u. Equal horizontal steps give equal steps along the image line.](/notes/linear-algebra/figures/collapsed-grid.svg){.tikz-diagram}](/notes/linear-algebra/figures/collapsed-grid.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure 3.4. Schematic with $L(e_1)=u\ne0$ and $L(e_2)=0$. Every point on the dashed line $e_1+t e_2$ maps to $u$. Equal horizontal steps give equal steps along the image line.
+Figure 3.4. Since $L(e_1)=u\ne0$ and $L(e_2)=0$, every point on the dashed line $e_1+t e_2$ maps to $u$. Equal horizontal steps give equal steps along the image line.
 
 :::
 

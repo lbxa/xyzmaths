@@ -1,7 +1,7 @@
 ---
 key: "ps04:polynomial-differentiation"
 source: "problems/ps04/05-polynomial-differentiation/problem"
-title: "Exercise"
+title: "Rank and matrix of polynomial differentiation"
 number: "4.4.2"
 assignment: "ps04"
 question: 5

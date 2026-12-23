@@ -1,6 +1,6 @@
 ::::::div{class="proof"}
 
-*Solution.* Since $\sqrt{2}<2$, we have $5-\sqrt{2}>0$. The existence and uniqueness of nonnegative cube roots therefore gives a number
+*Solution.* Since $\sqrt{2}<2$, we have $5-\sqrt{2}>0$. The existence and uniqueness of nonnegative cube roots therefore :span[give]{class="pending-review"} a number
 
 $$
 c=(5-\sqrt{2})^{1/3}>0,\qquad c^3=5-\sqrt{2}.
@@ -24,17 +24,17 @@ $$
 b\leq c<a.
 $$
 
-Thus $B$ is the lower part and $A$ is the upper part of a Dedekind partition, as shown in [Figure C.14](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps03:cubic-partition).
+Thus $B$ is the lower part and $A$ is the upper part of a Dedekind partition, as shown in [Figure C.6](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps03:cubic-partition).
 
 :::::div{class="margin-figure"}
 
 ::::figure{id="fig:ps03:cubic-partition"}
 
-[![Schematic partition with the boundary included in B and excluded from A. The two intervals together cover the real line.](/notes/maths-analysis/figures/cubic-partition.svg){.tikz-diagram}](/notes/maths-analysis/figures/cubic-partition.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![The boundary c belongs to B alone. The two intervals together cover the real line.](/notes/maths-analysis/figures/cubic-partition.svg){.tikz-diagram}](/notes/maths-analysis/figures/cubic-partition.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure C.14. Schematic partition with the boundary included in $B$ and excluded from $A$. The two intervals together cover the real line.
+Figure C.6. The boundary $c$ belongs to $B$ alone. The two intervals together cover the real line.
 
 :::
 
@@ -50,17 +50,17 @@ $$
 
 contradicting the boundary inequality $d\leq a$. Thus $d=c$, so the Dedekind cut is $(5-\sqrt{2})^{1/3}$.
 
-Geometrically, the two proposed boundaries would leave $(c,d)$ uncovered. Every element of $B$ is at most $c$, and the proposed boundary $d$ would require every element of $A$ to be at least $d$. The midpoint lies in neither region, contradicting $A\cup B=\mathbb{R}$, as illustrated in [Figure C.15](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps03:dedekind-cut-uniqueness).
+:span[The gap between two proposed boundaries would leave the midpoint uncovered, as illustrated in]{class="pending-review"} [Figure C.7](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps03:dedekind-cut-uniqueness).
 
 :::::div{class="margin-figure"}
 
 ::::figure{id="fig:ps03:dedekind-cut-uniqueness"}
 
-[![Schematic regions allowed by two proposed boundaries c\<d. They force B\\subseteq(-\\infty,c\] and A\\subseteq\[d,\\infty). Their gap contains (c+d)/2, contradicting A\\cup B=\\mathbb\{R\}.](/notes/maths-analysis/figures/dedekind-cut-uniqueness.svg){.tikz-diagram}](/notes/maths-analysis/figures/dedekind-cut-uniqueness.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![Two distinct boundaries c\<d would force B\\subseteq(-\\infty,c\] and A\\subseteq\[d,\\infty). The gap would contain (c+d)/2, contradicting A\\cup B=\\mathbb\{R\}.](/notes/maths-analysis/figures/dedekind-cut-uniqueness.svg){.tikz-diagram}](/notes/maths-analysis/figures/dedekind-cut-uniqueness.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure C.15. Schematic regions allowed by two proposed boundaries $c<d$. They force $B\subseteq(-\infty,c]$ and $A\subseteq[d,\infty)$. Their gap contains $(c+d)/2$, contradicting $A\cup B=\mathbb{R}$.
+Figure C.7. Two distinct boundaries $c<d$ would force $B\subseteq(-\infty,c]$ and $A\subseteq[d,\infty)$. The gap would contain $(c+d)/2$, contradicting $A\cup B=\mathbb{R}$.
 
 :::
 
@@ -68,7 +68,7 @@ Figure C.15. Schematic regions allowed by two proposed boundaries $c<d$. They fo
 
 :::::
 
-For part (iii), $c$ is a lower bound of $A$. Any $d>c$ fails to be a lower bound, because $(c+d)/2$ belongs to $A$ and is smaller than $d$. Hence $c$ is the greatest lower bound of $A$. Also, $c$ is an upper bound of $B$ and belongs to $B$, so it is its greatest element and therefore its least upper bound. Consequently,
+For part (iii), $c$ is a lower bound of $A$. :span[The midpoint in part (ii) rules out every larger lower bound. Also, $c$ is the maximum of $B$, so it is its least upper bound.]{class="pending-review"} Consequently,
 
 $$
 \inf A=\sup B=(5-\sqrt{2})^{1/3}.

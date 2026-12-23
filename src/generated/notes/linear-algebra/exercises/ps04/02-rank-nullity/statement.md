@@ -1,7 +1,7 @@
 ---
 key: "ps04:rank-nullity"
 source: "problems/ps04/02-rank-nullity/problem"
-title: "Exercise"
+title: "Applications of the rank-nullity theorem"
 number: "4.3.12"
 assignment: "ps04"
 question: 2

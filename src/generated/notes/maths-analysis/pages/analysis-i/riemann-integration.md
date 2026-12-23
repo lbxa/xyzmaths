@@ -4,19 +4,19 @@ group: "Part I"
 order: 12
 part: "Part I"
 chapter: 7
-page: "133"
-outline: [{"id": "sec:analysis-i:integration", "title": "7.1 Integration", "level": 2}, {"id": "sec:analysis-i:upper-and-lower-sums", "title": "7.2 Upper and lower sums", "level": 2}, {"id": "sec:analysis-i:riemann-criterion", "title": "7.3 Riemann criterion", "level": 2}, {"id": "two-functions-discontinuous-at-every-rational-point", "title": "Two functions discontinuous at every rational point", "level": 3}, {"id": "continuous-and-monotone-functions", "title": "Continuous and monotone functions", "level": 3}, {"id": "sec:analysis-i:riemann-sums", "title": "7.4 Riemann sums", "level": 2}, {"id": "linearity-order-and-interval-addition", "title": "Linearity, order, and interval addition", "level": 3}, {"id": "continuous-functions-of-an-integrable-function", "title": "Continuous functions of an integrable function", "level": 3}, {"id": "mean-values-and-positive-integrals", "title": "Mean values and positive integrals", "level": 3}, {"id": "sec:analysis-i:fundamental-theorem-of-calculus", "title": "7.5 Fundamental theorem of calculus", "level": 2}, {"id": "differentiating-an-integral", "title": "Differentiating an integral", "level": 3}, {"id": "integration-by-parts", "title": "Integration by parts", "level": 3}, {"id": "change-of-variables", "title": "Change of variables", "level": 3}, {"id": "sec:analysis-i:improper-integrals", "title": "Improper integrals", "level": 3}, {"id": "comparing-improper-integrals", "title": "Comparing improper integrals", "level": 3}, {"id": "oscillatory-integrals", "title": "Oscillatory integrals", "level": 3}, {"id": "special-functions-and-integrals", "title": "Special functions and integrals", "level": 3}, {"id": "sec:analysis-i:euler-mascheroni", "title": "The Euler–Mascheroni constant", "level": 3}]
+page: "151"
+outline: [{"id": "sec:analysis-i:integration", "title": "7.1 Integration", "level": 2}, {"id": "sec:analysis-i:upper-and-lower-sums", "title": "7.2 Upper and lower sums", "level": 2}, {"id": "sec:analysis-i:riemann-criterion", "title": "7.3 Riemann criterion", "level": 2}, {"id": "continuous-and-monotone-functions", "title": "Continuous and monotone functions", "level": 3}, {"id": "two-functions-discontinuous-at-every-rational-point", "title": "Two functions discontinuous at every rational point", "level": 3}, {"id": "sec:analysis-i:riemann-sums", "title": "7.4 Riemann sums", "level": 2}, {"id": "linearity-order-and-interval-addition", "title": "Linearity, order, and interval addition", "level": 3}, {"id": "continuous-functions-of-an-integrable-function", "title": "Continuous functions of an integrable function", "level": 3}, {"id": "weighted-averages", "title": "Weighted averages", "level": 3}, {"id": "convexity-and-integral-averages", "title": "Convexity and integral averages", "level": 3}, {"id": "sec:analysis-i:fundamental-theorem-of-calculus", "title": "7.5 Fundamental theorem of calculus", "level": 2}, {"id": "an-average-slope-interpretation", "title": "An average-slope interpretation", "level": 3}, {"id": "differentiating-an-integral", "title": "Differentiating an integral", "level": 3}, {"id": "variable-endpoints-and-the-chain-rule", "title": "Variable endpoints and the chain rule", "level": 3}, {"id": "integration-by-parts", "title": "Integration by parts", "level": 3}, {"id": "change-of-variables", "title": "Change of variables", "level": 3}, {"id": "sec:analysis-i:improper-integrals", "title": "7.6 Improper integrals", "level": 2}, {"id": "comparing-improper-integrals", "title": "Comparing improper integrals", "level": 3}, {"id": "oscillatory-integrals", "title": "Oscillatory integrals", "level": 3}, {"id": "sec:analysis-i:special-integrals", "title": "Special functions and integrals", "level": 3}, {"id": "sec:analysis-i:euler-mascheroni", "title": "The Euler–Mascheroni constant", "level": 3}]
 ---
 
 # Chapter 7. Riemann integration {id="ch:analysis-i:riemann-integration"}
 
 ## 7.1 Integration {id="sec:analysis-i:integration"}
 
-Differentiation is a local operation. The difference quotient determining $f'(x)$ only uses values in a neighbourhood of $x$. To calculate an average over an entire interval $[a,b]$, we need a global operation. We begin with finite sums of sampled values and then ask whether those sums approach a common limit. [^74]
+Differentiation is a local operation. The difference quotient determining $f'(x)$ only uses values in a neighbourhood of $x$. To calculate an average over an entire interval $[a,b]$, we need a global operation. We begin with finite sums of sampled values and then ask whether those sums approach a common limit. [^72]
 
-:::notes{id="footnotes-72"}
+:::notes{id="footnotes-71"}
 
-[^74]: Riemann introduced his integrability framework in his 1854 study of trigonometric representation. Dedekind published the work posthumously in 1867 ([Riemann 1867, secs. 4–6](/notes/maths-analysis/references/#ref-Riemann1867)). Thus the integral grew partly from a question about which functions Fourier series could represent. It broadened integration beyond continuous functions and shaped real analysis. See [Figure 7.1](/notes/maths-analysis/analysis-i/riemann-integration/#fig:portrait:riemann).
+[^72]: Riemann introduced his integrability framework in his 1854 study of trigonometric representation. Dedekind published the work posthumously in 1867 ([Riemann 1867, secs. 4–6](/notes/maths-analysis/references/#ref-Riemann1867)). Thus the integral grew partly from a question about which functions Fourier series could represent. It broadened integration beyond continuous functions and shaped real analysis. See [Figure 7.1](/notes/maths-analysis/analysis-i/riemann-integration/#fig:portrait:riemann).
 
 :::
 
@@ -79,11 +79,11 @@ $$
 \end{aligned}
 $$
 
-The expression after $1/(b-a)$ also makes sense for nonuniform partitions, as larger subintervals should contribute more to the average. [^75]
+The expression after $1/(b-a)$ also makes sense for nonuniform partitions, as larger subintervals should contribute more to the average. [^73]
 
-:::notes{id="footnotes-73"}
+:::notes{id="footnotes-72"}
 
-[^75]: :span[A pump delivers $6$ litres per minute for one minute, then $2$ litres per minute for three. The tank gains $12$ litres in four minutes. The average rate is $3$ litres per minute. Simply averaging the two rates gives $4$ because it gives the short interval too much weight.]{class="pending-review"}
+[^73]: :span[A pump delivers $6$ litres per minute for one minute, then $2$ litres per minute for three. The tank gains $12$ litres in four minutes. The average rate is $3$ litres per minute. Simply averaging the two rates gives $4$ because it gives the short interval too much weight.]{class="pending-review"}
 
 :::
 
@@ -122,37 +122,33 @@ $$
 
 :::
 
-:::div{class="proof"}
+::::div{class="proof"}
 
-*Proof.* Write $I=\int_a^b f(x)\,dx$ and apply [Definition 7.1.2](/notes/maths-analysis/analysis-i/riemann-integration/#thm:analysis-i:riemann-integral) with $\varepsilon=1$. Fix a partition $\Gamma$ of mesh smaller than the resulting $\delta$ and fix a choice of sample points $t_i$. For any $x\in[a,b]$, take an index $k$ such that $x\in[x_{k-1},x_k]$. Replace the $k$th sample point with $x$. The other sample points are held fixed, so
+*Proof.* Write $I=\int_a^b f(x)\,dx$ and apply [Definition 7.1.2](/notes/maths-analysis/analysis-i/riemann-integration/#thm:analysis-i:riemann-integral) with $\varepsilon=1$. Fix a partition $\Gamma$ of mesh smaller than the resulting $\delta$ and fix a choice of sample points $t_i$. For any $x\in[a,b]$, take an index $k$ such that $x\in[x_{k-1},x_k]$. Replace the $k$th sample point with $x$.
 
-$$
-\left|\sum_{i\ne k}f(t_i)\Delta x_i+f(x)\Delta x_k-I\right|<1.
-$$
+:::div{class="pending-review"}
 
-Rearranging and applying the triangle inequality gives
+Both sums lie within $1$ of $I$, and only the $k$th term changes. Subtracting the sums and using the triangle inequality gives
 
 $$
-\begin{aligned}
-    |f(x)|\Delta x_k
-      &<1+\left|I-\sum_{i\ne k}f(t_i)\Delta x_i\right|\\
-      &\le 1+|I|+\left|\sum_{i\ne k}f(t_i)\Delta x_i\right|\\
-      &=C_k.
-  
-\end{aligned}
+|f(x)-f(t_k)|\Delta x_k<2.
 $$
 
-The constants $C_k$ depend only on the fixed partition and sample points. Since there are finitely many subintervals and all $\Delta x_k>0$,
+Dividing by $\Delta x_k>0$ gives $|f(x)|<|f(t_k)|+2/\Delta x_k$. The bound holds for every $x$ in the $k$th subinterval, so
 
 $$
-C=\max_{1\le k\le n}\frac{C_k}{\Delta x_k}
+C=\max_{1\le k\le n}\left(|f(t_k)|+\frac{2}{\Delta x_k}\right)
 $$
 
-bounds $|f(x)|$ throughout $[a,b]$. ◻
+bounds $|f|$ on all of $[a,b]$.
 
 :::
 
-:::div{id="web:sections/analysis-i/07-riemann-integration/01-integration:4739" class="result example"}
+ ◻
+
+::::
+
+:::div{id="web:sections/analysis-i/07-riemann-integration/01-integration:4618" class="result example"}
 
 **Example 7.1.4 (Finite values without a uniform bound).** On $[0,1]$, define
 
@@ -163,17 +159,17 @@ f(x)=\begin{cases}
     \end{cases}
 $$
 
-Every individual value is finite, but $f$ is unbounded near zero. Consequently, it cannot be Riemann integrable. The same obstruction applies to $x^{-p}$ for $p>0$, extended by zero at $x=0$, and to $\ln x$ even if we assign it a finite value at zero. In [Subsection\* 7.5](/notes/maths-analysis/analysis-i/riemann-integration/#sec:analysis-i:improper-integrals) we will examine a different sense in which some such integrals can exist.
+Every individual value is finite, but $f$ is unbounded near zero. Consequently, it cannot be Riemann integrable. The same obstruction applies to $x^{-p}$ for $p>0$, extended by zero at $x=0$, and to $\ln x$ even if we assign it a finite value at zero. In [§ 7.6](/notes/maths-analysis/analysis-i/riemann-integration/#sec:analysis-i:improper-integrals) we will examine a different sense in which some such integrals can exist.
 
 :::
 
 ## 7.2 Upper and lower sums {id="sec:analysis-i:upper-and-lower-sums"}
 
-Upper and lower sums bound an accumulated quantity from above and below. Instead of having to control every possible choice of the sample points, we can bound them all at once using the range of $f$ on each subinterval. [^76]
+Upper and lower sums bound an accumulated quantity from above and below. Instead of having to control every possible choice of the sample points, we can bound them all at once using the range of $f$ on each subinterval. [^74]
 
-:::notes{id="footnotes-74"}
+:::notes{id="footnotes-73"}
 
-[^76]: Darboux’s 1875 *Mémoire sur les fonctions discontinues* develops upper and lower integrals  ([Darboux 1875](/notes/maths-analysis/references/#ref-Darboux1875)). These bounds make integrability a question of whether the gap can be made arbitrarily small. This viewpoint clarifies Riemann’s theory and the role of discontinuities, and provides a practical way to prove error estimates. See [Figure 7.3](/notes/maths-analysis/analysis-i/riemann-integration/#fig:portrait:darboux).
+[^74]: Darboux’s 1875 *Mémoire sur les fonctions discontinues* develops upper and lower integrals  ([Darboux 1875](/notes/maths-analysis/references/#ref-Darboux1875)). These bounds make integrability a question of whether the gap can be made arbitrarily small. This viewpoint clarifies Riemann’s theory and the role of discontinuities, and provides a practical way to prove error estimates. See [Figure 7.3](/notes/maths-analysis/analysis-i/riemann-integration/#fig:portrait:darboux).
 
 :::
 
@@ -223,11 +219,11 @@ $$
 L(f,\Gamma)\le S(f,\Gamma,\{t_i\})\le U(f,\Gamma).
 $$
 
-[^77]
+[^75]
 
-:::notes{id="footnotes-75"}
+:::notes{id="footnotes-74"}
 
-[^77]: :span[The two sums give an error estimate even before you know the integral. If it lies between $3.12$ and $3.18$, reporting $3.15$ guarantees an error of at most $0.03$. To narrow the gap, look for intervals where the product $(M_i-m_i)\Delta x_i$ is large.]{class="pending-review"}
+[^75]: :span[The two sums give an error estimate even before you know the integral. If it lies between $3.12$ and $3.18$, reporting $3.15$ guarantees an error of at most $0.03$. To narrow the gap, look for intervals where the product $(M_i-m_i)\Delta x_i$ is large.]{class="pending-review"}
 
 :::
 
@@ -352,68 +348,13 @@ Since $\varepsilon>0$ is arbitrary, the lower and upper integrals must be equal.
 
 ::::
 
-### Two functions discontinuous at every rational point {id="two-functions-discontinuous-at-every-rational-point"}
-
-[^78]
-
-:::notes{id="footnotes-76"}
-
-[^78]: :span[Riemann built an integrable function that jumps at every rational with an even denominator in lowest terms  ([Riemann 1867, sec. 6](/notes/maths-analysis/references/#ref-Riemann1867)). Every interval contains infinitely many of its jumps. On a bounded interval only finitely many exceed any fixed positive height. The same idea of isolating the large exceptions will work for Thomae’s function.]{class="pending-review"}
-
-:::
-
-:::div{id="web:sections/analysis-i/07-riemann-integration/03-riemann-criterion:3414" class="result example"}
-
-**Example 7.3.2 (Nonintegrability of the Dirichlet function).** The function $D$ from [Example 5.1.12](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:dirichlet-function) has $D(x)=1$ for rational $x$ and $D(x)=0$ for irrational $x$. Every subinterval of positive length contains both kinds of numbers by their density in $\mathbb{R}$. Thus every subinterval has $m_i=0$ and $M_i=1$. In particular, on $[0,1]$ every partition satisfies $L(D,\Gamma)=0$ and $U(D,\Gamma)=1$, so
-
-$$
-\underline{\int_0^1} D(x)\,dx=0,
-    \qquad \overline{\int_0^1} D(x)\,dx=1.
-$$
-
-The unequal integrals show that $D$ is not Riemann integrable.
-
-:::
-
-::::div{id="thm:analysis-i:thomae-integrability" class="result example"}
-
-**Example 7.3.3 (Integrability of Thomae’s function).** Recall from [Example 5.1.13](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:thomae-function) that, if $x=m/n$ is in lowest terms with $n>0$, then $T(x)=1/n$. At an irrational point $x$, we have $T(x)=0$. Although discontinuous at every rational point, Thomae’s function is Riemann integrable on every bounded closed interval and its integral is zero.
-
-:::div{class="pending-review"}
-
-Each lower sum is zero because every subinterval contains an irrational number. Choose an integer $N$ such that $(b-a)/N<\varepsilon/2$. Only finitely many rational points in $[a,b]$ have denominators at most $N$ when written in lowest terms. Let $K$ be their number. All subintervals containing none of these points satisfy $M_i\le1/N$. The remaining subintervals number at most $2K$, because a partition point belongs to at most two subintervals. In [Figure 7.5](/notes/maths-analysis/analysis-i/riemann-integration/#fig:integration:thomae-cover), the same five points give narrower exceptional strips as the mesh decreases. Since $0\le T(x)\le1$, their upper sum contribution is bounded by $2K|\Gamma|$. Consequently,
-
-$$
-0\le U(T,\Gamma)\le\frac{b-a}{N}+2K|\Gamma|.
-$$
-
-Choose the mesh small enough that $2K|\Gamma|<\varepsilon/2$ (if $K=0$, this holds for any mesh). The right side is then less than $\varepsilon$, so [Theorem 7.3.1](/notes/maths-analysis/analysis-i/riemann-integration/#thm:analysis-i:riemann-criterion) gives integrability and integral zero.
-
-:::
-
-::::
-
-:::::div{class="margin-figure"}
-
-::::figure{id="fig:integration:thomae-cover"}
-
-[![ The dots mark T(x) at the five rationals in \[0,1\] with denominator at most 3 in lowest terms. Dark strips cover all mesh intervals touching these points. Elsewhere the light band bounds every value of T.](/notes/maths-analysis/figures/thomae-cover.svg){.tikz-diagram}](/notes/maths-analysis/figures/thomae-cover.svg "Open original SVG"){.diagram-link data-astro-reload=""}
-
-:::figcaption
-
-Figure 7.5. :span[The dots mark $T(x)$ at the five rationals in $[0,1]$ with denominator at most $3$ in lowest terms. Dark strips cover all mesh intervals touching these points. Elsewhere the light band bounds every value of $T$.]{class="pending-review"}
-
-:::
-
-::::
-
-:::::
-
 ### Continuous and monotone functions {id="continuous-and-monotone-functions"}
+
+:span[The gap between the sums is the sum of the oscillations $M_i-m_i$ multiplied by the corresponding widths. Uniform continuity makes every oscillation small at once. Monotonicity gives another way to control the total, even when there are jumps.]{class="pending-review"}
 
 :::div{id="thm:analysis-i:continuous-integrability" class="result theorem"}
 
-**Theorem 7.3.4 (Integrability of continuous functions).** A continuous real-valued function on $[a,b]$ is Riemann integrable.
+**Theorem 7.3.2 (Integrability of continuous functions).** A continuous real-valued function on $[a,b]$ is Riemann integrable.
 
 :::
 
@@ -444,7 +385,7 @@ The criterion therefore implies that $f$ is Riemann integrable. ◻
 
 :::div{id="thm:analysis-i:monotone-integrability" class="result theorem"}
 
-**Theorem 7.3.5 (Integrability of monotone functions).** A monotone real-valued function on $[a,b]$ is Riemann integrable.
+**Theorem 7.3.3 (Integrability of monotone functions).** A monotone real-valued function on $[a,b]$ is Riemann integrable.
 
 :::
 
@@ -467,11 +408,70 @@ The sum telescopes, leaving a quantity tending to zero as $n\to\infty$. The Riem
 
 :::div{id="thm:analysis-i:finite-discontinuities-integrability" class="result theorem"}
 
-**Theorem 7.3.6 (Integrability with finitely many discontinuities).** A :span[bounded]{class="pending-review"} real-valued function on $[a,b]$ that has only finitely many points of discontinuity is Riemann integrable.
+**Theorem 7.3.4 (Integrability with finitely many discontinuities).** A :span[bounded]{class="pending-review"} real-valued function on $[a,b]$ that has only finitely many points of discontinuity is Riemann integrable.
 
 :::
 
 We state this third criterion without proof. Boundedness is essential, as the unbounded example $x\mapsto1/x$ extended by zero at $x=0$ illustrates.
+
+### Two functions discontinuous at every rational point {id="two-functions-discontinuous-at-every-rational-point"}
+
+:span[What if the discontinuities are dense? Both examples below have lower sums equal to zero. The difference lies in what happens to their upper sums as we refine the partition.]{class="pending-review"}
+
+[^76]
+
+:::notes{id="footnotes-75"}
+
+[^76]: :span[Riemann built an integrable function that jumps at every rational with an even denominator in lowest terms  ([Riemann 1867, sec. 6](/notes/maths-analysis/references/#ref-Riemann1867)). Every interval contains infinitely many of its jumps. On a bounded interval only finitely many exceed any fixed positive height. The same idea of isolating the large exceptions will work for Thomae’s function.]{class="pending-review"}
+
+:::
+
+:::div{id="web:sections/analysis-i/07-riemann-integration/03-riemann-criterion:6207" class="result example"}
+
+**Example 7.3.5 (Nonintegrability of the Dirichlet function).** The function $D$ from [Example 5.1.11](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:dirichlet-function) has $D(x)=1$ for rational $x$ and $D(x)=0$ for irrational $x$. Every subinterval of positive length contains both kinds of numbers by their density in $\mathbb{R}$. Thus every subinterval has $m_i=0$ and $M_i=1$. In particular, on $[0,1]$ every partition satisfies $L(D,\Gamma)=0$ and $U(D,\Gamma)=1$, so
+
+$$
+\underline{\int_0^1} D(x)\,dx=0,
+    \qquad \overline{\int_0^1} D(x)\,dx=1.
+$$
+
+The unequal integrals show that $D$ is not Riemann integrable.
+
+:::
+
+::::div{id="thm:analysis-i:thomae-integrability" class="result example"}
+
+**Example 7.3.6 (Integrability of Thomae’s function).** Recall from [Example 5.1.12](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:thomae-function) that, if $x=m/n$ is in lowest terms with $n>0$, then $T(x)=1/n$. At an irrational point $x$, we have $T(x)=0$. Although discontinuous at every rational point, Thomae’s function is Riemann integrable on every bounded closed interval and its integral is zero.
+
+:::div{class="pending-review"}
+
+Each lower sum is zero because every subinterval contains an irrational number. Given $\varepsilon>0$, choose an integer $N$ such that $(b-a)/N<\varepsilon/2$. Only finitely many rational points in $[a,b]$ have denominators at most $N$ when written in lowest terms. Let $K$ be their number. All subintervals containing none of these points satisfy $M_i\le1/N$. The remaining subintervals number at most $2K$, because a partition point belongs to at most two subintervals. In [Figure 7.5](/notes/maths-analysis/analysis-i/riemann-integration/#fig:integration:thomae-cover), the same five points give narrower exceptional strips as the mesh decreases. Since $0\le T(x)\le1$, their upper sum contribution is bounded by $2K|\Gamma|$. Consequently,
+
+$$
+0\le U(T,\Gamma)\le\frac{b-a}{N}+2K|\Gamma|.
+$$
+
+Choose the mesh small enough that $2K|\Gamma|<\varepsilon/2$ (if $K=0$, this holds for any mesh). The right side is then less than $\varepsilon$, so [Theorem 7.3.1](/notes/maths-analysis/analysis-i/riemann-integration/#thm:analysis-i:riemann-criterion) gives integrability and integral zero.
+
+:::
+
+::::
+
+:::::div{class="margin-figure"}
+
+::::figure{id="fig:integration:thomae-cover"}
+
+[![ The dots mark T(x) at the five rationals in \[0,1\] with denominator at most 3 in lowest terms. Dark strips cover all mesh intervals touching these points. Elsewhere the light band bounds every value of T.](/notes/maths-analysis/figures/thomae-cover.svg){.tikz-diagram}](/notes/maths-analysis/figures/thomae-cover.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+
+:::figcaption
+
+Figure 7.5. :span[The dots mark $T(x)$ at the five rationals in $[0,1]$ with denominator at most $3$ in lowest terms. Dark strips cover all mesh intervals touching these points. Elsewhere the light band bounds every value of $T$.]{class="pending-review"}
+
+:::
+
+::::
+
+:::::
 
 ## 7.4 Riemann sums {id="sec:analysis-i:riemann-sums"}
 
@@ -479,7 +479,7 @@ Once we know that a function is Riemann integrable, we may use any convenient se
 
 :::div{id="thm:analysis-i:linear-function-integral" class="result example"}
 
-**Example 7.4.1 (The integral of a linear function).** Let $f(x)=x$ on $[a,b]$. It is continuous and therefore Riemann integrable by [Theorem 7.3.4](/notes/maths-analysis/analysis-i/riemann-integration/#thm:analysis-i:continuous-integrability). Use a uniform partition
+**Example 7.4.1 (The integral of a linear function).** Let $f(x)=x$ on $[a,b]$. It is continuous and therefore Riemann integrable by [Theorem 7.3.2](/notes/maths-analysis/analysis-i/riemann-integration/#thm:analysis-i:continuous-integrability). Use a uniform partition
 
 $$
 x_i=a+\frac{b-a}{n}i,\quad i=0,1,\ldots,n,
@@ -533,6 +533,8 @@ Figure 7.6. :span[ The right-endpoint sum exceeds the trapezoid’s area by four
 ::statement{key="ps09:sampled-integral-limit"}
 
 ### Linearity, order, and interval addition {id="linearity-order-and-interval-addition"}
+
+:span[Once two functions are integrable, we can often compare their integrals without evaluating either one. To see which comparisons survive the limit, use the same partition and sample points for both functions.]{class="pending-review"}
 
 :::div{id="thm:analysis-i:riemann-integral-linearity" class="result property"}
 
@@ -592,13 +594,34 @@ Reversing the orientation of a partition reverses the sign of each increment, wh
 
 ::statement{key="ps09:integral-order"}
 
+:::div{id="thm:analysis-i:nonnegative-zero-integral" class="result example"}
+
+**Example 7.4.9 (When a zero integral forces zero values).** Suppose $g\ge0$ is Riemann integrable on $[a,b]$ and $\int_a^b g(x)\,dx=0$. Let $x_0\in[a,b]$ be a point of continuity. If $g(x_0)>0$, choose a positive $\delta$ such that $|g(x)-g(x_0)|<g(x_0)/2$ whenever $x\in[a,b]$ and $|x-x_0|<\delta$. This gives
+
+$$
+g(x)>\frac{g(x_0)}2>0.
+$$
+
+Take a closed subinterval $[c,d]$ of positive length contained in this neighbourhood and in $[a,b]$. This is possible also when $x_0$ is an endpoint, by taking a one-sided neighbourhood. Since $g$ is nonnegative everywhere, interval additivity and order preservation yield
+
+$$
+0=\int_a^b g(x)\,dx\ge\int_c^d g(x)\,dx
+       \ge\frac{g(x_0)}2(d-c)>0,
+$$
+
+a contradiction. Thus $g(x_0)=0$. If $g$ is continuous throughout $[a,b]$, this argument applies to every point, proving that $g$ is identically zero.
+
+:::
+
+::statement{key="ps09:positive-integrals"}
+
 ### Continuous functions of an integrable function {id="continuous-functions-of-an-integrable-function"}
 
 If $f$ is integrable, the functions $|f(x)|$, $f(x)^2$, and $\cos(f(x))$ are also integrable. These are special cases of a property of continuous composition.
 
 :::div{id="thm:analysis-i:riemann-continuous-composition" class="result theorem"}
 
-**Theorem 7.4.9 (Integrability under continuous composition).** Let $f$ be Riemann integrable on $[a,b]$ and let
+**Theorem 7.4.11 (Integrability under continuous composition).** Let $f$ be Riemann integrable on $[a,b]$ and let
 
 $$
 m=\inf_{x\in[a,b]} f(x),\qquad
@@ -611,17 +634,15 @@ If $g:[m,M]\to\mathbb{R}$ is continuous, the function $h=g\circ f$ is Riemann in
 
 The composition $h$ is continuous at every point where $f$ is continuous. Even when $f$ has discontinuities, the following argument controls the upper and lower sums of $h$ directly.
 
-:::div{class="proof"}
+::::div{class="proof"}
 
-*Proof.* Uniform continuity of $g$ on $[m,M]$ follows from [Theorem 5.4.2](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:heine-cantor). For any $\eta>0$, choose $\delta>0$ with
+*Proof.* :span[Since $g$ is continuous on $[m,M]$, choose $K>0$ with $|g|\le K$ there. Given $\varepsilon>0$, put $\eta=\varepsilon/(2(b-a))$. By [Theorem 5.4.2](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:heine-cantor), choose $0<\delta<\varepsilon/(4K)$ so that for all $u,v\in[m,M]$,]{class="pending-review"}
 
 $$
-|u-v|<\delta\quad\Longrightarrow\quad |g(u)-g(v)|<\eta
+|u-v|<\delta\quad\Longrightarrow\quad |g(u)-g(v)|<\eta.
 $$
 
-whenever $u,v\in[m,M]$. By boundedness of $g$ on this interval, there is a constant $K>0$ such that $|h(x)|\le K$ for every $x\in[a,b]$.
-
-Since $f$ is integrable, choose a partition $\Gamma$ such that $U(f,\Gamma)-L(f,\Gamma)<\delta^2$. In each subinterval $I_i$, write $m_i,M_i$ for the infimum and supremum of $f$, and $\widetilde m_i,\widetilde M_i$ for those of $h$. There are two cases. Let $G$ be the set of indices with $M_i-m_i<\delta$, and $B$ the set for which $M_i-m_i\ge\delta$.
+Since $f$ is integrable, choose a partition $\Gamma$ such that $U(f,\Gamma)-L(f,\Gamma)<\delta^2$. In each subinterval $I_i$, write $m_i,M_i$ for the infimum and supremum of $f$, and $\widetilde m_i,\widetilde M_i$ for those of $h$. Let $G$ be the set of indices with $M_i-m_i<\delta$, and $B$ the set for which $M_i-m_i\ge\delta$.
 
 1.  For $i\in G$ and $x,y\in I_i$, $|f(x)-f(y)|\le M_i-m_i<\delta$. Hence
 
@@ -631,7 +652,7 @@ Since $f$ is integrable, choose a partition $\Gamma$ such that $U(f,\Gamma)-L(f,
 
     and $0\le\widetilde M_i-\widetilde m_i\le\eta$.
 
-2.  For $i\in B$, we may use the bound $\widetilde M_i-\widetilde m_i\le2K$. The total length of these subintervals is small because
+2.  For $i\in B$, :span[$|h|\le K$ gives]{class="pending-review"} $\widetilde M_i-\widetilde m_i\le2K$. The total length of these subintervals is small because
 
     $$
     \begin{aligned}
@@ -644,22 +665,24 @@ Since $f$ is integrable, choose a partition $\Gamma$ such that $U(f,\Gamma)-L(f,
 
     Consequently, $\sum_{i\in B}\Delta x_i<\delta$.
 
-Combining the estimates for the two cases gives
+:::div{class="pending-review"}
+
+The intervals indexed by $G$ have total length at most $b-a$, so the two contributions satisfy
 
 $$
 \begin{aligned}
-    0&\le U(h,\Gamma)-L(h,\Gamma)\\
-      &=\sum_{i\in G}(\widetilde M_i-\widetilde m_i)\Delta x_i
-        +\sum_{i\in B}(\widetilde M_i-\widetilde m_i)\Delta x_i\\
-      &\le\eta(b-a)+2K\sum_{i\in B}\Delta x_i\\
-      &<\eta(b-a)+2K\delta.
-  
+      U(h,\Gamma)-L(h,\Gamma)
+        &\le\eta(b-a)+2K\sum_{i\in B}\Delta x_i\\
+        &<\eta(b-a)+2K\delta<\varepsilon.
+    
 \end{aligned}
 $$
 
-Given $\varepsilon>0$, first choose $\eta=\varepsilon/(2(b-a))$ and then choose $\delta$ small enough for uniform continuity and $\delta<\varepsilon/(4K)$. The bound is then smaller than $\varepsilon$. By the Riemann criterion, $h$ is integrable. ◻
-
 :::
+
+By the Riemann criterion, $h$ is integrable. ◻
+
+::::
 
 Taking $g(u)=|u|$, we see that $|f|$ is integrable for every integrable $f$. The pointwise inequalities $-|f(x)|\le f(x)\le|f(x)|$ and the order and linearity properties give the integral triangle inequality
 
@@ -671,17 +694,17 @@ $$
 
 :::
 
-[^79]
+[^77]
 
-:::notes{id="footnotes-77"}
+:::notes{id="footnotes-76"}
 
-[^79]: :span[Walk down a straight road and back to your front door. Take $f$ to be your signed velocity. On the left the outward and return journeys cancel. On the right their distances add. If you stop before turning round, the two sides agree.]{class="pending-review"}
+[^77]: :span[Walk down a straight road and back to your front door. Take $f$ to be your signed velocity. On the left the outward and return journeys cancel. On the right their distances add. If you stop before turning round, the two sides agree.]{class="pending-review"}
 
 :::
 
-:::div{id="web:sections/analysis-i/07-riemann-integration/04-riemann-sums:7654" class="result example"}
+:::div{id="web:sections/analysis-i/07-riemann-integration/04-riemann-sums:8641" class="result example"}
 
-**Example 7.4.10 (An integrable absolute value).** The converse need not hold. Let
+**Example 7.4.12 (An integrable absolute value).** The converse need not hold. Let
 
 $$
 f(x)=\begin{cases}
@@ -696,7 +719,7 @@ On any interval of positive length the lower and upper sums are $-(b-a)$ and $b-
 
 :::div{id="thm:analysis-i:riemann-integral-product" class="result theorem"}
 
-**Theorem 7.4.11 (Integrability of products).** If $f$ and $g$ are Riemann integrable on $[a,b]$, then their product $fg$ is Riemann integrable.
+**Theorem 7.4.13 (Integrability of products).** If $f$ and $g$ are Riemann integrable on $[a,b]$, then their product $fg$ is Riemann integrable.
 
 :::
 
@@ -714,7 +737,7 @@ expresses the product in terms of sums and squares. Both $f+g$ and $f-g$ are int
 
 :::div{id="thm:analysis-i:integral-cauchy-schwarz" class="result theorem"}
 
-**Theorem 7.4.12 (Integral Cauchy–Schwarz inequality).** If $f$ and $g$ are Riemann integrable on $[a,b]$, then
+**Theorem 7.4.14 (Integral Cauchy–Schwarz inequality).** If $f$ and $g$ are Riemann integrable on $[a,b]$, then
 
 $$
 \left(\int_a^b f(x)g(x)\,dx\right)^2
@@ -723,19 +746,21 @@ $$
 
 :::
 
-We state this inequality without proof. It relates the integral of a product to the separate quadratic integrals of its factors. [^80]
+We state this inequality without proof. It relates the integral of a product to the separate quadratic integrals of its factors. [^78]
 
-:::notes{id="footnotes-78"}
+:::notes{id="footnotes-77"}
 
-[^80]: :span[Think of $f$ as a recorded sound and $g$ as a tone you are listening for. Scale each signal so that the integral of its square is one. Cauchy–Schwarz puts the integral of $fg$ between $-1$ and $1$. Identical signals score $1$. Reversing the sign of one gives $-1$.]{class="pending-review"}
+[^78]: :span[Think of $f$ as a recorded sound and $g$ as a tone you are listening for. Scale each signal so that the integral of its square is one. Cauchy–Schwarz puts the integral of $fg$ between $-1$ and $1$. Identical signals score $1$. Reversing the sign of one gives $-1$.]{class="pending-review"}
 
 :::
 
-### Mean values and positive integrals {id="mean-values-and-positive-integrals"}
+### Weighted averages {id="weighted-averages"}
+
+:span[The average in [§ 7.1](/notes/maths-analysis/analysis-i/riemann-integration/#sec:analysis-i:integration) gave equal weight to intervals of equal length. We can give some inputs more weight by multiplying $f$ by a nonnegative function $g$. When $\int_a^b g(x)\,dx>0$, dividing the integral of $fg$ by the integral of $g$ gives the weighted average. Must $f$ take this value?]{class="pending-review"}
 
 :::div{id="thm:analysis-i:weighted-integral-mean-value" class="result theorem"}
 
-**Theorem 7.4.13 (Weighted mean value theorem for integrals).** Let $f$ be continuous on $[a,b]$ and let $g$ be nonnegative and Riemann integrable there. There is a point $\xi\in(a,b)$ such that
+**Theorem 7.4.15 (Weighted mean value theorem for integrals).** Let $f$ be continuous on $[a,b]$ and let $g$ be nonnegative and Riemann integrable there. There is a point $\xi\in(a,b)$ such that
 
 $$
 \int_a^b f(x)g(x)\,dx=f(\xi)\int_a^b g(x)\,dx.
@@ -805,34 +830,54 @@ Figure 7.7. :span[Each graph shows $g(x)(x-\xi)$. The mean $\xi$ puts equal area
 
 :::::
 
-:::div{id="thm:analysis-i:nonnegative-zero-integral" class="result example"}
+### Convexity and integral averages {id="convexity-and-integral-averages"}
 
-**Example 7.4.14 (When a zero integral forces zero values).** Suppose $g\ge0$ is Riemann integrable on $[a,b]$ and $\int_a^b g(x)\,dx=0$. Let $x_0\in[a,b]$ be a point of continuity. If $g(x_0)>0$, choose a positive $\delta$ such that $|g(x)-g(x_0)|<g(x_0)/2$ whenever $x\in[a,b]$ and $|x-x_0|<\delta$. This gives
+:span[What happens if we square the values of $f$ before taking their average? The result is at least the square of the average. The supporting line from [Proposition 6.5.2](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:convex-second-derivative) explains why this comparison works for every smooth convex function. It extends the finite average in [Exercise 6.5.5](/notes/maths-analysis/analysis-i/differentiation-and-applications/#ex:ps08:jensen) to an interval.]{class="pending-review"}
 
-$$
-g(x)>\frac{g(x_0)}2>0.
-$$
+:::div{id="thm:analysis-i:jensen-integral" class="result theorem"}
 
-Take a closed subinterval $[c,d]$ of positive length contained in this neighbourhood and in $[a,b]$. This is possible also when $x_0$ is an endpoint, by taking a one-sided neighbourhood. Since $g$ is nonnegative everywhere, interval additivity and order preservation yield
+**Theorem 7.4.16 (Jensen’s inequality for integral averages).** Let $a<b$, let $f$ be continuous on $[a,b]$, and let $\phi\in C^2(I)$ on an open interval containing the range of $f$. Suppose $\phi''\ge0$ on $I$. Put
 
 $$
-0=\int_a^b g(x)\,dx\ge\int_c^d g(x)\,dx
-       \ge\frac{g(x_0)}2(d-c)>0,
+\overline f=\frac1{b-a}\int_a^b f(x)\,dx.
 $$
 
-a contradiction. Thus $g(x_0)=0$. If $g$ is continuous throughout $[a,b]$, this argument applies to every point, proving that $g$ is identically zero.
+Then
+
+$$
+\phi(\overline f)\le\frac1{b-a}\int_a^b\phi(f(x))\,dx.
+$$
 
 :::
 
-::statement{key="ps09:positive-integrals"}
+[^79]
+
+:::notes{id="footnotes-78"}
+
+[^79]: Johan Ludwig William Valdemar Jensen’s 1906 paper begins with Cauchy’s arithmetic–geometric mean argument and uses convexity to organise inequalities between means ([Jensen 1906, 175–76](/notes/maths-analysis/references/#ref-Jensen1906)). The historical definition starts with midpoint comparisons. The all-weight definition used here makes the averaging principle explicit, and does not require differentiability.
+
+:::
+
+:::div{class="proof"}
+
+*Proof.* The extreme value theorem bounds $f$ between its minimum and maximum. Integrating these bounds shows that $\overline f$ lies in the same interval, hence in $I$. By [Proposition 6.5.2](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:convex-second-derivative),
+
+$$
+\phi(f(x))\ge\phi(\overline f)
+      +\phi'(\overline f)(f(x)-\overline f).
+$$
+
+The functions are continuous, so these integrals exist. Integrate the inequality and divide by $b-a$. The last term vanishes because $\int_a^b(f(x)-\overline f)\,dx=0$, giving the result. ◻
+
+:::
 
 ## 7.5 Fundamental theorem of calculus {id="sec:analysis-i:fundamental-theorem-of-calculus"}
 
-The fundamental theorem connects integration, which accumulates quantities, with differentiation, which measures local change. One direction evaluates an integral using an antiderivative. The other constructs an antiderivative from the integral itself. [^81]
+The fundamental theorem connects integration, which accumulates quantities, with differentiation, which measures local change. One direction evaluates an integral using an antiderivative. The other constructs an antiderivative from the integral itself. :span[By an *antiderivative* of $f$ on $(a,b)$ we mean a function $F$ satisfying $F'(x)=f(x)$ throughout $(a,b)$.]{class="pending-review"} [^80]
 
 :::notes{id="footnotes-79"}
 
-[^81]: Newton’s *De analysi* (1669) computes areas using series and rules relating powers to quadratures ([Newton 1669](/notes/maths-analysis/references/#ref-Newton1669)). Together with the differential calculus published by Leibniz  ([Leibniz 1684](/notes/maths-analysis/references/#ref-Leibniz1684)), this belongs to the development that made differentiation and integration a unified method. The modern theorem adds explicit continuity and differentiability hypotheses. Its applications include mechanics and differential equations.
+[^80]: Newton’s *De analysi* (1669) computes areas using series and rules relating powers to quadratures ([Newton 1669](/notes/maths-analysis/references/#ref-Newton1669)). Together with the differential calculus published by Leibniz  ([Leibniz 1684](/notes/maths-analysis/references/#ref-Leibniz1684)), this belongs to the development that made differentiation and integration a unified method. The modern theorem adds explicit continuity and differentiability hypotheses. Its applications include mechanics and differential equations.
 
 :::
 
@@ -856,7 +901,7 @@ $$
 F(b)-F(a)=\sum_{i=1}^n\bigl(F(x_i)-F(x_{i-1})\bigr).
 $$
 
-On each $[x_{i-1},x_i]$, the function $F$ is continuous and is differentiable on the interior. By [Theorem 6.2.3](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:mean-value), there is a sample point $t_i\in(x_{i-1},x_i)$ such that
+On each $[x_{i-1},x_i]$, the function $F$ is continuous and is differentiable on the interior. By [Theorem 6.3.5](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:mean-value), there is a sample point $t_i\in(x_{i-1},x_i)$ such that
 
 $$
 \frac{F(x_i)-F(x_{i-1})}{x_i-x_{i-1}}=F'(t_i)=f(t_i).
@@ -872,7 +917,31 @@ Since $f$ is integrable, the right-hand side tends to $\int_a^b f(x)\,dx$ as $|\
 
 :::
 
+### An average-slope interpretation {id="an-average-slope-interpretation"}
+
+:span[We can now read the secant slope in [Theorem 6.3.5](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:mean-value) as an average. If $f\in C^1[a,b]$, then $f'$ is integrable by [Theorem 7.3.2](/notes/maths-analysis/analysis-i/riemann-integration/#thm:analysis-i:continuous-integrability). Applying [Theorem 7.5.1](/notes/maths-analysis/analysis-i/riemann-integration/#thm:analysis-i:fundamental-theorem-of-calculus) to $f'$ gives]{class="pending-review"}
+
+$$
+\frac1{b-a}\int_a^b f'(x)\,dx=\frac{f(b)-f(a)}{b-a}.
+$$
+
+Thus the mean value theorem says that this average slope is attained at an interior point. :span[Continuity of $f'$ suffices for the integral interpretation. The mean value theorem itself only requires continuity of $f$ on $[a,b]$ and differentiability on $(a,b)$.]{class="pending-review"} In [Figure 7.8](/notes/maths-analysis/analysis-i/riemann-integration/#fig:analysis-i:average-height), the average height of the graph of $f'$ equals the slope of the secant to the graph of $f$.
+
+::::figure{id="fig:analysis-i:average-height"}
+
+[![At left the light areas above the mean height \\overline\\phi balance the dark areas below it. At c the derivative equals this mean. At right the tangent to f at the same c is parallel to the dashed secant.](/notes/maths-analysis/figures/average-height.svg){.tikz-diagram}](/notes/maths-analysis/figures/average-height.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+
+:::figcaption
+
+Figure 7.8. :span[At left the light areas above the mean height $\overline\phi$ balance the dark areas below it. At $c$ the derivative equals this mean. At right the tangent to $f$ at the same $c$ is parallel to the dashed secant.]{class="pending-review"}
+
+:::
+
+::::
+
 ### Differentiating an integral {id="differentiating-an-integral"}
+
+:span[So far we have started with a known antiderivative. Can we construct one when we know only the integrand? Let the upper endpoint vary.]{class="pending-review"}
 
 For an integrable function $f$ on $[a,b]$, the accumulated integral
 
@@ -910,7 +979,7 @@ $$
 \frac{F(x_0+h)-F(x_0)}h=\frac1h\int_{x_0}^{x_0+h} f(t)\,dt.
 $$
 
-:span[For $h>0$ the quotient is the average height over a strip of width $h$ ([Figure 7.8](/notes/maths-analysis/analysis-i/riemann-integration/#fig:integration:accumulated-increment)). Continuity at $x_0$ keeps every height in a sufficiently narrow strip close to $f(x_0)$.]{class="pending-review"}
+:span[For $h>0$ the quotient is the average height over a strip of width $h$ ([Figure 7.9](/notes/maths-analysis/analysis-i/riemann-integration/#fig:integration:accumulated-increment)). Continuity at $x_0$ keeps every height in a sufficiently narrow strip close to $f(x_0)$.]{class="pending-review"}
 
 :::::div{class="margin-figure"}
 
@@ -920,7 +989,7 @@ $$
 
 :::figcaption
 
-Figure 7.8. :span[The pale area is $F(x_0)$. In this increasing example the added area consists of a rectangle of height $f(x_0)$ and a dark cap. Dividing the cap’s area by $h$ gives the error in the difference quotient.]{class="pending-review"}
+Figure 7.9. :span[The pale area is $F(x_0)$. In this increasing example the added area consists of a rectangle of height $f(x_0)$ and a dark cap. Dividing the cap’s area by $h$ gives the error in the difference quotient.]{class="pending-review"}
 
 :::
 
@@ -952,7 +1021,17 @@ This proves that the difference quotient converges to $f(x_0)$ for increments of
 
 ::::::
 
-Combining this theorem with the chain rule, if $\phi$ is differentiable and $f$ is continuous at the interior point $\phi(t)$, then
+::statement{key="ps09:variable-endpoint-limits"}
+
+:span[The next two exercises place a jump in different functions. In the first the candidate antiderivative jumps. In the second the integrand jumps. Which conclusions of the two theorems survive in each case?]{class="pending-review"}
+
+::statement{key="ps10:discontinuous-antiderivative"}
+
+::statement{key="ps10:integrated-step-function"}
+
+### Variable endpoints and the chain rule {id="variable-endpoints-and-the-chain-rule"}
+
+:span[When the upper endpoint itself varies with $t$, combine [Theorem 7.5.2](/notes/maths-analysis/analysis-i/riemann-integration/#thm:analysis-i:integral-as-antiderivative) with the chain rule. If $\phi$ is differentiable at $t$ and the integrable function $f$ is continuous at the interior point $\phi(t)$, then]{class="pending-review"}
 
 $$
 \begin{aligned}
@@ -962,12 +1041,6 @@ $$
     &=f(\phi(t))\phi'(t).
 \end{aligned}
 $$
-
-::statement{key="ps09:variable-endpoint-limits"}
-
-::statement{key="ps10:discontinuous-antiderivative"}
-
-::statement{key="ps10:integrated-step-function"}
 
 ::statement{key="ps10:variable-limit-differentiation"}
 
@@ -990,11 +1063,11 @@ $$
 
 :::
 
-This identity transfers the differentiation from one factor to the other. It is a consequence of the product rule. [^82]
+This identity transfers the differentiation from one factor to the other. It is a consequence of the product rule. [^81]
 
 :::notes{id="footnotes-80"}
 
-[^82]: :span[Imagine a rectangle whose sides $F$ and $G$ both grow with time. One edge sweeps out area at rate $F G'$, the other at rate $G F'$. Together they account for the change in area. Integration by parts finds one contribution by subtracting the other from the total.]{class="pending-review"}
+[^81]: :span[Imagine a rectangle whose sides $F$ and $G$ both grow with time. One edge sweeps out area at rate $F G'$, the other at rate $G F'$. Together they account for the change in area. Integration by parts finds one contribution by subtracting the other from the total.]{class="pending-review"}
 
 :::
 
@@ -1025,37 +1098,52 @@ Rearranging gives the identity. ◻
 
 ### Change of variables {id="change-of-variables"}
 
-:::div{id="thm:analysis-i:integral-substitution" class="result property"}
+:span[A change of variables uses the chain rule in the same way that integration by parts uses the product rule. As the new variable $t$ moves from $\alpha$ to $\beta$, the value $x=\phi(t)$ changes at a rate $\phi'(t)$. This accounts for the extra factor in the integral.]{class="pending-review"}
 
-**Property 7.5.10 (Substitution).** Suppose $f$ is continuous on $[a,b]$ and $\phi:[\alpha,\beta]\to[a,b]$ is continuously differentiable with $\phi(\alpha)=a$ and $\phi(\beta)=b$. Under the substitution $x=\phi(t)$,
+::::div{id="thm:analysis-i:integral-substitution" class="result property"}
+
+**Property 7.5.10 (Substitution).** Suppose $f$ is continuous on $[a,b]$ and $\phi:[\alpha,\beta]\to[a,b]$ is continuously differentiable.
+
+:::div{class="pending-review"}
+
+Under the substitution $x=\phi(t)$,
 
 $$
-\int_a^b f(x)\,dx=\int_\alpha^\beta f(\phi(t))\phi'(t)\,dt.
+\int_{\phi(\alpha)}^{\phi(\beta)} f(x)\,dx
+        =\int_\alpha^\beta f(\phi(t))\phi'(t)\,dt.
 $$
 
 :::
 
-[^83]
+::::
+
+[^82]
 
 :::notes{id="footnotes-81"}
 
-[^83]: :span[Let $x=t^2$ for $0\le t\le1$. The first half of the $t$-interval covers only the first quarter of the $x$-interval. The second half covers the other three quarters. The factor $2t$ assigns exactly these weights to the two halves.]{class="pending-review"}
+[^82]: :span[Let $x=t^2$ for $0\le t\le1$. The first half of the $t$-interval covers only the first quarter of the $x$-interval. The second half covers the other three quarters. The factor $2t$ assigns exactly these weights to the two halves.]{class="pending-review"}
 
 :::
 
-:::div{class="proof"}
+::::div{class="proof"}
 
-*Proof.* Set $F(x)=\int_a^x f(u)\,du$ and $G(t)=F(\phi(t))$. The two endpoint values give
+*Proof.* Set $F(x)=\int_a^x f(u)\,du$ and $G(t)=F(\phi(t))$.
+
+:::div{class="pending-review"}
+
+By interval additivity and the convention for reversed endpoints,
 
 $$
 \begin{aligned}
-    G(\alpha)&=F(\phi(\alpha))=F(a)=0,\\
-    G(\beta)&=F(\phi(\beta))=F(b)=\int_a^b f(x)\,dx.
-  
+      G(\beta)-G(\alpha)&=F(\phi(\beta))-F(\phi(\alpha))\\
+        &=\int_{\phi(\alpha)}^{\phi(\beta)}f(x)\,dx.
+    
 \end{aligned}
 $$
 
-The chain rule gives $G'(t)=f(\phi(t))\phi'(t)$ whenever $\phi(t)\in(a,b)$. :span[If $t$ lies in the interior of $[\alpha,\beta]$ and $\phi(t)$ equals $a$ or $b$, then $\phi'(t)=0$ by the extremum condition. The bound $|F(v)-F(u)|\le B|v-u|$ from the preceding continuity argument also gives $G'(t)=0$ there.]{class="pending-review"} Thus $G'$ agrees with the continuous function $f(\phi(t))\phi'(t)$ throughout the interior. Since $G$ is continuous on the closed interval, the fundamental theorem applied to $G$ gives
+:::
+
+The chain rule gives $G'(t)=f(\phi(t))\phi'(t)$ whenever $\phi(t)\in(a,b)$. :span[If $t$ lies in the interior of $[\alpha,\beta]$ and $\phi(t)$ equals $a$ or $b$, then $\phi'(t)=0$ by the extremum condition. The bound $|F(v)-F(u)|\le B|v-u|$ from the proof of [Theorem 7.5.2](/notes/maths-analysis/analysis-i/riemann-integration/#thm:analysis-i:integral-as-antiderivative) gives $G'(t)=0$ there.]{class="pending-review"} Thus $G'$ agrees with the continuous function $f(\phi(t))\phi'(t)$ throughout the interior. Since $G$ is continuous on the closed interval, the fundamental theorem applied to $G$ gives
 
 $$
 \begin{aligned}
@@ -1067,19 +1155,21 @@ $$
 
 Comparing with the endpoint values proves the substitution formula. ◻
 
-:::
+::::
+
+:span[The new limits record where $\phi$ starts and ends. The formula still holds if $\phi$ changes direction or returns to its starting value.]{class="pending-review"}
 
 ::statement{key="ps10:trigonometric-substitution"}
 
 ::statement{key="ps10:sine-substitution"}
 
-### Improper integrals {id="sec:analysis-i:improper-integrals"}
+## 7.6 Improper integrals {id="sec:analysis-i:improper-integrals"}
 
-The Riemann integral so far has been defined for finite closed intervals. An improper integral extends the construction through a second limit, in which an endpoint of the interval approaches infinity or a singularity of the integrand.
+:span[For $R>1$ the fundamental theorem gives $\int_1^R x^{-2}\,dx=1-1/R$. As $R$ grows, the area approaches $1$. Can we give a meaning to the integral all the way to infinity?]{class="pending-review"} The Riemann integral so far has been defined for finite closed intervals. An improper integral extends the construction through a second limit, in which an endpoint of the interval approaches infinity or a singularity of the integrand.
 
 :::div{id="thm:analysis-i:improper-integral" class="result definition"}
 
-**Definition 7.5.13 (Improper integral).** Suppose $f$ is Riemann integrable on $[a,A]$ for every $A>a$. If the finite limit exists, define
+**Definition 7.6.1 (Improper integral).** Suppose $f$ is Riemann integrable on $[a,A]$ for every $A>a$. If the finite limit exists, define
 
 $$
 \int_a^\infty f(x)\,dx=\lim_{A\to\infty}\int_a^A f(x)\,dx.
@@ -1114,9 +1204,9 @@ $$
 
 called the Cauchy principal value (when it exists). Requiring the endpoints to move symmetrically is an extra constraint that can cancel positive and negative contributions that diverge separately.
 
-:::div{id="web:sections/analysis-i/07-riemann-integration/05-improper-integrals:1689" class="result example"}
+:::div{id="ex:analysis-i:symmetric-cancellation" class="result example"}
 
-**Example 7.5.14 (Symmetric cancellation).** The improper integral of $x$ over $\mathbb{R}$ does not converge. For any fixed $a\in\mathbb{R}$,
+**Example 7.6.2 (Symmetric cancellation).** The improper integral of $x$ over $\mathbb{R}$ does not converge. For any fixed $a\in\mathbb{R}$,
 
 $$
 \begin{aligned}
@@ -1128,7 +1218,7 @@ $$
 \end{aligned}
 $$
 
-Their sum is undefined. The Cauchy principal value nevertheless exists, since $\int_{-A}^A x\,dx=0$ for every $A>0$. :span[Moving the left endpoint twice as fast changes the result. In [Figure 7.9](/notes/maths-analysis/analysis-i/riemann-integration/#fig:integration:principal-value) the negative triangle then has four times the area of the positive one.]{class="pending-review"}
+Their sum is undefined. The Cauchy principal value nevertheless exists, since $\int_{-A}^A x\,dx=0$ for every $A>0$. :span[Moving the left endpoint twice as fast changes the result. In [Figure 7.10](/notes/maths-analysis/analysis-i/riemann-integration/#fig:integration:principal-value) the negative triangle then has four times the area of the positive one.]{class="pending-review"}
 
 :::
 
@@ -1138,15 +1228,15 @@ Their sum is undefined. The Cauchy principal value nevertheless exists, since $\
 
 :::figcaption
 
-Figure 7.9. :span[Both intervals eventually contain any fixed real number as $A\to\infty$. Only the symmetric choice makes the signed areas under $y=x$ cancel.]{class="pending-review"}
+Figure 7.10. :span[Both intervals eventually contain any fixed real number as $A\to\infty$. Only the symmetric choice makes the signed areas under $y=x$ cancel.]{class="pending-review"}
 
 :::
 
 ::::
 
-:::div{id="web:sections/analysis-i/07-riemann-integration/05-improper-integrals:2735" class="result example"}
+:::div{id="ex:analysis-i:power-singularity" class="result example"}
 
-**Example 7.5.15 (A power singularity).** Take $p>0$ in $\int_0^1 x^{-p}\,dx$. On a truncated interval $[\varepsilon,1]$ with $0<\varepsilon<1$, the fundamental theorem gives
+**Example 7.6.3 (A power singularity).** Take $p>0$ in $\int_0^1 x^{-p}\,dx$. On a truncated interval $[\varepsilon,1]$ with $0<\varepsilon<1$, the fundamental theorem gives
 
 $$
 \int_\varepsilon^1\frac1{x^p}\,dx
@@ -1168,9 +1258,9 @@ Even in this range, the function remains unbounded near zero, unlike a Riemann i
 
 ::::div{class="pending-review"}
 
-:::div{id="web:sections/analysis-i/07-riemann-integration/05-improper-integrals:3494" class="result example"}
+:::div{id="ex:analysis-i:logarithmic-singularity" class="result example"}
 
-**Example 7.5.16 (A logarithmic singularity).** The logarithm is unbounded at zero, but integration by parts evaluates its improper integral on $(0,1]$. For $0<\varepsilon<1$,
+**Example 7.6.4 (A logarithmic singularity).** The logarithm is unbounded at zero, but integration by parts evaluates its improper integral on $(0,1]$. For $0<\varepsilon<1$,
 
 $$
 \begin{aligned}
@@ -1181,15 +1271,15 @@ $$
 \end{aligned}
 $$
 
-The limit of $\varepsilon\ln\varepsilon$ is zero as $\varepsilon\to0^+$ by L’Hôpital’s rule, writing this expression as $\ln\varepsilon/(1/\varepsilon)$. Thus $\int_0^1\ln x\,dx=-1$.
+As $\varepsilon\to0^+$, both $-\ln\varepsilon$ and $1/\varepsilon$ tend to $+\infty$. Their derivatives have ratio $\varepsilon$. By L’Hôpital’s rule in [§ 6.6](/notes/maths-analysis/analysis-i/differentiation-and-applications/#sec:analysis-i:lhopital-rules), $-\varepsilon\ln\varepsilon\to0$. Thus $\int_0^1\ln x\,dx=-1$.
 
 :::
 
 ::::
 
-:::div{id="web:sections/analysis-i/07-riemann-integration/05-improper-integrals:4054" class="result example"}
+:::div{id="ex:analysis-i:exponential-tail" class="result example"}
 
-**Example 7.5.17 (Integrating the exponential tail).** Another example is
+**Example 7.6.5 (Integrating the exponential tail).** Another example is
 
 $$
 \begin{aligned}
@@ -1204,9 +1294,11 @@ $$
 
 ### Comparing improper integrals {id="comparing-improper-integrals"}
 
+:span[The preceding examples have explicit antiderivatives. To decide whether an integral converges without finding one, we can compare tails, just as we did for series.]{class="pending-review"}
+
 :::div{id="thm:analysis-i:improper-integral-comparison" class="result theorem"}
 
-**Theorem 7.5.18 (Comparison test for improper integrals).** Suppose $f$ and $g$ are Riemann integrable on every finite subinterval $[a,A]\subseteq[a,\infty)$ and $|f(x)|\le g(x)$ throughout this domain. If $\int_a^\infty g(x)\,dx$ is finite, then $\int_a^\infty f(x)\,dx$ converges.
+**Theorem 7.6.6 (Comparison test for improper integrals).** Suppose $f$ and $g$ are Riemann integrable on every finite subinterval $[a,A]\subseteq[a,\infty)$ and $|f(x)|\le g(x)$ throughout this domain. If $\int_a^\infty g(x)\,dx$ is finite, then $\int_a^\infty f(x)\,dx$ converges.
 
 :::
 
@@ -1224,15 +1316,15 @@ $$
 \left|\int_a^B f(x)\,dx-\int_a^A f(x)\,dx\right|\to0.
 $$
 
-The Cauchy criterion for real limits gives convergence of the truncated integrals of $f$ as their upper endpoint tends to infinity. ◻
+:span[In particular, the truncated integrals with integer endpoints $n>a$ form a Cauchy sequence, so they have a finite limit. For any real $B$ tending to infinity, take $A=\lfloor B\rfloor$. The same estimate shows that the difference between the truncations at $B$ and $A$ tends to zero. Thus all the truncated integrals tend to that same limit.]{class="pending-review"} ◻
 
 :::
 
-In particular, convergence of the integral of $|f|$ at infinity implies convergence of the integral of $f$. An analogous comparison holds at a singular finite endpoint. [^84]
+In particular, convergence of the integral of $|f|$ at infinity implies convergence of the integral of $f$. An analogous comparison holds at a singular finite endpoint. :span[When the integral of $|f|$ converges, we say that the integral of $f$ converges *absolutely*. If the integral of $f$ converges while that of $|f|$ diverges, the convergence is *conditional*.]{class="pending-review"} [^83]
 
 :::notes{id="footnotes-82"}
 
-[^84]: :span[Here is Gabriel’s horn from [§ 4.2](/notes/maths-analysis/analysis-i/infinite-series-of-numbers/#sec:analysis-i:comparison-tests). Rotate $y=1/x$ for $x\ge1$ about the $x$-axis. The disks give volume $\pi\int_1^\infty x^{-2}\,dx=\pi$. A ring of the surface has circumference $2\pi/x$ and slant width $ds=\sqrt{1+x^{-4}}\,dx\ge dx$. The area up to $R$ is at least $2\pi\int_1^R dx/x=2\pi\ln R$, which grows without bound.]{class="pending-review"}
+[^83]: :span[Here is Gabriel’s horn from [§ 4.2](/notes/maths-analysis/analysis-i/infinite-series-of-numbers/#sec:analysis-i:comparison-tests). Rotate $y=1/x$ for $x\ge1$ about the $x$-axis. The disks give volume $\pi\int_1^\infty x^{-2}\,dx=\pi$. A ring of the surface has circumference $2\pi/x$ and slant width $ds=\sqrt{1+x^{-4}}\,dx\ge dx$. The area up to $R$ is at least $2\pi\int_1^R dx/x=2\pi\ln R$, which grows without bound.]{class="pending-review"}
 
 :::
 
@@ -1242,9 +1334,11 @@ In particular, convergence of the integral of $|f|$ at infinity implies converge
 
 ### Oscillatory integrals {id="oscillatory-integrals"}
 
+:span[When the integral of $|f|$ diverges, comparison by magnitude can miss cancellation. Recall how summation by parts exploited bounded partial sums in [§ 4.3](/notes/maths-analysis/analysis-i/infinite-series-of-numbers/#sec:analysis-i:dirichlet-test). For an integral, the corresponding quantity is the accumulated integral of the oscillating factor.]{class="pending-review"}
+
 :::div{id="thm:analysis-i:dirichlet-integral-test" class="result theorem"}
 
-**Theorem 7.5.21 (Dirichlet’s test for improper integrals).** Let $f,g$ be continuously differentiable on $[a,\infty)$. Suppose $F(x)=\int_a^x f(t)\,dt$ is bounded and that
+**Theorem 7.6.9 (Dirichlet’s test for improper integrals).** Let $f,g$ be continuously differentiable on $[a,\infty)$. Suppose $F(x)=\int_a^x f(t)\,dt$ is bounded and that
 
 $$
 \int_a^\infty |g'(x)|\,dx<\infty,
@@ -1280,7 +1374,7 @@ The right-hand integral converges as $R\to\infty$ by assumption. The comparison 
 
 :::div{id="thm:analysis-i:decreasing-oscillatory-integrals" class="result corollary"}
 
-**Corollary 7.5.22 (Sine and cosine with a decreasing amplitude).** If $g$ is nonnegative, continuously differentiable, nonincreasing on $[a,\infty)$, and $g(x)\to0$ as $x\to\infty$, then both
+**Corollary 7.6.10 (Sine and cosine with a decreasing amplitude).** If $g$ is nonnegative, continuously differentiable, nonincreasing on $[a,\infty)$, and $g(x)\to0$ as $x\to\infty$, then both
 
 $$
 \int_a^\infty g(x)\sin x\,dx,
@@ -1304,15 +1398,15 @@ $$
 \end{aligned}
 $$
 
-All the hypotheses of [Theorem 7.5.21](/notes/maths-analysis/analysis-i/riemann-integration/#thm:analysis-i:dirichlet-integral-test) hold for $f(x)=\sin x$ and for $f(x)=\cos x$. ◻
+All the hypotheses of [Theorem 7.6.9](/notes/maths-analysis/analysis-i/riemann-integration/#thm:analysis-i:dirichlet-integral-test) hold for $f(x)=\sin x$ and for $f(x)=\cos x$. ◻
 
 :::
 
 The same convergence assertion holds for a finite-valued nonnegative nonincreasing amplitude tending to zero without the differentiability assumption. We state this more general version without proof.
 
-:::div{id="web:sections/analysis-i/07-riemann-integration/05-improper-integrals:8073" class="result example"}
+::::div{id="ex:analysis-i:dirichlet-integral" class="result example"}
 
-**Example 7.5.23 (The Dirichlet integral).** Take $f(t)=\sin t$ and $g(t)=1/t$ on $[1,\infty)$. The integral $F(x)=\int_1^x\sin t\,dt=\cos1-\cos x$ is bounded. Moreover, $g(t)\to0$ and
+**Example 7.6.11 (The Dirichlet integral).** Take $f(t)=\sin t$ and $g(t)=1/t$ on $[1,\infty)$. The integral $F(x)=\int_1^x\sin t\,dt=\cos1-\cos x$ is bounded. Moreover, $g(t)\to0$ and
 
 $$
 \int_1^\infty|g'(t)|\,dt=\int_1^\infty\frac1{t^2}\,dt=1.
@@ -1324,15 +1418,32 @@ $$
 \int_0^\infty\frac{\sin x}{x}\,dx=\frac\pi2.
 $$
 
-In contrast, the absolute integral diverges,
+:::div{class="pending-review"}
+
+To test absolute convergence, split the tail at the zeros of the sine function. On each interval $[k\pi,(k+1)\pi]$ with $k\ge1$, the sine has constant sign in the interior, so
+
+$$
+\begin{aligned}
+      \int_{k\pi}^{(k+1)\pi}\frac{|\sin x|}{x}\,dx
+        &\ge\frac1{(k+1)\pi}\int_{k\pi}^{(k+1)\pi}|\sin x|\,dx\\
+        &=\frac2{(k+1)\pi}.
+    
+\end{aligned}
+$$
+
+The harmonic series diverges, so these lower bounds give
 
 $$
 \int_0^\infty\frac{|\sin x|}{x}\,dx=+\infty.
 $$
 
-The oscillation of the sine function produces cancellation in the convergent integral. :span[In [Figure 7.10](/notes/maths-analysis/analysis-i/riemann-integration/#fig:integration:dirichlet-lobes), the darker lobes change sign when we take the absolute value. Their areas now add to those of the lighter lobes.]{class="pending-review"} On the cosine side, the same theorem gives convergence of $\int_1^\infty(\cos t)/t\,dt$. :span[The integral $\int_0^\infty(\cos t)/t\,dt$ diverges, however, because $\cos t\ge1/2$ for sufficiently small positive $t$, and the integral of $1/(2t)$ diverges at zero.]{class="pending-review"}
+The Dirichlet integral therefore converges conditionally.
 
 :::
+
+The oscillation of the sine function produces cancellation in the convergent integral. :span[In [Figure 7.11](/notes/maths-analysis/analysis-i/riemann-integration/#fig:integration:dirichlet-lobes), the darker lobes change sign when we take the absolute value. Their areas now add to those of the lighter lobes.]{class="pending-review"} On the cosine side, the same theorem gives convergence of $\int_1^\infty(\cos t)/t\,dt$. :span[The integral $\int_0^\infty(\cos t)/t\,dt$ diverges, however, because $\cos t\ge1/2$ for sufficiently small positive $t$, and the integral of $1/(2t)$ diverges at zero.]{class="pending-review"}
+
+::::
 
 ::::figure{id="fig:integration:dirichlet-lobes"}
 
@@ -1340,29 +1451,29 @@ The oscillation of the sine function produces cancellation in the convergent int
 
 :::figcaption
 
-Figure 7.10. :span[The two tails start at $\pi$. On successive intervals of length $\pi$ the numerator repeats in magnitude, while the denominator grows. Each lobe has less area than the preceding one.]{class="pending-review"}
+Figure 7.11. :span[The two tails start at $\pi$. On successive intervals of length $\pi$ the numerator repeats in magnitude, while the denominator grows. Each lobe has less area than the preceding one.]{class="pending-review"}
 
 :::
 
 ::::
 
-:::div{id="web:sections/analysis-i/07-riemann-integration/05-improper-integrals:9737" class="result example"}
+:::div{id="ex:analysis-i:fresnel-integral" class="result example"}
 
-**Example 7.5.24 (A Fresnel integral).** For $R>1$, let $I(R)=\int_1^R\cos(u^2)\,du$. The substitution $x=u^2$ gives $dx=2u\,du$ and $du=dx/(2\sqrt{x})$, so
+**Example 7.6.12 (A Fresnel integral).** For $R>1$, let $I(R)=\int_1^R\cos(u^2)\,du$. The substitution $x=u^2$ gives $dx=2u\,du$ and $du=dx/(2\sqrt{x})$, so
 
 $$
 I(R)=\int_1^{R^2}\frac{\cos x}{2\sqrt{x}}\,dx.
 $$
 
-The amplitude $g(x)=1/(2\sqrt{x})$ is positive, continuously differentiable and decreasing to zero on $[1,\infty)$. By [Corollary 7.5.22](/notes/maths-analysis/analysis-i/riemann-integration/#thm:analysis-i:decreasing-oscillatory-integrals), the right-hand integral has a limit as $R^2\to\infty$. Hence $\int_1^\infty\cos(u^2)\,du$ converges.
+The amplitude $g(x)=1/(2\sqrt{x})$ is positive, continuously differentiable and decreasing to zero on $[1,\infty)$. By [Corollary 7.6.10](/notes/maths-analysis/analysis-i/riemann-integration/#thm:analysis-i:decreasing-oscillatory-integrals), the right-hand integral has a limit as $R^2\to\infty$. Hence $\int_1^\infty\cos(u^2)\,du$ converges.
 
 :::
 
-[^85]
+[^84]
 
 :::notes{id="footnotes-83"}
 
-[^85]: :span[The peaks of $\cos(u^2)$ keep reaching one. What shrinks is the distance between them. Two successive peaks at $u$ and $v$ satisfy $v^2-u^2=2\pi$, so $v-u=2\pi/(v+u)$. The substitution makes these peaks equally spaced and transfers the shrinking widths to the amplitude.]{class="pending-review"}
+[^84]: :span[The peaks of $\cos(u^2)$ keep reaching one. What shrinks is the distance between them. Two successive peaks at $u$ and $v$ satisfy $v^2-u^2=2\pi$, so $v-u=2\pi/(v+u)$. The substitution makes these peaks equally spaced and transfers the shrinking widths to the amplitude.]{class="pending-review"}
 
 :::
 
@@ -1370,7 +1481,7 @@ The amplitude $g(x)=1/(2\sqrt{x})$ is positive, continuously differentiable and 
 
 ::statement{key="ps11:cubic-oscillatory-integral"}
 
-### Special functions and integrals {id="special-functions-and-integrals"}
+### Special functions and integrals {id="sec:analysis-i:special-integrals"}
 
 The Gaussian integral is an important example of an absolutely convergent improper integral whose value is
 
@@ -1390,11 +1501,11 @@ $$
 \Gamma(x)=\int_0^\infty t^{x-1}e^{-t}\,dt.
 $$
 
-[^86]
+[^85]
 
 :::notes{id="footnotes-84"}
 
-[^86]: :span[What might half a factorial mean? Integration by parts gives $\Gamma(x+1)=x\Gamma(x)$ for $x>0$, and $\Gamma(1)=1$, so $\Gamma(n+1)=n!$. With $t=u^2$ the Gaussian integral gives $\Gamma(1/2)=\sqrt{\pi}$. This extension assigns $(1/2)!$ the value $\sqrt{\pi}/2$.]{class="pending-review"}
+[^85]: :span[What might half a factorial mean? Integration by parts gives $\Gamma(x+1)=x\Gamma(x)$ for $x>0$, and $\Gamma(1)=1$, so $\Gamma(n+1)=n!$. With $t=u^2$ the Gaussian integral gives $\Gamma(1/2)=\sqrt{\pi}$. This extension assigns $(1/2)!$ the value $\sqrt{\pi}/2$.]{class="pending-review"}
 
 :::
 
@@ -1402,23 +1513,23 @@ $$
 
 ### The Euler–Mascheroni constant {id="sec:analysis-i:euler-mascheroni"}
 
-The harmonic series diverges, as established in [§ 4.1](/notes/maths-analysis/analysis-i/infinite-series-of-numbers/#sec:analysis-i:number-series). Its partial sums grow slowly. We can compare this growth with that of the logarithm by setting
+:span[The integral $\int_1^R dx/x=\ln R$ diverges as $R\to\infty$. So does the harmonic series from [§ 4.1](/notes/maths-analysis/analysis-i/infinite-series-of-numbers/#sec:analysis-i:number-series). How far apart are the sum and the integral when we stop both at the same integer?]{class="pending-review"} We can compare this growth with that of the logarithm by setting
 
 $$
 H_n=\sum_{k=1}^n\frac1k,\qquad \gamma_n=H_n-\ln n.
 $$
 
-The difference, unlike either of its two terms, converges. [^87]
+The difference, unlike either of its two terms, converges. [^86]
 
 :::notes{id="footnotes-85"}
 
-[^87]: :span[Euler called this constant $C$ and estimated it as $0.577218$ in a paper printed in 1740 ([Euler 1740a, sec. 11](/notes/maths-analysis/references/#ref-Euler1740Harmonic)). His logarithm was $\ln(n+1)$. The two choices differ by $\ln(1+1/n)$, which tends to zero. To see his choice in [Figure 7.11](/notes/maths-analysis/analysis-i/riemann-integration/#fig:integration:euler-excess), extend the curve to the right edge of the last rectangle.]{class="pending-review"}
+[^86]: :span[Euler called this constant $C$ and estimated it as $0.577218$ in a paper printed in 1740 ([Euler 1740a, sec. 11](/notes/maths-analysis/references/#ref-Euler1740Harmonic)). His logarithm was $\ln(n+1)$. The two choices differ by $\ln(1+1/n)$, which tends to zero. To see his choice in [Figure 7.12](/notes/maths-analysis/analysis-i/riemann-integration/#fig:integration:euler-excess), extend the curve to the right edge of the last rectangle.]{class="pending-review"}
 
 :::
 
 :::div{id="thm:analysis-i:euler-mascheroni" class="result theorem"}
 
-**Theorem 7.5.28 (Convergence to the Euler–Mascheroni constant).** The sequence $(\gamma_n)$ is positive and strictly decreasing, so its limit exists. We denote this limit by
+**Theorem 7.6.16 (Convergence to the Euler–Mascheroni constant).** The sequence $(\gamma_n)$ is positive and strictly decreasing, so its limit exists. We denote this limit by
 
 $$
 \gamma=\lim_{n\to\infty}(H_n-\ln n)=0.577\ldots.
@@ -1470,7 +1581,7 @@ $$
 \end{aligned}
 $$
 
-Indeed each integrand is nonnegative on its interval, while $1/n>0$. In [Figure 7.11](/notes/maths-analysis/analysis-i/riemann-integration/#fig:integration:euler-excess), these integrals are the small regions above the curve. The last rectangle contributes its entire area. For $n=1$ the sum is empty and the same inequality holds.
+Indeed each integrand is nonnegative on its interval, while $1/n>0$. In [Figure 7.12](/notes/maths-analysis/analysis-i/riemann-integration/#fig:integration:euler-excess), these integrals are the small regions above the curve. The last rectangle contributes its entire area. For $n=1$ the sum is empty and the same inequality holds.
 
 :::
 
@@ -1486,7 +1597,7 @@ By [Theorem 3.2.1](/notes/maths-analysis/analysis-i/sequences-of-real-numbers/#t
 
 :::figcaption
 
-Figure 7.11. :span[The five rectangles have total area $H_5$. Removing the area $\ln 5$ under the curve from $1$ to $5$ leaves the shaded area $\gamma_5$.]{class="pending-review"}
+Figure 7.12. :span[The five rectangles have total area $H_5$. Removing the area $\ln 5$ under the curve from $1$ to $5$ leaves the shaded area $\gamma_5$.]{class="pending-review"}
 
 :::
 
@@ -1500,7 +1611,7 @@ $$
 \gamma=-\int_0^{\infty}e^{-x}\ln x\,dx.
 $$
 
-Like the Gaussian evaluation in [Subsection\* 7.5](/notes/maths-analysis/analysis-i/riemann-integration/#sec:analysis-i:improper-integrals), this equality is stated here without proof.
+Like the Gaussian evaluation in :span[[§ 7.6](/notes/maths-analysis/analysis-i/riemann-integration/#sec:analysis-i:special-integrals)]{class="pending-review"}, this equality is stated here without proof.
 
 The approximation $H_n-\ln n$ can be improved by correction terms. Euler’s estimate and Ramanujan’s estimate, respectively, begin with
 
@@ -1513,5 +1624,7 @@ $$
 $$
 
 These are truncations of asymptotic expansions. We do not derive them or give bounds for their omitted terms here.
+
+:span[The next exercise shifts the argument of the logarithm. The Taylor expansion in [Exercise 6.4.3](/notes/maths-analysis/analysis-i/differentiation-and-applications/#ex:ps08:logarithmic-series) gives a way to measure the effect of this shift.]{class="pending-review"}
 
 ::statement{key="ps11:euler-constant-estimate"}

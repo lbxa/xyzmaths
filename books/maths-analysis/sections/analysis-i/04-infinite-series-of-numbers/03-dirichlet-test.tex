@@ -1,6 +1,16 @@
 % !TEX root = ../../../main.tex
 \section{Dirichlet test}
 \label{sec:analysis-i:dirichlet-test}
+
+\begin{pendingreview}
+Changing the signs of the harmonic series leaves the sum of the
+absolute values infinite. Yet alternating the signs makes the series
+converge, as in \autoref{ex:ps04:alternating-series}. The key is that
+the partial sums of $-1,1,-1,1,\ldots$ stay between $-1$ and $0$.
+Dirichlet's test uses this boundedness even when the signs do not
+alternate regularly.
+\end{pendingreview}
+
 \historynote*{Dirichlet's 1829 paper sought conditions under which a
 trigonometric series really represents a function~\cite{Dirichlet1829}.
 Controlling cancellation, rather than absolute values alone, is the
@@ -39,11 +49,10 @@ in Fourier analysis.}
   The Cauchy criterion for series proves convergence.
 \end{proof}
 
-For example, the partial sums of $(-1)^n$ are bounded. Taking
-$b_n=1/n^s$ for $s>0$ proves convergence of the alternating power
-series, which will be studied in
-\autoref{sec:analysis-i:conditional-convergence}. The seed of the
-argument is cancellation in the $a_n$ sum, with the successive decreases
-in the $b_n$ controlling the tail. Its continuous counterpart uses
-integration by parts in \autoref{sec:analysis-i:improper-integrals}.
+Taking $a_n=(-1)^n$ and $b_n=1/n$ bounds every tail of the alternating
+harmonic series from $n+1$ to $m$ by $2/(n+1)$ in absolute value.
+The bound tends to zero however far we extend the sum. The same
+idea works for improper integrals, where integration by parts takes
+the place of summation by parts in
+\autoref{sec:analysis-i:improper-integrals}.
 \end{pendingreview}

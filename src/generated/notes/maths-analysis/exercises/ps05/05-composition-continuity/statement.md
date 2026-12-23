@@ -1,8 +1,8 @@
 ---
 key: "ps05:composition-continuity"
 source: "problems/ps05/05-composition-continuity/problem"
-title: "Exercise"
-number: "5.1.15"
+title: "Continuity of compositions"
+number: "5.1.8"
 assignment: "ps05"
 question: 5
 statement-page: "analysis-i/continuity"

@@ -1,8 +1,8 @@
 ---
 key: "ps04:exponential-root-limit"
 source: "problems/ps04/02-exponential-root-limit/problem"
-title: "Exercise"
-number: "3.1.7"
+title: "Root limit of an exponential sequence"
+number: "3.1.6"
 assignment: "ps04"
 question: 2
 statement-page: "analysis-i/sequences-of-real-numbers"

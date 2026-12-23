@@ -2,7 +2,7 @@
 key: "ps13:equivalent-metrics"
 source: "problems/ps13/03-equivalent-metrics/problem"
 title: "Topologically equivalent metrics"
-number: "2.2.5"
+number: "2.2.4"
 assignment: "ps13"
 question: 3
 statement-page: "analysis-i/metric-spaces-and-topology"
@@ -17,7 +17,7 @@ $$
       \qquad\text{as }n\to\infty.
 $$
 
-1)  For $d$ in [Exercise 2.1.7](/notes/maths-analysis/analysis-i/metric-spaces-and-topology/#ex:ps13:bounded-metric), prove that $\rho$ is stronger than $d$.
+1)  For $d$ in [Exercise 2.1.6](/notes/maths-analysis/analysis-i/metric-spaces-and-topology/#ex:ps13:bounded-metric), prove that $\rho$ is stronger than $d$.
 
 2)  Prove that $d$ is also stronger than $\rho$.
 

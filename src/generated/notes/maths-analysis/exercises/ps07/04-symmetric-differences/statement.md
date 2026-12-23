@@ -1,8 +1,8 @@
 ---
 key: "ps07:symmetric-differences"
 source: "problems/ps07/04-symmetric-differences/problem"
-title: "Exercise"
-number: "6.5.4"
+title: "Symmetric difference formulas for derivatives"
+number: "6.6.5"
 assignment: "ps07"
 question: 4
 statement-page: "analysis-i/differentiation-and-applications"

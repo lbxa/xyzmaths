@@ -34,7 +34,7 @@ Thus the number of columns of $A$ must equal the number of rows of $B$. We write
 
 ### Reading a transformation from its columns {id="reading-a-transformation-from-its-columns"}
 
-Consider the shear from [Subsection\* 1.2](/notes/linear-algebra/linear-algebra-i/vector-spaces-and-bases/#sec:linear-algebra-i:bases-to-transformations). In standard coordinates its matrix and its action are
+Consider the shear from [§ 1.2](/notes/linear-algebra/linear-algebra-i/vector-spaces-and-bases/#sec:linear-algebra-i:bases-to-transformations). In standard coordinates its matrix and its action are
 
 $$
 S=\begin{bmatrix}1&1\\0&1\end{bmatrix},
@@ -89,13 +89,13 @@ Figure 2.1. The arrow $v$ has the same length and direction in both panels. The 
 
 ::::
 
-Let $E=[e_1,\ldots,e_n]$ and $F=[f_1,\ldots,f_n]$ be two ordered bases of $V$. Each vector $f_j$ has coordinates in the basis $E$, so there is a matrix $M\in\mathbb F^{n\times n}$ whose $j$-th column contains those coordinates. In matrix notation,
+Let $E=[e_1,\ldots,e_n]$ and $F=[f_1,\ldots,f_n]$ be two ordered bases of $V$. :span[For a column $a\in\mathbb F^n$, we write $Ea=e_1a^1+\cdots+e_na^n$. To multiply $E$ by a matrix, we form this linear combination for each column in turn.]{class="pending-review"} Each vector $f_j$ has coordinates in the basis $E$, so there is a matrix $M\in\mathbb F^{n\times n}$ whose $j$-th column contains those coordinates. In matrix notation,
 
 $$
 F=EM.
 $$
 
-Because $F$ is also a basis, there is a matrix $N$ with $E=FN$. Substituting these expressions into one another gives $E=EMN$ and $F=FNM$. Uniqueness of coefficients in each basis gives $MN=I_n$ and $NM=I_n$. Thus $N=M^{-1}$. The change-of-basis matrix is invertible, and it converts coordinates in either direction.
+Because $F$ is also a basis, there is a matrix $N$ with $E=FN$. :span[In column $j$ of $(EM)N$, the coefficient of $e_i$ is $\sum_k M^i_kN^k_j$, the $i,j$ entry of $MN$. Thus $(EM)N=E(MN)$.]{class="pending-review"} Substituting the two basis expressions gives $E=EMN$ and $F=FNM$. Uniqueness of coefficients in each basis gives $MN=I_n$ and $NM=I_n$. :span[These two identities say that $N$ is the inverse of $M$, written $N=M^{-1}$.]{class="pending-review"} The change-of-basis matrix is invertible, and it converts coordinates in either direction.
 
 If $v\in V$ has coordinate columns $a$ in basis $E$ and $b$ in basis $F$, then $v=Ea=Fb$. Using $F=EM$,
 

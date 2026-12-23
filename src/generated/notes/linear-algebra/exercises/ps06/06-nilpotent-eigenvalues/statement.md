@@ -1,7 +1,7 @@
 ---
 key: "ps06:nilpotent-eigenvalues"
 source: "problems/ps06/06-nilpotent-eigenvalues/problem"
-title: "Exercise"
+title: "Eigenvalues of nilpotent maps"
 number: "7.5.6"
 assignment: "ps06"
 question: 6

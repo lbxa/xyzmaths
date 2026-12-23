@@ -1,7 +1,7 @@
 ---
 key: "ps08:hermitian-trace-product"
 source: "problems/ps08/05-hermitian-trace-product/problem"
-title: "Exercise"
+title: "The Hermitian trace inner product"
 number: "10.2.7"
 assignment: "ps08"
 question: 5

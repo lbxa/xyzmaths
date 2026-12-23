@@ -1,7 +1,7 @@
 ---
 key: "lec08:weighted-polynomial-pairing"
 source: "problems/lec08/02-weighted-polynomial-pairing/problem"
-title: "Exercise"
+title: "A weighted pairing of polynomials"
 number: "9.2.3"
 statement-page: "linear-algebra-i/orthogonal-projections-adjoints-and-isometries"
 solution-page: "appendices/exercise-solutions"

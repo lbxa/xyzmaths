@@ -82,23 +82,19 @@ Composition is associative.
 % The following proof was authorized on November 10, 2026.
 \begin{pendingreview}
 \begin{proof}
-  The identity already has the required empty decomposition. For a
-  permutation \(\sigma\) that is not the identity, choose \(r\) with
-  \(\sigma(r)\ne r\), and put \(s=\sigma(r)\). Compose on the left
-  with \(\tau_{rs}\). The new permutation fixes \(r\), because
+  The identity needs no transpositions. Otherwise, choose \(r\) with
+  \(s=\sigma(r)\ne r\). Composing on the left with \(\tau_{rs}\)
+  fixes \(r\), since
   \[
     (\tau_{rs}\circ\sigma)(r)=\tau_{rs}(s)=r.
   \]
-  It also preserves every index previously fixed by \(\sigma\).
-  Such an index cannot be \(r\), and it cannot be \(s\), since
+  Neither \(r\) nor \(s\) was fixed before the swap, since
   \(\sigma(s)=s=\sigma(r)\) would contradict injectivity.
-  The transposition therefore leaves each previously fixed value unchanged.
+  Thus every previously fixed index stays fixed.
 
-  Repeating this operation increases the number of fixed indices at each
-  step, so after at most \(n\) steps it produces the identity.
-  Every transposition is its own inverse. Undoing these successive
-  compositions consequently expresses the original \(\sigma\) as a
-  composition of transpositions.
+  Each step adds at least one fixed index, so we reach the identity
+  in at most \(n\) steps. Since each transposition is its own inverse,
+  undoing the steps expresses \(\sigma\) as a composition of transpositions.
 \end{proof}
 \end{pendingreview}
 
@@ -141,35 +137,24 @@ Composition is associative.
   \[
     \Delta(a_1,\ldots,a_n)=\prod_{1\leq i<j\leq n}(a_j-a_i).
   \]
-  An empty product is \(1\). We first show that exchanging any two
-  entries changes the sign of \(\Delta\). Suppose their positions are
-  \(r<s\). The factor \(a_s-a_r\) changes sign. For each index
-  outside the interval from \(r\) to \(s\), the two factors involving
-  that index and \(r,s\) simply exchange places, leaving their product
-  unchanged. For \(r<j<s\), the two affected factors have product
+  An empty product is \(1\). Exchanging entries \(a_r,a_s\) with
+  \(r<s\) negates the factor \(a_s-a_r\). The other affected factors
+  come in pairs, one pair for each \(j\ne r,s\). For \(j<r\) or
+  \(j>s\) the factors simply exchange places. For \(r<j<s\) they
+  exchange places and both change sign. Their product is unchanged because
   \[
-    (a_j-a_r)(a_s-a_j).
+    (a_j-a_s)(a_r-a_j)=(a_j-a_r)(a_s-a_j).
   \]
-  After the exchange, their product is
-  \[
-    (a_j-a_s)(a_r-a_j)=(a_s-a_j)(a_j-a_r),
-  \]
-  which is the same scalar. Every other factor is unchanged. Only the
-  factor belonging to \(r,s\) contributes a minus sign, proving the claim.
 
-  Now start with the list \((1,\ldots,n)\) and build \(\sigma\) by
-  composing transpositions on the left. At each stage, a transposition
-  interchanges the two occurrences of its moved values in the current
-  permutation list. The preceding calculation therefore shows that a
-  decomposition with \(k\) transpositions gives
+  Start with the list \((1,\ldots,n)\). Each transposition composed on
+  the left swaps two values in the current list and hence negates \(\Delta\).
+  A decomposition of \(\sigma\) into \(k\) transpositions therefore gives
   \[
     \Delta(\sigma(1),\ldots,\sigma(n))
       =(-1)^k\Delta(1,\ldots,n).
   \]
-  The number \(\Delta(1,\ldots,n)\) is nonzero, since every factor
-  \(j-i\) is positive. Thus \((-1)^k\) is determined by \(\sigma\)
-  itself. Any second decomposition must have the same parity, so an even
-  decomposition and an odd decomposition cannot represent the same permutation.
+  Since every factor \(j-i\) is positive, \(\Delta(1,\ldots,n)\ne0\).
+  Thus \(\sigma\) determines \((-1)^k\), and hence the parity of \(k\).
 \end{proof}
 \end{pendingreview}
 

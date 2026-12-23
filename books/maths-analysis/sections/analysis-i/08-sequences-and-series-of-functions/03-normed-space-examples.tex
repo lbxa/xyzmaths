@@ -3,7 +3,22 @@
 % The source gives two p-norm families, the integral p-to-infinity
 % limit, and Minkowski's integral inequality by convexity.
 
-\subsection{Norms on finite-dimensional spaces}
+\subsection{Comparing norms and notions of convergence}
+
+\begin{pendingreview}
+  The supremum norm measures the largest error at any input. We could
+  also measure an error by combining its values over the whole interval.
+  Would convergence with respect to this new measure still imply
+  uniform convergence?
+
+  To develop such norms, imagine measuring a function at just $n$
+  inputs. The errors form a vector in $\R^n$, and taking the largest
+  magnitude gives the finite analogue of the supremum norm.
+  We can compare this maximum with norms that account for every
+  coordinate.
+\end{pendingreview}
+
+\paragraph{Norms on finite-dimensional spaces}
 
 We can measure the size of a vector by combining its coordinates
 in several ways. Fix a real exponent $1\le p<\infty$.
@@ -19,6 +34,10 @@ The real-power notation and its properties are given in
     \|x\|_\infty=\max_{1\le i\le n}|x_i|.
   \]
 \end{definition}
+
+\pendingreviewtext{When $p=1$, we sum the magnitudes of the coordinates.
+When $p=2$, we obtain the Euclidean length. Larger values of $p$ place
+greater emphasis on the coordinates of largest magnitude.}
 
 The quantity $\|x\|_p$ increases when the magnitude of a
 coordinate increases. The triangle inequality for this norm is
@@ -80,10 +99,11 @@ homogeneity follow directly from the defining formula.
 This limit is a pointwise statement about how the $p$-norms
 evaluate a fixed vector.
 
-\subsection{Integral norms of continuous functions}
+\paragraph{Integral norms of continuous functions}
 
 We can replace the coordinate sum of $p$th powers by an integral
-over a whole interval.
+over a whole interval. \pendingreviewtext{This gives us a family of norms
+on $C[a,b]$ that we can compare with the supremum norm.}
 
 \begin{definition}[Integral p-norm]
   \label{thm:analysis-i:integral-p-norm}
@@ -92,6 +112,11 @@ over a whole interval.
     \|f\|_p=\left(\int_a^b |f(x)|^p\,dx\right)^{1/p}.
   \]
 \end{definition}
+
+\pendingreviewtext{For $p=1$, the distance $\|f-g\|_1$ is the area
+between the graphs of $f$ and $g$. A large vertical difference confined
+to a narrow interval can contribute very little to this area. This is
+one reason to expect a different notion of convergence.}
 
 The integrand is continuous on $[a,b]$, so its integral exists.
 The positivity and homogeneity conditions for a norm follow
@@ -117,49 +142,53 @@ $\|f\|_p=0$ implies $f=0$ on $[a,b]$.}
   identically zero, so equality holds.
   Let $A=\|f\|_p>0$ and $B=\|g\|_p>0$. The function
   $h(t)=t^p$ is convex for $t\ge0$ when $p\ge1$.
+  \pendingreviewtext{For $p=1$ it is linear. For $p>1$,
+  $h''(t)=p(p-1)t^{p-2}\ge0$ on $(0,\infty)$, so
+  \autoref{thm:analysis-i:convex-second-derivative} gives convexity
+  there. The convexity inequality extends to zero by continuity
+  of $h$ at zero from \autoref{sec:analysis-i:exponential-and-logarithm}.}
   Applying \autoref{thm:analysis-i:convex-function} to $h$
   gives
   \[
     [su+(1-s)v]^p\le su^p+(1-s)v^p
   \]
   for $0\le s\le1$ and $u,v\ge0$.
-  Choose
-  \[
-    s=\frac{A}{A+B},\quad
-    u=\frac{|f(x)|}{A},\quad v=\frac{|g(x)|}{B}.
-  \]
-  These choices normalize both functions to have integral
-  $p$-norm one. The left side involves
-  \[
-    su+(1-s)v=\frac{|f(x)|+|g(x)|}{A+B}.
-  \]
-  On the right side the two terms are
-  \[
-    su^p=\frac{A}{A+B}\frac{|f(x)|^p}{A^p},\qquad
-    (1-s)v^p=\frac{B}{A+B}\frac{|g(x)|^p}{B^p}.
-  \]
-  % IMG_9687 accidentally uses the denominator ||f||_p^p in the
-  % final g term. The preceding normalization fixes it as B^p.
-  Integrating the convexity inequality now gives
-  \begin{align*}
-    \int_a^b\frac{(|f(x)|+|g(x)|)^p}{(A+B)^p}\,dx
-      &\le \frac{A}{A+B}
-        \frac{\int_a^b|f(x)|^p\,dx}{A^p}\\
-      &\quad+\frac{B}{A+B}
-        \frac{\int_a^b|g(x)|^p\,dx}{B^p}\\
-      &=\frac{A}{A+B}+\frac{B}{A+B}=1.
-  \end{align*}
-  Therefore
-  \[
-    \int_a^b(|f(x)|+|g(x)|)^p\,dx\le(A+B)^p.
-  \]
+  \begin{pendingreview}
+    Apply this inequality at each $x\in[a,b]$ with
+    \[
+      s=\frac{A}{A+B},\quad
+      u(x)=\frac{|f(x)|}{A},\quad v(x)=\frac{|g(x)|}{B}.
+    \]
+    These weights give
+    \[
+      su(x)+(1-s)v(x)=\frac{|f(x)|+|g(x)|}{A+B}.
+    \]
+    On the right, $u$ and $v$ each have $p$-norm one, since
+    \[
+      \int_a^b u(x)^p\,dx=\frac{\|f\|_p^p}{A^p}=1,\qquad
+      \int_a^b v(x)^p\,dx=\frac{\|g\|_p^p}{B^p}=1.
+    \]
+    % IMG_9687 accidentally uses the denominator ||f||_p^p in the
+    % final g term. The preceding normalization fixes it as B^p.
+    Integrating the convexity inequality therefore gives
+    \[
+      \int_a^b\left(\frac{|f(x)|+|g(x)|}{A+B}\right)^p\,dx
+        \le s+(1-s)=1.
+    \]
+  \end{pendingreview}
   The pointwise inequality $|f(x)+g(x)|\le|f(x)|+|g(x)|$
-  and the monotonicity of integration then imply
+  and the monotonicity of integration \pendingreviewtext{give
+  $\|f+g\|_p^p\le(A+B)^p$. Taking $p$th roots yields}
   $\|f+g\|_p\le A+B=\|f\|_p+\|g\|_p$.
 \end{proof}
 
 Minkowski's inequality supplies the triangle inequality, completing
 the verification that $\|\cdot\|_p$ is a norm on $C[a,b]$.
+
+\pendingreviewtext{As in the finite-dimensional case, the integral norms
+recover the largest magnitude in the limit as $p$ increases. The proof
+uses continuity to find an interval of positive length near a maximum,
+playing the role of a largest coordinate in the finite sum.}
 
 \begin{theorem}[Integral norms and the supremum norm]
   \label{thm:analysis-i:limiting-integral-norm}
@@ -179,10 +208,8 @@ the verification that $\|\cdot\|_p$ is a norm on $C[a,b]$.
       &\le\left(\int_a^b\eta^p\,dx\right)^{1/p}\\
       &=\eta(b-a)^{1/p},
   \end{align*}
-  and hence
-  \[
-    \limsup_{p\to\infty}\|f\|_p\le\eta.
-  \]
+  \pendingreviewtext{and this upper bound tends to $\eta$ as
+  $p\to\infty$.}
   \pendingreviewtext{If $\eta=0$, the result follows immediately.
   Assume $\eta>0$ and fix $0<\varepsilon<\eta$.}
   Continuity of $|f|$ at $x_0$ gives $\delta>0$ such that
@@ -220,14 +247,25 @@ the verification that $\|\cdot\|_p$ is a norm on $C[a,b]$.
     \|f\|_p&\ge\left(\int_J|f(x)|^p\,dx\right)^{1/p}\\
       &\ge(\eta-\varepsilon)\ell^{1/p}.
   \end{align*}
-  It follows that
-  $\liminf_{p\to\infty}\|f\|_p\ge\eta-\varepsilon$.
-  Since $\varepsilon$ can be arbitrarily small, the lower limit
-  is at least $\eta$. Together with the upper bound, this gives
-  $\lim_{p\to\infty}\|f\|_p=\eta=\|f\|_\infty$.
+  \begin{pendingreview}
+    For this fixed $\varepsilon$, the length $\ell$ is positive and
+    independent of $p$. Thus the lower bound tends to
+    $\eta-\varepsilon$. Combining the two bounds, we have
+    \[
+      \eta-2\varepsilon<\|f\|_p<\eta+\varepsilon
+    \]
+    for all sufficiently large $p$. Since $\varepsilon$ can be
+    arbitrarily small, $\|f\|_p\to\eta=\|f\|_\infty$.
+  \end{pendingreview}
 \end{proof}
 
-\subsection{Comparison of norms}
+\paragraph{Comparison of norms}
+
+\pendingreviewtext{The preceding theorem lets $p$ tend to infinity
+for a fixed function. To study the convergence of a sequence of functions,
+we must instead fix the norm and let the functions vary. If a small error
+in one norm always guarantees a small error in another, then we can relate
+convergence in the two norms.}
 
 Two norms $\|\cdot\|_1$ and $\|\cdot\|_2$ on the same vector
 space are \emph{equivalent} if there exist constants $c,C>0$
@@ -270,7 +308,9 @@ convergence in the integral norm for each fixed $p\ge1$.
     \|f_n\|_\infty=1,\qquad
     \|f_n\|_p=(np+1)^{-1/p}\longrightarrow0
   \]
-  for each fixed $p\ge1$. At $p=1$ the norm is exactly the shaded
+  for each fixed $p\ge1$. Thus $f_n$ converges to the zero function in
+  every integral $p$-norm. Uniform convergence to zero fails because
+  the error at $x=1$ is always $1$. At $p=1$ the norm is exactly the shaded
   area in \autoref{fig:functions:moving-half-height}.
   This shows that a positive constant in
   the reverse norm bound need not exist. Thus the supremum norm

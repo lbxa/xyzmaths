@@ -1,7 +1,7 @@
 ---
 key: "ps01:countable-union"
 source: "problems/ps01/10-countable-union/problem"
-title: "Exercise"
+title: "A countable union of countable sets"
 number: "1.1.6"
 assignment: "ps01"
 question: 10

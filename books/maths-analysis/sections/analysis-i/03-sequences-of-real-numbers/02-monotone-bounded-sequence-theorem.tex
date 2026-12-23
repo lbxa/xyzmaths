@@ -4,6 +4,13 @@
 \section{Monotone bounded sequence theorem}
 \label{sec:analysis-i:monotone-bounded-sequence-theorem}
 
+\begin{pendingreview}
+The squeeze principle requires two bounds approaching a common
+limit. For a sequence that only increases, a single fixed upper
+bound suffices to guarantee convergence. Its least upper bound
+then tells us the limit.
+\end{pendingreview}
+
 \begin{theorem}[Monotone bounded sequence theorem]
   \label{thm:analysis-i:monotone-convergence}
   An increasing sequence bounded above converges to the supremum of
@@ -16,7 +23,7 @@ For example, if $L=\sup\{a_n\mid n\in\N\}$ and $(a_n)$ is increasing,
 some $a_N$ exceeds $L-\varepsilon$. Every later term then satisfies
 $L-\varepsilon<a_N\le a_n\le L$.
 
-\subsection{The sequence \texorpdfstring{$(1+1/n)^n$}{(1+1/n) to the power n}}
+\subsection{Comparing products with the same number of factors}
 
 Consider
 \[
@@ -25,6 +32,18 @@ Consider
 We first establish a finite limit by proving monotonicity and an upper
 bound. We then compare the binomial expansion with the factorial series
 to identify the limit as $e$.
+
+\begin{pendingreview}
+Moving from $c_n$ to $c_{n+1}$ adds a factor but makes every factor
+smaller. To compare the products, write $c_n$ as a product of $n+1$
+numbers by adjoining a factor of $1$. Their arithmetic mean is
+\[
+  \frac{1+n(1+1/n)}{n+1}=1+\frac1{n+1}.
+\]
+Replacing all $n+1$ factors by this mean gives exactly $c_{n+1}$.
+The following inequality shows why that replacement can only
+increase the product or leave it unchanged.
+\end{pendingreview}
 
 \begin{proposition}[Arithmetic--geometric mean inequality]
   \historynote*{Cauchy's 1821 \emph{Cours d'analyse} gives a general
@@ -77,6 +96,8 @@ to identify the limit as $e$.
 
 We abbreviate this inequality as AM--GM.
 
+\subsection{The sequence \texorpdfstring{$(1+1/n)^n$}{(1+1/n) to the power n}}
+
 \begin{example}[Convergence using AM--GM]
   \label{ex:analysis-i:binomial-sequence-am-gm}
   Apply \autoref{thm:analysis-i:am-gm} to $n+1$ positive numbers,
@@ -110,6 +131,7 @@ we compare the binomial expansion with the factorial series defining $e$.
 
 \begin{proposition}[The binomial limit]
   \label{thm:analysis-i:binomial-limit}
+  \pendingreviewtext{For $e$ defined by the factorial series, we have}
   \[
     \lim_{n\to\infty}\left(1+\frac1n\right)^n=e.
   \]
@@ -151,8 +173,9 @@ we compare the binomial expansion with the factorial series defining $e$.
   balance approaches $e$ pounds.}}
 
 
-There is also a direct proof of strict monotonicity using differences
-of powers.
+\pendingreviewtext{The difference of powers used above to bound
+$c_{2n}$ also gives a second proof of monotonicity. This time we
+can see that each increase is strict.}
 
 \begin{example}[Monotonicity by differences of powers]
   \label{ex:analysis-i:binomial-sequence-powers}

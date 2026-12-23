@@ -1,11 +1,11 @@
 ---
 key: "ps06:exponential-scaling"
 source: "problems/ps06/04-exponential-scaling/problem"
-title: "Exercise"
-number: "8.6.14"
+title: "The exponential scaling law"
+number: "5.5.4"
 assignment: "ps06"
 question: 4
-statement-page: "analysis-i/sequences-and-series-of-functions"
+statement-page: "analysis-i/continuity"
 solution-page: "appendices/exercise-solutions"
 ---
 

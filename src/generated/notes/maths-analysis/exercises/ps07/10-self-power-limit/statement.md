@@ -1,8 +1,8 @@
 ---
 key: "ps07:self-power-limit"
 source: "problems/ps07/10-self-power-limit/problem"
-title: "Exercise"
-number: "6.5.7"
+title: "A variable-power limit at zero"
+number: "6.6.8"
 assignment: "ps07"
 question: 10
 statement-page: "analysis-i/differentiation-and-applications"
@@ -15,10 +15,10 @@ $$
 \lim_{x\to0}x^x.
 $$
 
-[^72]
+[^71]
 
 :::notes{id="footnotes-70"}
 
-[^72]: For the real-power function on $x>0$, the limit at zero is taken from the right. The source writes $x\to0$ without a one-sided qualifier.
+[^71]: For the real-power function on $x>0$, the limit at zero is taken from the right. The source writes $x\to0$ without a one-sided qualifier.
 
 :::

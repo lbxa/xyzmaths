@@ -285,10 +285,14 @@ title and author arguments so formatted titles do not break PDF metadata.
 Use black and gray by default; reserve color for a specific distinction. Use
 explicit physical radii such as `circle[radius=1.6pt]` so unequal TikZ coordinate
 units do not distort circular markers. Keep line weights, marker diameters,
-arrowheads, fonts, and spacing consistent across diagrams. Label schematic
-drawings as schematic. If interval diagrams are supplied later, open/closed
-endpoints differ by fill only; unbounded intervals use arrows, never a point
-at infinity; sequences continue with ellipses rather than invented final terms.
+arrowheads, fonts, and spacing consistent across diagrams. Lead each caption
+with the mathematical point of the figure. Avoid generic descriptions of
+the drawing. If the scale or a visual convention could mislead readers,
+explain that specific limitation.
+
+If interval diagrams are supplied later, distinguish open and closed
+endpoints by fill only. Use arrows for unbounded intervals and ellipses
+for sequences that continue indefinitely.
 
 For function plots, label axes with arrowheads, mark relevant intercepts, plot
 the stated function, and use arrows on continued branches. Check label clearance

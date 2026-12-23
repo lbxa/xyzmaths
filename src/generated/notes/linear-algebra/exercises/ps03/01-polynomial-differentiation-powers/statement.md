@@ -1,7 +1,7 @@
 ---
 key: "ps03:polynomial-differentiation-powers"
 source: "problems/ps03/01-polynomial-differentiation-powers/problem"
-title: "Exercise"
+title: "Matrices of first and second differentiation"
 number: "4.4.1"
 assignment: "ps03"
 question: 1

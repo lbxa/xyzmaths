@@ -89,24 +89,38 @@ class StructuralOutline(unittest.TestCase):
         # those HTML levels at the Pandoc boundary without changing the manuscript.
         fixture = ROOT / "tests/web-notes/structural-headings.tex"
         book = SimpleNamespace(book=BOOK, base=BASE, prepare=fixture.read_text, markers=[], figures={}, problems={},
-                               labels={"sec:fixture:outline": ("1.1", "Outline fixture section", "section")})
+                               labels={"ch:fixture:outline": ("1", "Outline fixture chapter", "chapter"),
+                                       "sec:fixture:outline": ("1.1", "Outline fixture section", "section")})
         binary = os.environ.get("PANDOC") or shutil.which("pandoc") or ROOT / ".tools/pandoc"
-        pages = render(book, binary, {})
+        # Only the first section has a label. The print contents supply the
+        # second number, even when a starred heading intervenes.
+        pages = render(book, binary, {}, {"chapter.1": ["1.1", "1.4"]})
         (markdown,) = fragments(pages, [], {}).values()
         meta, body = markdown_parts(markdown.decode())
         page = Document(inspect_markdown([body])[0][0])
         headings = meta["outline"]
-        self.assertEqual([h["level"] for h in headings], [2, 3, 4, 5, 6])
+        self.assertEqual([h["level"] for h in headings], [2, 3, 4, 5, 6, 3, 4, 4, 2, 2, 3])
         self.assertEqual([h["id"] for h in headings], [
             "sec:fixture:outline", "outline-fixture-subsection", "outline-fixture-subsubsection",
             "outline-fixture-paragraph", "outline-fixture-subparagraph",
+            "outline-fixture-next-subsection", "outline-fixture-nested-paragraph", "outline-fixture-peer-paragraph",
+            "unnumbered-interlude", "outline-fixture-next-section", "outline-fixture-section-paragraph",
         ])
         self.assertEqual([h["title"] for h in headings], [
             "1.1 Outline fixture section", "Outline fixture subsection", "Outline fixture subsubsection",
             "Outline fixture paragraph", "Outline fixture subparagraph",
+            "Outline fixture next subsection", "Outline fixture nested paragraph", "Outline fixture peer paragraph",
+            "Unnumbered interlude", "1.4 Outline fixture next section", "Outline fixture section paragraph",
         ])
         for heading in headings:
             self.assertEqual(page.ids[heading["id"]], 1)
+        for numbers, error in [
+            (["1.2", "1.4"], "print contents give 1.2"),
+            (["1.1"], "Section missing from print contents"),
+            (["1.1", "1.4", "1.5"], "Printed sections missing from the web edition"),
+        ]:
+            with self.subTest(numbers=numbers), self.assertRaisesRegex(ValueError, error):
+                render(book, binary, {}, {"chapter.1": numbers})
 
 
 class PrintPreview(unittest.TestCase):
@@ -263,21 +277,30 @@ class BookChanges(unittest.TestCase):
         self.assertEqual((analysis_export / MANIFEST).read_bytes(), analysis_stamp)
 
         statements = {}
+        solutions = {}
         for slug, folder in (("linear-algebra", "ps04/02-rank-nullity"), ("maths-analysis", "ps04/01-polynomial-root-limit")):
-            metadata, body = markdown_parts((self.export.with_name(slug) / "exercises" / folder / "statement.md").read_text())
+            exercise = self.export.with_name(slug) / "exercises" / folder
+            metadata, body = markdown_parts((exercise / "statement.md").read_text())
             self.assertEqual(metadata["key"], common_key)
-            html, _ = inspect_markdown([body])[0]
+            (html, _), (answer, _) = inspect_markdown([body, (exercise / "solution.md").read_text()])
             statements[slug] = compact(Document(html).text)
+            solutions[slug] = compact(Document(answer).text)
             base = f"/notes/{slug}/"
             for page, anchor in ((metadata["statement-page"], "ex:"), (metadata["solution-page"], "sol:"), ("problems", "")):
                 with self.subTest(book=slug, page=page):
                     reader = Document((self.root / "dist/client" / base.strip("/") / page / "index.html").read_text())
-                    self.assertIn(statements[slug], compact(reader.section_text[anchor + common_key]))
-                    self.assertEqual(reader.ids[anchor + common_key], 1)
-                    target = (metadata["statement-page"] + "/#ex:" if anchor == "sol:"
-                              else metadata["solution-page"] + "/#sol:")
-                    self.assertIn(base + target + common_key, reader.links)
+                    placement = anchor + common_key
+                    self.assertIn(statements[slug], compact(reader.section_text[placement]))
+                    self.assertEqual(reader.ids[placement], 1)
+                    if anchor == "sol:":
+                        self.assertIn(solutions[slug], compact(reader.section_text[placement]))
+                        self.assertIn(base + metadata["statement-page"] + "/#ex:" + common_key, reader.links)
+                    else:
+                        self.assertNotIn(base + metadata["solution-page"] + "/#sol:" + common_key, reader.reader_links)
+                        self.assertEqual(len(reader.disclosures[placement]), 1)
+                        self.assertIn(solutions[slug], compact(reader.disclosures[placement][0]["text"]))
         self.assertNotEqual(statements["linear-algebra"], statements["maths-analysis"])
+        self.assertNotEqual(solutions["linear-algebra"], solutions["maths-analysis"])
 
     def test_move_rename_and_reorder_exercise(self):
         old_output = self.export / "exercises" / Path(SOURCE).relative_to("problems")
@@ -360,7 +383,8 @@ class BookChanges(unittest.TestCase):
                 note = re.search(r'(<li id="([^"]+)"[^>]*>)\s*(?:<p>)?Fixture margin note', html)
                 self.assertIsNotNone(note)
                 target = note[2]
-                number = re.fullmatch(r'(?:restated-)?fn(\d+)', target)[1]
+                self.assertRegex(target, r'^(?:restated-)?fn\d+$')
+                number = list(doc.note_references).index(target) + 1
                 self.assertIn(f'value="{number}"', note[1])
                 self.assertIn("data-margin-note", note[1])
                 page_url = BASE + slug + "/"

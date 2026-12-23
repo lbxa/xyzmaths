@@ -1,8 +1,8 @@
 ---
 key: "ps05:interval-fixed-point"
 source: "problems/ps05/01-interval-fixed-point/problem"
-title: "Exercise"
-number: "5.3.4"
+title: "Fixed points of continuous interval maps"
+number: "5.3.5"
 assignment: "ps05"
 question: 1
 statement-page: "analysis-i/continuity"

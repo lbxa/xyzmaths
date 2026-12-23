@@ -3,11 +3,17 @@
 \section{Rational gaps and irrational numbers}
 \label{sec:analysis-i:rational-gaps}
 
-\newthought{Counting is only one part of the story.} The rational numbers
+Does the list of rationals account for every length?
+The rational numbers
 are closed under the usual arithmetic operations, with division by zero
 excluded. Yet even a simple geometric construction leads outside $\Q$.
 The right triangle in \autoref{fig:unit-triangle} has legs of length one,
 so its hypotenuse has square equal to two.
+We write $\sqrt2$ for this length. For now we ask
+only whether a rational number can have square $2$. We will prove
+existence in the real number system in
+\autoref{thm:analysis-i:positive-roots}. A real number outside $\Q$
+is called \emph{irrational}.
 \begin{marginfigure}
   \centering
   \input{figures/foundations/unit-triangle}
@@ -16,10 +22,14 @@ so its hypotenuse has square equal to two.
 \end{marginfigure}
 
 \begin{proposition}
-  The number $\sqrt{2}$ is irrational.
+  \label{thm:analysis-i:sqrt-two-irrational}
+  No rational number has square $2$.
 \end{proposition}
 \begin{proof}
-  Suppose $\sqrt{2}=p/q$, where $p,q\in\N$ have no common factor.
+  If there is a rational solution, changing its sign
+  if necessary gives a positive one. Write it as $p/q$ with $p,q\in\N$.
+  Cancel common factors until the fraction is in \emph{lowest terms},
+  so $p$ and $q$ have no common divisor greater than $1$.
   Then $p^2=2q^2$, so $p^2$ is even. An odd integer has an odd square,
   hence $p=2r$ for some integer $r$. Substitution gives $q^2=2r^2$,
   so $q$ is even as well. This contradicts the choice of $p$ and $q$.
@@ -98,13 +108,21 @@ at that location. Partition $\Q$ into
 \end{align*}
 Both sets are nonempty, every rational belongs to one of them, and every
 element of $L$ is less than every element of $U$. There is no rational
-boundary between them. Indeed, if a rational boundary $c$ satisfied $c^2<2$,
-a sufficiently small positive rational increment would leave its square
-below two, contradicting its being a boundary. If $c^2>2$, a sufficiently
-small rational decrement gives the opposite contradiction. The case $c^2=2$
-has just been ruled out. Here a boundary must be positive, since $1\in L$.
-The small increments can be checked directly from
-$(c+h)^2=c^2+2ch+h^2$.
+boundary between them.
+
+Indeed, a boundary $c$ would satisfy $\ell\le c\le u$ for every
+$\ell\in L$ and $u\in U$. In particular $1\le c\le 2$.
+If $c$ were rational, so would be the number
+\[
+  d=c+\frac{2-c^2}{c+2}=\frac{2(c+1)}{c+2}.
+\]
+Expanding the square gives
+\[
+  d^2-2=\frac{2(c^2-2)}{(c+2)^2}.
+\]
+If $c^2<2$, then $d>c$ and $d\in L$. If $c^2>2$, then $d<c$
+and $d\in U$. Either case contradicts the boundary condition,
+and \autoref{thm:analysis-i:sqrt-two-irrational} rules out $c^2=2$.
 
 \historynote*{Richard Dedekind traced his cuts to teaching calculus in
 Z\"urich in 1858. He wanted an arithmetic account of continuity rather
@@ -114,16 +132,10 @@ This construction supplies the real-number foundation needed for limits. See \au
 \historyportrait*{dedekind}{Richard Dedekind}{PortraitDedekind}
 
 This is the idea behind a \emph{Dedekind cut}. Completing the rational line
-means supplying its missing boundaries. An equivalent approach supplies
-limits of rational Cauchy sequences. We will formulate both versions of
-completeness in \autoref{sec:analysis-i:supremum}.
+means supplying its missing boundaries.
 \marginnote{The condition $q\leq0$ in $L$ is necessary. The sets defined only
 by $q^2<2$ and $q^2>2$ would put large negative rationals on the wrong side.}
 
-\subsection{Limits can reveal further gaps}
-The irrational number $e$ is obtained as a limit of rational factorial
-partial sums. This is a different source of a gap from
-the geometric example above. Its construction and irrationality proof
-appear in \autoref{sec:analysis-i:denseness}, where monotone convergence
-and geometric-tail estimates are available. For now it motivates the
-question of which limits a number system contains.
+The calculation used only arithmetic and inequalities,
+all valid in $\Q$. To see what extra property the real line needs,
+we first spell out which rules the two number systems share.

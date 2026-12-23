@@ -8,7 +8,7 @@ $$
 F(x,y)=0.x_1y_1x_2y_2\ldots.
 $$
 
-[Figure C.7](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps01:decimal-interleaving) shows how the odd positions record $x$ and the even positions record $y$.
+[Figure C.18](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps01:decimal-interleaving) shows how the odd positions record $x$ and the even positions record $y$.
 
 ::::figure{id="fig:ps01:decimal-interleaving"}
 
@@ -16,7 +16,7 @@ $$
 
 :::figcaption
 
-Figure C.7. Interleaving keeps both digit sequences. Read the odd positions to recover $x$, and the even positions to recover $y$.
+Figure C.18. Interleaving keeps both digit sequences. Read the odd positions to recover $x$, and the even positions to recover $y$.
 
 :::
 
@@ -38,7 +38,7 @@ $$
 
 Both coordinates lie in $I$, so the map is well-defined. If $G(t)=G(s)$, equality of the first coordinates gives $t=s$. Hence $G$ is one-to-one.
 
-The Cantor–Schröder–Bernstein theorem says that injections in both directions imply the existence of a bijection. Applying it to $F$ and $G$ gives $|I\times I|=|I|$. By [Exercise 1.3.7](/notes/maths-analysis/analysis-i/sets-and-foundations/#ex:ps01:interval-to-reals), $|I|=|\mathbb{R}|=\aleph$. Therefore
+The Cantor–Schröder–Bernstein theorem says that injections in both directions imply the existence of a bijection. Applying it to $F$ and $G$ gives $|I\times I|=|I|$. By [Exercise 1.11.7](/notes/maths-analysis/analysis-i/sets-and-foundations/#ex:ps01:interval-to-reals), $|I|=|\mathbb{R}|=\aleph$. Therefore
 
 $$
 |(0,1)\times(0,1)|=|(0,1)|=\aleph.

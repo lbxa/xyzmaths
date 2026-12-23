@@ -11,7 +11,7 @@ page: "229"
 
 - basis
 
-  - orthonormal [131](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#index:basis-orthonormal:1)
+  - orthonormal [129](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#index:basis-orthonormal:1)
 
 - conjugate transpose [137](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#index:conjugate-transpose:1)
 
@@ -29,7 +29,7 @@ page: "229"
 
 - general linear group [148](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#index:general-linear-group:1)
 
-- Gram–Schmidt process [131](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#index:gram-schmidt-process:1)
+- Gram–Schmidt process [130](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#index:gram-schmidt-process:1)
 
 - Hermitian matrix [140](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#index:hermitian-matrix:1)
 
@@ -37,7 +37,7 @@ page: "229"
 
   - linear [146](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#index:isometry-linear:1)
 
-- Kronecker delta [125](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#index:kronecker-delta:1)
+- Kronecker delta [123](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#index:kronecker-delta:1)
 
 - Lie group [148](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#index:lie-group:1)
 
@@ -51,13 +51,13 @@ page: "229"
 
   - inverse [147](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#index:orthogonal-matrix-inverse:1)
 
-- orthogonality [124](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#index:orthogonality:1)
+- orthogonality [122](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#index:orthogonality:1)
 
-- orthonormal basis [125](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#index:orthonormal-basis:1), [131](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#index:orthonormal-basis:2), [175](/notes/linear-algebra/appendices/notation/#index:orthonormal-basis:3)
+- orthonormal basis [123](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#index:orthonormal-basis:1), [129](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#index:orthonormal-basis:2), [175](/notes/linear-algebra/appendices/notation/#index:orthonormal-basis:3)
 
-  - coordinates [132](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#index:orthonormal-basis-coordinates:1)
+  - coordinates [130](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#index:orthonormal-basis-coordinates:1)
 
-  - extension [131](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#index:orthonormal-basis-extension:1)
+  - extension [130](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#index:orthonormal-basis-extension:1)
 
   - of eigenvectors [154](/notes/linear-algebra/linear-algebra-i/real-spectral-theorem/#index:orthonormal-basis-of-eigenvectors:1)
 
@@ -65,11 +65,11 @@ page: "229"
 
 - orthonormal eigenbasis [154](/notes/linear-algebra/linear-algebra-i/real-spectral-theorem/#index:orthonormal-eigenbasis:1)
 
-- orthonormality [124](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#index:orthonormality:1)
+- orthonormality [122](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#index:orthonormality:1)
 
 - projection
 
-  - onto a subspace [132](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#index:projection-onto-a-subspace:1)
+  - onto a subspace [130](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#index:projection-onto-a-subspace:1)
 
 - self-adjoint map [138](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#index:self-adjoint-map:1)
 
@@ -83,6 +83,6 @@ page: "229"
 
 - unitary basis
 
-  - see orthonormal basis [131](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#index:unitary-basis-see-orthonormal-basis:1)
+  - see orthonormal basis [129](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#index:unitary-basis-see-orthonormal-basis:1)
 
 - unitary map [146](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/#index:unitary-map:1)

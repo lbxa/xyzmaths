@@ -3,6 +3,7 @@ import { render, type CollectionEntry } from "astro:content";
 import "katex/dist/katex.min.css";
 import ProblemNavigation from "@/components/ProblemNavigation.astro";
 import CollectionLayout from "@/layouts/CollectionLayout.astro";
+import { documentHeadingStyles } from "@/lib/document-headings";
 import { manuscriptLinkStyles, readerLinkStyle } from "@/lib/reader-links";
 import { formatProblemDate, getWeeklyProblemPaths, problemHref, problemMarkdownHref, type ProblemView } from "@/lib/weekly-problems";
 
@@ -29,7 +30,7 @@ const { Content } = await render(entry);
   <article>
     <header class="pb-phi-2">
       <a href="/pow/" class={readerLinkStyle}>Problem of the Week</a>
-      <h1 class="mt-phi-2 text-title font-bold">{data.title}</h1>
+      <h1 class="mt-phi-2 text-balance text-title leading-tight font-bold">{data.title}</h1>
       <p class="mt-phi-2 text-sidenote leading-copy text-ink/70">
         <time datetime={data.date.toISOString().slice(0, 10)}>{formatProblemDate(data.date)}</time> · {data.sourceLabel}
       </p>
@@ -38,11 +39,9 @@ const { Content } = await render(entry);
     </header>
     <div class:list={[
       "mt-phi-3 min-w-0 leading-copy [overflow-wrap:break-word]", manuscriptLinkStyles,
-      "[&_h2]:mb-phi-1 [&_h2]:mt-phi-4 [&_h2]:text-heading [&_h2]:font-bold [&_h2:first-child]:mt-0",
-      "[&_h3]:mt-phi-3 [&_h3]:text-lede [&_h3]:font-bold [&_p]:my-phi-2",
+      documentHeadingStyles, "[&_h2]:mb-phi-1 [&_h2:first-child]:mt-0 [&_p]:my-phi-2",
       "[&_ol]:list-decimal [&_ul]:list-disc [&_:is(ol,ul)]:ps-phi-3",
-      "[&_table]:block [&_table]:max-w-full [&_table]:overflow-x-auto [&_:is(th,td)]:p-phi-1",
-      "supports-[animation-timeline:scroll()]:[&_:is(table,pre)]:scroll-fade-x",
+      "supports-[animation-timeline:scroll()]:[&_pre]:scroll-fade-x",
       "[&_code]:font-mono [&_pre]:overflow-x-auto [&_pre]:rounded-control [&_pre]:bg-ink/5 [&_pre]:p-phi-2 [&_pre]:text-meta [&_pre]:leading-copy",
       "[&_.katex]:[font-size:inherit]! [&_.katex-display]:overflow-x-auto [&_.katex-display]:overflow-y-hidden [&_.katex-display>.katex]:min-w-max",
     ]}>

@@ -4,7 +4,7 @@ group: "Part I"
 order: 15
 part: "Part I"
 chapter: 9
-page: "127"
+page: "125"
 outline: [{"id": "sec:linear-algebra-i:distances-and-polarization", "title": "9.1 Distances and polarization", "level": 2}, {"id": "recovering-a-real-inner-product", "title": "Recovering a real inner product", "level": 3}, {"id": "recovering-a-complex-inner-product", "title": "Recovering a complex inner product", "level": 3}, {"id": "sec:linear-algebra-i:orthogonal-complements-and-projections", "title": "9.2 Orthogonal complements and projections", "level": 2}, {"id": "the-shadow-on-a-line", "title": "The shadow on a line", "level": 3}, {"id": "extending-an-orthonormal-basis", "title": "Extending an orthonormal basis", "level": 3}, {"id": "projecting-onto-a-subspace", "title": "Projecting onto a subspace", "level": 3}, {"id": "sec:linear-algebra-i:orthogonal-polynomials", "title": "Orthogonal polynomials on an interval", "level": 3}, {"id": "sec:linear-algebra-i:finite-fourier-sums", "title": "9.3 Finite Fourier sums", "level": 2}]
 ---
 
@@ -227,11 +227,11 @@ Writing $u=v/\lVert v\rVert$ gives the perpendicular component as $w-\Pi_v(w)=w-
 
 ### Extending an orthonormal basis {id="extending-an-orthonormal-basis"}
 
-A family of mutually orthogonal nonzero vectors $v_1,\ldots,v_k$ is linearly independent. Indeed, suppose $\sum_{j=1}^k a^jv_j=0$. Taking the inner product with $v_i$ gives $a^i(v_i,v_i)=0$. Since $(v_i,v_i)>0$, each coefficient vanishes. Dividing each $v_i$ by its norm makes the family orthonormal and preserves its span. An *orthonormal basis*:span[]{id="index:orthonormal-basis:2"}:span[]{id="index:basis-orthonormal:1"} $e_1,\ldots,e_n$, sometimes called a *unitary basis*,:span[]{id="index:unitary-basis-see-orthonormal-basis:1"} satisfies $(e_j,e_k)=\delta_{jk}$, as in [§ 8.5](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#sec:linear-algebra-i:orthogonality-and-coordinate-products).
+A family of mutually orthogonal nonzero vectors $v_1,\ldots,v_k$ is linearly independent. Indeed, suppose $\sum_{j=1}^k a^jv_j=0$. Taking the inner product with $v_i$ gives $a^i(v_i,v_i)=0$. Since $(v_i,v_i)>0$, each coefficient vanishes. Dividing each $v_i$ by its norm makes the family orthonormal and preserves its span. An *orthonormal basis*:span[]{id="index:orthonormal-basis:2"}:span[]{id="index:basis-orthonormal:1"} $e_1,\ldots,e_n$, sometimes called a *unitary basis*,:span[]{id="index:unitary-basis-see-orthonormal-basis:1"} satisfies $(e_j,e_k)=\delta_{jk}$, as in [§ 8.5](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#sec:linear-algebra-i:orthogonality-and-coordinate-products). :span[There we chose an inner product to make a given basis orthonormal over $\mathbb{R}$. The same question makes sense over $\mathbb{C}$.]{class="pending-review"}
 
 ::statement{key="ps09:prescribed-unitary-basis"}
 
-Suppose $e_1,\ldots,e_k$ form an orthonormal basis of a proper subspace $E_k$. Choose $v$ outside $E_k$, as in [Figure 9.5](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#fig:linear-algebra-i:extending-a-plane). To find a new basis vector perpendicular to $E_k$, subtract from $v$ its component along each of the known basis vectors. The remainder is
+:span[Now keep the inner product fixed. How can we extend an orthonormal family by one vector?]{class="pending-review"} Suppose $e_1,\ldots,e_k$ form an orthonormal basis of a proper subspace $E_k$. Choose $v$ outside $E_k$, as in [Figure 9.5](/notes/linear-algebra/linear-algebra-i/orthogonal-projections-adjoints-and-isometries/#fig:linear-algebra-i:extending-a-plane). To find a new basis vector perpendicular to $E_k$, subtract from $v$ its component along each of the known basis vectors. The remainder is
 
 $$
 r=v-\sum_{j=1}^k(v,e_j)e_j.
@@ -293,11 +293,11 @@ The two projections appear in [Figure 9.6](/notes/linear-algebra/linear-algebra-
 
 ::::figure{id="fig:linear-algebra-i:orthogonal-projection-components"}
 
-[![The two components of v along E and E^\\perp, shown schematically.](/notes/linear-algebra/figures/orthogonal-projection-components.svg){.tikz-diagram}](/notes/linear-algebra/figures/orthogonal-projection-components.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![The projections of v onto E and E^\\perp add up to v.](/notes/linear-algebra/figures/orthogonal-projection-components.svg){.tikz-diagram}](/notes/linear-algebra/figures/orthogonal-projection-components.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure 9.6. The two components of $v$ along $E$ and $E^\perp$, shown schematically.
+Figure 9.6. The projections of $v$ onto $E$ and $E^\perp$ add up to $v$.
 
 :::
 

@@ -48,7 +48,9 @@ export function fragmentExcerpts(markup: string, pageTitle: string, providers: r
     const siblings = children.filter(isElement);
     for (const [index, node] of siblings.entries()) {
       if (hasClass(node, "katex") || ["script", "style", "svg"].includes(node.tagName)) continue;
-      if (isHeading(node)) headingHtml = excerpt(node.children, 140) || headingHtml;
+      if (isHeading(node) || (node.tagName === "header" && parent && hasClass(parent, "exercise"))) {
+        headingHtml = excerpt(node.children, 140) || headingHtml;
+      }
       const id = node.properties.id;
       // Search supplies its own matched excerpt for paragraph anchors.
       if (typeof id === "string" && id && !id.startsWith("passage-")) {

@@ -55,6 +55,11 @@ integral, provided that the meshes tend to zero.
 
 \subsection{Linearity, order, and interval addition}
 
+\pendingreviewtext{Once two functions are integrable, we can often
+compare their integrals without evaluating either one. To see which
+comparisons survive the limit, use the same partition and sample points
+for both functions.}
+
 \begin{property}[Linearity of integration]
   \label{thm:analysis-i:riemann-integral-linearity}
   If $f$ and $g$ are Riemann integrable on $[a,b]$ and
@@ -118,6 +123,34 @@ the integral on an interval of length zero.
 
 \input{problems/ps09/01-integral-order/problem}
 
+% IMG_9633 asks why a nonnegative function with zero integral must
+% vanish wherever it is continuous and requests an explicit conclusion.
+\begin{example}[When a zero integral forces zero values]
+  \label{thm:analysis-i:nonnegative-zero-integral}
+  Suppose $g\ge0$ is Riemann integrable on $[a,b]$ and
+  $\int_a^b g(x)\,dx=0$. Let $x_0\in[a,b]$ be a point of
+  continuity. If $g(x_0)>0$, choose a positive $\delta$ such that
+  $|g(x)-g(x_0)|<g(x_0)/2$ whenever $x\in[a,b]$ and
+  $|x-x_0|<\delta$. This gives
+  \[
+    g(x)>\frac{g(x_0)}2>0.
+  \]
+  Take a closed subinterval $[c,d]$ of positive length contained in
+  this neighbourhood and in $[a,b]$. This is possible also when
+  $x_0$ is an endpoint, by taking a one-sided neighbourhood.
+  Since $g$ is nonnegative everywhere, interval additivity and
+  order preservation yield
+  \[
+    0=\int_a^b g(x)\,dx\ge\int_c^d g(x)\,dx
+       \ge\frac{g(x_0)}2(d-c)>0,
+  \]
+  a contradiction. Thus $g(x_0)=0$. If $g$ is continuous
+  throughout $[a,b]$, this argument applies to every point, proving
+  that $g$ is identically zero.
+\end{example}
+
+\input{problems/ps09/02-positive-integrals/problem}
+
 \subsection{Continuous functions of an integrable function}
 
 If $f$ is integrable, the functions $|f(x)|$, $f(x)^2$, and
@@ -138,21 +171,19 @@ The composition $h$ is continuous at every point where $f$ is
 continuous. Even when $f$ has discontinuities, the following
 argument controls the upper and lower sums of $h$ directly.
 \begin{proof}
-  Uniform continuity of $g$ on $[m,M]$ follows from
-  \autoref{thm:analysis-i:heine-cantor}. For any $\eta>0$, choose
-  $\delta>0$ with
+  \pendingreviewtext{Since $g$ is continuous on $[m,M]$, choose $K>0$
+  with $|g|\le K$ there. Given $\varepsilon>0$, put
+  $\eta=\varepsilon/(2(b-a))$. By \autoref{thm:analysis-i:heine-cantor},
+  choose $0<\delta<\varepsilon/(4K)$ so that for all $u,v\in[m,M]$,}
   \[
-    |u-v|<\delta\quad\Longrightarrow\quad |g(u)-g(v)|<\eta
+    |u-v|<\delta\quad\Longrightarrow\quad |g(u)-g(v)|<\eta.
   \]
-  whenever $u,v\in[m,M]$. By boundedness of $g$ on this interval,
-  there is a constant $K>0$ such that $|h(x)|\le K$ for every
-  $x\in[a,b]$.
 
   Since $f$ is integrable, choose a partition $\Gamma$ such that
   $U(f,\Gamma)-L(f,\Gamma)<\delta^2$. In each subinterval
   $I_i$, write $m_i,M_i$ for the infimum and supremum of $f$, and
-  $\widetilde m_i,\widetilde M_i$ for those of $h$. There are two
-  cases. Let $G$ be the set of indices with $M_i-m_i<\delta$,
+  $\widetilde m_i,\widetilde M_i$ for those of $h$.
+  Let $G$ be the set of indices with $M_i-m_i<\delta$,
   and $B$ the set for which $M_i-m_i\ge\delta$.
   \begin{enumerate}
     \item For $i\in G$ and $x,y\in I_i$,
@@ -161,7 +192,7 @@ argument controls the upper and lower sums of $h$ directly.
         |h(x)-h(y)|=|g(f(x))-g(f(y))|<\eta,
       \]
       and $0\le\widetilde M_i-\widetilde m_i\le\eta$.
-    \item For $i\in B$, we may use the bound
+    \item For $i\in B$, \pendingreviewtext{$|h|\le K$ gives}
       $\widetilde M_i-\widetilde m_i\le2K$. The total length of
       these subintervals is small because
       \begin{align*}
@@ -171,18 +202,16 @@ argument controls the upper and lower sums of $h$ directly.
       \end{align*}
       Consequently, $\sum_{i\in B}\Delta x_i<\delta$.
   \end{enumerate}
-  Combining the estimates for the two cases gives
-  \begin{align*}
-    0&\le U(h,\Gamma)-L(h,\Gamma)\\
-      &=\sum_{i\in G}(\widetilde M_i-\widetilde m_i)\Delta x_i
-        +\sum_{i\in B}(\widetilde M_i-\widetilde m_i)\Delta x_i\\
-      &\le\eta(b-a)+2K\sum_{i\in B}\Delta x_i\\
-      &<\eta(b-a)+2K\delta.
-  \end{align*}
-  Given $\varepsilon>0$, first choose $\eta=\varepsilon/(2(b-a))$
-  and then choose $\delta$ small enough for uniform continuity
-  and $\delta<\varepsilon/(4K)$. The bound is then smaller than
-  $\varepsilon$. By the Riemann criterion, $h$ is integrable.
+  \begin{pendingreview}
+    The intervals indexed by $G$ have total length at most $b-a$,
+    so the two contributions satisfy
+    \begin{align*}
+      U(h,\Gamma)-L(h,\Gamma)
+        &\le\eta(b-a)+2K\sum_{i\in B}\Delta x_i\\
+        &<\eta(b-a)+2K\delta<\varepsilon.
+    \end{align*}
+  \end{pendingreview}
+  By the Riemann criterion, $h$ is integrable.
 \end{proof}
 % IMG_9629--IMG_9631 contain the two-case proof; the final choice of
 % independent tolerances and the absolute difference of f were clarified.
@@ -246,7 +275,13 @@ product to the separate quadratic integrals of its factors.
   the integral of $fg$ between $-1$ and $1$. Identical signals
   score $1$. Reversing the sign of one gives $-1$.}}
 
-\subsection{Mean values and positive integrals}
+\subsection{Weighted averages}
+
+\pendingreviewtext{The average in \autoref{sec:analysis-i:integration}
+gave equal weight to intervals of equal length. We can give some inputs
+more weight by multiplying $f$ by a nonnegative function $g$.
+When $\int_a^b g(x)\,dx>0$, dividing the integral of $fg$ by the
+integral of $g$ gives the weighted average. Must $f$ take this value?}
 
 \begin{theorem}[Weighted mean value theorem for integrals]
   \label{thm:analysis-i:weighted-integral-mean-value}
@@ -321,30 +356,44 @@ the mean from $1/2$ to $\int_0^1 2x^2\,dx=2/3$
   \label{fig:integration:weighted-mean}
 \end{marginfigure}
 
-% IMG_9633 asks why a nonnegative function with zero integral must
-% vanish wherever it is continuous and requests an explicit conclusion.
-\begin{example}[When a zero integral forces zero values]
-  \label{thm:analysis-i:nonnegative-zero-integral}
-  Suppose $g\ge0$ is Riemann integrable on $[a,b]$ and
-  $\int_a^b g(x)\,dx=0$. Let $x_0\in[a,b]$ be a point of
-  continuity. If $g(x_0)>0$, choose a positive $\delta$ such that
-  $|g(x)-g(x_0)|<g(x_0)/2$ whenever $x\in[a,b]$ and
-  $|x-x_0|<\delta$. This gives
-  \[
-    g(x)>\frac{g(x_0)}2>0.
-  \]
-  Take a closed subinterval $[c,d]$ of positive length contained in
-  this neighbourhood and in $[a,b]$. This is possible also when
-  $x_0$ is an endpoint, by taking a one-sided neighbourhood.
-  Since $g$ is nonnegative everywhere, interval additivity and
-  order preservation yield
-  \[
-    0=\int_a^b g(x)\,dx\ge\int_c^d g(x)\,dx
-       \ge\frac{g(x_0)}2(d-c)>0,
-  \]
-  a contradiction. Thus $g(x_0)=0$. If $g$ is continuous
-  throughout $[a,b]$, this argument applies to every point, proving
-  that $g$ is identically zero.
-\end{example}
+\subsection{Convexity and integral averages}
 
-\input{problems/ps09/02-positive-integrals/problem}
+% Source: images/LEC07/IMG_9421--IMG_9424, integral form of Jensen.
+\pendingreviewtext{What happens if we square the values of $f$ before
+taking their average? The result is at least the square of the average.
+The supporting line from \autoref{thm:analysis-i:convex-second-derivative}
+explains why this comparison works for every smooth convex function.
+It extends the finite average in \autoref{ex:ps08:jensen} to an interval.}
+
+\begin{theorem}[Jensen's inequality for integral averages]
+  \label{thm:analysis-i:jensen-integral}
+  Let $a<b$, let $f$ be continuous on $[a,b]$, and let
+  $\phi\in C^2(I)$ on an open interval containing the range of $f$.
+  Suppose $\phi''\ge0$ on $I$. Put
+  \[
+    \overline f=\frac1{b-a}\int_a^b f(x)\,dx.
+  \]
+  Then
+  \[
+    \phi(\overline f)\le\frac1{b-a}\int_a^b\phi(f(x))\,dx.
+  \]
+\end{theorem}
+\historynote*{Johan Ludwig William Valdemar Jensen's 1906 paper begins
+with Cauchy's arithmetic--geometric mean argument and uses convexity
+to organise inequalities between means~\cite[pp.~175--176]{Jensen1906}.
+The historical definition starts with midpoint comparisons. The
+all-weight definition used here makes the averaging principle explicit,
+and does not require differentiability.}
+\begin{proof}
+  The extreme value theorem bounds $f$ between its minimum and maximum.
+  Integrating these bounds shows that $\overline f$ lies in the same
+  interval, hence in $I$. By
+  \autoref{thm:analysis-i:convex-second-derivative},
+  \[
+    \phi(f(x))\ge\phi(\overline f)
+      +\phi'(\overline f)(f(x)-\overline f).
+  \]
+  The functions are continuous, so these integrals exist. Integrate
+  the inequality and divide by $b-a$. The last term vanishes because
+  $\int_a^b(f(x)-\overline f)\,dx=0$, giving the result.
+\end{proof}

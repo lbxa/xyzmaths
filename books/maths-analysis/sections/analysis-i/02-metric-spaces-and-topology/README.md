@@ -20,10 +20,10 @@ The original HEIC files and converted inspection copies are stored under
 | LEC13/IMG_9676 | §2.2 | Relative topology and the supremum proof of connectedness of a closed interval. The first alternative uses the supremum property and an explicit endpoint case. |
 | LEC13/IMG_9677 | §2.2; §5.3 | Finish the connected-interval proof and begin the proof that a continuous surjection preserves connectedness. |
 | LEC13/IMG_9678 | §§2.2, 2.4; §5.3 | Complete the image argument using nonempty open inverse images. The note's intermediate overlap assertion follows from connectedness. Define sequential compactness on the real line. |
-| LEC13/IMG_9679 | §2.4 | Open covers, finite subcovers, bounded enclosure, and nested-interval bisection. The cover condition uses inclusion in the ambient open union, not equality. Reuse the existing nested-bisection figure because the geometric construction is identical. |
+| LEC13/IMG_9679 | §§2.2, 2.4 | Open covers and finite subcovers in §2.2, bounded enclosure and nested-interval bisection in §2.4. The union of the open sets may extend beyond the set being covered. Reuse the existing nested-bisection figure because the geometric construction is identical. |
 | LEC13/IMG_9680 | §2.4 | Contradiction through the shrinking intervals and a member containing their common point. Correct the selected-subinterval wording from “can” to “cannot” be covered finitely. Add the open complement of a closed set to a cover of its enclosing interval. |
 | LEC13/IMG_9681 | §2.1 | Metric and norm axioms, induced metric, and bounded transformed distance. Nonzero normed spaces are unbounded in their induced metric. |
-| LEC13/IMG_9682 | §2.1 | Infinite-dimensional bounded metric question and auxiliary-function proof of the triangle inequality. Keep the derivative argument with its Chapter 6 prerequisite reference and a short algebraic version awaiting review. |
+| LEC13/IMG_9682 | §2.1 | Infinite-dimensional bounded metric question and auxiliary-function proof of the triangle inequality. The first proof splits the numerator and compares denominators. The source's auxiliary function appears in the second proof with its Chapter 6 prerequisite reference. |
 | LEC13/IMG_9685 (middle) | §2.4 | Compactness, closedness, and boundedness equivalence. The supplied argument is for real subsets, so state and prove that scope. The reverse direction for the open-cover definition is an editorial completion marked pending. |
 
 The proof of finite-dimensional Euclidean generalizations is not supplied in
@@ -31,6 +31,16 @@ these pages. Keep the general metric-space definitions distinct from the
 real-line compactness equivalences.
 
 ## Changelog
+
+### 2026-12-21
+
+- Start with rational approximations to a missing limit. Put the discrete
+  metric beside the distance axioms, and compare the two metrics in §2.2
+  as soon as both convergence and topology are available.
+- Derive the rules for open sets before taking them as axioms. Use the
+  missing endpoint of (0,1] to motivate both definitions of compactness.
+  Prove the closed-set criterion for sequences in §2.3 before applying
+  it to the real-line equivalences in §2.4.
 
 ### 2026-12-18
 

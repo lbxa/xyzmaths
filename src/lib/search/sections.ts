@@ -94,7 +94,11 @@ export function searchSections(page: SearchPage, html: string): SearchSection[] 
   let section = start(page.title);
   let result: SearchSection | undefined;
   if (root.type !== "root") return sections;
-  for (const node of root.children.filter(isElement)) {
+  // Treat a review wrapper like its eventual approved contents, including
+  // the paragraph anchors and any named results inside it.
+  const blocks = root.children.filter(isElement).flatMap(node =>
+    node.tagName === "div" && hasClass(node, "pending-review") ? node.children.filter(isElement) : [node]);
+  for (const node of blocks) {
     const id = typeof node.properties.id === "string" ? node.properties.id : undefined;
     if (node.tagName === "h1" || (id && /^h[2-6]$/.test(node.tagName))) {
       if (node.tagName === "h1") section.title = clean(node);
@@ -103,11 +107,11 @@ export function searchSections(page: SearchPage, html: string): SearchSection[] 
     } else if (id && hasClass(node, "exercise")) {
       // The appendix restates the question. Only index the answer there,
       // and skip the collapsed copy of that answer in the chapter.
-      const heading = first(node, "h3")!;
+      const label = first(node, "header")!;
       const solution = node.children.filter(isElement).find(child => hasClass(child, "solution"));
-      const title = clean(heading);
+      const title = clean(label);
       const exercise = start(solution ? "Solution · " + title : title, id);
-      addPassage(exercise, solution ?? node, undefined, heading);
+      addPassage(exercise, solution ?? node, undefined, label);
     } else if (id && hasClass(node, "result")) {
       const label = first(node, "strong");
       const content = clean(node);

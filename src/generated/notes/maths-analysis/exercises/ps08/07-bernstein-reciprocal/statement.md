@@ -2,7 +2,7 @@
 key: "ps08:bernstein-reciprocal"
 source: "problems/ps08/07-bernstein-reciprocal/problem"
 title: "A fourth Bernstein polynomial"
-number: "8.6.25"
+number: "8.5.2"
 assignment: "ps08"
 question: 7
 statement-page: "analysis-i/sequences-and-series-of-functions"

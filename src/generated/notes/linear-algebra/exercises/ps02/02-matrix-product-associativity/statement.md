@@ -1,7 +1,7 @@
 ---
 key: "ps02:matrix-product-associativity"
 source: "problems/ps02/02-matrix-product-associativity/problem"
-title: "Exercise"
+title: "Associativity of matrix multiplication"
 number: "2.1.2"
 assignment: "ps02"
 question: 2

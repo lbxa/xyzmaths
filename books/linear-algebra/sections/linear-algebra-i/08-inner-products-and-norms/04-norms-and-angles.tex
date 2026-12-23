@@ -19,6 +19,15 @@ magnitude. Squaring the norm and using positive definiteness gives
 The axioms for a norm specified independently of an inner product appear
 in \autoref{thm:linear-algebra-i:normed-vector-space}.
 
+% Keep the complete three-part question with its minimization setup.
+\Needspace{24\baselineskip}
+\subsection{A minimization problem}
+
+\pendingreviewtext{How close can a scalar multiple of \(w\) come to \(v\)?
+Minimizing the squared distance \(\lVert v-tw\rVert^2\) gives a bound
+on \((v,w)^2\).} In this exercise, single bars denote the induced norm.
+\input{problems/ps07/04-minimization-and-cauchy-schwarz/problem}
+
 \begin{theorem}[Cauchy--Schwarz inequality]
   \label{thm:linear-algebra-i:cauchy-schwarz}
   For any \(v,w\) in a real inner-product space,
@@ -47,25 +56,19 @@ in \autoref{thm:linear-algebra-i:normed-vector-space}.
   for all \(v,w\in V\). It also proves that equality holds exactly
   when \(v=sw\) or \(w=sv\) for some real scalar \(s\).
 
-  By the definition of the induced norm,
+  Taking nonnegative square roots preserves both the inequality
+  and its equality cases. By the definition of the induced norm,
   \[
-    \lvert(v,w)\rvert^2=(v,w)^2,
-    \qquad
-    \bigl(\lVert v\rVert\lVert w\rVert\bigr)^2=(v,v)(w,w).
+    \lvert(v,w)\rvert=\sqrt{(v,w)^2}
+      \leq\sqrt{(v,v)(w,w)}=\lVert v\rVert\lVert w\rVert.
   \]
-  Both \(\lvert(v,w)\rvert\) and
-  \(\lVert v\rVert\lVert w\rVert\) are nonnegative. Taking
-  nonnegative square roots therefore gives the stated inequality and
-  preserves equality.
 
-  To identify the equality condition, suppose the pair is dependent.
-  Choose real \(a,b\), not both zero, with \(av+bw=0\).
-  If \(a\ne0\), then \(v=-(b/a)w\). If \(a=0\), then
-  \(b\ne0\) and \(w=0=0v\). Conversely, \(v=sw\) gives the
-  nontrivial relation \(v-sw=0\), and \(w=sv\) gives
-  \(w-sv=0\). Thus the scalar-multiple alternatives are equivalent
-  to linear dependence, including the zero-vector cases. This proves
-  the full equality characterization.
+  Either equality condition gives a nontrivial relation,
+  \(v-sw=0\) or \(w-sv=0\). Conversely, if \(av+bw=0\) with
+  \(a,b\) not both zero, solve for the vector with nonzero coefficient.
+  For \(a\ne0\) this gives \(v=-(b/a)w\). For \(a=0\) we have
+  \(b\ne0\), so \(w=0=0v\). Thus equality holds exactly for dependent
+  pairs, including those with a zero vector.
 \end{proof}
 \end{pendingreview}
 
@@ -79,15 +82,6 @@ inequality
 \[
   \lVert v+w\rVert\le\lVert v\rVert+\lVert w\rVert.
 \]
-
-% Keep the complete three-part question with its minimization setup.
-\Needspace{24\baselineskip}
-\subsection{A minimization problem}
-
-Minimizing a squared norm leads to the Cauchy--Schwarz inequality in
-\autoref{ex:ps07:minimization-and-cauchy-schwarz}. In this exercise,
-single bars denote the induced norm.
-\input{problems/ps07/04-minimization-and-cauchy-schwarz/problem}
 
 \subsection{Angles}
 
@@ -108,8 +102,8 @@ it has the geometric meaning shown in
 \begin{marginfigure}
   \centering
   \input{figures/inner-product-angle}
-  \caption[Lengths and angle from an inner product]{A real-plane
-    schematic with the ordinary dot product. The vectors have lengths
-    \(\lVert v\rVert\), \(\lVert w\rVert\), and angle \(\theta\).}
+  \caption[Lengths and angle from an inner product]{In the real plane,
+    the ordinary dot product determines the lengths \(\lVert v\rVert\)
+    and \(\lVert w\rVert\) and the angle \(\theta\) between the vectors.}
   \label{fig:linear-algebra-i:inner-product-angle}
 \end{marginfigure}

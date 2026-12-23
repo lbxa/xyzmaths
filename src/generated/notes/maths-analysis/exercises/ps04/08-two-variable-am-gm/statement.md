@@ -1,7 +1,7 @@
 ---
 key: "ps04:two-variable-am-gm"
 source: "problems/ps04/08-two-variable-am-gm/problem"
-title: "Exercise"
+title: "The two-variable AM-GM inequality"
 number: "3.2.7"
 assignment: "ps04"
 question: 8

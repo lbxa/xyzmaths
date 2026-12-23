@@ -1,8 +1,8 @@
 ---
 key: "ps03:fibonacci-ratios"
 source: "problems/ps03/04-fibonacci-ratios/problem"
-title: "Exercise"
-number: "1.11.9"
+title: "Fibonacci ratios and the golden ratio"
+number: "1.9.9"
 assignment: "ps03"
 question: 4
 statement-page: "analysis-i/sets-and-foundations"

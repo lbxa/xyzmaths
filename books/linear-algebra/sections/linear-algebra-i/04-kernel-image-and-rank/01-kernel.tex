@@ -103,15 +103,6 @@ by any vector in the kernel without changing the observed data.
   The array defines a filter. For a linear filter, its linear-algebra
   kernel would instead be the subspace of images it maps to zero.}
 Nullity therefore counts the independent directions of this ambiguity.
-\autoref{sec:linear-algebra-i:rank} defines rank as the dimension of
-the image. For finite-dimensional \(V\), the rank--nullity theorem
-(\autoref{thm:linear-algebra-i:rank-nullity}) gives
-\[
-  \operatorname{rank}L+\operatorname{nullity}L=\dim V.
-\]
-The independent output directions, counted by rank, and the input
-directions lost in the kernel, counted by nullity, together account for
-the dimension of the domain.
 
 More generally, suppose \(v_0\) is one solution of \(L(v)=w\). Then all
 solutions are precisely
@@ -121,9 +112,8 @@ solutions are precisely
 Indeed, adding \(k\in\ker L\) preserves the output, and any other solution
 differs from \(v_0\) by a kernel vector. For a matrix equation \(Ax=b\),
 this says that every solution is a particular solution plus a solution
-of \(Ax=0\) \cite{MargalitRabinoffSolutionSets}. The image determines
-whether a solution exists. The kernel determines whether an existing
-solution is unique.
+of \(Ax=0\) \cite{MargalitRabinoffSolutionSets}. The kernel determines
+whether an existing solution is unique.
 
 \subsection{Injectivity}
 
@@ -144,3 +134,8 @@ Conversely, for a zero kernel, injectivity follows from the equivalences
 \]
 % The zero-kernel chain follows the supplied material. The converse and
 % null-space context were added at the author's request on September 30, 2026.
+
+\pendingreviewtext{For which \(w\) does \(L(v)=w\) have a solution?
+Once we know how to describe these outputs,
+\autoref{thm:linear-algebra-i:rank-nullity} will relate the number of
+independent output directions to the nullity.}

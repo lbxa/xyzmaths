@@ -1,8 +1,8 @@
 ---
 key: "ps06:composed-power-series"
 source: "problems/ps06/10-composed-power-series/problem"
-title: "Exercise"
-number: "8.6.19"
+title: "Convergence of a composed power series"
+number: "8.4.8"
 assignment: "ps06"
 question: 10
 statement-page: "analysis-i/sequences-and-series-of-functions"

@@ -1,7 +1,7 @@
 ---
 key: "ps05:column-addition"
 source: "problems/ps05/06-column-addition/problem"
-title: "Exercise"
+title: "Determinants under column addition"
 number: "5.4.7"
 assignment: "ps05"
 question: 6

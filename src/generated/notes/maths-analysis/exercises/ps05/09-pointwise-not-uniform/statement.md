@@ -1,8 +1,8 @@
 ---
 key: "ps05:pointwise-not-uniform"
 source: "problems/ps05/09-pointwise-not-uniform/problem"
-title: "Exercise"
-number: "8.3.3"
+title: "Pointwise convergence without uniform convergence"
+number: "8.3.2"
 assignment: "ps05"
 question: 9
 statement-page: "analysis-i/sequences-and-series-of-functions"

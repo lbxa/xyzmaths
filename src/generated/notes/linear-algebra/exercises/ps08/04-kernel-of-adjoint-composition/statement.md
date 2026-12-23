@@ -1,7 +1,7 @@
 ---
 key: "ps08:kernel-of-adjoint-composition"
 source: "problems/ps08/04-kernel-of-adjoint-composition/problem"
-title: "Exercise"
+title: "Kernel of the adjoint composition"
 number: "10.3.3"
 assignment: "ps08"
 question: 4

@@ -4,6 +4,9 @@ The four syllabus sections retain their titles and order. The lecture images
 in `images/LEC05` supply limits and continuity, extreme and intermediate values,
 continuous inverses, uniform continuity, and piecewise linear approximation.
 Their function-sequence examples continue in Chapter 8.
+The [fifth section](05-exponential-and-logarithm.tex) brings the
+exponential and logarithm from the Problem Set 6 coverage into this
+chapter, before differentiation uses them.
 
 ## Topological continuity source coverage
 
@@ -21,6 +24,30 @@ The metric-space and connected-interval prerequisites are imported in
 [Chapter 2](../02-metric-spaces-and-topology/README.md).
 
 ## Changelog
+
+### 2026-12-23
+
+- Move the p-series tests to §§4.2 and 4.4. In [§5.5](05-exponential-and-logarithm.tex),
+  use continuity to show why rational approximations from either side
+  give the supremum defined in [§4.2](../04-infinite-series-of-numbers/02-comparison-tests.tex).
+  The exercises on powers now lead directly to exponential and logarithmic
+  limits.
+
+### 2026-12-21
+
+- Use the sequential test immediately for composition in §5.1 and
+  introduce open preimages through the Dirichlet function. The exercises
+  follow their tools in the order PS05 Q6, Q4, Q5, PS12 Q7 and PS13 Q1.
+- Introduce limits at infinity with the global minimum problem in §5.2.
+  In §5.3 define monotonicity before using it to obtain unique roots,
+  then prove existence of both one-sided limits before adding jumps.
+  Develop the uniform partition in §5.4 before the exercises use it.
+- Construct the exponential in §5.5 using the ratio test and Cauchy
+  product. The direct estimate at zero uses the addition law to give
+  continuity everywhere. Use the order laws of real powers to finish
+  both p-series tests before the power-series endpoint examples in §8.6.
+  Place PS06 Q2, Q4, Q5, Q3 and Q6 here. PS06
+  Q1 stays in §8.6 because it asks for uniform convergence.
 
 ### 2026-12-18
 

@@ -1,6 +1,6 @@
 :::div{class="proof"}
 
-*Solution.* **(i)** :span[Suppose]{style="color: red"} a matrix $P_\sigma$ is a permutation matrix where $c_k=e_{\sigma(k)}$. Since $\sigma:\{1,\ldots,n\}\to\{1,\ldots,n\}$ is bijective, $\sigma(1),\ldots,\sigma(n)$ will be distinct and :span[exhaust]{style="color: red"} $\{1,\ldots,n\}$. :span[Each column is a standard basis vector, so it contains a single $1$ in row $\sigma(k)$ and zeros elsewhere. Thus every column contains exactly one $1$. Since each row index occurs exactly once among $\sigma(1),\ldots,\sigma(n)$, every row also contains exactly one $1$.]{style="color: red"}
+*Solution.* **(i)** :span[Suppose]{style="color: red"} a matrix $P_\sigma$ is a permutation matrix where $c_k=e_{\sigma(k)}$. Since $\sigma:\{1,\ldots,n\}\to\{1,\ldots,n\}$ is bijective, $\sigma(1),\ldots,\sigma(n)$ will be distinct and :span[exhaust]{style="color: red"} $\{1,\ldots,n\}$. :span[Column $k$ has its only $1$ in row $\sigma(k)$ and zeros elsewhere. Each row index occurs once, so each row also contains exactly one $1$.]{style="color: red"}
 
 Conversely, consider :span[an $n\times n$ matrix]{style="color: red"} $P$ where every entry is $1$ or $0$ and there is exactly one $1$ in each row and column. For each column $k$, there exists :span[a unique index]{style="color: red"} $\sigma(k)$ :span[giving the row containing its $1$. Hence]{style="color: red"}
 
@@ -17,30 +17,16 @@ $$
 
 Therefore $P$ is a permutation matrix if and only if every entry is $0$ or $1$ with exactly one $1$ in each row and column.
 
-**(ii)** We know that when we multiply a matrix $M$ by a basis vector it produces :span[the corresponding column]{style="color: red"}, $Me_i=c_i$. :span[Matrix multiplication acts separately on each column of the matrix on the right.]{style="color: red"} Multiplying $M$ by the matrix of basis vector columns therefore gives
-
-$$
-M\begin{bmatrix}e_1\mid\ldots\mid e_n\end{bmatrix}
-    =\begin{bmatrix}c_1\mid\ldots\mid c_n\end{bmatrix}.
-$$
-
-:span[Applying the same rule to the permuted basis columns gives]{style="color: red"}
+**(ii)** :span[Multiplication by $M$ sends each standard basis vector to the corresponding column, $Me_i=c_i$. Applying this rule to the columns of $P_\sigma$ gives]{style="color: red"}
 
 $$
 \begin{aligned}
-  M\begin{bmatrix}e_{\sigma(1)}\mid\ldots\mid e_{\sigma(n)}\end{bmatrix}
+  MP_\sigma
+    &=M\begin{bmatrix}e_{\sigma(1)}\mid\ldots\mid e_{\sigma(n)}\end{bmatrix}\\
     &=\textcolor{red}{\begin{bmatrix}Me_{\sigma(1)}\mid\ldots\mid
       Me_{\sigma(n)}\end{bmatrix}}\\
     &=\begin{bmatrix}c_{\sigma(1)}\mid\ldots\mid c_{\sigma(n)}\end{bmatrix}.
 \end{aligned}
-$$
-
-Since $P_\sigma=\begin{bmatrix}e_{\sigma(1)}\mid\ldots\mid
-e_{\sigma(n)}\end{bmatrix}$,
-
-$$
-MP_\sigma=\begin{bmatrix}c_{\sigma(1)}\mid\ldots\mid
-    c_{\sigma(n)}\end{bmatrix}.
 $$
 
 **(iii)** In terms of :span[the standard basis vectors]{style="color: red"}, we can write any $v\in\mathbb{R}^n$ as
@@ -80,32 +66,17 @@ $$
 \textcolor{red}{(P_\sigma v)^i=v^{\sigma^{-1}(i)}.}
 $$
 
-**(iv)** :span[Fix any $k\in\{1,\ldots,n\}$.]{style="color: red"} It was proven in part (iii) that
-
-$$
-P_\tau e_k=e_{\tau(k)}.
-$$
-
-:span[Applying $P_\sigma$ and using its action on standard basis vectors gives]{style="color: red"}
+**(iv)** :span[Fix any $k\in\{1,\ldots,n\}$. By (iii), $P_\tau$ sends $e_k$ to $e_{\tau(k)}$. Applying $P_\sigma$ next gives]{style="color: red"}
 
 $$
 \begin{aligned}
   P_\sigma P_\tau e_k&=P_\sigma e_{\tau(k)}\\
-    &=e_{\sigma(\tau(k))}.
+    &=e_{\sigma(\tau(k))}\\
+    &=\textcolor{red}{e_{(\sigma\circ\tau)(k)}}=P_{\sigma\circ\tau}e_k.
 \end{aligned}
 $$
 
-:span[On the other hand, the composition satisfies $(\sigma\circ\tau)(k)=\sigma(\tau(k))$, so]{style="color: red"}
-
-$$
-\begin{aligned}
-  P_{\sigma\circ\tau}e_k
-    &=\textcolor{red}{e_{(\sigma\circ\tau)(k)}}\\
-    &=e_{\sigma(\tau(k))}.
-\end{aligned}
-$$
-
-:span[Thus $P_{\sigma\circ\tau}e_k=P_\sigma P_\tau e_k$ for every $k$. Every vector is a linear combination of the standard basis vectors, so linearity implies that the two matrices act identically on every vector. Therefore,]{style="color: red"}
+:span[The matrices agree on every standard basis vector. By linearity they agree on every linear combination of those vectors, so]{style="color: red"}
 
 $$
 P_{\sigma\circ\tau}=P_\sigma P_\tau.

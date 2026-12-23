@@ -2,7 +2,7 @@
 key: "ps11:reciprocal-substitution"
 source: "problems/ps11/01-reciprocal-substitution/problem"
 title: "Transforming an improper integral"
-number: "7.5.19"
+number: "7.6.7"
 assignment: "ps11"
 question: 1
 statement-page: "analysis-i/riemann-integration"

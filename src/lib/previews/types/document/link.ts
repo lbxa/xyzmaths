@@ -1,7 +1,8 @@
 import { readableText, shortText, type LinkProvider } from "../../links";
 
 function localTarget(target: Element, label: string) {
-  const header = target.matches("h1,h2,h3,h4,h5,h6") ? target : target.querySelector("h1,h2,h3,h4,h5,h6");
+  const titles = "h1,h2,h3,h4,h5,h6,.exercise > header";
+  const header = target.matches(titles) ? target : target.querySelector(titles);
   const paragraph = target.closest("p") ?? target.querySelector("p,figcaption,li,pre")
     ?? (target === header ? target.nextElementSibling : target);
   const note = target.hasAttribute("data-margin-note") ? "Margin note " + (target.getAttribute("value") ?? "") : "";

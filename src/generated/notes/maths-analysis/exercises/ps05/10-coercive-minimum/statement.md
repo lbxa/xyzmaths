@@ -1,7 +1,7 @@
 ---
 key: "ps05:coercive-minimum"
 source: "problems/ps05/10-coercive-minimum/problem"
-title: "Exercise"
+title: "Coercivity and global minima"
 number: "5.2.2"
 assignment: "ps05"
 question: 10

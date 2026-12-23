@@ -1,7 +1,7 @@
 ---
 key: "ps03:modified-bases-and-dependence"
 source: "problems/ps03/05-modified-bases-and-dependence/problem"
-title: "Exercise"
+title: "Changing bases and linear dependence"
 number: "1.2.21"
 assignment: "ps03"
 question: 5

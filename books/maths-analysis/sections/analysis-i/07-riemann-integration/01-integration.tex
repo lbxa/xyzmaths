@@ -100,23 +100,20 @@ $[a,b]$ is
   and fix a choice of sample points $t_i$.
   For any $x\in[a,b]$, take an index $k$ such that
   $x\in[x_{k-1},x_k]$. Replace the $k$th sample point with $x$.
-  The other sample points are held fixed, so
-  \[
-    \left|\sum_{i\ne k}f(t_i)\Delta x_i+f(x)\Delta x_k-I\right|<1.
-  \]
-  Rearranging and applying the triangle inequality gives
-  \begin{align*}
-    |f(x)|\Delta x_k
-      &<1+\left|I-\sum_{i\ne k}f(t_i)\Delta x_i\right|\\
-      &\le 1+|I|+\left|\sum_{i\ne k}f(t_i)\Delta x_i\right|\\
-      &=C_k.
-  \end{align*}
-  The constants $C_k$ depend only on the fixed partition and sample points.
-  Since there are finitely many subintervals and all $\Delta x_k>0$,
-  \[
-    C=\max_{1\le k\le n}\frac{C_k}{\Delta x_k}
-  \]
-  bounds $|f(x)|$ throughout $[a,b]$.
+  \begin{pendingreview}
+    Both sums lie within $1$ of $I$, and only the $k$th term changes.
+    Subtracting the sums and using the triangle inequality gives
+    \[
+      |f(x)-f(t_k)|\Delta x_k<2.
+    \]
+    Dividing by $\Delta x_k>0$ gives
+    $|f(x)|<|f(t_k)|+2/\Delta x_k$.
+    The bound holds for every $x$ in the $k$th subinterval, so
+    \[
+      C=\max_{1\le k\le n}\left(|f(t_k)|+\frac{2}{\Delta x_k}\right)
+    \]
+    bounds $|f|$ on all of $[a,b]$.
+  \end{pendingreview}
 \end{proof}
 % IMG_9621 writes I without its absolute value in the penultimate bound.
 

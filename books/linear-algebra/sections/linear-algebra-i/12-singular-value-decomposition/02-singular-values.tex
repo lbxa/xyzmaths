@@ -21,10 +21,17 @@ counted with multiplicity. They are nonnegative, and the eigenvalues
 of \(L^*L\) in the same basis are \(s_1^2,\ldots,s_m^2\).
 How many of the \(s_k\) are positive?
 
-The kernel identity in
-\autoref{ex:ps08:kernel-of-adjoint-composition} gives
-\(\ker(L^*L)=\ker L\). Squaring the eigenvalues leaves precisely
-the same zeros. Thus the number of zero entries in the list is
+\begin{pendingreview}
+If \(L^*L(v)=0\), the squared-length identity gives
+\(\lVert L(v)\rVert^2=0\), so \(L(v)=0\). Conversely, \(L(v)=0\)
+implies \(L^*L(v)=0\), as in \autoref{ex:ps08:kernel-of-adjoint-composition}.
+In the common eigenbasis, \(s_j\) and \(s_j^2\) vanish for exactly
+the same indices. The corresponding basis vectors therefore span
+\[
+  \ker\lvert L\rvert=\ker(L^*L)=\ker L.
+\]
+\end{pendingreview}
+Thus the number of zero entries in the list is
 \[
   \dim\ker\lvert L\rvert=\dim\ker(L^*L)=\dim\ker L.
 \]
@@ -35,6 +42,7 @@ By \autoref{thm:linear-algebra-i:rank-nullity},
 \]
 
 \begin{definition}[Singular values]
+  \label{thm:linear-algebra-i:singular-values}
   Put \(r=\operatorname{rank}L\) and list the positive eigenvalues
   first, so \(s_j>0\) for \(1\le j\le r\) and \(s_j=0\) for
   \(r<j\le m\). We call \(s_1,\ldots,s_r\) the \emph{singular values}

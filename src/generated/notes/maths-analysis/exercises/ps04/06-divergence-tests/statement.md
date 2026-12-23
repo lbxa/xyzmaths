@@ -1,7 +1,7 @@
 ---
 key: "ps04:divergence-tests"
 source: "problems/ps04/06-divergence-tests/problem"
-title: "Exercise"
+title: "Ratio and root tests for divergence"
 number: "4.2.7"
 assignment: "ps04"
 question: 6

@@ -1,7 +1,7 @@
 ---
 key: "ps07:coordinate-inner-products"
 source: "problems/ps07/01-coordinate-inner-products/problem"
-title: "Exercise"
+title: "Testing coordinate inner products"
 number: "8.1.3"
 assignment: "ps07"
 question: 1

@@ -1,7 +1,7 @@
 ---
 key: "ps09:orthogonal-composition"
 source: "problems/ps09/03-orthogonal-composition/problem"
-title: "Exercise"
+title: "Composition of orthogonal maps"
 number: "10.5.2"
 assignment: "ps09"
 question: 3

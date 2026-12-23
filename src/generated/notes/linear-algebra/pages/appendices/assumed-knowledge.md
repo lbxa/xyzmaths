@@ -3,7 +3,7 @@ title: "Assumed knowledge"
 group: "Appendices"
 order: 21
 page: "177"
-outline: [{"id": "sec:appendix:set-theory", "title": "B.1 Set theory", "level": 2}, {"id": "sec:linear-algebra-i:set-equality-proofs", "title": "Proving equality of sets", "level": 3}, {"id": "sec:appendix:map-properties", "title": "B.2 Injective, surjective, and bijective maps", "level": 2}, {"id": "injectivity-1", "title": "Injectivity", "level": 3}, {"id": "surjectivity", "title": "Surjectivity", "level": 3}, {"id": "bijectivity", "title": "Bijectivity", "level": 3}, {"id": "examples-in-euclidean-spaces-1", "title": "Examples in Euclidean spaces", "level": 3}, {"id": "an-injective-plane-inclusion.", "title": "An injective plane inclusion.", "level": 5}, {"id": "a-surjective-coordinate-projection.", "title": "A surjective coordinate projection.", "level": 5}, {"id": "a-bijective-coordinate-swap.", "title": "A bijective coordinate swap.", "level": 5}]
+outline: [{"id": "sec:appendix:set-theory", "title": "B.1 Set theory", "level": 2}, {"id": "sec:linear-algebra-i:set-equality-proofs", "title": "Proving equality of sets", "level": 3}, {"id": "sec:appendix:map-properties", "title": "B.2 Injective, surjective, and bijective maps", "level": 2}, {"id": "injectivity-1", "title": "Injectivity", "level": 3}, {"id": "surjectivity", "title": "Surjectivity", "level": 3}, {"id": "bijectivity", "title": "Bijectivity", "level": 3}, {"id": "examples-in-euclidean-spaces-1", "title": "Examples in Euclidean spaces", "level": 3}, {"id": "an-injective-plane-inclusion.", "title": "An injective plane inclusion.", "level": 4}, {"id": "a-surjective-coordinate-projection.", "title": "A surjective coordinate projection.", "level": 4}, {"id": "a-bijective-coordinate-swap.", "title": "A bijective coordinate swap.", "level": 4}]
 ---
 
 # Appendix B. Assumed knowledge {id="ch:appendix:assumed-knowledge"}
@@ -92,7 +92,7 @@ Figure B.2. Three maps between finite sets. Each dot is an element, and shading 
 
 The same definitions apply to maps between spaces such as $\mathbb{R}^2$ and $\mathbb{R}^3$. The domain and codomain are part of each example.
 
-##### An injective plane inclusion. {id="an-injective-plane-inclusion."}
+#### An injective plane inclusion. {id="an-injective-plane-inclusion."}
 
 Consider
 
@@ -104,17 +104,17 @@ Different pairs retain their distinct first two coordinates, so $Z$ is injective
 
 ::::figure{id="fig:recall:plane-inclusion"}
 
-[![Schematic inclusion Z\:\\mathbb\{R\}^2\\to\\mathbb\{R\}^3. The shaded region depicts part of the xy-plane, which continues beyond the drawing. The marked input maps to a point in this plane. Distinct input coordinates remain distinct after inclusion.](/notes/linear-algebra/figures/map-plane-inclusion.svg){.tikz-diagram}](/notes/linear-algebra/figures/map-plane-inclusion.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![The inclusion Z(x,y)=(x,y,0) sends distinct inputs to distinct points in the xy-plane. The shading shows only part of that plane.](/notes/linear-algebra/figures/map-plane-inclusion.svg){.tikz-diagram}](/notes/linear-algebra/figures/map-plane-inclusion.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure B.3. Schematic inclusion $Z:\mathbb{R}^2\to\mathbb{R}^3$. The shaded region depicts part of the $xy$-plane, which continues beyond the drawing. The marked input maps to a point in this plane. Distinct input coordinates remain distinct after inclusion.
+Figure B.3. The inclusion $Z(x,y)=(x,y,0)$ sends distinct inputs to distinct points in the $xy$-plane. The shading shows only part of that plane.
 
 :::
 
 ::::
 
-##### A surjective coordinate projection. {id="a-surjective-coordinate-projection."}
+#### A surjective coordinate projection. {id="a-surjective-coordinate-projection."}
 
 Consider
 
@@ -126,17 +126,17 @@ Every pair $(y,z)$ is attained, for instance from $(0,y,z)$, so $U$ is surjectiv
 
 ::::figure{id="fig:recall:coordinate-projection"}
 
-[![Schematic projection U\:\\mathbb\{R\}^3\\to\\mathbb\{R\}^2. The marked inputs lie on a line parallel to the x-axis and have the same y,z coordinates. They map to the same pair. Every pair in the codomain is attained.](/notes/linear-algebra/figures/map-coordinate-projection.svg){.tikz-diagram}](/notes/linear-algebra/figures/map-coordinate-projection.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![The projection U(x,y,z)=(y,z) sends the marked inputs on a line parallel to the x-axis to the same pair. Every pair in \\mathbb\{R\}^2 is attained.](/notes/linear-algebra/figures/map-coordinate-projection.svg){.tikz-diagram}](/notes/linear-algebra/figures/map-coordinate-projection.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure B.4. Schematic projection $U:\mathbb{R}^3\to\mathbb{R}^2$. The marked inputs lie on a line parallel to the $x$-axis and have the same $y,z$ coordinates. They map to the same pair. Every pair in the codomain is attained.
+Figure B.4. The projection $U(x,y,z)=(y,z)$ sends the marked inputs on a line parallel to the $x$-axis to the same pair. Every pair in $\mathbb{R}^2$ is attained.
 
 :::
 
 ::::
 
-##### A bijective coordinate swap. {id="a-bijective-coordinate-swap."}
+#### A bijective coordinate swap. {id="a-bijective-coordinate-swap."}
 
 Consider
 
@@ -148,11 +148,11 @@ Each output $(a,b)$ has exactly one preimage, namely $(b,a)$. Thus $B$ is biject
 
 ::::figure{id="fig:recall:coordinate-swap"}
 
-[![Schematic coordinate swap in \\mathbb\{R\}^2. The dashed diagonal in each coordinate system is x=y. The marked point and its image have exchanged coordinates. Each output has exactly one input.](/notes/linear-algebra/figures/map-coordinate-swap.svg){.tikz-diagram}](/notes/linear-algebra/figures/map-coordinate-swap.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![Swapping x and y reflects the marked point across the dashed line x=y. Each output has exactly one input.](/notes/linear-algebra/figures/map-coordinate-swap.svg){.tikz-diagram}](/notes/linear-algebra/figures/map-coordinate-swap.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure B.5. Schematic coordinate swap in $\mathbb{R}^2$. The dashed diagonal in each coordinate system is $x=y$. The marked point and its image have exchanged coordinates. Each output has exactly one input.
+Figure B.5. Swapping $x$ and $y$ reflects the marked point across the dashed line $x=y$. Each output has exactly one input.
 
 :::
 

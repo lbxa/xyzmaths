@@ -1,8 +1,8 @@
 ---
 key: "ps07:decreasing-euler-approximants"
 source: "problems/ps07/06-decreasing-euler-approximants/problem"
-title: "Exercise"
-number: "6.2.9"
+title: "Monotonicity and limit of Euler approximants"
+number: "6.6.4"
 assignment: "ps07"
 question: 6
 statement-page: "analysis-i/differentiation-and-applications"
@@ -21,10 +21,10 @@ $$
 \lim_{x\to\infty}\left(1+\frac1x\right)^{x+1}.
 $$
 
-[^65]
+[^70]
 
-:::notes{id="footnotes-63"}
+:::notes{id="footnotes-69"}
 
-[^65]: The source does not specify a domain. Take $x>0$ for this positive-base real-power problem.
+[^70]: The source does not specify a domain. Take $x>0$ for this positive-base real-power problem.
 
 :::

@@ -1,8 +1,8 @@
 ---
 key: "ps04:polynomial-root-limit"
 source: "problems/ps04/01-polynomial-root-limit/problem"
-title: "Exercise"
-number: "3.1.6"
+title: "Root limit of a polynomial sequence"
+number: "3.1.5"
 assignment: "ps04"
 question: 1
 statement-page: "analysis-i/sequences-of-real-numbers"

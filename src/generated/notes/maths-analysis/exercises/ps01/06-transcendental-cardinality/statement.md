@@ -1,8 +1,8 @@
 ---
 key: "ps01:transcendental-cardinality"
 source: "problems/ps01/06-transcendental-cardinality/problem"
-title: "Exercise"
-number: "1.3.12"
+title: "Cardinality of the transcendental numbers"
+number: "1.12.12"
 assignment: "ps01"
 question: 6
 statement-page: "analysis-i/sets-and-foundations"

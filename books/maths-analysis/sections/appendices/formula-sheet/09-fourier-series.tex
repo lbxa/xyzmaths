@@ -1,0 +1,24 @@
+% !TEX root = ../../../main.tex
+\section{Fourier series}
+\label{sec:appendix:formula-sheet-fourier}
+\begin{pendingreview}
+  \formulagroup{Use symmetry before integrating}{ex:ps12:square-wave}
+  For a real $2\pi$-periodic wave use the convention
+  $f(t)\sim A_0/2+\sum_{n\ge1}(A_n\cos nt+B_n\sin nt)$, where
+  \[
+    (A_n,B_n)=\frac1\pi\int_{-\pi}^{\pi}
+       f(t)(\cos nt,\sin nt)\,dt.
+  \]
+  For odd $f$ keep only sines. For even $f$ drop sines.
+  For $f(t)=\operatorname{sgn}t$ on $(-\pi,\pi)$,
+  $B_n=4/(\pi n)$ for odd $n$ and zero otherwise.
+
+  \formulagroup{Turn coefficients into a sum}{ex:ps12:fourier-series-quadratic}
+  For real square-integrable $f$, Parseval gives
+  \[
+    \frac1\pi\int_{-\pi}^{\pi}f(t)^2\,dt
+      =\frac{A_0^2}{2}+\sum_{n=1}^\infty(A_n^2+B_n^2).
+  \]
+  For $f(t)=t^2$, use $A_0/2=\pi^2/3$ and
+  $A_n=4(-1)^n/n^2$ for $n\ge1$. Isolate $\sum n^{-4}$.
+\end{pendingreview}

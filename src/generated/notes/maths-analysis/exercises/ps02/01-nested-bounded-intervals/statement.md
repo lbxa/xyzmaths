@@ -1,8 +1,8 @@
 ---
 key: "ps02:nested-bounded-intervals"
 source: "problems/ps02/01-nested-bounded-intervals/problem"
-title: "Exercise"
-number: "1.7.3"
+title: "Nested bounded intervals with empty intersection"
+number: "1.8.3"
 assignment: "ps02"
 question: 1
 statement-page: "analysis-i/sets-and-foundations"

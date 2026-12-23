@@ -1,4 +1,4 @@
-:::div{class="proof"}
+::::div{class="proof"}
 
 *Solution.* **(i)** A quadratic $f(t)=at^2+bt+c$ with $a>0$ is an upward-opening parabola and has a unique minimum. By bilinearity and symmetry of the real inner product,
 
@@ -12,13 +12,7 @@ $$
 
 Since $w\ne0$, positive definiteness gives $a=(w,w)>0$. Thus $f$ has a unique minimum.
 
-**(ii)** Complete the square in $f(t)=at^2+bt+c$. Factoring out $a$ from the first two terms gives
-
-$$
-f(t)=a\left(t^2+\frac{b}{a}t\right)+c.
-$$
-
-Since $(t-d)^2=t^2-2dt+d^2$, the required shift satisfies $-2d=b/a$, or $d=-b/(2a)$. Adding and subtracting $(b/(2a))^2$ gives
+**(ii)** :span[To complete the square, factor $a$ out of the first two terms. Half the coefficient of $t$ inside the parentheses is $b/(2a)$, so we add and subtract its square to obtain]{class="pending-review"}
 
 $$
 \begin{aligned}
@@ -32,7 +26,7 @@ $$
     \end{aligned}
 $$
 
-Because $a>0$, the squared term has its unique minimum at zero. Consequently,
+:span[Since $a>0$, $f$ is smallest exactly when $t+b/(2a)=0$. This gives]{class="pending-review"}
 
 $$
 t_{\min}=-\frac{b}{2a},\qquad
@@ -64,27 +58,13 @@ $$
 (v,w)^2\le(v,v)(w,w).
 $$
 
-If equality holds, then $f_{\min}=0$, so
+:::div{class="pending-review"}
 
-$$
-|v-t_{\min}w|^2=0.
-$$
+Equality holds exactly when $f_{\min}=0$. In that case $|v-t_{\min}w|^2=0$, so positive definiteness gives $v=t_{\min}w$. Conversely, if $v=sw$, then $f(s)=0$. Since $f$ is nonnegative, its minimum is zero.
 
-Positive definiteness implies $v-t_{\min}w=0$. Hence $v=sw$ with $s=t_{\min}$.
+:::
 
-Conversely, if $v=sw$ for some $s\in\mathbb{R}$, then
-
-$$
-f(s)=|v-sw|^2=0.
-$$
-
-Since $f(t)\ge0$ for every $t$, its minimum is zero. Therefore
-
-$$
-(v,v)-\frac{(v,w)^2}{(w,w)}=0,
-$$
-
-which gives equality in the Cauchy–Schwarz inequality. If instead $w=sv$, our assumption $w\ne0$ forces $s\ne0$. Then $v=s^{-1}w$, so the same argument applies.
+If instead $w=sv$, our assumption $w\ne0$ forces $s\ne0$. Then $v=s^{-1}w$, so the same argument applies.
 
 Finally, if $w=0$, bilinearity gives $(v,0)=0$ and $(0,0)=0$, so
 
@@ -94,4 +74,4 @@ $$
 
 Equality holds, and the required alternative $w=sv$ is satisfied by $s=0$. This completes the inequality and its equality characterization for all $v,w\in V$. ◻
 
-:::
+::::

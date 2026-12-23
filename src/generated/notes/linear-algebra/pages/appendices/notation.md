@@ -38,7 +38,7 @@ Table A.1. Scalars, vector spaces, and span.
 
 [Table A.1](/notes/linear-algebra/appendices/notation/#tab:appendix:notation-spaces) uses the locally specified scalar field. [Chapter 5](/notes/linear-algebra/linear-algebra-i/determinants/#ch:linear-algebra-i:determinants) uses real vector spaces. An ordered basis written with an ordinary letter $F$ is distinct from the scalar field $\mathbb F$.
 
-In set notation, $v\in V$ means that $v$ is an element of $V$, while $S\subseteq V$ means that $S$ is a subset of $V$. The symbols $\varnothing$ and $\{0\}$ denote the empty set and the set containing the zero vector, respectively. In a set such as $\{v\in V\mid L(v)=0\}$, the vertical bar means “such that”. A colon is also used for this purpose. :span[For the set-equality proof template, see [Subsection\* B.1](/notes/linear-algebra/appendices/assumed-knowledge/#sec:linear-algebra-i:set-equality-proofs).]{class="pending-review"}
+In set notation, $v\in V$ means that $v$ is an element of $V$, while $S\subseteq V$ means that $S$ is a subset of $V$. The symbols $\varnothing$ and $\{0\}$ denote the empty set and the set containing the zero vector, respectively. In a set such as $\{v\in V\mid L(v)=0\}$, the vertical bar means “such that”. A colon is also used for this purpose. :span[For the set-equality proof template, see [§ B.1](/notes/linear-algebra/appendices/assumed-knowledge/#sec:linear-algebra-i:set-equality-proofs).]{class="pending-review"}
 
 The symbol $0$ can denote a scalar, vector, or zero matrix. Subscripts in $0_V$ and $0_W$ specify the space containing the zero vector. Thus $\ker L=\{0_V\}$ describes a subspace with one element, whereas $\dim\ker L=0$ describes its dimension.
 
@@ -254,7 +254,7 @@ Table A.6. Real inner products and induced norms.
 
 :::::
 
-Double bars $\lVert v\rVert$ denote a vector norm, whereas single bars $\lvert s\rvert$ denote the absolute value of a real scalar. In [Exercise 8.4.3](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#ex:ps07:minimization-and-cauchy-schwarz), the original single-bar notation $\lvert v\rvert$ instead denotes the induced vector norm, as stated in [§ 8.4](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#sec:linear-algebra-i:inner-product-norms-and-angles).
+Double bars $\lVert v\rVert$ denote a vector norm, whereas single bars $\lvert s\rvert$ denote the absolute value of a real scalar. In [Exercise 8.4.2](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#ex:ps07:minimization-and-cauchy-schwarz), the original single-bar notation $\lvert v\rvert$ instead denotes the induced vector norm, as stated in [§ 8.4](/notes/linear-algebra/linear-algebra-i/inner-products-and-norms/#sec:linear-algebra-i:inner-product-norms-and-angles).
 
 ## A.8 Projections, adjoints, and singular values {id="sec:appendix:notation-adjoints"}
 

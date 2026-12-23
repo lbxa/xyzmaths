@@ -1,0 +1,29 @@
+% !TEX root = ../../../main.tex
+\section{Taylor's theorem and convexity}
+\label{sec:appendix:formula-sheet-taylor}
+\begin{pendingreview}
+  \formulagroup{Use the Lagrange remainder}{ex:ps08:logarithmic-series}
+  Set $h=x-a$. If $f$ has $n+1$ continuous derivatives from
+  $a$ to $x\ne a$, then for some $\xi$ strictly between them,
+  \[
+    f(x)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}h^k
+      +\underbrace{\frac{f^{(n+1)}(\xi)}{(n+1)!}h^{n+1}}_{R_n(x)}.
+  \]
+  \textit{Bound the error.} If $|f^{(n+1)}|\le M$ on that segment,
+  then $|R_n(x)|\le M|h|^{n+1}/(n+1)!$. For $\sin$ or $\cos$,
+  take $M=1$.
+
+  \textit{Logarithm.} For $\ln(1+x)$ about $0$, use
+  $P_n(x)=\sum_{k=1}^n(-1)^{k-1}x^k/k$. For $-1<x\le1$,
+  integrate $R_n'(t)=(-t)^n/(1+t)$ from $0$ to $x$ to get
+  \[
+    |R_n(x)|\le\frac{|x|^{n+1}}{(n+1)\min(1,1+x)}\to0.
+  \]
+  For $\ln x$ about $1$, replace $x$ by $x-1$.
+
+  \formulagroup{Prove Jensen, then Young}{ex:ps08:jensen}
+  For $f''\ge0$, average the tangent inequalities
+  $f(x_i)\ge f(m)+f'(m)(x_i-m)$ at $m=\sum w_i x_i$
+  with $w_i\ge0$, $\sum w_i=1$. For Young use $e^t$ at
+  $p_i\ln x_i$ with $x_i>0$ and weights $1/p_i$.
+\end{pendingreview}

@@ -1,7 +1,7 @@
 ---
 key: "ps06:eigenvectors-in-a-basis"
 source: "problems/ps06/02-eigenvectors-in-a-basis/problem"
-title: "Exercise"
+title: "Eigenvectors in a prescribed basis"
 number: "7.3.3"
 assignment: "ps06"
 question: 2

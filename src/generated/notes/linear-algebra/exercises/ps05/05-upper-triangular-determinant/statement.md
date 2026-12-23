@@ -1,7 +1,7 @@
 ---
 key: "ps05:upper-triangular-determinant"
 source: "problems/ps05/05-upper-triangular-determinant/problem"
-title: "Exercise"
+title: "Determinants of upper triangular matrices"
 number: "5.4.4"
 assignment: "ps05"
 question: 5

@@ -1,7 +1,7 @@
 ---
 key: "ps03:prescribed-nilpotence-index"
 source: "problems/ps03/04-prescribed-nilpotence-index/problem"
-title: "Exercise"
+title: "The first matrix power that vanishes"
 number: "3.3.4"
 assignment: "ps03"
 question: 4

@@ -1,0 +1,171 @@
+% !TEX root = ../../../main.tex
+% The exponential construction from the PS06 topic-coverage request.
+% The uniform convergence proof remains with the power series in Chapter 8.
+\section{The exponential and logarithm}
+\label{sec:analysis-i:exponential-and-logarithm}
+
+\begin{pendingreview}
+  In \autoref{sec:analysis-i:real-power-series-tests} we defined
+  $2^{\sqrt2}$ using rational exponents below $\sqrt2$. What if
+  we approximate $\sqrt2$ from above? To see why both approaches
+  give the same value, we will construct a continuous function $E$
+  with $E(x+y)=E(x)E(y)$. Its inverse will let us choose any
+  positive base.
+\end{pendingreview}
+
+\subsection{The exponential series}
+
+Consider the polynomials and their limiting series
+\[
+  E_N(x)=\sum_{k=0}^{N}\frac{x^k}{k!},\qquad
+  E(x)=\sum_{k=0}^{\infty}\frac{x^k}{k!}.
+\]
+For fixed $x\ne0$, the absolute successive-term ratio is
+\[
+  \frac{|x|^{k+1}/(k+1)!}{|x|^k/k!}
+  =\frac{|x|}{k+1}\longrightarrow0.
+\]
+The ratio test \pendingreviewtext{in \autoref{thm:analysis-i:ratio-test}}
+proves absolute convergence for every such $x$.
+At $x=0$, only the constant term remains, so $E(0)=1$.
+\pendingreviewtext{At $x=1$ we recover the factorial series for $e$
+from \autoref{sec:analysis-i:denseness}. The factorials also give us
+the addition law. Multiplying two of these series brings the binomial
+coefficients into the calculation.}
+
+\begin{theorem}[The exponential function]
+  \label{thm:analysis-i:exponential-properties}
+  The series $E(x)=\sum_{n=0}^{\infty}x^n/n!$ defines a continuous,
+  strictly increasing bijection from $\R$ onto $(0,\infty)$. It satisfies
+  \[
+    E(0)=1,\qquad E(1)=e,\qquad E(x+y)=E(x)E(y),
+  \]
+  and
+  \[
+    E(-x)=\frac1{E(x)},\qquad
+    \lim_{x\to\infty}E(x)=+\infty,\qquad
+    \lim_{x\to-\infty}E(x)=0.
+  \]
+\end{theorem}
+\begin{proof}
+  \pendingreviewtext{The series for $E(x)$ and $E(y)$ converge
+  absolutely.} By
+  \autoref{thm:analysis-i:absolute-cauchy-product}, their product is
+  the series whose $n$th coefficient is
+  \[
+    \sum_{k=0}^{n}\frac{x^ky^{n-k}}{k!(n-k)!}
+      =\frac1{n!}\sum_{k=0}^{n}\binom nk x^ky^{n-k}
+      =\frac{(x+y)^n}{n!}.
+  \]
+  The finite binomial theorem therefore gives $E(x)E(y)=E(x+y)$.
+  Taking $y=-x$ gives $E(x)E(-x)=1$, so neither factor is zero.
+  Also $E(x)=E(x/2)^2>0$.
+
+  \begin{pendingreview}
+    The addition law reduces continuity at any $x$ to continuity at
+    zero. For $|h|\le1$, absolute convergence gives
+    \[
+      |E(h)-1|\le\sum_{k=1}^\infty\frac{|h|^k}{k!}
+        \le |h|\sum_{k=1}^\infty\frac1{k!}=(e-1)|h|.
+    \]
+    Thus $E(x+h)-E(x)=E(x)(E(h)-1)\to0$ as $h\to0$.
+  \end{pendingreview}
+
+  If $h>0$, the series gives $E(h)\ge1+h>1$. Hence
+  $E(x+h)=E(x)E(h)>E(x)$, proving strict increase.
+  For $x\ge0$, the same bound $E(x)\ge1+x$ gives divergence to
+  $+\infty$. The reciprocal identity gives the limit zero at
+  $-\infty$. Continuity and \autoref{thm:analysis-i:intermediate-value}
+  now show that every positive value is attained, and strict increase
+  gives uniqueness.
+\end{proof}
+
+\subsection{The logarithm and real powers}
+
+\pendingreviewtext{For a given $a>0$ we can now solve $E(x)=a$
+uniquely. The solution is the exponent we need to change the base
+from $e$ to $a$.}
+
+\begin{definition}[Natural logarithm and positive-base powers]
+  \label{thm:analysis-i:logarithm-real-powers}
+  The \emph{natural logarithm} is the inverse function
+  $\ln:(0,\infty)\to\R$ of $E$. We write \pendingreviewtext{$e^x=\exp(x)=E(x)$},
+  and for a
+  positive base $a$ and real exponent $r$ define
+  \[
+    a^r=E(r\ln a).
+  \]
+\end{definition}
+The inverse is continuous by
+\autoref{thm:analysis-i:continuous-inverse}, applied on closed
+subintervals of $\R$, and is strictly increasing. Its defining identities
+and endpoint limits are
+\[
+  \begin{gathered}
+    \ln(e^x)=x,\qquad e^{\ln t}=t\quad(t>0),\\
+    \ln1=0,\qquad \ln e=1,\\
+    \lim_{t\to0^+}\ln t=-\infty,\qquad
+    \lim_{t\to\infty}\ln t=+\infty.
+  \end{gathered}
+\]
+For the endpoint limits, compare $t$ with $E(A)$ for any fixed real
+$A$ and use the strict increase of the inverse.
+
+For $u,v>0$, the addition law gives
+$E(\ln u+\ln v)=uv$. Applying the inverse, and then using the
+reciprocal identity, proves
+\[
+  \ln(uv)=\ln u+\ln v,\qquad
+  \ln(u/v)=\ln u-\ln v.
+\]
+The definition of powers consequently gives, for $a,b>0$ and
+$r,s\in\R$,
+\[
+  \begin{gathered}
+    a^0=1,\qquad a^{r+s}=a^ra^s,\qquad
+    \ln(a^r)=r\ln a,\\
+    (a^r)^s=a^{rs},\qquad (ab)^r=a^rb^r.
+  \end{gathered}
+\]
+For rational $r=m/n$, the positive number $E(r\ln a)$ has $n$th
+power $a^m$, so uniqueness of positive roots identifies it with the
+earlier rational power. The real-exponent definition therefore extends
+that construction. Continuity of $E$ and $\ln$ makes $a^r$ continuous
+in each variable on its domain. As a function of $r$ it is strictly
+increasing for $a>1$, constant for $a=1$, and strictly decreasing for
+$0<a<1$, according to the sign of $\ln a$.
+
+\begin{pendingreview}
+  For an integer $n\ge1$ and $s>0$, the two definitions of $n^s$
+  agree. Indeed, $E(s\ln n)$ bounds all the powers $n^q$ with
+  $0\le q\le s$ rational. By \autoref{thm:analysis-i:rational-density}
+  we can choose such $q$ arbitrarily close to $s$. Continuity gives
+  $n^q=E(q\ln n)\to E(s\ln n)$ as $q\to s$, so no smaller upper
+  bound is possible. At $s=0$ both definitions give $1$, and for
+  $s<0$ both give the reciprocal of $n^{-s}$.
+
+  In particular, for any sequence of rationals $q_k\to\sqrt2$,
+  continuity gives $2^{q_k}\to 2^{\sqrt2}$, even if some or all
+  of the $q_k$ exceed $\sqrt2$.
+
+  For fixed $r>0$, as $a\to0^+$ we have $r\ln a\to-\infty$ and
+  hence $a^r\to0$. Defining $0^r=0$ for $r>0$ extends this power
+  function continuously to the endpoint.
+\end{pendingreview}
+
+\pendingreviewtext{The next exercises recover the laws of powers
+directly from the addition law and continuity of $E$.}
+\input{problems/ps06/02-arbitrary-base-exponential/problem}
+\input{problems/ps06/04-exponential-scaling/problem}
+\input{problems/ps06/05-logarithm-power-law/problem}
+
+\Needspace{18\baselineskip}
+\subsection{Exponential and logarithmic limits}
+
+\pendingreviewtext{For $x>0$ each term of the exponential series gives
+a lower bound on its sum. How does this compare the growth of $e^x$
+with that of a fixed power of $x$? The same comparison arises in
+the second exercise when we write $x=e^{-t}$ and let $t\to\infty$.}
+
+\input{problems/ps06/03-exponential-dominates-powers/problem}
+\input{problems/ps06/06-logarithmic-boundary-limit/problem}

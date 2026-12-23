@@ -4,19 +4,21 @@ group: "Part I"
 order: 11
 part: "Part I"
 chapter: 6
-page: "111"
-outline: [{"id": "sec:analysis-i:differentiation", "title": "6.1 Differentiation", "level": 2}, {"id": "difference-quotients-and-local-approximation", "title": "Difference quotients and local approximation", "level": 3}, {"id": "left-and-right-derivatives", "title": "Left and right derivatives", "level": 3}, {"id": "basic-differentiation-rules", "title": "Basic differentiation rules", "level": 3}, {"id": "exponential-logarithmic-and-real-power-derivatives", "title": "Exponential, logarithmic, and real-power derivatives", "level": 3}, {"id": "trigonometric-derivatives", "title": "Trigonometric derivatives", "level": 3}, {"id": "stationary-points-and-local-extrema", "title": "Stationary points and local extrema", "level": 3}, {"id": "sec:analysis-i:mean-value-theorems", "title": "6.2 Mean value theorems", "level": 2}, {"id": "an-average-slope-interpretation", "title": "An average-slope interpretation", "level": 3}, {"id": "derivative-signs-and-monotonicity", "title": "Derivative signs and monotonicity", "level": 3}, {"id": "why-logarithms-preserve-monotonicity", "title": "Why logarithms preserve monotonicity", "level": 3}, {"id": "the-extended-mean-value-theorem", "title": "The extended mean value theorem", "level": 3}, {"id": "sec:analysis-i:taylor-theorem", "title": "6.3 Taylor’s theorem", "level": 2}, {"id": "higher-derivatives", "title": "Higher derivatives", "level": 3}, {"id": "taylor-expansion-and-remainder", "title": "Taylor expansion and remainder", "level": 3}, {"id": "a-polynomial-approximation-with-an-error-bound", "title": "A polynomial approximation with an error bound", "level": 3}, {"id": "the-factorial-series-and-the-exponential-function", "title": "The factorial series and the exponential function", "level": 3}, {"id": "sec:analysis-i:convex-functions", "title": "6.4 Convex functions", "level": 2}, {"id": "curvature-chords-and-tangent-lines", "title": "Curvature, chords, and tangent lines", "level": 3}, {"id": "a-second-derivative-test-for-extrema", "title": "A second-derivative test for extrema", "level": 3}, {"id": "arithmeticgeometric-means-and-youngs-inequality", "title": "Arithmetic–geometric means and Young’s inequality", "level": 3}, {"id": "convexity-and-integral-averages", "title": "Convexity and integral averages", "level": 3}, {"id": "sec:analysis-i:lhopital-rules", "title": "6.5 L’Hôpital’s rules", "level": 2}, {"id": "logarithms-and-limits-of-variable-powers", "title": "Logarithms and limits of variable powers", "level": 3}, {"id": "exercises-on-difference-quotients-and-indeterminate-forms", "title": "Exercises on difference quotients and indeterminate forms", "level": 3}, {"id": "sec:analysis-i:inverse-function-theorem", "title": "6.6 Inverse function theorem", "level": 2}]
+page: "127"
+outline: [{"id": "sec:analysis-i:differentiation", "title": "6.1 Differentiation", "level": 2}, {"id": "difference-quotients-and-local-approximation", "title": "Difference quotients and local approximation", "level": 3}, {"id": "left-and-right-derivatives", "title": "Left and right derivatives", "level": 3}, {"id": "basic-differentiation-rules", "title": "Basic differentiation rules", "level": 3}, {"id": "trigonometric-derivatives", "title": "Trigonometric derivatives", "level": 3}, {"id": "sec:analysis-i:inverse-function-theorem", "title": "6.2 Inverse function theorem", "level": 2}, {"id": "exponential-logarithmic-and-real-power-derivatives", "title": "Exponential, logarithmic, and real-power derivatives", "level": 3}, {"id": "sec:analysis-i:jacobian-conjecture", "title": "The Jacobian conjecture", "level": 3}, {"id": "sec:analysis-i:mean-value-theorems", "title": "6.3 Mean value theorems", "level": 2}, {"id": "stationary-points-and-local-extrema", "title": "Stationary points and local extrema", "level": 3}, {"id": "rolles-theorem-and-the-mean-value-theorem", "title": "Rolle’s theorem and the mean value theorem", "level": 3}, {"id": "the-extended-mean-value-theorem", "title": "The extended mean value theorem", "level": 3}, {"id": "derivative-signs-and-monotonicity", "title": "Derivative signs and monotonicity", "level": 3}, {"id": "why-logarithms-preserve-monotonicity", "title": "Why logarithms preserve monotonicity", "level": 3}, {"id": "sec:analysis-i:taylor-theorem", "title": "6.4 Taylor’s theorem", "level": 2}, {"id": "higher-derivatives", "title": "Higher derivatives", "level": 3}, {"id": "taylor-expansion-and-remainder", "title": "Taylor expansion and remainder", "level": 3}, {"id": "a-polynomial-approximation-with-an-error-bound", "title": "A polynomial approximation with an error bound", "level": 3}, {"id": "the-factorial-series-and-the-exponential-function", "title": "The factorial series and the exponential function", "level": 3}, {"id": "sec:analysis-i:convex-functions", "title": "6.5 Convex functions", "level": 2}, {"id": "curvature-chords-and-tangent-lines", "title": "Curvature, chords, and tangent lines", "level": 3}, {"id": "a-second-derivative-test-for-extrema", "title": "A second-derivative test for extrema", "level": 3}, {"id": "arithmeticgeometric-means-and-youngs-inequality", "title": "Arithmetic–geometric means and Young’s inequality", "level": 3}, {"id": "sec:analysis-i:lhopital-rules", "title": "6.6 L’Hôpital’s rules", "level": 2}, {"id": "logarithms-and-limits-of-variable-powers", "title": "Logarithms and limits of variable powers", "level": 3}, {"id": "exercises-on-difference-quotients-and-indeterminate-forms", "title": "Exercises on difference quotients and indeterminate forms", "level": 3}]
 ---
 
 # Chapter 6. Differentiation and its applications {id="ch:analysis-i:differentiation-and-applications"}
 
+A continuous function can have a corner. What more do we need to draw a tangent at a point? We shall see how a limit gives the slope of that tangent and how, in turn, the slopes along an interval constrain the change between its endpoints.
+
 ## 6.1 Differentiation {id="sec:analysis-i:differentiation"}
 
-Differentiation studies local change through the limiting slope of a secant line. [^59]
+Differentiation studies local change through the limiting slope of a secant line. [^58]
 
 :::notes{id="footnotes-57"}
 
-[^59]: Newton’s 1669 manuscript links infinite series with quadrature. Leibniz’s 1684 paper publishes rules for differentials and tangents ([Newton 1669](/notes/maths-analysis/references/#ref-Newton1669); [Leibniz 1684](/notes/maths-analysis/references/#ref-Leibniz1684)). Their approaches developed in the seventeenth-century study of motion, areas, and tangents. These primary texts document distinct contributions. The modern limit definition came later. Calculus transformed mechanics and differential equations. See [Figure 6.1](/notes/maths-analysis/analysis-i/differentiation-and-applications/#fig:portrait:leibniz).
+[^58]: Newton’s 1669 manuscript links infinite series with quadrature. Leibniz’s 1684 paper publishes rules for differentials and tangents ([Newton 1669](/notes/maths-analysis/references/#ref-Newton1669); [Leibniz 1684](/notes/maths-analysis/references/#ref-Leibniz1684)). Their approaches developed in the seventeenth-century study of motion, areas, and tangents. These primary texts document distinct contributions. The modern limit definition came later. Calculus transformed mechanics and differential equations. See [Figure 6.1](/notes/maths-analysis/analysis-i/differentiation-and-applications/#fig:portrait:leibniz).
 
 :::
 
@@ -74,11 +76,11 @@ We cancel while $h$ is nonzero and then take the limit. The figure shows positiv
 
 :::
 
-[^60]
+[^59]
 
 :::notes{id="footnotes-58"}
 
-[^60]: In an entry dated 20 May 1665 in his *Waste Book*, Newton replaces $x$ by $x+o$, expands, and cancels a factor of $o$ before saying that $o$ “vanisheth into nothing” ([Newton 1665, fol. 47r](/notes/maths-analysis/references/#ref-NewtonWasteBook1665)). This is notebook evidence of working with vanishing increments while developing calculus. The limit definition used here is a later formulation.
+[^59]: In an entry dated 20 May 1665 in his *Waste Book*, Newton replaces $x$ by $x+o$, expands, and cancels a factor of $o$ before saying that $o$ “vanisheth into nothing” ([Newton 1665, fol. 47r](/notes/maths-analysis/references/#ref-NewtonWasteBook1665)). This is notebook evidence of working with vanishing increments while developing calculus. The limit definition used here is a later formulation.
 
 :::
 
@@ -112,7 +114,7 @@ $$
 f(x+h)=f(x)+h f'(x)+o(h).
 $$
 
-The notation $o(h)$ expresses a smaller error than the first-order scale $h$. In particular the residual is also $O(h)$, but the stronger vanishing ratio is what characterises differentiability.
+The notation $o(h)$ expresses a smaller error than the first-order scale $h$. A bounded ratio $r(h)/h$ near zero would give $r(h)=O(h)$. Differentiability requires this ratio to tend to zero.
 
 :::div{id="thm:analysis-i:differentiable-continuous" class="result proposition"}
 
@@ -169,11 +171,11 @@ These unequal one-sided limits show that $f'(0)$ does not exist, although $f$ is
 
 :::
 
-[^61] The next exercise combines the one-sided quotient definitions with the endpoint behaviour of the exponential. We use its positivity and limits from [Theorem 8.6.9](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:exponential-properties).
+[^60] The next exercise combines the one-sided quotient definitions with the endpoint behaviour of the exponential. We use its positivity and limits from [Theorem 5.5.1](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:exponential-properties).
 
 :::notes{id="footnotes-59"}
 
-[^61]: :span[Measuring the slope with a point on each side can hide a corner. For $f(x)=|x|$, the two readings $f(-h)$ and $f(h)$ agree for every $h>0$. The line joining them stays horizontal even as the points close in on zero.]{class="pending-review"}
+[^60]: Measuring the slope with a point on each side can hide a corner. For $f(x)=|x|$, the two readings $f(-h)$ and $f(h)$ agree for every $h>0$. The line joining them stays horizontal even as the points close in on zero.
 
 :::
 
@@ -198,7 +200,7 @@ $$
 
 These rules are stated here without proof.
 
-:::div{id="web:sections/analysis-i/06-differentiation-and-applications/01-differentiation:6112" class="result example"}
+:::div{id="web:sections/analysis-i/06-differentiation-and-applications/01-differentiation:6089" class="result example"}
 
 **Example 6.1.7 (Integer powers).** For $n=1,2,\ldots$, the derivative of $x^n$ is $nx^{n-1}$. Indeed, the difference-of-powers identity gives, for $h\ne0$,
 
@@ -211,9 +213,67 @@ There are $n$ terms, each tending to $x^{n-1}$ as $h\to0$.
 
 :::
 
-:::div{id="web:sections/analysis-i/06-differentiation-and-applications/01-differentiation:6422" class="result example"}
+### Trigonometric derivatives {id="trigonometric-derivatives"}
 
-**Example 6.1.8 (Roots and rational powers).** For $x>0$, the inverse derivative rule in [§ 6.6](/notes/maths-analysis/analysis-i/differentiation-and-applications/#sec:analysis-i:inverse-function-theorem) gives
+For angles in radians, the elementary small-angle limits are $\sin h/h\to1$ and $(\cos h-1)/h\to0$. Using these limits and the angle-addition identities in the difference quotients gives
+
+$$
+(\sin x)'=\cos x,\qquad (\cos x)'=-\sin x.
+$$
+
+The quotient rule consequently gives
+
+$$
+(\tan x)'=\frac1{\cos^2x}\qquad(\cos x\ne0).
+$$
+
+These calculations use the geometric trigonometric functions and their small-angle limits. Their power-series representations are given in [§ 8.4](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#sec:analysis-i:analytic-functions).
+
+## 6.2 Inverse function theorem {id="sec:analysis-i:inverse-function-theorem"}
+
+We can differentiate $x^n$. Can we use its slope to find the slope of the inverse function $x^{1/n}$? Reflecting the graph across $y=x$ exchanges the rise and run of a secant, so we expect the slopes to be reciprocals. To pass to the limit we need the continuity of the inverse from [Theorem 5.3.7](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:continuous-inverse).
+
+:::div{id="thm:analysis-i:inverse-derivative" class="result theorem"}
+
+**Theorem 6.2.1 (Derivative of an inverse).** Let $f:I\to J$ be a continuous strictly monotone bijection between open intervals, and let $g=f^{-1}$. If $f$ is differentiable at $x\in I$ and $f'(x)\ne0$, then $g$ is differentiable at $y=f(x)$ and
+
+$$
+g'(y)=\frac1{f'(x)}=\frac1{f'(g(y))}.
+$$
+
+:::
+
+:::div{class="proof"}
+
+*Proof.* Restrict $f$ to a closed subinterval of $I$ containing $x$ in its interior. By [Theorem 5.3.7](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:continuous-inverse) and its decreasing analogue, its inverse, and hence $g$, is continuous near $y$. For $k\ne0$ sufficiently small, set $h=g(y+k)-g(y)$. Injectivity gives $h\ne0$, and continuity of $g$ gives $h\to0$ as $k\to0$. Also $k=f(x+h)-f(x)$, so
+
+$$
+\frac{g(y+k)-g(y)}{k}
+      =\frac1{\bigl(f(x+h)-f(x)\bigr)/h}
+      \longrightarrow\frac1{f'(x)}.
+$$
+
+ ◻
+
+:::
+
+This difference-quotient argument establishes that the inverse derivative exists before applying the chain rule. [^61]
+
+:::notes{id="footnotes-60"}
+
+[^61]: A thermometer converts temperature into voltage. Where its reading changes by $2$ millivolts per degree, the inverse calibration changes by half a degree per millivolt. A nearly flat calibration curve can turn a small voltage error into a large temperature error.
+
+:::
+
+Differentiating $g(f(x))=x$ now gives the identity
+
+$$
+g'(f(x))f'(x)=1.
+$$
+
+:::div{id="web:sections/analysis-i/06-differentiation-and-applications/02-inverse-function-theorem:1756" class="result example"}
+
+**Example 6.2.2 (Roots and rational powers).** For $n\in\mathbb{N}$, the map $t\mapsto t^n$ is a continuous, strictly increasing bijection of $(0,\infty)$ onto itself and its derivative $nt^{n-1}$ is positive there. For $x>0$, [Theorem 6.2.1](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:inverse-derivative) gives
 
 $$
 \frac{d}{dx}x^{1/n}=\frac1n x^{1/n-1}.
@@ -234,11 +294,11 @@ Negative integer powers use the reciprocal rule. The case $m=0$ is the constant 
 
 ### Exponential, logarithmic, and real-power derivatives {id="exponential-logarithmic-and-real-power-derivatives"}
 
-These calculations use the exponential series from [§ 8.6](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#sec:analysis-i:power-series), the addition law in [Theorem 8.6.9](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:exponential-properties), and its continuous inverse $\ln$ on $(0,\infty)$. The required series-and-inverse construction is developed in [§ 8.6](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#sec:analysis-i:power-series). We use those properties here.
+To extend the power rule to real exponents, recall that $x^r=e^{r\ln x}$ for $x>0$. The logarithm is the inverse of the exponential, so a single difference quotient will give us both derivatives. We use the addition law from [Theorem 5.5.1](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:exponential-properties).
 
-:::div{id="web:sections/analysis-i/06-differentiation-and-applications/01-differentiation:7557" class="result example"}
+:::div{id="web:sections/analysis-i/06-differentiation-and-applications/02-inverse-function-theorem:2955" class="result example"}
 
-**Example 6.1.9 (The derivative of the exponential).** Writing $E(x)=e^x$, the addition law gives
+**Example 6.2.3 (The derivative of the exponential).** Writing $E(x)=e^x$, the addition law gives
 
 $$
 \frac{e^{x+h}-e^x}{h}=e^x\frac{e^h-1}{h}
@@ -256,7 +316,7 @@ This tail estimate justifies the limit of the series directly, without different
 
 :::
 
-Applying the inverse derivative rule to $y=e^x$ gives
+Since $E'(x)=e^x>0$, applying the inverse derivative rule to $y=e^x$ gives
 
 $$
 (\ln y)'=\frac1{e^x}=\frac1y,\qquad y>0.
@@ -282,27 +342,63 @@ When both base and exponent vary, first express the positive function through it
 
 ::statement{key="ps07:self-power-derivative"}
 
-### Trigonometric derivatives {id="trigonometric-derivatives"}
+### The Jacobian conjecture {id="sec:analysis-i:jacobian-conjecture"}
 
-For angles in radians, the elementary small-angle limits are $\sin h/h\to1$ and $(\cos h-1)/h\to0$. Using these limits and the angle-addition identities in the difference quotients gives
+In [Theorem 6.2.1](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:inverse-derivative) we already knew that $f$ was a bijection. Could the derivative itself tell us whether a map has an inverse? This optional question takes us to several variables, where the derivative is a matrix.
 
-$$
-(\sin x)'=\cos x,\qquad (\cos x)'=-\sin x.
-$$
-
-The quotient rule consequently gives
+A map $F=(F_1,\ldots,F_d):\mathbb{C}^d\to\mathbb{C}^d$ is *polynomial* when each coordinate $F_i$ is a polynomial in $z_1,\ldots,z_d$. Its *Jacobian matrix* is the matrix of first derivatives,
 
 $$
-(\tan x)'=\frac1{\cos^2x}\qquad(\cos x\ne0).
+\mathrm DF(z)=
+  \left(\frac{\partial F_i}{\partial z_j}(z)\right)_{1\leq i,j\leq d}.
 $$
 
-These calculations use the geometric trigonometric functions and their small-angle limits. Their power-series representations are given in [Subsection\* 8.6](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#sec:analysis-i:analytic-functions).
+To compute the entry in row $i$, column $j$, differentiate $F_i$ in $z_j$ while holding every other variable fixed. For a two-by-two matrix with rows $(a,b)$ and $(c,d)$ the determinant is $ad-bc$.
+
+[Figure 6.3](/notes/maths-analysis/analysis-i/differentiation-and-applications/#fig:jacobian-shear) illustrates a simple case, $F(x,y)=(x+y^2,y)$, on the real plane inside $\mathbb{C}^2$. Here
+
+$$
+\mathrm DF(x,y)=\begin{pmatrix}1&2y\\0&1\end{pmatrix},
+  \qquad \det\mathrm DF(x,y)=1.
+$$
+
+The inverse $G(u,v)=(u-v^2,v)$ keeps the second coordinate and undoes the horizontal shift. This supplies a polynomial inverse for this particular map.
+
+::::figure{id="fig:jacobian-shear"}
+
+[![A real slice of the polynomial shear F(x,y)=(x+y^2,y). Horizontal grid segments stay horizontal. Vertical ones become parabolic arcs. The inverse subtracts v^2 from the first coordinate. This example has a global polynomial inverse.](/notes/maths-analysis/figures/jacobian-shear.svg){.tikz-diagram}](/notes/maths-analysis/figures/jacobian-shear.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+
+:::figcaption
+
+Figure 6.3. A real slice of the polynomial shear $F(x,y)=(x+y^2,y)$. Horizontal grid segments stay horizontal. Vertical ones become parabolic arcs. The inverse subtracts $v^2$ from the first coordinate. This example has a global polynomial inverse.
+
+:::
+
+::::
+
+Whenever the determinant is nonzero, the linear approximation is invertible. The inverse function theorem in several variables, which we quote without proof, then gives an inverse near each point. In the shear example a single formula works everywhere. Must a nonzero constant determinant always give a global inverse with polynomial coordinates?
+
+:::div{class="result conjecture"}
+
+**Conjecture (Jacobian).** If a polynomial map $F:\mathbb{C}^d\to\mathbb{C}^d$ satisfies $\det\mathrm DF(z)=c$ for every $z\in\mathbb{C}^d$, where $c\ne0$ is constant, then it has a polynomial inverse. That is, there is a polynomial map $G:\mathbb{C}^d\to\mathbb{C}^d$ such that
+
+$$
+G\circ F=F\circ G=\operatorname{id}_{\mathbb{C}^d}.
+$$
+
+:::
+
+This is the classical formulation ([Goursac, Sportiello, and Tanasa 2016](/notes/maths-analysis/references/#ref-deGoursac2016)).
+
+## 6.3 Mean value theorems {id="sec:analysis-i:mean-value-theorems"}
+
+Return to a real function on an interval. Does its tangent somewhere have the same slope as the secant through the two endpoints? Start with a horizontal secant. We shall find the required tangent at a maximum or minimum.
 
 ### Stationary points and local extrema {id="stationary-points-and-local-extrema"}
 
 :::div{id="thm:analysis-i:stationary-point" class="result definition"}
 
-**Definition 6.1.11 (Stationary point).** A point $c$ is stationary if $f$ is differentiable at $c$ and $f'(c)=0$.
+**Definition 6.3.1 (Stationary point).** A point $c$ is stationary if $f$ is differentiable at $c$ and $f'(c)=0$.
 
 :::
 
@@ -310,7 +406,7 @@ Here we use *stationary* for this precise condition. Some conventions also count
 
 :::div{id="thm:analysis-i:interior-extremum" class="result proposition"}
 
-**Proposition 6.1.12 (Interior extrema).** If $f$ has a local maximum or local minimum at an interior point $c$ of its domain and is differentiable there, then $f'(c)=0$.
+**Proposition 6.3.2 (Interior extrema).** If $f$ has a local maximum or local minimum at an interior point $c$ of its domain and is differentiable there, then $f'(c)=0$.
 
 :::
 
@@ -320,37 +416,37 @@ Here we use *stationary* for this precise condition. Some conventions also count
 
 :::
 
-The extrema in [Figure 6.3](/notes/maths-analysis/analysis-i/differentiation-and-applications/#fig:analysis-i:local-extrema) illustrate the interior-point condition.
+The extrema in [Figure 6.4](/notes/maths-analysis/analysis-i/differentiation-and-applications/#fig:analysis-i:local-extrema) illustrate the interior-point condition.
 
 ::::figure{id="fig:analysis-i:local-extrema"}
 
-[![Schematic differentiable local minimum and maximum. Each horizontal tangent has slope zero at the marked interior point c.](/notes/maths-analysis/figures/local-extrema.svg){.tikz-diagram}](/notes/maths-analysis/figures/local-extrema.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![At both the local minimum and the local maximum, the tangent at the interior point c is horizontal, so f'(c)=0.](/notes/maths-analysis/figures/local-extrema.svg){.tikz-diagram}](/notes/maths-analysis/figures/local-extrema.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure 6.3. Schematic differentiable local minimum and maximum. Each horizontal tangent has slope zero at the marked interior point $c$.
+Figure 6.4. At both the local minimum and the local maximum, the tangent at the interior point $c$ is horizontal, so $f'(c)=0$.
 
 :::
 
 ::::
 
-## 6.2 Mean value theorems {id="sec:analysis-i:mean-value-theorems"}
+### Rolle’s theorem and the mean value theorem {id="rolles-theorem-and-the-mean-value-theorem"}
 
 :::div{id="thm:analysis-i:rolle" class="result theorem"}
 
-**Theorem 6.2.1 (Rolle’s theorem).** Let $f$ be continuous on $[a,b]$ and differentiable on $(a,b)$, where $a<b$. If $f(a)=f(b)$, then there exists $c\in(a,b)$ such that $f'(c)=0$.
+**Theorem 6.3.3 (Rolle’s theorem).** Let $f$ be continuous on $[a,b]$ and differentiable on $(a,b)$, where $a<b$. If $f(a)=f(b)$, then there exists $c\in(a,b)$ such that $f'(c)=0$.
 
 :::
 
 :::div{class="proof"}
 
-*Proof.* If $f$ is constant, every interior point has derivative zero. Otherwise, by [Theorem 5.2.1](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:extreme-value), $f$ attains a maximum and a minimum. Since the endpoint values agree and $f$ is nonconstant, at least one of these extrema is attained at an interior point $c$. Then [Proposition 6.1.12](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:interior-extremum) gives $f'(c)=0$. ◻
+*Proof.* If $f$ is constant, every interior point has derivative zero. Otherwise, by [Theorem 5.2.1](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:extreme-value), $f$ attains a maximum and a minimum. Since the endpoint values agree and $f$ is nonconstant, at least one of these extrema is attained at an interior point $c$. Then [Proposition 6.3.2](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:interior-extremum) gives $f'(c)=0$. ◻
 
 :::
 
 [^62]
 
-:::notes{id="footnotes-60"}
+:::notes{id="footnotes-61"}
 
 [^62]: Rolle’s 1691 *Démonstration* concerns solving polynomial equations ([Rolle 1691](/notes/maths-analysis/references/#ref-Rolle1691)). The formulation here is a modern statement for differentiable functions, not a verbatim seventeenth-century theorem. Equal endpoint heights force a stationary point, making this a useful bridge from extrema to mean-value arguments.
 
@@ -360,9 +456,11 @@ The following polynomial question can be approached by constructing a polynomial
 
 ::statement{key="ps07:polynomial-rolle"}
 
+What if the endpoints have different heights? Subtracting the secant line makes both endpoint values zero. We can then apply [Theorem 6.3.3](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:rolle) to the difference.
+
 :::div{id="thm:analysis-i:mean-value" class="result theorem"}
 
-**Theorem 6.2.3 (Mean value theorem).** Let $a<b$. Suppose $f$ is continuous on $[a,b]$ and differentiable on $(a,b)$. There exists $c\in(a,b)$ such that
+**Theorem 6.3.5 (Mean value theorem).** Let $a<b$. Suppose $f$ is continuous on $[a,b]$ and differentiable on $(a,b)$. There exists $c\in(a,b)$ such that
 
 $$
 f'(c)=\frac{f(b)-f(a)}{b-a}.
@@ -372,7 +470,7 @@ $$
 
 [^63]
 
-:::notes{id="footnotes-61"}
+:::notes{id="footnotes-62"}
 
 [^63]: Cauchy’s 1823 *Résumé des leçons* develops differential calculus through derivatives and finite increments ([Cauchy 1823](/notes/maths-analysis/references/#ref-Cauchy1823)). The mean-value method relates a finite change to a local slope, turning derivative information into bounds and monotonicity. This citation documents a historical treatment, without claiming sole discovery of the modern formulation.
 
@@ -386,7 +484,7 @@ $$
 H(t)=f(t)-f(a)-\frac{f(b)-f(a)}{b-a}(t-a).
 $$
 
-This function is continuous on $[a,b]$, differentiable on $(a,b)$, and satisfies $H(a)=H(b)=0$. By [Theorem 6.2.1](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:rolle), some $c\in(a,b)$ satisfies $H'(c)=0$. Therefore
+This function is continuous on $[a,b]$, differentiable on $(a,b)$, and satisfies $H(a)=H(b)=0$. By [Theorem 6.3.3](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:rolle), some $c\in(a,b)$ satisfies $H'(c)=0$. Therefore
 
 $$
 0=f'(c)-\frac{f(b)-f(a)}{b-a},
@@ -396,57 +494,72 @@ which is the required equality. ◻
 
 :::
 
-The geometry of both results is shown in [Figure 6.4](/notes/maths-analysis/analysis-i/differentiation-and-applications/#fig:analysis-i:mean-value-geometry).
+The geometry of both results is shown in [Figure 6.5](/notes/maths-analysis/analysis-i/differentiation-and-applications/#fig:analysis-i:mean-value-geometry).
 
 ::::figure{id="fig:analysis-i:mean-value-geometry"}
 
-[![On the left, equal endpoint heights give a horizontal tangent. On the right, the tangent at c is parallel to the secant through the endpoints. These are schematic examples of the two theorems.](/notes/maths-analysis/figures/mean-value-geometry.svg){.tikz-diagram}](/notes/maths-analysis/figures/mean-value-geometry.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![On the left, equal endpoint heights give a horizontal tangent. On the right, the tangent at c is parallel to the secant through the endpoints.](/notes/maths-analysis/figures/mean-value-geometry.svg){.tikz-diagram}](/notes/maths-analysis/figures/mean-value-geometry.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure 6.4. On the left, equal endpoint heights give a horizontal tangent. On the right, the tangent at $c$ is parallel to the secant through the endpoints. These are schematic examples of the two theorems.
+Figure 6.5. On the left, equal endpoint heights give a horizontal tangent. On the right, the tangent at $c$ is parallel to the secant through the endpoints.
 
 :::
 
 ::::
 
-### An average-slope interpretation {id="an-average-slope-interpretation"}
+### The extended mean value theorem {id="the-extended-mean-value-theorem"}
 
-If $f'$ is continuous on $[a,b]$, the fundamental theorem of calculus, assumed here and reserved for [§ 7.5](/notes/maths-analysis/analysis-i/riemann-integration/#sec:analysis-i:fundamental-theorem-of-calculus), gives
+How can we compare the changes in two functions $f$ and $g$ over the same interval? Applying the ordinary mean value theorem separately to $f$ and $g$ gives two possibly different points. Cauchy’s theorem relates both changes to the derivatives at a single point. Its proof uses one auxiliary function.
+
+:::div{id="thm:analysis-i:cauchy-mean-value" class="result theorem"}
+
+**Theorem 6.3.6 (Cauchy’s mean value theorem).** Let $a<b$, and suppose $f$ and $g$ are continuous on $[a,b]$ and differentiable on $(a,b)$. There exists $c\in(a,b)$ such that
 
 $$
-\frac1{b-a}\int_a^b f'(x)\,dx=\frac{f(b)-f(a)}{b-a}.
+f'(c)\bigl(g(b)-g(a)\bigr)
+      =g'(c)\bigl(f(b)-f(a)\bigr).
 $$
-
-Thus the mean value theorem says that this average slope is attained at an interior point. The continuity of $f'$ is an additional hypothesis for this integral interpretation. The mean value theorem itself only requires differentiability on the open interval. A schematic illustration of average height appears in [Figure 6.5](/notes/maths-analysis/analysis-i/differentiation-and-applications/#fig:analysis-i:average-height).
-
-::::figure{id="fig:analysis-i:average-height"}
-
-[![At left the light areas above the mean height \\overline\\phi balance the dark areas below it. At c the derivative equals this mean. At right the tangent to f at the same c is parallel to the dashed secant.](/notes/maths-analysis/figures/average-height.svg){.tikz-diagram}](/notes/maths-analysis/figures/average-height.svg "Open original SVG"){.diagram-link data-astro-reload=""}
-
-:::figcaption
-
-Figure 6.5. :span[At left the light areas above the mean height $\overline\phi$ balance the dark areas below it. At $c$ the derivative equals this mean. At right the tangent to $f$ at the same $c$ is parallel to the dashed secant.]{class="pending-review"}
-
-:::
-
-::::
-
-### Derivative signs and monotonicity {id="derivative-signs-and-monotonicity"}
-
-:::div{id="thm:analysis-i:derivative-monotonicity" class="result corollary"}
-
-**Corollary 6.2.4.** Let $f$ be differentiable on an open interval $I$. If $f'(x)\ge0$ for every $x\in I$, then $f$ is nondecreasing on $I$. If $f'(x)>0$ everywhere, it is strictly increasing. The analogous statements with reversed inequalities also hold.
 
 :::
 
 :::div{class="proof"}
 
-*Proof.* For $x_1<x_2$ in $I$, differentiability implies continuity on $[x_1,x_2]$. [Theorem 6.2.3](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:mean-value) gives a $c\in(x_1,x_2)$ with $f(x_2)-f(x_1)=f'(c)(x_2-x_1)$. This difference is nonnegative when $f'\ge0$, and positive when $f'>0$. Apply the same argument to $-f$ for the reversed inequalities. ◻
+*Proof.* Define
+
+$$
+H(t)=\bigl(g(b)-g(a)\bigr)\bigl(f(t)-f(a)\bigr)
+      -\bigl(f(b)-f(a)\bigr)\bigl(g(t)-g(a)\bigr).
+$$
+
+By the hypotheses on $f$ and $g$, the function $H$ is continuous on $[a,b]$ and differentiable on $(a,b)$. Also, $H(a)=H(b)=0$. Therefore [Theorem 6.3.3](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:rolle) supplies a point $c\in(a,b)$ with $H'(c)=0$. Differentiating gives
+
+$$
+\bigl(g(b)-g(a)\bigr)f'(c)
+      -\bigl(f(b)-f(a)\bigr)g'(c)=0,
+$$
+
+which is the required identity. No division by an endpoint difference is needed, so the argument also covers zero endpoint differences. ◻
 
 :::
 
-The next exercise links the mean value theorem to Lipschitz continuity from [§ 5.4](/notes/maths-analysis/analysis-i/continuity/#sec:analysis-i:uniform-continuity). Its iteration also uses geometric-series tail bounds and the completeness of $\mathbb{R}$ from [Figure 3.5](/notes/maths-analysis/analysis-i/sequences-of-real-numbers/#sec:analysis-i:cauchy-sequences).
+### Derivative signs and monotonicity {id="derivative-signs-and-monotonicity"}
+
+Taking $g(t)=t$ recovers the ordinary mean value theorem. Although it rarely tells us where the tangent is parallel to the secant, knowing the sign of every tangent slope often suffices.
+
+:::div{id="thm:analysis-i:derivative-monotonicity" class="result corollary"}
+
+**Corollary 6.3.7.** Let $f$ be differentiable on an open interval $I$. If $f'(x)\ge0$ for every $x\in I$, then $f$ is nondecreasing on $I$. If $f'(x)>0$ everywhere, it is strictly increasing. The analogous statements with reversed inequalities also hold.
+
+:::
+
+:::div{class="proof"}
+
+*Proof.* For $x_1<x_2$ in $I$, differentiability implies continuity on $[x_1,x_2]$. [Theorem 6.3.5](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:mean-value) gives a $c\in(x_1,x_2)$ with $f(x_2)-f(x_1)=f'(c)(x_2-x_1)$. This difference is nonnegative when $f'\ge0$, and positive when $f'>0$. Apply the same argument to $-f$ for the reversed inequalities. ◻
+
+:::
+
+The next exercise links the mean value theorem to Lipschitz continuity from [§ 5.4](/notes/maths-analysis/analysis-i/continuity/#sec:analysis-i:uniform-continuity). Its iteration also uses geometric-series tail bounds and the completeness of $\mathbb{R}$ from [§ 3.5](/notes/maths-analysis/analysis-i/sequences-of-real-numbers/#sec:analysis-i:cauchy-sequences).
 
 ::statement{key="ps07:contractive-fixed-point"}
 
@@ -456,13 +569,7 @@ Derivative signs can also identify a sharp global bound on a half-line. The next
 
 ### Why logarithms preserve monotonicity {id="why-logarithms-preserve-monotonicity"}
 
-For a positive function, taking a logarithm changes the heights of its graph while preserving the order of those heights. This is why its logarithm can serve as a proxy for studying increase and decrease. The essential property is that $\ln$ is strictly increasing on $(0,\infty)$. The exponential and logarithm used here are constructed in [Theorem 8.6.9](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:exponential-properties) and [Definition 8.6.10](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:logarithm-real-powers). [^64]
-
-:::notes{id="footnotes-62"}
-
-[^64]: :span[Suppose a model assigns probabilities $p_1,\ldots,p_n>0$ to independent observations. A thousand factors of $1/10$ give $10^{-1000}$, small enough to round to zero on a calculator. The sum $\sum_i\ln p_i$ avoids forming that product. The model with the largest product also has the largest sum of logarithms.]{class="pending-review"}
-
-:::
+For a positive function, taking a logarithm changes the heights of its graph while preserving the order of those heights. This is why its logarithm can serve as a proxy for studying increase and decrease. The essential property is that $\ln$ is strictly increasing on $(0,\infty)$. The exponential and logarithm used here are constructed in [Theorem 5.5.1](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:exponential-properties) and [Definition 5.5.2](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:logarithm-real-powers).
 
 ::::figure{id="fig:analysis-i:logarithm-monotonicity"}
 
@@ -478,7 +585,7 @@ Figure 6.6. Solid curves are $f$ and dashed curves are $\ln f$, on identical coo
 
 :::div{id="thm:analysis-i:logarithmic-monotonicity" class="result proposition"}
 
-**Proposition 6.2.7 (Logarithms preserve order and monotonicity).** Let $f:I\to(0,\infty)$, where $I$ is an interval, and put $H(x)=\ln(f(x))$. For any $s,t\in I$,
+**Proposition 6.3.10 (Logarithms preserve order and monotonicity).** Let $f:I\to(0,\infty)$, where $I$ is an interval, and put $H(x)=\ln(f(x))$. For any $s,t\in I$,
 
 $$
 f(s)<f(t)\quad\Longleftrightarrow\quad H(s)<H(t).
@@ -502,6 +609,14 @@ Applying these comparisons to every pair $s<t$ proves the monotonicity statement
 
 :::
 
+[^64]
+
+:::notes{id="footnotes-63"}
+
+[^64]: Suppose a model assigns probabilities $p_1,\ldots,p_n>0$ to independent observations. A thousand factors of $1/10$ give $10^{-1000}$, small enough to round to zero on a calculator. The sum $\sum_i\ln p_i$ avoids forming that product. The model with the largest product also has the largest sum of logarithms.
+
+:::
+
 When $f$ is differentiable, the chain rule gives a second way to see the connection,
 
 $$
@@ -520,7 +635,7 @@ The exponent has become a factor.
 
 :::::div{id="ex:analysis-i:increasing-euler-approximants" class="result example"}
 
-**Example 6.2.8 (Increasing exponential approximants).** Consider $F(x)=(1+1/x)^x$ for $x\ge1$. We will show that $F$ is strictly increasing. Since $F>0$, [Proposition 6.2.7](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:logarithmic-monotonicity) lets us study its logarithm with exactly the same monotonicity. Taking the logarithm also turns the varying exponent into a product. Put
+**Example 6.3.11 (Increasing exponential approximants).** Consider $F(x)=(1+1/x)^x$ for $x\ge1$. We will show that $F$ is strictly increasing. Since $F>0$, [Proposition 6.3.10](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:logarithmic-monotonicity) lets us study its logarithm with exactly the same monotonicity. Taking the logarithm also turns the varying exponent into a product. Put
 
 $$
 H(x)=\ln F(x)=x\ln(1+1/x).
@@ -530,11 +645,11 @@ The left panel of [Figure 6.7](/notes/maths-analysis/analysis-i/differentiation-
 
 ::::figure{id="fig:analysis-i:increasing-euler-approximants"}
 
-[![ The shaded gap on the left is \\psi(u)=\\ln(1+u)-u/(1+u), with u\_0=4/5 marked. Its positivity gives H'(x)=\\psi(1/x)\>0. The right panel shows the actual graph of F, with selected integer inputs marked. The dashed level is e, whose role as the limit is proved in Example 6.5.3.](/notes/maths-analysis/figures/increasing-euler-approximants.svg){.tikz-diagram}](/notes/maths-analysis/figures/increasing-euler-approximants.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![ The shaded gap on the left is \\psi(u)=\\ln(1+u)-u/(1+u), with u\_0=4/5 marked. Its positivity gives H'(x)=\\psi(1/x)\>0. The right panel shows the actual graph of F, with selected integer inputs marked. The dashed level is e, whose role as the limit is proved in Example 6.6.3.](/notes/maths-analysis/figures/increasing-euler-approximants.svg){.tikz-diagram}](/notes/maths-analysis/figures/increasing-euler-approximants.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure 6.7. The shaded gap on the left is $\psi(u)=\ln(1+u)-u/(1+u)$, with $u_0=4/5$ marked. Its positivity gives $H'(x)=\psi(1/x)>0$. The right panel shows the actual graph of $F$, with selected integer inputs marked. The dashed level is $e$, whose role as the limit is proved in [Example 6.5.3](/notes/maths-analysis/analysis-i/differentiation-and-applications/#ex:analysis-i:euler-approximant-limit).
+Figure 6.7. The shaded gap on the left is $\psi(u)=\ln(1+u)-u/(1+u)$, with $u_0=4/5$ marked. Its positivity gives $H'(x)=\psi(1/x)>0$. The right panel shows the actual graph of $F$, with selected integer inputs marked. The dashed level is $e$, whose role as the limit is proved in [Example 6.6.3](/notes/maths-analysis/analysis-i/differentiation-and-applications/#ex:analysis-i:euler-approximant-limit).
 
 :::
 
@@ -567,7 +682,7 @@ $$
       =\frac{u}{(1+u)^2}>0.
 $$
 
-To turn this derivative information into a strict inequality, fix $u>0$. The function $\psi$ is continuous on $[0,u]$ and differentiable on $(0,u)$. By [Theorem 6.2.3](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:mean-value), some $\xi\in(0,u)$ satisfies
+To turn this derivative information into a strict inequality, fix $u>0$. The function $\psi$ is continuous on $[0,u]$ and differentiable on $(0,u)$. By [Theorem 6.3.5](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:mean-value), some $\xi\in(0,u)$ satisfies
 
 $$
 \psi(u)-\psi(0)=u\psi'(\xi)
@@ -588,52 +703,15 @@ $$
 
 :::::
 
-The next question changes the exponent by one. The corresponding limit can be studied after [Example 6.5.3](/notes/maths-analysis/analysis-i/differentiation-and-applications/#ex:analysis-i:euler-approximant-limit), where the logarithmic quotient is evaluated. Its monotonicity can already be studied here.
+Monotonicity settles the direction in which the approximants move. We will determine their limit in [Example 6.6.3](/notes/maths-analysis/analysis-i/differentiation-and-applications/#ex:analysis-i:euler-approximant-limit).
 
-::statement{key="ps07:decreasing-euler-approximants"}
+## 6.4 Taylor’s theorem {id="sec:analysis-i:taylor-theorem"}
 
-### The extended mean value theorem {id="the-extended-mean-value-theorem"}
-
-:::div{id="thm:analysis-i:cauchy-mean-value" class="result theorem"}
-
-**Theorem 6.2.10 (Cauchy’s mean value theorem).** Let $a<b$, and suppose $f$ and $g$ are continuous on $[a,b]$ and differentiable on $(a,b)$. There exists $c\in(a,b)$ such that
-
-$$
-f'(c)\bigl(g(b)-g(a)\bigr)
-      =g'(c)\bigl(f(b)-f(a)\bigr).
-$$
-
-:::
-
-Applying the ordinary mean value theorem separately to $f$ and $g$ gives two possibly different points. It does not show that they coincide. The extended theorem asserts a single common point. Its proof uses one auxiliary function.
-
-:::div{class="proof"}
-
-*Proof.* Define
-
-$$
-H(t)=\bigl(g(b)-g(a)\bigr)\bigl(f(t)-f(a)\bigr)
-      -\bigl(f(b)-f(a)\bigr)\bigl(g(t)-g(a)\bigr).
-$$
-
-By the hypotheses on $f$ and $g$, the function $H$ is continuous on $[a,b]$ and differentiable on $(a,b)$. Also, $H(a)=H(b)=0$. Therefore [Theorem 6.2.1](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:rolle) supplies a point $c\in(a,b)$ with $H'(c)=0$. Differentiating gives
-
-$$
-\bigl(g(b)-g(a)\bigr)f'(c)
-      -\bigl(f(b)-f(a)\bigr)g'(c)=0,
-$$
-
-which is the required identity. No division by an endpoint difference is needed, so the argument also covers zero endpoint differences. ◻
-
-:::
-
-## 6.3 Taylor’s theorem {id="sec:analysis-i:taylor-theorem"}
-
-[^66]
+The mean value theorem writes the change $f(x)-f(a)$ as $f'(\xi)(x-a)$ for some unknown $\xi$ between $a$ and $x$. If we know the derivatives at $a$, how closely can we predict $f(x)$ from them alone? [^65]
 
 :::notes{id="footnotes-64"}
 
-[^66]: Taylor’s *Methodus incrementorum* (1715) develops the expansion bearing his name ([Taylor 1715](/notes/maths-analysis/references/#ref-Taylor1715)). Lagrange’s later analysis makes the finite remainder central ([Lagrange 1797](/notes/maths-analysis/references/#ref-Lagrange1797)). The distinction matters: an approximating polynomial with a controlled error is useful even before any infinite expansion is justified. This is fundamental in approximation and numerical error estimates. See [Figure 6.8](/notes/maths-analysis/analysis-i/differentiation-and-applications/#fig:portrait:taylor-lagrange).
+[^65]: Taylor’s *Methodus incrementorum* (1715) develops the expansion bearing his name ([Taylor 1715](/notes/maths-analysis/references/#ref-Taylor1715)). Lagrange’s later analysis makes the finite remainder central ([Lagrange 1797](/notes/maths-analysis/references/#ref-Lagrange1797)). The distinction matters: an approximating polynomial with a controlled error is useful even before any infinite expansion is justified. This is fundamental in approximation and numerical error estimates. See [Figure 6.8](/notes/maths-analysis/analysis-i/differentiation-and-applications/#fig:portrait:taylor-lagrange).
 
 :::
 
@@ -655,7 +733,7 @@ Figure 6.8. Brook Taylor (left) and Joseph-Louis Lagrange (right). Portrait sour
 
 ### Higher derivatives {id="higher-derivatives"}
 
-Successive differentiation gives $f'$, $f''$, and more generally $f^{(n)}$. Write $f^{(0)}=f$. A function belongs to $C^n[a,b]$ when its derivatives through order $n$ exist in the interior and extend continuously to the endpoints. In particular, $C^0[a,b]=C[a,b]$.
+Successive differentiation gives $f'$, $f''$, and more generally $f^{(n)}$. Write $f^{(0)}=f$. For an open interval $I$, the space $C^n(I)$ consists of functions whose derivatives of orders $0$ through $n$ are continuous on $I$. A function belongs to $C^n[a,b]$ when its derivatives through order $n$ exist in the interior and extend continuously to the endpoints. In particular, $C^0[a,b]=C[a,b]$ is the space of continuous functions on $[a,b]$.
 
 ### Taylor expansion and remainder {id="taylor-expansion-and-remainder"}
 
@@ -663,7 +741,7 @@ The following statement gives a polynomial approximation together with a finite 
 
 :::div{id="thm:analysis-i:taylor-lagrange" class="result theorem"}
 
-**Theorem 6.3.1 (Taylor’s theorem with Lagrange remainder).** Suppose $f$ has $n+1$ continuous derivatives on an interval containing the segment between $a$ and $x$, where $n\geq0$ and $x\ne a$. There is a point $\xi$ strictly between $a$ and $x$ such that
+**Theorem 6.4.1 (Taylor’s theorem with Lagrange remainder).** Suppose $f$ has $n+1$ continuous derivatives on an interval containing the segment between $a$ and $x$, where $n\geq0$ and $x\ne a$. There is a point $\xi$ strictly between $a$ and $x$ such that
 
 $$
 f(x)=\sum_{k=0}^{n}\frac{f^{(k)}(a)}{k!}(x-a)^k
@@ -693,7 +771,7 @@ $$
 H(x)=0,\qquad H^{(j)}(a)=0\quad(0\le j\le n).
 $$
 
-Apply [Theorem 6.2.1](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:rolle) between $a$ and $x$ to obtain a point $c_1$ with $H'(c_1)=0$. If $n\ge1$, apply it to $H'$ between $a$ and $c_1$, using $H'(a)=0$, to obtain $c_2$ with $H''(c_2)=0$. Continuing in this way gives, after $n+1$ applications, a point $\xi$ strictly between $a$ and $x$ with $H^{(n+1)}(\xi)=0$. The assumed continuity of the derivatives and their differentiability in the interior justify each application. This reasoning works on either side of $a$ and includes $n=0$, when only one application is needed.
+Apply [Theorem 6.3.3](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:rolle) between $a$ and $x$ to obtain a point $c_1$ with $H'(c_1)=0$. If $n\ge1$, apply it to $H'$ between $a$ and $c_1$, using $H'(a)=0$, to obtain $c_2$ with $H''(c_2)=0$. Continuing in this way gives, after $n+1$ applications, a point $\xi$ strictly between $a$ and $x$ with $H^{(n+1)}(\xi)=0$. The assumed continuity of the derivatives and their differentiability in the interior justify each application. This reasoning works on either side of $a$ and includes $n=0$, when only one application is needed.
 
 Since $P_n^{(n+1)}=0$, the final equality becomes
 
@@ -731,7 +809,7 @@ $$
 G(t)=H(t)-H(a)\frac{(x-t)^{n+1}}{(x-a)^{n+1}}.
 $$
 
-The hypotheses of [Theorem 6.2.1](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:rolle) hold between $a$ and $x$, and $G(a)=G(x)=0$. Thus $G'(\xi)=0$ for some $\xi$ strictly between these endpoints. Substituting $H'$ gives
+The hypotheses of [Theorem 6.3.3](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:rolle) hold between $a$ and $x$, and $G(a)=G(x)=0$. Thus $G'(\xi)=0$ for some $\xi$ strictly between these endpoints. Substituting $H'$ gives
 
 $$
 0=-\frac{f^{(n+1)}(\xi)}{n!}(x-\xi)^n
@@ -748,13 +826,9 @@ The definition of $H(a)$ is exactly the required Taylor error. ◻
 
 :::
 
-::statement{key="ps08:vanishing-derivatives"}
-
-::statement{key="ps08:logarithmic-series"}
-
 ### A polynomial approximation with an error bound {id="a-polynomial-approximation-with-an-error-bound"}
 
-[^67] If $|f^{(n+1)}(t)|\le M$ on the segment from $a$ to $x$, then [Theorem 6.3.1](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:taylor-lagrange) gives
+[^66] If $|f^{(n+1)}(t)|\le M$ on the segment from $a$ to $x$, then [Theorem 6.4.1](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:taylor-lagrange) gives
 
 $$
 |f(x)-P_n(x)|\le\frac{M|x-a|^{n+1}}{(n+1)!}.
@@ -764,7 +838,7 @@ For $f(x)=e^x$ and $a=0$, the quadratic approximation is $P_2(x)=1+x+x^2/2$. On 
 
 :::notes{id="footnotes-65"}
 
-[^67]: :span[How small is a small angle? In radians, the quadratic Taylor polynomial of $\sin x$ at zero is just $x$. Since $|\cos t|\le1$, the error is at most $|x|^3/6$. At $0.1$ radians it is below $0.00017$. Halving the angle divides the bound by eight.]{class="pending-review"}
+[^66]: How small is a small angle? In radians, the quadratic Taylor polynomial of $\sin x$ at zero is just $x$. Since $|\cos t|\le1$, the error is at most $|x|^3/6$. At $0.1$ radians it is below $0.00017$. Halving the angle divides the bound by eight.
 
 :::
 
@@ -782,9 +856,9 @@ Figure 6.9. The exponential and its quadratic Taylor polynomial about zero. The 
 
 ### The factorial series and the exponential function {id="the-factorial-series-and-the-exponential-function"}
 
-[Exercise 1.9.10](/notes/maths-analysis/analysis-i/sets-and-foundations/#ex:ps02:factorial-sequence) identified the supremum of the factorial partial sums using their series definition of $e$. Once the exponential function is available, [Theorem 6.3.1](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:taylor-lagrange) gives another identification of the same limit.
+[Exercise 1.10.8](/notes/maths-analysis/analysis-i/sets-and-foundations/#ex:ps02:factorial-sequence) identified the supremum of the factorial partial sums using their series definition of $e$. We can now see how the error in the approximation of $\exp(1)$ tends to zero as we increase the degree.
 
-The exponential function has value $1$ at zero, and each derivative equals the same continuous function. Apply [Theorem 6.3.1](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:taylor-lagrange) about $0$ and evaluate at $1$ to obtain
+The exponential function has value $1$ at zero, and each derivative equals the same continuous function. Apply [Theorem 6.4.1](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:taylor-lagrange) about $0$ and evaluate at $1$ to obtain
 
 $$
 \exp(1)=\sum_{k=0}^{n}\frac1{k!}
@@ -798,15 +872,23 @@ $$
     \leq\frac{\exp(1)}{(n+1)!}\longrightarrow0.
 $$
 
-The factorials tend to infinity, for example because $(n+1)!\geq2^n$. Thus $\exp(1)=\sum_{k=0}^{\infty}1/k!=e$. This later calculus argument is independent of the elementary construction of the series limit in [§ 1.9](/notes/maths-analysis/analysis-i/sets-and-foundations/#sec:analysis-i:denseness).
+The factorials tend to infinity, for example because $(n+1)!\geq2^n$. Thus $\exp(1)=\sum_{k=0}^{\infty}1/k!=e$. We already knew this equality from the definition in [§ 5.5](/notes/maths-analysis/analysis-i/continuity/#sec:analysis-i:exponential-and-logarithm). Taylor’s theorem also tells us how large the error can be at any finite stage.
 
-## 6.4 Convex functions {id="sec:analysis-i:convex-functions"}
+When all derivatives at $a$ exist, the polynomials $P_n(x)$ are the partial sums of the *Taylor series* of $f$ at $a$. It sums to $f(x)$ exactly where $f(x)-P_n(x)\to0$. In the first exercise the remainder vanishes identically. In the second, the question is where it tends to zero.
+
+::statement{key="ps08:vanishing-derivatives"}
+
+::statement{key="ps08:logarithmic-series"}
+
+## 6.5 Convex functions {id="sec:analysis-i:convex-functions"}
 
 ### Curvature, chords, and tangent lines {id="curvature-chords-and-tangent-lines"}
 
+How much can we tell about a graph from the sign of its second derivative? In the first-order Taylor formula this sign determines whether the graph lies above or below its tangent. We begin with a related comparison that makes sense even at a corner.
+
 :::div{id="thm:analysis-i:convex-function" class="result definition"}
 
-**Definition 6.4.1 (Convex and concave functions).** A function $f:I\to\mathbb{R}$ on an interval is *convex* if
+**Definition 6.5.1 (Convex and concave functions).** A function $f:I\to\mathbb{R}$ on an interval is *convex* if
 
 $$
 f(tx+(1-t)y)\le t f(x)+(1-t)f(y)
@@ -833,7 +915,7 @@ Figure 6.10. For $f(x)=x^2$, the chord from $x=0$ to $x=2$ lies above the graph,
 
 :::div{id="thm:analysis-i:convex-second-derivative" class="result proposition"}
 
-**Proposition 6.4.2 (The second-derivative criterion).** Let $f\in C^2(I)$ on an open interval. The following are equivalent.
+**Proposition 6.5.2 (The second-derivative criterion).** Let $f\in C^2(I)$ on an open interval. The following are equivalent.
 
 1.  $f$ is convex.
 
@@ -845,17 +927,17 @@ Reversing the inequalities gives the concave case.
 
 :::
 
-[^68]
+[^67]
 
 :::notes{id="footnotes-66"}
 
-[^68]: :span[Two identical machines share a load. If running one at load $x$ costs $x^2$ per hour, splitting $10$ units as $8$ and $2$ costs $68$. Splitting them evenly costs $50$. For any convex cost, the midpoint inequality guarantees that an even split costs no more than any other.]{class="pending-review"}
+[^67]: Two identical machines share a load. If running one at load $x$ costs $x^2$ per hour, splitting $10$ units as $8$ and $2$ costs $68$. Splitting them evenly costs $50$. For any convex cost, the midpoint inequality guarantees that an even split costs no more than any other.
 
 :::
 
 :::div{class="proof"}
 
-*Proof.* Suppose first that $f''\ge0$. By [Corollary 6.2.4](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:derivative-monotonicity), $f'$ is nondecreasing. If $x>a$, the mean value theorem gives $f(x)-f(a)=f'(c)(x-a)\ge f'(a)(x-a)$ for some $c\in(a,x)$. If $x<a$, then $f'(c)\le f'(a)$, and multiplying by $x-a<0$ gives the same supporting-line inequality. Equality holds at $x=a$.
+*Proof.* Suppose first that $f''\ge0$. By [Corollary 6.3.7](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:derivative-monotonicity), $f'$ is nondecreasing. If $x>a$, the mean value theorem gives $f(x)-f(a)=f'(c)(x-a)\ge f'(a)(x-a)$ for some $c\in(a,x)$. If $x<a$, then $f'(c)\le f'(a)$, and multiplying by $x-a<0$ gives the same supporting-line inequality. Equality holds at $x=a$.
 
 Suppose the supporting-line inequality holds and set $z=tx+(1-t)y$. Apply it at $a=z$ to both $x$ and $y$, multiply by $t$ and $1-t$, and add. The derivative terms cancel because $t(x-z)+(1-t)(y-z)=0$. This proves convexity.
 
@@ -879,13 +961,13 @@ Here $\xi_h$ lies between $a$ and $a+h$. Divide by $h^2/2$ and use continuity of
 
 :::div{id="thm:analysis-i:second-derivative-extremum" class="result proposition"}
 
-**Proposition 6.4.3 (The second-derivative test).** Suppose $f$ is twice continuously differentiable near $a$ and $f'(a)=0$. If $f''(a)>0$, then $a$ is a strict local minimum. If $f''(a)<0$, it is a strict local maximum.
+**Proposition 6.5.3 (The second-derivative test).** Suppose $f$ is twice continuously differentiable near $a$ and $f'(a)=0$. If $f''(a)>0$, then $a$ is a strict local minimum. If $f''(a)<0$, it is a strict local maximum.
 
 :::
 
 :::div{class="proof"}
 
-*Proof.* When $f''(a)>0$, continuity makes $f''$ positive on a neighbourhood of $a$. By [Theorem 6.3.1](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:taylor-lagrange), every sufficiently close $x\ne a$ satisfies
+*Proof.* When $f''(a)>0$, continuity makes $f''$ positive on a neighbourhood of $a$. By [Theorem 6.4.1](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:taylor-lagrange), every sufficiently close $x\ne a$ satisfies
 
 $$
 f(x)-f(a)=\frac12 f''(\xi)(x-a)^2>0.
@@ -903,7 +985,7 @@ For nonnegative $u,v$, the two-variable arithmetic–geometric mean inequality g
 
 :::div{id="thm:analysis-i:young-inequality" class="result proposition"}
 
-**Proposition 6.4.4 (Young’s inequality).** Let $p,q>1$ satisfy $1/p+1/q=1$. For $x,y\ge0$,
+**Proposition 6.5.4 (Young’s inequality).** Let $p,q>1$ satisfy $1/p+1/q=1$. For $x,y\ge0$,
 
 $$
 xy\le\frac{x^p}{p}+\frac{y^q}{q}.
@@ -913,7 +995,7 @@ $$
 
 :::div{class="proof"}
 
-*Proof.* For $x,y>0$, the function $E(s)=e^s$ has $E''(s)>0$, so [Proposition 6.4.2](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:convex-second-derivative) makes it convex. Its defining inequality with weights $1/p$ and $1/q$ gives
+*Proof.* For $x,y>0$, the function $E(s)=e^s$ has $E''(s)>0$, so [Proposition 6.5.2](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:convex-second-derivative) makes it convex. Its defining inequality with weights $1/p$ and $1/q$ gives
 
 $$
 xy=\exp\left(\frac{\ln(x^p)}p+\frac{\ln(y^q)}q\right)
@@ -932,54 +1014,15 @@ If either variable is zero, the left side is zero and the right side is nonnegat
 
 ::statement{key="ps08:am-gm"}
 
-### Convexity and integral averages {id="convexity-and-integral-averages"}
+In [Exercise 6.5.5](/notes/maths-analysis/analysis-i/differentiation-and-applications/#ex:ps08:jensen) there are only finitely many values to average. When we learn how to average a function over an interval, the same supporting line will give [Theorem 7.4.16](/notes/maths-analysis/analysis-i/riemann-integration/#thm:analysis-i:jensen-integral).
 
-The next application uses the order and linearity properties of the Riemann integral, developed in [§ 7.1](/notes/maths-analysis/analysis-i/riemann-integration/#sec:analysis-i:integration). We assume these properties for this application. Its geometric content is that a convex function of an average is at most the average of the convex function.
+## 6.6 L’Hôpital’s rules {id="sec:analysis-i:lhopital-rules"}
 
-:::div{id="thm:analysis-i:jensen-integral" class="result theorem"}
-
-**Theorem 6.4.8 (Jensen’s inequality for integral averages).** Let $a<b$, let $f$ be continuous on $[a,b]$, and let $\phi\in C^2(I)$ on an open interval containing the range of $f$. Suppose $\phi''\ge0$ on $I$. Put
-
-$$
-\overline f=\frac1{b-a}\int_a^b f(x)\,dx.
-$$
-
-Then
-
-$$
-\phi(\overline f)\le\frac1{b-a}\int_a^b\phi(f(x))\,dx.
-$$
-
-:::
-
-[^69]
+Suppose both the numerator and denominator of a quotient tend to zero. The quotient law for limits no longer applies. [Theorem 6.3.6](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:cauchy-mean-value) lets us compare the rates at which the two functions approach zero by evaluating their derivatives at the same point. [^68]
 
 :::notes{id="footnotes-67"}
 
-[^69]: Johan Ludwig William Valdemar Jensen’s 1906 paper begins with Cauchy’s arithmetic–geometric mean argument and uses convexity to organise inequalities between means ([Jensen 1906, 175–76](/notes/maths-analysis/references/#ref-Jensen1906)). The historical definition starts with midpoint comparisons. The all-weight definition used here makes the averaging principle explicit, and does not require differentiability.
-
-:::
-
-:::div{class="proof"}
-
-*Proof.* The extreme value theorem bounds $f$ between its minimum and maximum. Integrating these bounds shows that $\overline f$ lies in the same interval, hence in $I$. By [Proposition 6.4.2](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:convex-second-derivative),
-
-$$
-\phi(f(x))\ge\phi(\overline f)
-      +\phi'(\overline f)(f(x)-\overline f).
-$$
-
-The functions are continuous, so these integrals exist. Integrate the inequality and divide by $b-a$. The last term vanishes because $\int_a^b(f(x)-\overline f)\,dx=0$, giving the result. ◻
-
-:::
-
-## 6.5 L’Hôpital’s rules {id="sec:analysis-i:lhopital-rules"}
-
-L’Hôpital’s rules resolve certain indeterminate quotients by comparing derivatives. [^70]
-
-:::notes{id="footnotes-68"}
-
-[^70]: On 17 March 1694 the marquis de L’Hôpital offered Johann Bernoulli a retainer of 300 French livres and requested exclusive communication of discoveries ([L’Hôpital 1694](/notes/maths-analysis/references/#ref-LHopital1694Letter)). The correspondence, reviewed by Truesdell, supports Bernoulli’s mathematical contribution ([Truesdell 1958](/notes/maths-analysis/references/#ref-Truesdell1958)). Financial need is part of that historical interpretation, rather than a clause proving his motive. See [Figure 6.11](/notes/maths-analysis/analysis-i/differentiation-and-applications/#fig:portrait:lhopital-bernoulli).
+[^68]: On 17 March 1694 the marquis de L’Hôpital offered Johann Bernoulli a retainer of 300 French livres and requested exclusive communication of discoveries ([L’Hôpital 1694](/notes/maths-analysis/references/#ref-LHopital1694Letter)). The correspondence, reviewed by Truesdell, supports Bernoulli’s mathematical contribution ([Truesdell 1958](/notes/maths-analysis/references/#ref-Truesdell1958)). Financial need is part of that historical interpretation, rather than a clause proving his motive. See [Figure 6.11](/notes/maths-analysis/analysis-i/differentiation-and-applications/#fig:portrait:lhopital-bernoulli).
 
 :::
 
@@ -999,11 +1042,11 @@ Figure 6.11. Guillaume de L’Hôpital (left) and Johann Bernoulli (right). Port
 
 :::::
 
-[^71]
+[^69]
 
-:::notes{id="footnotes-69"}
+:::notes{id="footnotes-68"}
 
-[^71]: The rule supplied by Johann Bernoulli appeared in L’Hôpital’s 1696 textbook ([Truesdell 1958](/notes/maths-analysis/references/#ref-Truesdell1958)), section IX, article 163. Its preface acknowledges a special debt to Bernoulli ([L’Hôpital 1696](/notes/maths-analysis/references/#ref-LHopital1696)). Patronage and textbook publication help explain the familiar name. The episode distinguishes discovering mathematics from teaching and disseminating it. The rule became a standard tool for evaluating limits.
+[^69]: The rule supplied by Johann Bernoulli appeared in L’Hôpital’s 1696 textbook ([Truesdell 1958](/notes/maths-analysis/references/#ref-Truesdell1958)), section IX, article 163. Its preface acknowledges a special debt to Bernoulli ([L’Hôpital 1696](/notes/maths-analysis/references/#ref-LHopital1696)). Patronage and textbook publication help explain the familiar name. The episode distinguishes discovering mathematics from teaching and disseminating it. The rule became a standard tool for evaluating limits.
 
 :::
 
@@ -1011,7 +1054,7 @@ We distinguish the forms $0/0$ and $\infty/\infty$. The first has the following 
 
 :::div{id="thm:analysis-i:lhopital-zero" class="result theorem"}
 
-**Theorem 6.5.1 (L’Hôpital’s rule for $0/0$).** Let $f$ and $g$ be differentiable on $(a,b)$, with $g'(x)\ne0$ throughout that interval. Suppose $f(x)\to0$ and $g(x)\to0$ as $x\to a^+$. If
+**Theorem 6.6.1 (L’Hôpital’s rule for $0/0$).** Let $f$ and $g$ be differentiable on $(a,b)$, with $g'(x)\ne0$ throughout that interval. Suppose $f(x)\to0$ and $g(x)\to0$ as $x\to a^+$. If
 
 $$
 \lim_{x\to a^+}\frac{f'(x)}{g'(x)}=L\in\mathbb{R}\cup\{-\infty,+\infty\},
@@ -1029,7 +1072,7 @@ A corresponding left-sided statement holds.
 
 :::div{class="proof"}
 
-*Proof.* Define $f(a)=g(a)=0$, making both functions continuous at $a$. If $g(x)=0$ at some $x\in(a,b)$, [Theorem 6.2.1](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:rolle) on $[a,x]$ would give a zero of $g'$, a contradiction. For any $x\in(a,b)$, [Theorem 6.2.10](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:cauchy-mean-value) supplies a point $z\in(a,x)$ for which
+*Proof.* Define $f(a)=g(a)=0$, making both functions continuous at $a$. If $g(x)=0$ at some $x\in(a,b)$, [Theorem 6.3.3](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:rolle) on $[a,x]$ would give a zero of $g'$, a contradiction. For any $x\in(a,b)$, [Theorem 6.3.6](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:cauchy-mean-value) supplies a point $z\in(a,x)$ for which
 
 $$
 \frac{f(x)}{g(x)}
@@ -1051,7 +1094,7 @@ does turn the expression into $0/0$, but it does not by itself prove the rule, s
 
 ### Logarithms and limits of variable powers {id="logarithms-and-limits-of-variable-powers"}
 
-Taking a logarithm turns a power into a product. To recover the original limit, we use continuity of the exponential. The required continuity and positive-base power identities are developed in [Theorem 8.6.9](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:exponential-properties) and [Definition 8.6.10](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:logarithm-real-powers).
+Taking a logarithm turns a power into a product. To recover the original limit, we use continuity of the exponential. The required continuity and positive-base power identities are developed in [Theorem 5.5.1](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:exponential-properties) and [Definition 5.5.2](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:logarithm-real-powers).
 
 First distinguish the two directions of this argument. If $u(x)>0$ near $a$ and $u(x)\to A>0$, continuity of $\ln$ on $(0,\infty)$ gives
 
@@ -1064,7 +1107,7 @@ The condition $A>0$ matters because $\ln0$ is not a real number. When the origin
 
 :::div{id="thm:analysis-i:logarithmic-power-limits" class="result proposition"}
 
-**Proposition 6.5.2 (Logarithmic method for power limits).** Let $g$ and $h$ be real-valued functions defined near $a$, possibly excluding $a$ itself, with $g(x)>0$ there. If
+**Proposition 6.6.2 (Logarithmic method for power limits).** Let $g$ and $h$ be real-valued functions defined near $a$, possibly excluding $a$ itself, with $g(x)>0$ there. If
 
 $$
 \lim_{x\to a}h(x)\ln g(x)=L\in\mathbb{R},
@@ -1109,83 +1152,45 @@ Finitely many initial terms do not affect the limit. We first establish the limi
 
 :::div{id="ex:analysis-i:euler-approximant-limit" class="result example"}
 
-**Example 6.5.3 (The limit of the exponential approximants).** For $x>0$, put $t=1/x$. The logarithm of $(1+1/x)^x$ is
+**Example 6.6.3 (The limit of the exponential approximants).** For $x>0$, put $t=1/x$. The logarithm of $(1+1/x)^x$ is
 
 $$
 x\ln(1+1/x)=\frac{\ln(1+t)}{t}.
 $$
 
-As $t\to0^+$, numerator and denominator tend to zero. Applying [Theorem 6.5.1](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:lhopital-zero) gives
+As $t\to0^+$, numerator and denominator tend to zero. Applying [Theorem 6.6.1](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:lhopital-zero) gives
 
 $$
 \lim_{t\to0^+}\frac{\ln(1+t)}{t}
       =\lim_{t\to0^+}\frac{1/(1+t)}{1}=1.
 $$
 
-Applying [Proposition 6.5.2](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:logarithmic-power-limits) to this logarithmic limit therefore yields
+Applying [Proposition 6.6.2](/notes/maths-analysis/analysis-i/differentiation-and-applications/#thm:analysis-i:logarithmic-power-limits) to this logarithmic limit therefore yields
 
 $$
 \lim_{x\to+\infty}(1+1/x)^x=e.
 $$
 
-The monotonicity of these approximants was established in [Example 6.2.8](/notes/maths-analysis/analysis-i/differentiation-and-applications/#ex:analysis-i:increasing-euler-approximants).
+The monotonicity of these approximants was established in [Example 6.3.11](/notes/maths-analysis/analysis-i/differentiation-and-applications/#ex:analysis-i:increasing-euler-approximants).
 
 :::
 
 ### Exercises on difference quotients and indeterminate forms {id="exercises-on-difference-quotients-and-indeterminate-forms"}
 
+The first exercise changes the exponent in [Example 6.6.3](/notes/maths-analysis/analysis-i/differentiation-and-applications/#ex:analysis-i:euler-approximant-limit) by one. Compare both the direction of change and the limiting value.
+
+::statement{key="ps07:decreasing-euler-approximants"}
+
 Symmetric differences use values on both sides of the input. The following question can be approached using the zero-quotient rule, with differentiation performed with respect to $h$ while $x$ is fixed. Taylor’s theorem supplies another route.
 
 ::statement{key="ps07:symmetric-differences"}
 
-The elementary derivative formulas in [§ 6.1](/notes/maths-analysis/analysis-i/differentiation-and-applications/#sec:analysis-i:differentiation) provide the trigonometric and logarithmic tools needed for the next limits.
+The elementary derivative formulas in [§ 6.1](/notes/maths-analysis/analysis-i/differentiation-and-applications/#sec:analysis-i:differentiation) and [§ 6.2](/notes/maths-analysis/analysis-i/differentiation-and-applications/#sec:analysis-i:inverse-function-theorem) provide the trigonometric and logarithmic tools needed for the next limits.
 
 ::statement{key="ps07:trigonometric-logarithmic-limits"}
 
 ::statement{key="ps07:power-sequence-limits"}
 
-<span class="smallcaps">Check your understanding.</span> Fix $x\in\mathbb{R}$ and denote the first sequence in [Exercise 6.5.6](/notes/maths-analysis/analysis-i/differentiation-and-applications/#ex:ps07:power-sequence-limits) by $(y_n)$. For all sufficiently large $n$, what product do you obtain for $\ln y_n$? Rewrite it as a quotient suitable for a real-variable limit. Which continuity property will recover the limit of $y_n$ from the limit of $\ln y_n$?
+<span class="smallcaps">Check your understanding.</span> Fix $x\in\mathbb{R}$ and denote the first sequence in [Exercise 6.6.7](/notes/maths-analysis/analysis-i/differentiation-and-applications/#ex:ps07:power-sequence-limits) by $(y_n)$. For all sufficiently large $n$, what product do you obtain for $\ln y_n$? Rewrite it as a quotient suitable for a real-variable limit. Which continuity property will recover the limit of $y_n$ from the limit of $\ln y_n$?
 
 ::statement{key="ps07:self-power-limit"}
-
-## 6.6 Inverse function theorem {id="sec:analysis-i:inverse-function-theorem"}
-
-The inverse differentiation rule used for roots and logarithms is a one-dimensional statement. Continuity of a strictly monotone inverse was established in [Theorem 5.3.7](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:continuous-inverse).
-
-:::div{id="thm:analysis-i:inverse-derivative" class="result theorem"}
-
-**Theorem 6.6.1 (Derivative of an inverse).** Let $f:I\to J$ be a continuous strictly monotone bijection between open intervals, and let $g=f^{-1}$. If $f$ is differentiable at $x\in I$ and $f'(x)\ne0$, then $g$ is differentiable at $y=f(x)$ and
-
-$$
-g'(y)=\frac1{f'(x)}=\frac1{f'(g(y))}.
-$$
-
-:::
-
-:::div{class="proof"}
-
-*Proof.* Restrict $f$ to a closed subinterval of $I$ containing $x$ in its interior. By [Theorem 5.3.7](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:continuous-inverse) and its decreasing analogue, its inverse, and hence $g$, is continuous near $y$. For $k\ne0$ sufficiently small, set $h=g(y+k)-g(y)$. Injectivity gives $h\ne0$, and continuity of $g$ gives $h\to0$ as $k\to0$. Also $k=f(x+h)-f(x)$, so
-
-$$
-\frac{g(y+k)-g(y)}{k}
-      =\frac1{\bigl(f(x+h)-f(x)\bigr)/h}
-      \longrightarrow\frac1{f'(x)}.
-$$
-
- ◻
-
-:::
-
-This difference-quotient argument establishes that the inverse derivative exists before applying the chain rule. [^73]
-
-:::notes{id="footnotes-71"}
-
-[^73]: :span[A thermometer converts temperature into voltage. Where its reading changes by $2$ millivolts per degree, the inverse calibration changes by half a degree per millivolt. A nearly flat calibration curve can turn a small voltage error into a large temperature error.]{class="pending-review"}
-
-:::
-
-Differentiating $g(f(x))=x$ now gives the identity
-
-$$
-g'(f(x))f'(x)=1.
-$$

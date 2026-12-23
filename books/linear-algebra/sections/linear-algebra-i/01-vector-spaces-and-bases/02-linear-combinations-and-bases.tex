@@ -80,7 +80,7 @@ An independent pair supplies two directions in the plane.
 \begin{figure}[htbp]
   \centering
   \input{figures/span-and-dependence}
-  \caption[Span of two vectors]{Real-plane schematics. On the left,
+  \caption[Span of two vectors]{On the left,
     independent vectors span the plane. On the right, the nonzero vectors
     are scalar multiples, so their span is one line.}
   \label{fig:linear-algebra-i:span-and-dependence}
@@ -118,10 +118,10 @@ angles in the drawing, makes this a coordinate system.
 \begin{marginfigure}
   \centering
   \input{figures/basis-coordinate-grid}
-  \caption[A basis builds a grid]{A real-plane schematic in the ordered
-    basis \(E=(e_1,e_2)\). The marked vector has coordinates \((2,1)^T\),
-    since it is two steps in the \(e_1\) direction and one in the
-    \(e_2\) direction. Only integer grid lines are drawn.}
+  \caption[A basis builds a grid]{In the ordered basis \(E=(e_1,e_2)\),
+    the marked vector has coordinates \((2,1)^T\). Take two steps in
+    the \(e_1\) direction and one in the \(e_2\) direction.
+    Only integer grid lines are drawn.}
   \label{fig:linear-algebra-i:basis-coordinate-grid}
 \end{marginfigure}
 
@@ -144,27 +144,21 @@ angles in the drawing, makes this a coordinate system.
   \(u_1,\ldots,u_{n+1}\). We will replace the vectors of \(T\), one at a
   time, by \(u_1,\ldots,u_n\), preserving the spanning property.
 
-  At step \(j\), write the current spanning list as
-  \[
-    u_1,\ldots,u_{j-1},w_j,\ldots,w_n.
-  \]
-  Its first \(j-1\) entries are the vectors already chosen from \(S\).
-  Since the list spans \(V\), there are coefficients such that
+  At step \(j\), the list consists of \(u_1,\ldots,u_{j-1}\) and the
+  remaining vectors \(w_j,\ldots,w_n\) of \(T\). Since it spans \(V\),
+  we can write
   \[
     u_j=\sum_{i=1}^{j-1}a_i u_i+\sum_{i=j}^n b_iw_i.
   \]
-  At least one \(b_i\) is nonzero. Otherwise \(u_j\) would be a linear
-  combination of \(u_1,\ldots,u_{j-1}\), contradicting the independence
-  of the chosen vectors from \(S\). For an index \(\ell\) with
-  \(b_\ell\ne0\), solve this equation for \(w_\ell\). It expresses
-  \(w_\ell\) as a linear combination of \(u_j\) and the other vectors
-  in the current list. Replacing \(w_\ell\) by \(u_j\) therefore leaves
-  a spanning list. Reorder the remaining \(w_i\) to prepare the next step.
+  Independence rules out expressing \(u_j\) using only the earlier
+  \(u_i\), so some \(b_i\ne0\). Relabel the remaining vectors so that
+  \(b_j\ne0\). We can now solve for \(w_j\) in terms of \(u_j\) and
+  the other vectors in the list. Thus replacing \(w_j\) by \(u_j\)
+  preserves the span.
 
   After \(n\) steps, \(u_1,\ldots,u_n\) span \(V\). In particular,
   \(u_{n+1}\) is a linear combination of them, again contradicting
-  independence. Thus \(S\) cannot contain \(n+1\) distinct vectors.
-  It is consequently finite and has at most \(n=|T|\) elements.
+  independence. Hence \(S\) has at most \(n=|T|\) elements.
 \end{proof}
 \end{pendingreview}
 
@@ -248,18 +242,16 @@ closure condition gives \(0v+0w=0_V\in T\).
 \end{proposition}
 
 \begin{proof}
-  Put \(n=\dim V\). Every independent subset of \(T\) is independent
-  in \(V\), so its size is at most \(n\) by
+  Every independent subset of \(T\) is independent in \(V\), so its
+  size is at most \(\dim V\) by
   \autoref{thm:linear-algebra-i:comparison-independent-spanning}.
-  The possible sizes of independent subsets of \(T\) form a nonempty
-  subset of \(\{0,\ldots,n\}\), since the empty set is independent.
-  Choose an independent subset \(B\subseteq T\) of largest possible size.
-
-  If \(B\) did not span \(T\), there would be a vector \(t\in T\)
-  outside its span. Adjoining \(t\) would preserve independence, by the
-  coefficient argument in the proof of
-  \autoref{thm:linear-algebra-i:basis-extension}. This contradicts the
-  choice of \(B\). Thus \(B\) is a finite basis of \(T\).
+  The possible sizes include zero and are bounded, so choose an
+  independent subset \(B\subseteq T\) of largest size. Adjoining any
+  \(t\in T\) outside \(\operatorname{span}(B)\) would preserve
+  independence by the
+  coefficient argument in \autoref{thm:linear-algebra-i:basis-extension}.
+  This would contradict the choice of \(B\), so \(B\) is a finite basis
+  of \(T\).
 
   Every basis of \(T\) is an independent subset of \(V\), so
   \autoref{thm:linear-algebra-i:basis-extension} extends it to a basis of
@@ -325,17 +317,11 @@ span \(V\).
   \(\varnothing\).
 
   Zorn's lemma now gives an inclusion-maximal independent subset
-  \(B\subseteq V\). Suppose \(v\in V\) were outside
-  \(\operatorname{span}(B)\). In any relation
-  \[
-    av+b_1e_1+\cdots+b_qe_q=0,
-    \qquad e_1,\ldots,e_q\in B
-  \]
-  with the \(e_i\) distinct, a nonzero \(a\) would express \(v\) as a
-  finite linear combination of vectors from \(B\). Hence \(a=0\), and
-  independence of \(B\) gives \(b_1=\cdots=b_q=0\). Therefore
-  \(B\cup\{v\}\) would be independent, contradicting maximality.
-  It follows that \(B\) spans \(V\) and is a basis.
+  \(B\subseteq V\). For any \(v\in V\setminus B\), maximality makes
+  \(B\cup\{v\}\) dependent. In a nontrivial relation the coefficient
+  of \(v\) must be nonzero, since \(B\) is independent. Solving for
+  \(v\) expresses it as a finite linear combination of vectors from \(B\).
+  Hence \(B\) spans \(V\) and is a basis.
 \end{proof}
 \end{pendingreview}
 
@@ -358,6 +344,24 @@ basis is constructed here. This example motivates the study of topological
 vector spaces.
 % The handout's stronger wording, "no explicit one can be written down",
 % is not developed here into a separate impossibility claim or proof.
+
+\subsection{Exercises on span, bases, and subspaces}
+
+The following exercises apply the definitions to coordinate vectors,
+polynomials, functions, and sequences. The basis-extension question
+uses \autoref{thm:linear-algebra-i:comparison-independent-spanning}.
+
+\input{problems/ps01/02-positive-real-vector-space/problem}
+\input{problems/ps01/03-span-and-containing-subspaces/problem}
+\input{problems/ps01/04-parameter-dependent-span/problem}
+\input{problems/ps01/05-affine-solution-set/problem}
+\input{problems/ps01/06-polynomial-interpolation/problem}
+\input{problems/ps01/07-recursive-sequences/problem}
+\input{problems/ps01/08-intersections-and-sums/problem}
+\input{problems/ps01/09-basis-extension/problem}
+\input{problems/ps01/10-span-and-independence-assertions/problem}
+\input{problems/ps03/05-modified-bases-and-dependence/problem}
+\input{problems/ps03/02-continuous-functions-infinite-dimension/problem}
 
 \subsection{From bases to linear transformations}
 \label{sec:linear-algebra-i:bases-to-transformations}
@@ -387,8 +391,8 @@ linear combinations.
 \begin{figure}[htbp]
   \centering
   \input{figures/linear-map-grid-overview}
-  \caption[A grid under a shear]{Schematic of \(S(x,y)=(x+y,y)\).
-    The square grid becomes a parallelogram grid. Within each family,
+  \caption[A grid under a shear]{The shear \(S(x,y)=(x+y,y)\) turns
+    squares into parallelograms. Within each family,
     lines remain parallel and equally spaced, although angles change.
     The two arrows show the images of the standard basis vectors.}
   \label{fig:linear-algebra-i:shear-grid-overview}
@@ -404,21 +408,3 @@ The general definition of linearity and its grid interpretation are developed
 in \autoref{sec:linear-algebra-i:linear-functions-and-maps}, and
 \autoref{sec:linear-algebra-i:change-of-basis-for-functions-and-maps}
 explains how the matrix records a map in chosen input and output bases.
-
-\subsection{Exercises on span, bases, and subspaces}
-
-The following exercises apply the definitions to coordinate vectors,
-polynomials, functions, and sequences. The basis-extension question
-uses \autoref{thm:linear-algebra-i:comparison-independent-spanning}.
-
-\input{problems/ps01/02-positive-real-vector-space/problem}
-\input{problems/ps01/03-span-and-containing-subspaces/problem}
-\input{problems/ps01/04-parameter-dependent-span/problem}
-\input{problems/ps01/05-affine-solution-set/problem}
-\input{problems/ps01/06-polynomial-interpolation/problem}
-\input{problems/ps01/07-recursive-sequences/problem}
-\input{problems/ps01/08-intersections-and-sums/problem}
-\input{problems/ps01/09-basis-extension/problem}
-\input{problems/ps01/10-span-and-independence-assertions/problem}
-\input{problems/ps03/05-modified-bases-and-dependence/problem}
-\input{problems/ps03/02-continuous-functions-infinite-dimension/problem}

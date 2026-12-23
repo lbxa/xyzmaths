@@ -1,8 +1,8 @@
 ---
 key: "ps03:rational-interval-cover"
 source: "problems/ps03/05-rational-interval-cover/problem"
-title: "Exercise"
-number: "1.9.11"
+title: "Covering the rationals with short intervals"
+number: "1.10.6"
 assignment: "ps03"
 question: 5
 statement-page: "analysis-i/sets-and-foundations"

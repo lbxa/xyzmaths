@@ -1,22 +1,16 @@
-:::div{class="proof"}
+::::div{class="proof"}
 
-*Solution.* Part (i). Fix $x\in\mathbb{R}$. For all sufficiently large $n$, $1+x/n>0$, so the logarithm below is defined. We have
+*Solution.* :span[In both parts we use $b^n=e^{n\ln b}$ for $b>0$. By continuity of the exponential, it suffices to find the finite limit of the exponent.]{class="pending-review"}
 
-$$
-\begin{aligned}
-      \lim_{n\to\infty}\left(1+\frac xn\right)^n
-        &=\lim_{n\to\infty}
-          e^{\ln\left((1+\frac xn)^n\right)}\\
-        &=\lim_{n\to\infty}e^{n\ln(1+\frac xn)}.
-    \end{aligned}
-$$
+:::div{class="pending-review"}
 
-Since the exponential function is continuous, once the exponent has a finite limit, we obtain
+In part (i), for fixed $x\in\mathbb{R}$ the base $1+x/n$ is positive once $n>|x|$. We can then write
 
 $$
-\lim_{n\to\infty}e^{n\ln(1+\frac xn)}
-      =e^{\lim_{n\to\infty}n\ln(1+\frac xn)}.
+\left(1+\frac xn\right)^n=e^{n\ln(1+x/n)}.
 $$
+
+:::
 
 Strictly, L’Hôpital’s rule is applied to the corresponding real-variable function, whose limit also determines the limit along integer $n$. Write $t$ for this real variable. The quotients below are of $0/0$ form as $t\to+\infty$. To use the finite-endpoint rule, set $s=1/t\to0^+$. The derivative ratio with respect to $s$ equals the displayed ratio with respect to $t$, because the common chain-rule factor $-1/s^2$ cancels.
 
@@ -41,19 +35,17 @@ e^{\lim_{n\to\infty}n\ln(1+\frac xn)}
       =\lim_{n\to\infty}\left(1+\frac xn\right)^n=e^x.
 $$
 
-For part (ii), we begin by expressing the power using the natural logarithm and exponential function. The base is positive for all sufficiently large $n$. Since the exponential function is continuous everywhere on $\mathbb{R}$, we may interchange it with the limit, provided the inner limit exists and is finite,
+:::div{class="pending-review"}
+
+In part (ii), $\sin(\pi/n)\ge0$ for every positive integer $n$, so
 
 $$
-\begin{aligned}
-      \lim_{n\to\infty}\left(1+\sin\frac\pi n\right)^n
-        &=\lim_{n\to\infty}
-          e^{\ln\left((1+\sin\frac\pi n)^n\right)}\\
-        &=\lim_{n\to\infty}e^{n\ln(1+\sin\frac\pi n)}\\
-        &=e^{\lim_{n\to\infty}n\ln(1+\sin\frac\pi n)}.
-    \end{aligned}
+\left(1+\sin\frac\pi n\right)^n=e^{n\ln(1+\sin(\pi/n))}.
 $$
 
-We now evaluate the exponent. Rewriting the product as a quotient gives $0/0$ form, allowing us to apply L’Hôpital’s rule.
+:::
+
+:span[For the resulting $0/0$ quotient, L’Hôpital’s rule gives]{class="pending-review"}
 
 $$
 \begin{aligned}
@@ -82,4 +74,4 @@ $$
 
  ◻
 
-:::
+::::

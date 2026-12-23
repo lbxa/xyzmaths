@@ -1,43 +1,213 @@
 % !TEX root = ../../../main.tex
-% Author-requested overview of number systems, containment, and cardinality.
+% LEC01, IMG_9114--IMG_9117. Algebraic and transcendental cardinalities.
+% Author-requested introductions before the comparison of number systems.
+% Lucas Barbosa, IMG_9715--IMG_9717 and accompanying explanation.
+% The Taylor estimate above the rule on IMG_9715 belongs to another topic.
 
-\section{Number systems and cardinalities}
+\section{Comparing number systems}
 \label{sec:analysis-i:number-systems}
 
-\newthought{The roots just constructed are part of a larger picture.}
-In \autoref{sec:analysis-i:roots-and-powers}, completeness supplied
-$\sqrt2$ as a real number. Its equation $x^2-2=0$ also identifies it
-as algebraic, in the sense of
-\autoref{sec:analysis-i:algebraic-transcendental}. We now bring that
-classification together with the chapter's counting results. The two
-questions are where a number belongs and how large each set is.
-
-The familiar number systems satisfy
+The rational numbers form a countable set, yet every nonempty open
+interval in $\R$ contains infinitely many of them. In particular,
+rational numbers approximate the length of the diagonal of a
+unit square to any prescribed accuracy. Its decimal truncations
+form the sequence
 \[
-  \N\subsetneq\Q\subsetneq\R\subsetneq\C.
+  1,\quad 1.4,\quad 1.41,\quad 1.414,\quad 1.4142,\quad\ldots.
 \]
+Each term is rational, whereas the limit $\sqrt2$ is irrational.
+
+The number $\sqrt2$ is also a root of $x^2-2$. These two
+descriptions of $\sqrt2$ suggest different extensions of $\Q$.
+Adjoining all real roots of nonzero polynomials with integer
+coefficients yields a countable set. Adjoining all real limits
+of sequences of rational numbers yields the entire real line.
+
+\subsection{Algebraic numbers}
+\label{sec:analysis-i:algebraic-transcendental}
+For integers $p$ and $q$ with $q\ne0$,
+\[
+  qx-p=0 \quad\Longleftrightarrow\quad x=\frac pq.
+\]
+Thus the rational numbers are precisely the roots of linear
+polynomials with integer coefficients. Allowing polynomials of
+arbitrary degree leads to the following definition.
+
+\begin{definition}[Algebraic number]
+  \label{thm:analysis-i:algebraic-number}
+  A real number $\alpha$ is \emph{algebraic} if $P(\alpha)=0$ for
+  some nonzero polynomial $P$ with integer coefficients. We write
+  $\mathcal A$ for the set of all such real numbers.
+\end{definition}
+\index{algebraic number}
+
+The zero polynomial is excluded since it vanishes everywhere.
+
+Clearing denominators shows that rational and integer coefficients give
+the same notion of algebraicity.
+For instance, multiplying $x^2-\tfrac12=0$ by $2$
+gives $2x^2-1=0$ with exactly the same roots.
+Allowing arbitrary real coefficients would make
+every $r\in\R$ algebraic, since $x-r$ vanishes at $r$.
+
+\begin{example}[Adding one to the square root of two]
+  \label{ex:analysis-i:algebraic-shift}
+  Let $\alpha=1+\sqrt2$. Squaring $\alpha-1=\sqrt2$ gives
+  \[
+    (\alpha-1)^2=2,\qquad \alpha^2-2\alpha-1=0.
+  \]
+  Hence $\alpha$ is algebraic. It is irrational, since otherwise
+  $\alpha-1=\sqrt2$ would be rational. The same quadratic determines
+  the limit of the iteration $x_{n+1}=2+1/x_n$ with $x_0>0$ in
+  \autoref{sec:analysis-i:roots-and-powers}.
+\end{example}
+
+The quadratics $x^2-2$, $(x-1)^2$ and $x^2+1$ have two, one
+and zero distinct real roots, respectively.
+
+\begin{lemma}[Bound on the number of roots]
+  \label{thm:analysis-i:polynomial-root-bound}
+  A nonzero real polynomial of degree $n$ has at most $n$
+  distinct real roots.
+\end{lemma}
+\begin{proof}
+  A nonzero constant has no roots. Suppose the bound holds in
+  degree $n-1$ and let $P$ have degree $n\ge1$. It suffices to
+  consider the case where $P$ has a real root $r$. For $j\ge1$,
+  expansion verifies \autoref{eq:analysis-i:power-difference} for
+  all real $x,r$, giving
+  \[
+    x^j-r^j=(x-r)\sum_{k=0}^{j-1}x^{j-1-k}r^k.
+  \]
+  Applying this identity to $P(x)-P(r)$ gives $P(x)=(x-r)Q(x)$
+  with $Q$ of degree $n-1$. Every other root of $P$ is a root of
+  $Q$. By induction there are at most $n-1$ such roots.
+\end{proof}
+
+The lemma bounds the number of roots of a single polynomial.
+Even for fixed $n\ge1$, there are infinitely many polynomials
+of degree $n$, as the family $x^n-k$ with $k\in\Z$ illustrates.
+The next step is to count all possible tuples of integer coefficients.
+
+\begin{proposition}[Real algebraic numbers]
+  \label{thm:analysis-i:real-algebraic-numbers}
+  The set $\mathcal A$ is countably infinite and dense in $\R$.
+\end{proposition}
+\begin{proof}
+  Since $\Q\subseteq\mathcal A$, the set $\mathcal A$ is infinite
+  and is dense in $\R$ by \autoref{thm:analysis-i:rational-density}.
+
+  Fix $n\ge1$. The polynomials of degree $n$ with integer
+  coefficients correspond bijectively to the tuples
+  $(a_0,\ldots,a_n)\in\Z^{n+1}$ with $a_n\ne0$. The integers are
+  countable, so repeated application of
+  \autoref{thm:analysis-i:countable-product} shows that $\Z^{n+1}$
+  is countable.
+
+  Let $\mathcal A_n$ be the set of all real roots of these polynomials.
+  Each polynomial contributes at most $n$ distinct real roots by
+  \autoref{thm:analysis-i:polynomial-root-bound}. Thus $\mathcal A_n$
+  is a countable union of finite sets and is countable by
+  \autoref{thm:analysis-i:countable-union}. Applying the same result
+  to $\mathcal A=\bigcup_{n=1}^{\infty}\mathcal A_n$ proves the assertion.
+\end{proof}
+
+\subsection{Transcendental numbers}
+\label{sec:analysis-i:transcendental-numbers}
+\autoref{thm:analysis-i:e-irrational} shows that $e$ satisfies
+no linear equation $qx-p=0$ with $p,q\in\Z$ and $q\ne0$.
+The example of $\sqrt2$ shows that irrationality alone leaves
+open the possibility of a polynomial equation of higher degree.
+
+\begin{definition}[Transcendental number]
+  \label{thm:analysis-i:transcendental-number}
+  A real number $t$ is \emph{transcendental} if $P(t)\ne0$ for
+  every nonzero polynomial $P$ with integer coefficients. The set of
+  transcendental reals is $\mathcal T=\R\setminus\mathcal A$.
+\end{definition}
+\index{transcendental number}
+
+Both $e$ and $\pi$ are transcendental. We use these results
+without proof~\cite{Waldschmidt2017}. The polynomial $x-e$
+has an irrational constant coefficient and therefore falls
+outside the definition.
+\marginnote{In particular, $\pi^2$ is irrational.
+  If $\pi^2=p/q$ for integers $p,q$ with $q\ne0$, then $\pi$ would
+  be a root of $qx^2-p$, contrary to its transcendence.}
+
+\begin{example}[Adding one to a transcendental number]
+  \label{ex:analysis-i:transcendental-shift}
+  Suppose that $1+e$ is algebraic. Then some nonzero polynomial
+  $P$ with integer coefficients satisfies $P(1+e)=0$. The polynomial
+  \[
+    Q(x)=P(1+x)
+  \]
+  satisfies $Q(e)=0$. Expanding the powers of $1+x$ shows that
+  $Q$ has integer coefficients and the same leading coefficient
+  as $P$. Thus $Q$ is nonzero, contradicting the transcendence
+  of $e$. It follows that $1+e$ is transcendental.
+\end{example}
+
+Liouville's number has digit $1$ in decimal positions
+$1!,2!,3!,4!,\ldots$ and digit $0$ elsewhere. It is given by
+\[
+  \ell=0.110001\ldots=\sum_{n=1}^{\infty}10^{-n!}.
+\]
+The decimal expansion is not eventually periodic. This establishes
+irrationality alone, as the expansion of $\sqrt2$ illustrates.
+The transcendence of $\ell$ requires a separate proof, which
+we omit~\cite{Waldschmidt2017}. Including the $n=0$ term gives
+$\ell+1/10$, which is also transcendental. The substitution in
+\autoref{ex:analysis-i:transcendental-shift} applies with $1/10$
+in place of $1$ after clearing denominators.
+
+\subsection{The classification of irrational numbers}
+Every transcendental number is irrational because every rational
+number is algebraic. The converse fails for $\sqrt2$. The irrational
+numbers therefore admit the disjoint decomposition
+\[
+  \R\setminus\Q=(\mathcal A\setminus\Q)\cup\mathcal T.
+\]
+The first set contains $\sqrt2$, the length of the diagonal of the
+unit square. The second contains $e$.
+
+The set $\mathcal T$ is not closed under addition. For example,
+$-e$ is transcendental, since any nonzero polynomial $P$ with
+integer coefficients satisfying $P(-e)=0$ would give a nonzero
+polynomial $P(-x)$ with integer coefficients and root $e$.
+The sum $e+(-e)=0$ is algebraic.
+
+\marginnote{The irrationality of each of the
+    numbers $\pi+e$ and $\pi/e$ remains an open question~\cite{WeissteinPi}.
+
+    For example, irrationality
+    of $\pi/e$ would imply that $a\pi+be=0$ with $a,b\in\Q$ forces
+    $a=b=0$. Irrationality of $\pi+e$ would rule out $\pi+e=q$ for every
+    $q\in\Q$.}
+
+The number systems considered here satisfy the strict inclusions
+\[
+  \N\subsetneq\Z\subsetneq\Q\subsetneq\mathcal A\subsetneq\R\subsetneq\C.
+\]
+
 Here $\N=\{1,2,3,\ldots\}$, $\Q$ consists of ratios of integers with
 nonzero denominator, and $\R$ is the real line. A complex number is
 $a+bi$ with $a,b\in\R$ and $i^2=-1$. We identify $a$ with $a+0i$.
-The examples $1/2$, $\sqrt2$, and $i$ show, respectively, that each
-inclusion is strict.
+In the plane, $a+bi$ corresponds to the point
+$(a,b)$. Its distance from the origin is its \emph{modulus},
+$|a+bi|=\sqrt{a^2+b^2}$. For $b=0$ this gives the usual absolute value.
+The examples $0$, $1/2$, $\sqrt2$, $e$, and $i$ show,
+respectively, that each inclusion is strict.
 
-\subsection{Where algebraic and transcendental numbers belong}
-Recall the two sets from
-\autoref{sec:analysis-i:algebraic-transcendental}. The set
-$\mathcal A$ consists of the real algebraic numbers, and
-$\mathcal T=\R\setminus\mathcal A$ consists of the transcendental reals.
-Inserting the algebraic numbers into the chain gives
-\[
-  \N\subsetneq\Q\subsetneq\mathcal A\subsetneq\R\subsetneq\C.
-\]
-Every rational is algebraic, while roots such as $\sqrt2$ show that
-$\mathcal A$ also contains irrational numbers. The transcendental
-reals include $\pi$ and $e$, whose transcendence was stated earlier
-without proof. Thus the irrational reals split into
-$\mathcal A\setminus\Q$ and $\mathcal T$.
-Complex numbers can also be algebraic. The number $i$ satisfies $x^2+1=0$, but
-is outside the \emph{real} algebraic set $\mathcal A$.
+% IMG_9715. Preserve the examples while distinguishing 2 from 2i and
+% specifying integer coefficients. Allowing all real coefficients would
+% make every real t a root of x-t.
+Complex numbers can also be algebraic. The equations
+$x^2-2=0$, $x^2+1=0$ and $x^2+2^2=0$ have roots $\sqrt2$, $i$
+and $2i$, respectively. All three are algebraic over $\Q$. Only
+$\sqrt2$ belongs to $\mathcal A$, which by definition contains
+only real roots. The integer $2$ belongs to $\mathcal A$ as a root of
+$x-2=0$.
 \autoref{fig:number-systems} shows these relationships with nested boxes.
 Inside the real box, every number is either in the algebraic box or in
 the transcendental region outside it.
@@ -45,26 +215,167 @@ the transcendental region outside it.
 \begin{figure}[htbp]
   \centering
   \input{figures/foundations/number-systems}
-  \caption[Containment of the number systems.]{Nested boxes show
-    containment. Examples lie in the regions they belong to, outside
-    the smaller boxes that exclude them. Areas are schematic and do
-    not represent cardinalities.}
+  \caption[Containment of the number systems.]{Each box contains
+    the examples that belong to its number system. The nesting shows
+    containment. Box areas do not represent cardinalities.}
   \label{fig:number-systems}
 \end{figure}
 
-\subsection{Their infinite sizes}
-Cardinality compares sets by bijections, rather than by containment.
-The earlier algebraic/transcendental distinction also determines two
-different infinite sizes. Combining the counting results in
-\autoref{sec:analysis-i:sets-and-countable-sets} with
+% IMG_9716. Read p across and q upwards, as in the earlier pair enumeration.
+\subsection{Enumeration of the rational numbers}
+\label{sec:analysis-i:fraction-enumeration}
+\index{countable set}
+Every positive rational number has the form $p/q$ with $p,q\in\N$.
+Place $p/q$ in column $p$ and row $q$ of the grid in
+\autoref{fig:analysis-i:fraction-diagonals}. Each row is infinite,
+so a traversal that exhausts one row before proceeding to the next
+would never reach $1/2$ in the second row.
+
+Each diagonal $p+q=s$, however, contains exactly $s-1$ entries.
+Order the diagonals by increasing $s$ and the entries on each
+diagonal by increasing $p$. The first three diagonals contain
+$1/1$, then $1/2,2/1$, then $1/3,2/2,3/1$. Retain only the first
+occurrence of each value. For instance, $2/2$ is omitted because
+$1/1$ has already occurred.
+
+\begin{figure*}[htbp]
+  \centering
+  \input{figures/foundations/fraction-diagonals}
+  \caption[Counting fractions along diagonals.]{Read
+    each diagonal from upper left to lower right, starting with $p+q=2$.
+    Shaded cells repeat earlier values. The list on the right keeps
+    only the first occurrence of each fraction. Pale entries come later.}
+  \label{fig:analysis-i:fraction-diagonals}
+\end{figure*}
+
+For example, $17/23$ occurs on the diagonal $p+q=40$, which
+contains $39$ entries. Only finitely many entries precede this
+diagonal. The same argument applies to every pair $(p,q)$, as in
+\autoref{fig:countable-grid}. Thus each positive rational occurs
+at a finite index.
+
+Placing $0$ first and inserting the negative of each positive
+rational immediately after it gives an enumeration of $\Q$ beginning
+\[
+  0,\quad 1,\quad -1,\quad \tfrac12,\quad -\tfrac12,\quad
+  2,\quad -2,\quad \tfrac13,\quad -\tfrac13,\quad 3,\quad -3,\quad\ldots.
+\]
+Since $\N\subseteq\Q$, the set $\Q$ is countably infinite.
+
+\subsection{The diagonal argument for uncountability}
+The grid of fractions uses finite diagonals to enumerate $\Q$.
+An infinite diagonal gives a direct proof that every sequence of
+real numbers in $(0,1)$ omits some point of the interval.
+
+Let $x_1,x_2,\ldots$ be such a sequence. For each $x_n$, choose
+the decimal expansion that does not end in repeating nines, as in
+\autoref{thm:analysis-i:positional-representation}.
+Construct $x\in(0,1)$ by choosing its $n$th decimal digit to be
+$2$ if the $n$th digit of $x_n$ is $1$, and $1$ otherwise.
+\autoref{fig:analysis-i:decimal-diagonal} shows the first four choices.
+
+\begin{marginfigure}
+  \centering
+  \input{figures/foundations/decimal-diagonal}
+  \caption[Changing the diagonal digits.]{Suppose
+    the list starts with $1/8$, $1/3$, $1/9$ and $1/7$. The shaded
+    digits $1,3,1,8$ determine the first four digits $2,1,2,1$ of $x$.}
+  \label{fig:analysis-i:decimal-diagonal}
+\end{marginfigure}
+
+The expansion of $x$ contains only the digits $1$ and $2$, so it
+is unique. For each $n$, it differs from the expansion of $x_n$
+in the $n$th place. Hence $x\ne x_n$ for every $n$. It follows
+that $(0,1)$, and therefore $\R$, is uncountable.
+
+% IMG_9716. Bounded degree alone still leaves infinitely many choices of
+% coefficients. Bound both for a finite stage and retain the tuple proof.
+\Needspace{8\baselineskip}
+\subsection{Enumeration of the real algebraic numbers}
+The proof of \autoref{thm:analysis-i:real-algebraic-numbers}
+groups polynomials by degree. An enumeration cannot exhaust
+one degree before proceeding to the next, since each group is
+infinite. For example, the quadratic polynomials
+\[
+  P(x)=ax^2+bx+c,\qquad a,b,c\in\Z,\quad a\ne0
+\]
+correspond to integer triples with $a\ne0$. Bounding the absolute
+values of $a,b,c$ leaves only finitely many triples.
+
+\historynote*{Cantor sent Dedekind a proposed uncountability argument
+on 7 December 1873~\cite{CantorDedekind1873}. The 1874 paper then
+contrasts the algebraic numbers with the real continuum
+~\cite{Cantor1874}. The correspondence documents an exchange of
+ideas. It should be distinguished from a joint publication. The
+result proves the existence of transcendental numbers by counting.}
+
+For arbitrary degrees we bound the degree and the coefficients
+simultaneously. At stage $n\ge1$, consider all nonzero polynomials
+of the form
+\[
+  a_0+a_1x+\cdots+a_nx^n,\qquad a_j\in\Z,\quad |a_j|\le n.
+\]
+Each of the $n+1$ coefficients has $2n+1$ possible values. Excluding
+the zero tuple leaves $(2n+1)^{n+1}-1$ tuples. Order them by the
+first coordinate at which they differ, then
+list the real roots of each polynomial in increasing order,
+omitting repetitions. For example, $x^2-2$ first occurs at stage
+$2$ and $x^3-2$ at stage $3$.
+
+By \autoref{thm:analysis-i:polynomial-root-bound}, each stage
+contributes finitely many roots, just as each diagonal of the
+fraction grid contributes finitely many rational numbers.
+Every nonzero polynomial with integer coefficients occurs as soon
+as $n$ is at least its degree and the absolute value of each of
+its coefficients. Thus the enumeration includes every real
+algebraic number.
+
+\subsection{Cardinality of the transcendental numbers}
+\begin{proposition}
+  \label{thm:analysis-i:algebraic-transcendental-cardinalities}
+  The set $\mathcal T=\R\setminus\mathcal A$ has cardinality $\mathfrak c$.
+\end{proposition}
+\begin{proof}
+  By \autoref{thm:analysis-i:real-algebraic-numbers},
+  $\mathcal A$ is countably infinite. If $\mathcal T$ were also
+  countable, interleaving the two enumerations would give an
+  enumeration of $\R$, contradicting the diagonal argument.
+
+  To construct a bijection from $\R$ to $\mathcal T$,
+  we need only rearrange countably many points.
+  Choose distinct
+  $t_1,t_2,\ldots\in\mathcal T$, and enumerate
+  $\mathcal A=\{a_1,a_2,\ldots\}$ without repetition.
+  For instance, take $t_n=e+n$. The substitution
+  in \autoref{ex:analysis-i:transcendental-shift} works for every
+  integer $n$.
+  Map $a_n$ to $t_{2n}$ and $t_n$ to $t_{2n-1}$, and leave every other
+  transcendental number fixed. This is a bijection from $\R$ to
+  $\mathcal T$, proving the cardinality assertion.
+\end{proof}
+
+\marginnote{More generally, the finite strings
+  over a finite alphabet form a countable set. For each length
+  there are finitely many strings. Thus any notation using only
+  finite strings over such an alphabet can specify at most
+  countably many real numbers.}
+Counting proves that transcendental numbers exist, without identifying a
+particular one. The transcendence of $e$ and
+that of $\pi$ require separate arguments.
+
+\subsection{Comparison of cardinalities}
+Combining \autoref{sec:analysis-i:sets-and-countable-sets},
+\autoref{thm:analysis-i:real-algebraic-numbers} and
 \autoref{thm:analysis-i:algebraic-transcendental-cardinalities} gives
 \[
-  |\N|=|\Q|=|\mathcal A|=\aleph_0,
-  \qquad
-  |\R|=|\mathcal T|=\mathfrak c=2^{\aleph_0}.
+  |\N|=|\Z|=|\Q|=|\mathcal A|=\aleph_0
+  < 2^{\aleph_0}=\mathfrak c=|\R|=|\mathcal T|.
 \]
+
 Here $\aleph_0$, read ``aleph zero,'' is the smallest infinite
 cardinality, and the continuum $\mathfrak c$ is strictly larger.
+The integers admit the enumeration
+$0,1,-1,2,-2,\ldots$.
 Thus the step from $\Q$ to all real algebraic numbers adds numbers
 such as $\sqrt2$ without increasing cardinality. The transcendental
 reals alone already have the cardinality of the whole real line.
@@ -72,10 +383,301 @@ reals alone already have the cardinality of the whole real line.
 Since $a+bi$ corresponds to the pair $(a,b)$, the square-cardinality
 result in \autoref{ex:ps01:square-cardinality} and a bijection
 $(0,1)\to\R$ give $|\C|=|\R^2|=\mathfrak c$.
-A proper subset can therefore have the same cardinality as its
-containing set.
+Thus the real line and the complex plane have
+the same cardinality. As \autoref{fig:analysis-i:countability-boundary}
+shows, the only increase in cardinality occurs in passing from
+$\mathcal A$ to $\R$.
 
-\subsection{Aleph one and beyond}
+\begin{figure}[htbp]
+  \centering
+  \input{figures/foundations/countability-boundary}
+  \caption[Countability along the chain of number systems.]{Every
+    inclusion is strict. Only the step from $\mathcal A$ to $\R$
+    increases cardinality. The numbers added at this step form
+    $\mathcal T$.}
+  \label{fig:analysis-i:countability-boundary}
+\end{figure}
+
+% IMG_9715--IMG_9717. Density is always relative to an ambient space.
+\subsection{Density and the ambient space}
+\label{sec:analysis-i:density-of-number-systems}
+\index{density}
+The sets $\Z$, $\Q$ and $\mathcal A$ have the same cardinality,
+but they differ in how their elements are distributed on the real
+line. For example, the interval $(1/4,1/2)$ contains infinitely
+many rational numbers and no integers.
+
+\begin{definition}[Density in an ambient space]
+  \label{thm:analysis-i:density-ambient}
+  Let $X\subseteq Y\subseteq\C$. The set $X$ is \emph{dense in $Y$}
+  if for every $y\in Y$ and every $\varepsilon>0$ there exists
+  $x\in X$ such that $|x-y|<\varepsilon$.
+\end{definition}
+
+Every set is dense in itself, since one may take $x=y$.
+For $Y=\R$, the definition is equivalent to the interval criterion
+in \autoref{thm:analysis-i:dense-subset}. Every open interval
+$(a,b)$ with $a<b$ must contain a point of $X$.
+\autoref{fig:analysis-i:density-intervals} illustrates this criterion.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/foundations/density-intervals}
+  \caption[Testing density with intervals.]{The
+    first line shows the test for $\Q$ in $\R$. The other two lines
+    show all the integers inside the indicated intervals. Each line
+    has its own scale.}
+  \label{fig:analysis-i:density-intervals}
+\end{figure}
+
+The interval $(-\sqrt2,\sqrt2)$ contains the three integers
+$-1,0,1$. A single interval without integers, such as $(1/4,1/2)$,
+suffices to disprove density. Its midpoint $3/8$ is rational and
+no integer lies within $1/8$ of it. Thus neither $\N$ nor $\Z$
+is dense even in $\Q$.
+
+By \autoref{thm:analysis-i:rational-density}, every real number
+can be approximated arbitrarily closely by rationals. This holds
+in particular for every real algebraic number, so $\Q$ is dense
+in $\mathcal A$.
+
+\subsection{Disjoint dense subsets of the real line}
+% IMG_9717 suggests deducing density of the complement from density
+% alone. It is countability of A that prevents A from filling an interval.
+The complement of a dense set need not be dense. For example,
+$\R\setminus\{0\}$ is dense in $\R$ and its complement is a
+singleton. In the case of $\mathcal A$, the decisive property
+is countability.
+
+\begin{proposition}[Density of the transcendental numbers]
+  \label{thm:analysis-i:density-transcendental}
+  Every nonempty open interval in $\R$ contains uncountably many
+  transcendental numbers. In particular, $\mathcal T$ is dense in $\R$.
+\end{proposition}
+\begin{proof}
+  Let $a<b$. The map $t\mapsto a+(b-a)t$ is a bijection from
+  $(0,1)$ onto $(a,b)$, so $(a,b)$ is uncountable. By
+  \autoref{thm:analysis-i:real-algebraic-numbers},
+  $(a,b)\cap\mathcal A$ is countable. If $(a,b)\cap\mathcal T$
+  were also countable, their union $(a,b)$ would be countable,
+  a contradiction.
+\end{proof}
+
+Thus $\mathcal A$ and $\mathcal T$ are disjoint dense subsets
+of $\R$. To construct a transcendental number in a given interval
+$(a,b)$, choose $q\in\Q$ with $a-e<q<b-e$. Then
+\[
+  a<q+e<b.
+\]
+The substitution $P(x+q)$ in
+\autoref{ex:analysis-i:transcendental-shift}, followed by clearing
+denominators, shows that $q+e$ is transcendental. Consequently,
+$\{q+e\mid q\in\Q\}$ is a countable dense subset of $\R$
+contained in $\mathcal T$.
+
+Similarly, choose $q\in\Q$ with $a-\sqrt2<q<b-\sqrt2$. The number
+$q+\sqrt2$ belongs to $(a,b)$ and satisfies $(x-q)^2-2=0$.
+It is irrational because subtracting $q$ leaves $\sqrt2$.
+Thus the algebraic irrationals $\mathcal A\setminus\Q$ are also
+dense in $\R$.
+
+\subsection{From the real line to the complex plane}
+Although $\R$ and $\C$ have the same cardinality, $\R$ is not
+dense in $\C$. Indeed, for every $x\in\R$,
+\[
+  |x-i|=\sqrt{x^2+1}\ge1.
+\]
+The open disc of radius $1$ about $i$ is disjoint from the real
+axis. Hence no subset of $\R$ is dense in $\C$.
+
+Rational approximation in each coordinate gives a countable dense
+subset of the plane. Given $z=a+bi$ and $\varepsilon>0$, choose
+$p,q\in\Q$ with $|p-a|<\varepsilon/2$ and $|q-b|<\varepsilon/2$.
+Then
+\[
+  |(p+qi)-z|\le |p-a|+|q-b|<\varepsilon.
+\]
+Thus $\Q+i\Q=\{p+qi\mid p,q\in\Q\}$ is dense in $\C$. Its
+elements correspond bijectively to the pairs in $\Q^2$, which
+can be enumerated by placing a list of the rationals along each
+axis of the grid in \autoref{fig:countable-grid}.
+
+\subsection{Completeness in the usual distance}
+\label{sec:analysis-i:completeness-of-number-systems}
+\index{completeness}
+% IMG_9715, IMG_9717. Keep the distinction between a visible gap in a
+% set and a limit missing from that set in its usual distance.
+Density concerns approximation of points in an ambient space.
+Completeness concerns convergence within the set itself.
+
+\begin{definition}[Completeness in the usual distance]
+  \label{thm:analysis-i:completeness-usual-distance}
+  A set $X\subseteq\C$ is \emph{complete} in the distance $|x-y|$
+  if every Cauchy sequence in $X$ converges to a point of $X$.
+\end{definition}
+
+For a Cauchy sequence of integers, taking $\varepsilon=1$ shows
+that any two terms sufficiently far along the sequence differ by
+less than $1$. Distinct integers are at least one unit apart, so
+the sequence is eventually constant. Its limit is this constant
+value. The same argument applies to sequences of natural numbers.
+Thus both $\Z$ and $\N$ are complete.
+
+The decimal truncations of $\sqrt2$ in \autoref{fig:decimal-sqrt-two}
+show why the same conclusion fails for $\Q$. Write
+\[
+  q_n=\frac{\lfloor10^n\sqrt2\rfloor}{10^n},
+  \qquad q_n<\sqrt2<q_n+10^{-n}\quad(n\ge0).
+\]
+For $m\ge n$, the truncations agree through the first $n$ decimal
+places, so $0\le q_m-q_n<10^{-n}$. Thus $(q_n)$ is Cauchy in
+$\Q$ and converges to $\sqrt2$ in $\R$. Any rational limit would
+also be a real limit, contrary to uniqueness since $\sqrt2\notin\Q$.
+Hence $\Q$ is dense in $\R$ and incomplete.
+
+\subsection{Six forms of incompleteness in the rationals}
+% IMG_9717. The order here follows the handwritten recap. The proof
+% cycle in the earlier section has a different order.
+By \autoref{thm:analysis-i:completeness-equivalences}, the six
+forms of completeness are equivalent in an Archimedean ordered
+field. Since $\Q$ is such a field, the failure of Cauchy
+completeness implies the failure of the other five properties.
+The same approximations to $\sqrt2$ yield explicit counterexamples
+in each case, as illustrated in
+\autoref{fig:analysis-i:completeness-at-root-two}.
+
+\begin{figure*}[htbp]
+  \centering
+  \input{figures/foundations/completeness-at-root-two}
+  \caption[Six tests at the square root of two.]{The
+    expressions below the boxes identify the sets, sequences and
+    intervals used to test each property. The arrows follow from
+    the equivalences proved in the order shown in
+    \autoref{fig:completeness-cycle}.}
+  \label{fig:analysis-i:completeness-at-root-two}
+\end{figure*}
+
+\begin{description}
+  \item[LUBP] Take $S=\{q\in\Q\mid q^2<2\}$. Its real supremum is
+    $\sqrt2$. Indeed, $\sqrt2$ bounds $S$ above, and the sequence
+    $(q_n)$ in $S$ converges to $\sqrt2$. Every rational upper bound $u$
+    therefore exceeds $\sqrt2$. A rational strictly between
+    $\sqrt2$ and $u$ is a smaller upper bound. There is no least
+    rational upper bound.
+
+  \item[MCT] The $q_n$ are nondecreasing and bounded above by $2$.
+    In $\R$, let $s=\sup\{q_n\mid n\ge0\}$. For every
+    $\varepsilon>0$, $s-\varepsilon$ fails to be an upper bound.
+    Hence $q_N>s-\varepsilon$ for some $N$, and
+    $s-\varepsilon<q_N\le q_n\le s$ for $n\ge N$. Thus $q_n\to s$
+    in $\R$, where $s=\sqrt2$. The sequence has no limit in $\Q$.
+
+  \item[CC] The estimate $|q_m-q_n|<10^{-n}$ for $m\ge n$ uses
+    only rationals. It gives a Cauchy sequence with no rational limit.
+
+  \item[DC] Put $L=\{q\in\Q\mid q<\sqrt2\}$ and $U=\Q\setminus L$.
+    By rational density, $L$ has no greatest element and $U$ has
+    no least element. The cut therefore has no boundary in $\Q$.
+
+  \item[NIP] The intervals $I_n=[q_n,q_n+10^{-n}]\cap\Q$ are
+    nonempty, bounded and closed in $\Q$. Each new digit selects
+    one tenth of the preceding interval. The only real number in all
+    the corresponding real intervals is $\sqrt2$, since their lengths
+    tend to zero. Thus $\bigcap_{n\ge0} I_n=\varnothing$.
+
+  \item[BWT] The sequence $(q_n)$ is bounded. Every subsequence
+    $(q_{n_k})$ still converges in $\R$ to $\sqrt2$. No subsequence
+    converges in $\Q$.
+\end{description}
+
+\subsection{Completeness of the number systems}
+The incompleteness of $\Q$ is a consequence of a general
+relation between density and completeness.
+
+\begin{proposition}[Complete dense subsets]
+  \label{thm:analysis-i:complete-dense-subsets}
+  Let $X\subseteq Y\subseteq\C$. If $X$ is dense in $Y$ and
+  complete in the usual distance, then $X=Y$.
+\end{proposition}
+\begin{proof}
+  Fix $y\in Y$. By \autoref{thm:analysis-i:density-ambient}, for
+  each $n\ge1$ there exists $x_n\in X$ with $|x_n-y|<1/n$.
+  Thus $x_n\to y$, so $(x_n)$ is Cauchy. By completeness it
+  converges to some $x\in X$. Uniqueness of limits gives $y=x$,
+  hence $y\in X$. Since $y$ was arbitrary, $Y\subseteq X$.
+\end{proof}
+
+Every subset of $\R$ containing $\Q$ is dense in $\R$. Hence
+the only complete subset of $\R$ containing $\Q$ is $\R$ itself.
+By \autoref{thm:analysis-i:real-algebraic-numbers} and
+\autoref{thm:analysis-i:density-transcendental}, $\mathcal A$ and
+$\mathcal T$ are proper dense subsets of $\R$, so both are incomplete.
+
+Passing from $\Q$ to $\mathcal A$ supplies the limit $\sqrt2$ of
+$(q_n)$. The decimal truncations of $e$, however, are rational,
+hence algebraic, and form a Cauchy sequence whose limit $e$ is
+transcendental.
+
+Conversely, the sequence $(e/n)$ lies in $\mathcal T$ and converges
+to the algebraic number $0$. Indeed, if $P(e/n)=0$ for some nonzero
+polynomial $P$ with integer coefficients, clearing denominators
+in $P(x/n)$ would yield a nonzero polynomial with integer
+coefficients and root $e$.
+
+The irrational numbers contain $\mathcal T$, so they are dense in
+$\R$ and have cardinality $\mathfrak c$. The algebraic irrationals
+form a countably infinite dense subset of $\R$. Both sets contain
+the sequence $(\sqrt2/n)$ and exclude its limit $0$.
+
+For $\C$ use the usual distance $|z-w|$. If $z_n=a_n+b_ni$ is
+Cauchy, then
+\[
+  |a_m-a_n|\le |z_m-z_n|,\qquad |b_m-b_n|\le |z_m-z_n|.
+\]
+Both coordinate sequences are Cauchy in $\R$. Completeness of
+$\R$ gives $a_n\to a$ and $b_n\to b$, and
+$|z_n-(a+bi)|\le |a_n-a|+|b_n-b|\to0$. Thus $\C$ is complete.
+By \autoref{thm:analysis-i:complete-dense-subsets}, the proper
+dense subset $\Q+i\Q$ is incomplete. It contains the sequence
+$(q_n)$, whose limit $\sqrt2$ lies outside it.
+
+\autoref{tab:analysis-i:number-systems} compares cardinality,
+closure and completeness in the common ambient space $\C$.
+A complete subset contains the limit of each sequence in it
+that converges in $\C$, since every convergent sequence is Cauchy.
+For a sequence of real numbers, the imaginary parts are all zero.
+Its limit in $\C$, when it exists, is therefore real.
+
+\begin{table}[htbp]
+  \centering
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    Set & Cardinality & Closure in $\C$ & Complete? \\
+    \midrule
+    $\N$ & $\aleph_0$ & $\N$ & Yes \\
+    $\Z$ & $\aleph_0$ & $\Z$ & Yes \\
+    $\Q$ & $\aleph_0$ & $\R$ & No \\
+    $\mathcal A$ & $\aleph_0$ & $\R$ & No \\
+    $\mathcal A\setminus\Q$ & $\aleph_0$ & $\R$ & No \\
+    $\mathcal T$ & $\mathfrak c$ & $\R$ & No \\
+    $\R\setminus\Q$ & $\mathfrak c$ & $\R$ & No \\
+    $\R$ & $\mathfrak c$ & $\R$ & Yes \\
+    $\Q+i\Q$ & $\aleph_0$ & $\C$ & No \\
+    $\C$ & $\mathfrak c$ & $\C$ & Yes \\
+    \bottomrule
+  \end{tabular}
+  \caption[Cardinality, closure and completeness.]{The
+    closure of each set consists of all limits in $\C$ of sequences
+    from that set. For example, $\Q$ and $\Z$ have the same
+    cardinality, whereas $\Q$ and $\mathcal T$ have the same closure.}
+  \label{tab:analysis-i:number-systems}
+\end{table}
+
+\Needspace{10\baselineskip}
+\subsection{Successor cardinals and the continuum hypothesis}
+Only $\aleph_0$ and $\mathfrak c$ occur in
+\autoref{tab:analysis-i:number-systems}. The continuum hypothesis
+concerns the existence of an intermediate cardinality.
 The next infinite cardinalities are written
 \[
   \aleph_0<\aleph_1<\aleph_2<\aleph_3<\cdots.
@@ -89,3 +691,19 @@ The \emph{Continuum Hypothesis} (CH) asserts that
 $\mathfrak c=\aleph_1$. Uncountability alone does not establish this
 equality. The bare $\aleph$ used in some exercises denotes
 $\mathfrak c$.
+
+\subsection{Exercises on transcendence}
+The first exercise asks for the cardinality conclusion under CH, although
+\autoref{thm:analysis-i:algebraic-transcendental-cardinalities}
+establishes it without that additional hypothesis. The exercise writes
+$\mathbb T$ for $\mathcal T$.
+The second applies the definition of transcendence to linear independence.
+
+\input{problems/ps01/06-transcendental-cardinality/problem}
+\Needspace{15\baselineskip}
+\input{problems/ps01/07-linear-independence/problem}
+
+The definitions of density and completeness
+used here depend on the distance $|x-y|$. The next chapter
+introduces the general notion of a metric and examines how it
+determines convergence and closure.

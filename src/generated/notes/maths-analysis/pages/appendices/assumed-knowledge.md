@@ -2,8 +2,8 @@
 title: "Assumed knowledge"
 group: "Appendices"
 order: 17
-page: "217"
-outline: [{"id": "sec:appendix:map-properties", "title": "B.1 Injective, surjective, and bijective maps", "level": 2}, {"id": "functions-domains-and-codomains", "title": "Functions, domains, and codomains", "level": 3}, {"id": "surjectivity", "title": "Surjectivity", "level": 3}, {"id": "injectivity", "title": "Injectivity", "level": 3}, {"id": "bijectivity", "title": "Bijectivity", "level": 3}, {"id": "examples-in-euclidean-spaces", "title": "Examples in Euclidean spaces", "level": 3}, {"id": "an-injective-inclusion-of-a-plane.", "title": "An injective inclusion of a plane.", "level": 5}, {"id": "a-surjective-coordinate-projection.", "title": "A surjective coordinate projection.", "level": 5}, {"id": "a-bijective-coordinate-swap.", "title": "A bijective coordinate swap.", "level": 5}, {"id": "sec:appendix:divisibility", "title": "B.2 Divisibility, primes, and greatest common divisors", "level": 2}, {"id": "divisibility-and-multiples", "title": "Divisibility and multiples", "level": 3}, {"id": "greatest-common-divisors-and-lowest-terms", "title": "Greatest common divisors and lowest terms", "level": 3}, {"id": "prime-divisors-and-euclids-lemma", "title": "Prime divisors and Euclid’s lemma", "level": 3}, {"id": "how-the-prime-root-contradiction-uses-gcd", "title": "How the prime-root contradiction uses GCD", "level": 3}]
+page: "243"
+outline: [{"id": "sec:appendix:map-properties", "title": "B.1 Injective, surjective, and bijective maps", "level": 2}, {"id": "functions-domains-and-codomains", "title": "Functions, domains, and codomains", "level": 3}, {"id": "surjectivity", "title": "Surjectivity", "level": 3}, {"id": "injectivity", "title": "Injectivity", "level": 3}, {"id": "bijectivity", "title": "Bijectivity", "level": 3}, {"id": "examples-in-euclidean-spaces", "title": "Examples in Euclidean spaces", "level": 3}, {"id": "an-injective-inclusion-of-a-plane.", "title": "An injective inclusion of a plane.", "level": 4}, {"id": "a-surjective-coordinate-projection.", "title": "A surjective coordinate projection.", "level": 4}, {"id": "a-bijective-coordinate-swap.", "title": "A bijective coordinate swap.", "level": 4}, {"id": "sec:appendix:divisibility", "title": "B.2 Divisibility, primes, and greatest common divisors", "level": 2}, {"id": "divisibility-and-multiples", "title": "Divisibility and multiples", "level": 3}, {"id": "greatest-common-divisors-and-lowest-terms", "title": "Greatest common divisors and lowest terms", "level": 3}, {"id": "prime-divisors-and-euclids-lemma", "title": "Prime divisors and Euclid’s lemma", "level": 3}, {"id": "how-the-prime-root-contradiction-uses-gcd", "title": "How the prime-root contradiction uses GCD", "level": 3}]
 ---
 
 # Appendix B. Assumed knowledge {id="ch:appendix:assumed-knowledge"}
@@ -42,11 +42,11 @@ $$
 f(a_1)=f(a_2)\quad\Longrightarrow\quad a_1=a_2.
 $$
 
-[^107] Each codomain element has at most one input mapping to it. Some codomain elements may have no such input, as the left panel of [Figure B.1](/notes/maths-analysis/appendices/assumed-knowledge/#fig:recall:map-properties) shows. :span[]{id="index:injective-map:1"}
+[^108] Each codomain element has at most one input mapping to it. Some codomain elements may have no such input, as the left panel of [Figure B.1](/notes/maths-analysis/appendices/assumed-knowledge/#fig:recall:map-properties) shows. :span[]{id="index:injective-map:1"}
 
-:::notes{id="footnotes-105"}
+:::notes{id="footnotes-107"}
 
-[^107]: As a mnemonic, think of the *in* in *injective* as a reminder to check the *inputs*. Different inputs must remain distinguishable through their outputs.
+[^108]: As a mnemonic, think of the *in* in *injective* as a reminder to check the *inputs*. Different inputs must remain distinguishable through their outputs.
 
 :::
 
@@ -77,7 +77,7 @@ Figure B.1. Three maps between finite sets. Each dot is an element. The left map
 
 The same definitions apply to maps between spaces such as $\mathbb{R}^2$ and $\mathbb{R}^3$. The domain and codomain are part of each example.
 
-##### An injective inclusion of a plane. {id="an-injective-inclusion-of-a-plane."}
+#### An injective inclusion of a plane. {id="an-injective-inclusion-of-a-plane."}
 
 Consider
 
@@ -89,17 +89,17 @@ Different pairs retain their distinct first two coordinates, so $Z$ is injective
 
 ::::figure{id="fig:recall:plane-inclusion"}
 
-[![Schematic inclusion Z\:\\mathbb\{R\}^2\\to\\mathbb\{R\}^3. The shaded region depicts part of the xy-plane, which continues beyond the drawing. The marked input maps to a point in this plane. Distinct input coordinates remain distinct after inclusion.](/notes/maths-analysis/figures/map-plane-inclusion.svg){.tikz-diagram}](/notes/maths-analysis/figures/map-plane-inclusion.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![The inclusion Z(x,y)=(x,y,0) sends distinct inputs to distinct points in the xy-plane. The shading shows only part of that plane.](/notes/maths-analysis/figures/map-plane-inclusion.svg){.tikz-diagram}](/notes/maths-analysis/figures/map-plane-inclusion.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure B.2. Schematic inclusion $Z:\mathbb{R}^2\to\mathbb{R}^3$. The shaded region depicts part of the $xy$-plane, which continues beyond the drawing. The marked input maps to a point in this plane. Distinct input coordinates remain distinct after inclusion.
+Figure B.2. The inclusion $Z(x,y)=(x,y,0)$ sends distinct inputs to distinct points in the $xy$-plane. The shading shows only part of that plane.
 
 :::
 
 ::::
 
-##### A surjective coordinate projection. {id="a-surjective-coordinate-projection."}
+#### A surjective coordinate projection. {id="a-surjective-coordinate-projection."}
 
 Consider
 
@@ -111,17 +111,17 @@ Every pair $(y,z)$ is attained, for instance from $(0,y,z)$, so $U$ is surjectiv
 
 ::::figure{id="fig:recall:coordinate-projection"}
 
-[![Schematic projection U\:\\mathbb\{R\}^3\\to\\mathbb\{R\}^2. The marked inputs lie on a line parallel to the x-axis and have the same y,z coordinates. They map to the same pair. Every pair in the codomain is attained.](/notes/maths-analysis/figures/map-coordinate-projection.svg){.tikz-diagram}](/notes/maths-analysis/figures/map-coordinate-projection.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![The projection U(x,y,z)=(y,z) sends the marked inputs on a line parallel to the x-axis to the same pair. Every pair in \\mathbb\{R\}^2 is attained.](/notes/maths-analysis/figures/map-coordinate-projection.svg){.tikz-diagram}](/notes/maths-analysis/figures/map-coordinate-projection.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure B.3. Schematic projection $U:\mathbb{R}^3\to\mathbb{R}^2$. The marked inputs lie on a line parallel to the $x$-axis and have the same $y,z$ coordinates. They map to the same pair. Every pair in the codomain is attained.
+Figure B.3. The projection $U(x,y,z)=(y,z)$ sends the marked inputs on a line parallel to the $x$-axis to the same pair. Every pair in $\mathbb{R}^2$ is attained.
 
 :::
 
 ::::
 
-##### A bijective coordinate swap. {id="a-bijective-coordinate-swap."}
+#### A bijective coordinate swap. {id="a-bijective-coordinate-swap."}
 
 Consider
 
@@ -133,11 +133,11 @@ Each output $(a,b)$ has exactly one preimage, namely $(b,a)$. Thus $B$ is biject
 
 ::::figure{id="fig:recall:coordinate-swap"}
 
-[![Schematic coordinate swap in \\mathbb\{R\}^2. The dashed diagonal in each coordinate system is x=y. The marked point and its image have exchanged coordinates. Each output has exactly one input.](/notes/maths-analysis/figures/map-coordinate-swap.svg){.tikz-diagram}](/notes/maths-analysis/figures/map-coordinate-swap.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![Swapping x and y reflects the marked point across the dashed line x=y. Each output has exactly one input.](/notes/maths-analysis/figures/map-coordinate-swap.svg){.tikz-diagram}](/notes/maths-analysis/figures/map-coordinate-swap.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure B.4. Schematic coordinate swap in $\mathbb{R}^2$. The dashed diagonal in each coordinate system is $x=y$. The marked point and its image have exchanged coordinates. Each output has exactly one input.
+Figure B.4. Swapping $x$ and $y$ reflects the marked point across the dashed line $x=y$. Each output has exactly one input.
 
 :::
 
@@ -193,7 +193,7 @@ In particular, $p\mid a^2$ implies $p\mid a$, since $a^2=a\cdot a$. Repeated app
 
 ### How the prime-root contradiction uses GCD {id="how-the-prime-root-contradiction-uses-gcd"}
 
-In [Exercise 1.11.2](/notes/maths-analysis/analysis-i/sets-and-foundations/#ex:ps01:prime-roots), $p$ is prime and we suppose for a contradiction that $\sqrt p$ has a lowest-terms representation,
+In [Exercise 1.9.2](/notes/maths-analysis/analysis-i/sets-and-foundations/#ex:ps01:prime-roots), $p$ is prime and we suppose for a contradiction that $\sqrt p$ has a lowest-terms representation,
 
 $$
 \sqrt p=\frac ab,\qquad

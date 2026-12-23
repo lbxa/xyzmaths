@@ -1,8 +1,8 @@
 ---
 key: "ps05:bilinear-antisymmetry"
 source: "problems/ps05/01-bilinear-antisymmetry/problem"
-title: "Exercise"
-number: "5.1.3"
+title: "Antisymmetry from vanishing on equal inputs"
+number: "5.1.2"
 assignment: "ps05"
 question: 1
 statement-page: "linear-algebra-i/determinants"

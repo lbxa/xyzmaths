@@ -1,11 +1,11 @@
 ---
 key: "ps06:exponential-dominates-powers"
 source: "problems/ps06/03-exponential-dominates-powers/problem"
-title: "Exercise"
-number: "8.6.16"
+title: "Exponential decay versus powers"
+number: "5.5.6"
 assignment: "ps06"
 question: 3
-statement-page: "analysis-i/sequences-and-series-of-functions"
+statement-page: "analysis-i/continuity"
 solution-page: "appendices/exercise-solutions"
 ---
 

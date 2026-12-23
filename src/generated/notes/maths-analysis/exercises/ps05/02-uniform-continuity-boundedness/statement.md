@@ -1,8 +1,8 @@
 ---
 key: "ps05:uniform-continuity-boundedness"
 source: "problems/ps05/02-uniform-continuity-boundedness/problem"
-title: "Exercise"
-number: "5.4.3"
+title: "Boundedness of uniformly continuous functions"
+number: "5.4.5"
 assignment: "ps05"
 question: 2
 statement-page: "analysis-i/continuity"

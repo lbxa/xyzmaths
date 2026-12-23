@@ -1,0 +1,17 @@
+% Lucas Barbosa, IMG_9717. A second traversal of the equivalent properties.
+% The labels underneath name the objects in the one example, not proof dependencies.
+\begin{tikzpicture}[analysis diagram]
+  \foreach \x/\name/\object in {
+    0/LUBP/{\sup S},
+    2.62/MCT/{q_n\le q_{n+1}},
+    5.24/CC/{|q_m-q_n|},
+    7.86/DC/{L\mid U},
+    10.48/NIP/{I_0\supseteq I_1\supseteq\cdots},
+    13.1/BWT/{(q_{n_k})}} {
+    \node[analysis property] (\name) at (\x,0) {\name};
+    \node at (\x,-0.94) {$\object$};
+  }
+  \foreach \first/\second in {LUBP/MCT,MCT/CC,CC/DC,DC/NIP,NIP/BWT} {
+    \draw[->] (\first) -- (\second);
+  }
+\end{tikzpicture}

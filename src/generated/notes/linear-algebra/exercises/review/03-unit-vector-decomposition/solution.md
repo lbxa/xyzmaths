@@ -6,11 +6,11 @@
 
 ::::figure{id="fig:review:unit-vector-decomposition"}
 
-[![In this schematic drawing, the tick at v marks one unit. The perpendicular from w meets the line through 0 and v at cv.](/notes/linear-algebra/figures/unit-vector-decomposition.svg){.tikz-diagram}](/notes/linear-algebra/figures/unit-vector-decomposition.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![The tick at v marks one unit. The perpendicular from w meets the line through 0 and v at cv.](/notes/linear-algebra/figures/unit-vector-decomposition.svg){.tikz-diagram}](/notes/linear-algebra/figures/unit-vector-decomposition.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure C.4. In this schematic drawing, the tick at $v$ marks one unit. The perpendicular from $w$ meets the line through $0$ and $v$ at $cv$.
+Figure C.4. The tick at $v$ marks one unit. The perpendicular from $w$ meets the line through $0$ and $v$ at $cv$.
 
 :::
 

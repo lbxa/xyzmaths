@@ -1,7 +1,7 @@
 ---
 key: "ps04:adapted-bases"
 source: "problems/ps04/04-adapted-bases/problem"
-title: "Exercise"
+title: "Bases adapted to a kernel and image"
 number: "4.3.16"
 assignment: "ps04"
 question: 4

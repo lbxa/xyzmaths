@@ -1,8 +1,8 @@
 ---
 key: "ps02:newton-iteration"
 source: "problems/ps02/06-newton-iteration/problem"
-title: "Exercise"
-number: "1.11.8"
+title: "Newton's method for a continued fraction"
+number: "1.9.8"
 assignment: "ps02"
 question: 6
 statement-page: "analysis-i/sets-and-foundations"

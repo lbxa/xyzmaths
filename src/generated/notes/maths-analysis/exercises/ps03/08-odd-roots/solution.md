@@ -28,7 +28,7 @@ $$
 s=p(g(s))\geq p(g(t))=t,
 $$
 
-a contradiction. Hence $g(s)<g(t)$, which also proves injectivity. For any $x\in\mathbb{R}$, we have $g(x^n)=x$, so $g$ is surjective as well. Therefore the real $n$th root function is a strictly increasing bijection from $\mathbb{R}$ to itself. [Figure C.16](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps03:odd-root-inverse) illustrates this inverse relationship for $n=3$.
+a contradiction. Hence $g(s)<g(t)$, which also proves injectivity. For any $x\in\mathbb{R}$, we have $g(x^n)=x$, so $g$ is surjective as well. Therefore the real $n$th root function is a strictly increasing bijection from $\mathbb{R}$ to itself. [Figure C.8](/notes/maths-analysis/appendices/exercise-solutions/#fig:ps03:odd-root-inverse) illustrates this inverse relationship for $n=3$.
 
 :::::div{class="margin-figure"}
 
@@ -38,7 +38,7 @@ a contradiction. Hence $g(s)<g(t)$, which also proves injectivity. For any $x\in
 
 :::figcaption
 
-Figure C.16. The graphs of $y=x^3$ and $y=x^{1/3}$ are reflections of one another across $y=x$. Both are strictly increasing.
+Figure C.8. The graphs of $y=x^3$ and $y=x^{1/3}$ are reflections of one another across $y=x$. Both are strictly increasing.
 
 :::
 

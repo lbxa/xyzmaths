@@ -2,7 +2,7 @@
 key: "ps11:euler-constant-estimate"
 source: "problems/ps11/05-euler-constant-estimate/problem"
 title: "An estimate for Euler's constant"
-number: "7.5.29"
+number: "7.6.17"
 assignment: "ps11"
 question: 5
 statement-page: "analysis-i/riemann-integration"

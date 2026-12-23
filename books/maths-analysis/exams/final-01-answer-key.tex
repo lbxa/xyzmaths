@@ -1,0 +1,105 @@
+% !TEX program = pdflatex
+\def\examanswers{%
+  \TruthAnswers{T,F,T,F,T,T,F,T,T,F,F,T,F,T}
+
+  % Problem 2
+  \Answer{Take $I_n=(0,1/n)$. Their intersection is empty because any
+    $x>0$ exceeds $1/n$ for sufficiently large $n$. The intervals are not closed.}
+  \Answer{Let $q_n=\lfloor 10^n\sqrt2\rfloor/10^n$ and take
+    $I_n=[q_n,q_n+10^{-n}]\cap\Q$. These are nonempty, nested, closed
+    in $\Q$ and bounded. Their lengths tend to zero and the only possible
+    common point is $\sqrt2\notin\Q$. The rationals are incomplete.}
+
+  % Problem 3
+  \Answer{At $x=0$, $f_n(0)=0$. For fixed $x>0$,
+    $0\le f_n(x)\le 1/(nx)\to0$.}
+  \Answer{Take $x_n=1/n$. Then $f_n(x_n)=1/2$ for all $n$, so
+    $\sup_{[0,1]}|f_n|\ge1/2$.}
+  \Answer{Take $x_n=n$, $y_n=n+1/n$. Then $|x_n-y_n|\to0$ but
+    $|x_n^2-y_n^2|=2+1/n^2\not\to0$. No single $\delta$ works on $\R$.}
+
+  % Problem 4
+  \Answer{The root-test limit for the absolute terms is $|x|/\sqrt3$.
+    Thus the series converges absolutely for $|x|<\sqrt3$ and
+    diverges for $|x|>\sqrt3$. At $|x|=\sqrt3$, the absolute series
+    is $\sum 1/n^k$, which converges exactly when $k>1$.}
+  \Answer{By rationalizing,
+    \[
+      0<\frac1{\sqrt n}-\frac1{\sqrt{n+a}}
+      =\frac{a}{\sqrt n\sqrt{n+a}(\sqrt n+\sqrt{n+a})}
+      \le\frac{a}{2n^{3/2}}.
+    \]
+    Comparison proves convergence. When $a=1$, the partial sums are
+    $1-1/\sqrt{N+1}\to1$.}
+  \Answer{Since $x^x=e^{x\ln x}$, the chain rule gives
+    $(x^x)'=x^x(1+\ln x)$.}
+  \Answer{Let $F(u)=\int_0^u f(t)\,dt$. By the fundamental theorem and
+    chain rule, the integral equals
+    $[F(\sin x)]_0^\pi=F(0)-F(0)=0$.}
+
+  % Problem 5
+  \Answer{Using L'H\^{o}pital's rule for the first two limits gives
+    \[
+      \lim_{x\to0}a\cos(ax)=a,\qquad
+      \lim_{x\to0}\frac{1+ax}{a}=\frac1a\quad(a\ne0).
+    \]
+    The second quotient is undefined if $a=0$.
+    The third limit is $2$ since $1-\cos2x=2\sin^2x$.}
+  \Answer{Integrate by parts using $(f^2)'=2ff'$ to get
+    \[
+      \int_a^b xff'\,dx
+      =\left[\frac{x f(x)^2}{2}\right]_a^b
+      -\frac12\int_a^b f(x)^2\,dx
+      =-\frac12\int_a^b f(x)^2\,dx.
+    \]}
+  \Answer{With $u=1+x^2$, the integral becomes
+    $\frac12\int_1^\infty u^{-p}\,du$. It converges exactly for $p>1$,
+    when its value is $1/[2(p-1)]$.}
+
+  % Problem 6 (i)--(v)
+  \Answer{For $F(x)=x-a-1/x$, we have $F'(x)=1+1/x^2$.
+    Newton's step is
+    \[
+      x-\frac{F(x)}{F'(x)}=\frac{ax^2+2x}{1+x^2}.
+    \]}
+  \Answer{All iterates are positive. A limit cannot be zero, since for
+    small positive $x$ the ratio of the next iterate to $x$ tends to $2$.
+    Thus the limit $b>0$ satisfies $b^2-ab-1=0$, giving
+    $b=(a+\sqrt{a^2+4})/2$, the positive fixed point of $a+1/x$.}
+  \Answer{Write $g(x)=(3x^2/2+2x)/(1+x^2)$. For $x>0$,
+    $g(x)>0$ and
+    \[
+      2-g(x)=\frac{(x-2)^2}{2(1+x^2)}\ge0.
+    \]
+    Thus $0<x_n\le2$ for $n\ge1$, with equality only if $x_0=2$.}
+  \Answer{For $0<x<2$,
+    \[
+      g(x)-x=\frac{x(2-x)(x+1/2)}{1+x^2}>0.
+    \]
+    The iterates from $n=1$ onward therefore increase whenever
+    $x_0\ne2$. If $x_0=2$, they are constant.}
+  \Answer{The sequence is increasing and bounded by $2$, so it has
+    a limit $b\ge x_1>0$. Passing to the limit gives
+    $(b-2)(b+1/2)=0$, hence $b=2$.}
+
+  % Problem 7
+  \Answer{Oddness gives $a_0=a_n=0$. The sine coefficients are
+    \[
+      b_n=\frac{2}{\pi}\int_0^\pi\sin(nt)\,dt
+      =\frac{2(1-(-1)^n)}{\pi n}.
+    \]
+    Consequently
+    \[
+      f(t)=\frac4\pi\sum_{k=0}^{\infty}
+        \frac{\sin((2k+1)t)}{2k+1}.
+    \]
+    At the jumps the series converges to the midpoint $0$.}
+  \Answer{Parseval's identity gives
+    \[
+      2=\frac1\pi\int_{-\pi}^{\pi} f(t)^2\,dt
+      =\frac{16}{\pi^2}\sum_{\substack{n\ge1\\n\ \mathrm{odd}}}
+        \frac1{n^2}.
+    \]
+    Hence the sum is $\pi^2/8$.}
+}
+\input{final-01.tex}

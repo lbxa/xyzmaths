@@ -1,8 +1,8 @@
 ---
 key: "ps02:nested-closed-intervals"
 source: "problems/ps02/02-nested-closed-intervals/problem"
-title: "Exercise"
-number: "1.7.4"
+title: "Nested closed intervals with empty intersection"
+number: "1.8.4"
 assignment: "ps02"
 question: 2
 statement-page: "analysis-i/sets-and-foundations"

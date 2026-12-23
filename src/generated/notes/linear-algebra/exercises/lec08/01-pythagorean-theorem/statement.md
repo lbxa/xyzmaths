@@ -1,7 +1,7 @@
 ---
 key: "lec08:pythagorean-theorem"
 source: "problems/lec08/01-pythagorean-theorem/problem"
-title: "Exercise"
+title: "The Pythagorean identity"
 number: "8.5.2"
 statement-page: "linear-algebra-i/inner-products-and-norms"
 solution-page: "appendices/exercise-solutions"

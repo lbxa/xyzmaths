@@ -1,7 +1,7 @@
 ---
 key: "ps03:shift-map-powers"
 source: "problems/ps03/03-shift-map-powers/problem"
-title: "Exercise"
+title: "Powers of a shift map"
 number: "3.3.3"
 assignment: "ps03"
 question: 3

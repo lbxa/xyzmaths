@@ -1,0 +1,48 @@
+% Lucas Barbosa, IMG_9716. Denominators increase upwards, so each
+% downward diagonal has constant p+q, as in the grid of ordered pairs.
+\begin{tikzpicture}[analysis diagram]
+  \begin{scope}[x=11mm,y=11mm]
+    \foreach \p/\q in {2/2,2/4,3/3,4/2} {
+      \fill[black!13] (\p-0.5,\q-0.5) rectangle (\p+0.5,\q+0.5);
+    }
+    \foreach \j in {0.5,1.5,...,5.5} {
+      \draw[black!30] (\j,0.5) -- (\j,5.5);
+      \draw[black!30] (0.5,\j) -- (5.5,\j);
+    }
+    \foreach \j in {1,2,...,5} {
+      \node at (\j,0.15) {$\j$};
+      \node at (0.15,\j) {$\j$};
+      \node at (\j,5.85) {$\vdots$};
+      \node at (5.85,\j) {$\cdots$};
+    }
+    \node at (3,-0.36) {Numerator $p$};
+    \node[rotate=90] at (-0.36,3) {Denominator $q$};
+    \foreach \p in {1,...,5} {
+      \foreach \q in {1,...,5} {
+        \ifnum\numexpr\p+\q\relax>6
+          \node[black!45] at (\p,\q) {$\dfrac{\p}{\q}$};
+        \else
+          \node at (\p,\q) {$\dfrac{\p}{\q}$};
+        \fi
+      }
+    }
+    \foreach \p/\q in {1/2,1/3,2/2,1/4,2/3,3/2,1/5,2/4,3/3,4/2} {
+      \draw[->,shorten <=10pt,shorten >=10pt] (\p,\q) -- (\p+1,\q-1);
+    }
+  \end{scope}
+  \node at (8.3,5.86) {$p+q$};
+  \node[anchor=west] at (9.4,5.86) {New fractions, in order};
+  \draw[black!45] (7.7,5.42) -- (14.5,5.42);
+  \foreach \s/\y/\terms in {
+    2/4.8/{\dfrac11},
+    3/3.86/{\dfrac12,\quad\dfrac21},
+    4/2.92/{\dfrac13,\quad\dfrac31},
+    5/1.98/{\dfrac14,\quad\dfrac23,\quad\dfrac32,\quad\dfrac41},
+    6/1.04/{\dfrac15,\quad\dfrac51}} {
+    \node at (8.3,\y) {$\s$};
+    \node[anchor=west] at (9.4,\y) {$\terms$};
+  }
+  \draw[black!45] (7.7,0.48) -- (14.5,0.48);
+  \fill[black!13] (8.0,-0.30) rectangle (8.48,0.18);
+  \node[anchor=west] at (8.7,-0.06) {Already on the list};
+\end{tikzpicture}

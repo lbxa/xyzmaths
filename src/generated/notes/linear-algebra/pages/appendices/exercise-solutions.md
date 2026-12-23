@@ -3,14 +3,14 @@ title: "Solutions to exercises"
 group: "Appendices"
 order: 22
 page: "181"
-outline: [{"id": "vector-spaces-and-bases", "title": "Vector spaces and bases", "level": 2}, {"id": "matrices-and-vector-coordinates", "title": "Matrices and vector coordinates", "level": 2}, {"id": "linear-equations-and-maps", "title": "Linear equations and maps", "level": 2}, {"id": "kernel-image-and-rank", "title": "Kernel, image, and rank", "level": 2}, {"id": "multilinear-algebra-and-determinants", "title": "Multilinear algebra and determinants", "level": 2}, {"id": "determinants-of-linear-maps", "title": "Determinants of linear maps", "level": 2}, {"id": "eigenvalues-and-diagonalization", "title": "Eigenvalues and diagonalization", "level": 2}, {"id": "inner-products-and-norms", "title": "Inner products and norms", "level": 2}, {"id": "orthogonal-projections", "title": "Orthogonal projections", "level": 2}, {"id": "adjoints-and-isometries", "title": "Adjoints and isometries", "level": 2}, {"id": "the-real-spectral-theorem", "title": "The real spectral theorem", "level": 2}, {"id": "singular-value-decomposition", "title": "Singular value decomposition", "level": 2}]
+outline: [{"id": "vector-spaces-and-bases", "title": "C.1 Vector spaces and bases", "level": 2}, {"id": "matrices-and-vector-coordinates", "title": "C.2 Matrices and vector coordinates", "level": 2}, {"id": "linear-equations-and-maps", "title": "C.3 Linear equations and maps", "level": 2}, {"id": "kernel-image-and-rank", "title": "C.4 Kernel, image, and rank", "level": 2}, {"id": "multilinear-algebra-and-determinants", "title": "C.5 Multilinear algebra and determinants", "level": 2}, {"id": "determinants-of-linear-maps", "title": "C.6 Determinants of linear maps", "level": 2}, {"id": "eigenvalues-and-diagonalization", "title": "C.7 Eigenvalues and diagonalization", "level": 2}, {"id": "inner-products-and-norms", "title": "C.8 Inner products and norms", "level": 2}, {"id": "orthogonal-projections", "title": "C.9 Orthogonal projections", "level": 2}, {"id": "adjoints-and-isometries", "title": "C.10 Adjoints and isometries", "level": 2}, {"id": "the-real-spectral-theorem", "title": "C.11 The real spectral theorem", "level": 2}, {"id": "singular-value-decomposition", "title": "C.12 Singular value decomposition", "level": 2}]
 ---
 
 # Appendix C. Solutions to exercises {id="ch:appendix:exercise-solutions"}
 
 The exercises are restated in main-text order. Each exercise number links back to its original statement.
 
-## Vector spaces and bases {id="vector-spaces-and-bases"}
+## C.1 Vector spaces and bases {id="vector-spaces-and-bases"}
 
 ::solution{key="ps01:axiom-consequences"}
 
@@ -36,7 +36,7 @@ The exercises are restated in main-text order. Each exercise number links back t
 
 ::solution{key="ps03:continuous-functions-infinite-dimension"}
 
-## Matrices and vector coordinates {id="matrices-and-vector-coordinates"}
+## C.2 Matrices and vector coordinates {id="matrices-and-vector-coordinates"}
 
 ::solution{key="ps02:matrix-product-entries"}
 
@@ -54,7 +54,7 @@ The exercises are restated in main-text order. Each exercise number links back t
 
 ::solution{key="ps02:two-by-two-matrix-identities"}
 
-## Linear equations and maps {id="linear-equations-and-maps"}
+## C.3 Linear equations and maps {id="linear-equations-and-maps"}
 
 ::solution{key="ps02:inconsistent-system"}
 
@@ -72,7 +72,7 @@ The exercises are restated in main-text order. Each exercise number links back t
 
 ::solution{key="ps09:nilpotent-inverse"}
 
-## Kernel, image, and rank {id="kernel-image-and-rank"}
+## C.4 Kernel, image, and rank {id="kernel-image-and-rank"}
 
 ::solution{key="ps04:kernel-image-and-rank"}
 
@@ -88,7 +88,7 @@ The exercises are restated in main-text order. Each exercise number links back t
 
 ::solution{key="ps04:polynomial-differentiation"}
 
-## Multilinear algebra and determinants {id="multilinear-algebra-and-determinants"}
+## C.5 Multilinear algebra and determinants {id="multilinear-algebra-and-determinants"}
 
 Let $M$ be an $n\times n$ matrix with columns $c_1,\ldots,c_n$, and let $D$ be the normalized determinant function from [§ 5.4](/notes/linear-algebra/linear-algebra-i/determinants/#sec:linear-algebra-i:determinant). The following column expansion is used in [Exercise 5.4.5](/notes/linear-algebra/linear-algebra-i/determinants/#ex:ps05:four-by-four-determinant). Expanding column $k$ of $M$ in the standard basis gives
 
@@ -122,13 +122,13 @@ $$
 
 ::solution{key="ps05:permutation-matrices"}
 
-## Determinants of linear maps {id="determinants-of-linear-maps"}
+## C.6 Determinants of linear maps {id="determinants-of-linear-maps"}
 
 ::solution{key="ps09:invertible-composition"}
 
 ::solution{key="ps09:symmetric-products"}
 
-## Eigenvalues and diagonalization {id="eigenvalues-and-diagonalization"}
+## C.7 Eigenvalues and diagonalization {id="eigenvalues-and-diagonalization"}
 
 ::solution{key="ps06:sums-of-eigenvectors"}
 
@@ -150,7 +150,7 @@ $$
 
 ::solution{key="ps07:disjoint-subspaces-independence"}
 
-## Inner products and norms {id="inner-products-and-norms"}
+## C.8 Inner products and norms {id="inner-products-and-norms"}
 
 ::solution{key="ps07:coordinate-inner-products"}
 
@@ -164,7 +164,7 @@ $$
 
 ::solution{key="lec08:pythagorean-theorem"}
 
-## Orthogonal projections {id="orthogonal-projections"}
+## C.9 Orthogonal projections {id="orthogonal-projections"}
 
 ::solution{key="review:unit-vector-decomposition"}
 
@@ -172,7 +172,7 @@ $$
 
 ::solution{key="lec08:weighted-polynomial-pairing"}
 
-## Adjoints and isometries {id="adjoints-and-isometries"}
+## C.10 Adjoints and isometries {id="adjoints-and-isometries"}
 
 ::solution{key="lec09:adjoint-verification"}
 
@@ -200,10 +200,10 @@ $$
 
 ::solution{key="review:orthogonal-matrix-columns"}
 
-## The real spectral theorem {id="the-real-spectral-theorem"}
+## C.11 The real spectral theorem {id="the-real-spectral-theorem"}
 
 ::solution{key="ps09:self-adjoint-converse"}
 
-## Singular value decomposition {id="singular-value-decomposition"}
+## C.12 Singular value decomposition {id="singular-value-decomposition"}
 
 ::solution{key="ps09:positive-definite-eigenvalues"}

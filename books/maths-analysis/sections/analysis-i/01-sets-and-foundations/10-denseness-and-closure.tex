@@ -1,0 +1,255 @@
+% !TEX root = ../../../main.tex
+% Sources: LEC03, IMG_9131--IMG_9133; e argument from LEC01, IMG_9111--IMG_9114.
+% The geometric estimate is also used in the positional-representation proof.
+\section{Denseness, closure, and completion}
+\label{sec:analysis-i:denseness}
+
+Our iteration for $\sqrt2$ produced rational numbers
+converging to an irrational number. Which other points can we reach
+by taking limits of rationals? We ask the same question first for
+an arbitrary set $E$ on the real line.
+
+\subsection{Which points can a set approach?}
+\begin{definition}[Closure of a set]
+  \label{thm:analysis-i:closure}
+  The \emph{closure} of $E\subseteq\R$ is
+  \[
+    \overline E=\{x\in\R\mid (x-\varepsilon,x+\varepsilon)\cap E
+      \ne\varnothing\text{ for every }\varepsilon>0\}.
+  \]
+\end{definition}
+A point of $E$ already belongs to its closure. A point $x$ is an
+\emph{accumulation point} if every such neighborhood contains a point of
+$E$ different from $x$. This extra condition distinguishes accumulation
+points from general closure points.
+
+\autoref{fig:closure-neighborhoods} compares these possibilities for
+$E=(0,2)\cup\{3\}$. Every neighborhood of $0$ meets the interval, even
+though $0\notin E$. A neighborhood of $3$ with radius less than $1$
+meets $E$ only at $3$. At $5/2$, any radius less than $1/2$ misses $E$
+entirely. The word \emph{every} in the definition is decisive.
+\begin{figure*}[htbp]
+  \centering
+  \input{figures/foundations/closure-neighborhoods}
+  \caption[Closure and shrinking neighborhoods.]{On the number line,
+    the solid interval and filled point form $E$. The open circles
+    exclude both endpoints. The dashed ellipses mark two neighborhoods
+    on the axis. In (a), the darker overlap with $E$ persists however
+    small $\varepsilon$ becomes.}
+  \label{fig:closure-neighborhoods}
+\end{figure*}
+
+\begin{proposition}
+  \label{thm:analysis-i:closure-sequences}
+  A point $x$ belongs to $\overline E$ if and only if there is a sequence
+  $(a_n)$ in $E$ converging to $x$.
+\end{proposition}
+\begin{proof}
+  If $x\in\overline E$, choose $a_n\in E$ with $|a_n-x|<1/n$.
+  The Archimedean property then gives $a_n\to x$. Conversely, if
+  $a_n\to x$, every neighborhood of $x$ contains all sufficiently late
+  $a_n$, and therefore meets $E$.
+\end{proof}
+For $a<b$, we have $\overline{(a,b)}=[a,b]$. Interior points already lie
+in the interval, and every neighborhood of either endpoint meets it.
+If $x<a$ or $x>b$, a neighborhood of radius less than its distance to the
+nearest endpoint misses the interval. Thus no other point enters the closure.
+
+\subsection{Rationals occur in every interval}
+\begin{definition}[Dense subset of the real line]
+  \label{thm:analysis-i:dense-subset}
+  A set $E\subseteq\R$ is \emph{dense in $\R$} if $\overline E=\R$.
+  Equivalently, every nonempty open interval contains a point of $E$.
+\end{definition}
+For the equivalence, apply the neighborhood condition at the midpoint of
+an open interval with radius half its length. Conversely,
+every neighborhood is itself an open interval.
+
+\begin{theorem}[Density of the rational numbers]
+  \label{thm:analysis-i:rational-density}
+  The rational numbers are dense in the real numbers.
+\end{theorem}
+\begin{proof}
+  Given $x\in\R$ and $\varepsilon>0$, choose $N\in\N$ with
+  $1/N<\varepsilon$. Set $m=\lfloor Nx\rfloor$. The definition of the
+  floor gives $m\leq Nx<m+1$, and hence
+  \[
+    0\leq x-\frac{m}{N}<\frac{1}{N}<\varepsilon.
+  \]
+  Thus the rational number $m/N$ lies in the prescribed neighborhood
+  of $x$. Every real number belongs to the closure of $\Q$.
+\end{proof}
+The grid in \autoref{fig:rational-grid} makes the estimate visible.
+\begin{marginfigure}
+  \centering
+  \input{figures/foundations/rational-grid}
+  \caption[Approximating a real number on a rational grid.]{The grid
+    spacing is $1/N$. Taking $m=\lfloor Nx\rfloor$ gives the left
+    endpoint $m/N$ of the cell containing $x$.}
+  \label{fig:rational-grid}
+\end{marginfigure}
+In particular, choosing $m_n=\lfloor nx\rfloor$ gives an explicit rational
+sequence $m_n/n\to x$.
+
+\begin{proof}[Second proof by decimal approximation]
+  The decimal approximations of $\sqrt2$ make the idea concrete,
+  \[
+    \sqrt2=1.414213\ldots,\qquad
+    1.4,\quad 1.41,\quad 1.414,\quad 1.4142,\quad\ldots.
+  \]
+  Each displayed approximation is rational, and keeping more digits
+  makes the error smaller. To prove density, apply this construction
+  to an arbitrary nonnegative real number $x$. Truncating after $n$
+  decimal places gives
+  \[
+    q_n=\frac{\lfloor10^n x\rfloor}{10^n}\in\Q,
+    \qquad 0\le x-q_n<10^{-n}.
+  \]
+  Since $10^n\ge n+1$, the Archimedean property lets us choose $n$
+  with $10^{-n}<\varepsilon$ for any prescribed $\varepsilon>0$.
+  Then $|x-q_n|<\varepsilon$, so every neighbourhood of $x$ contains
+  a rational number. For $x<0$, apply the same construction to $-x$
+  and negate the rational approximations. Thus every real number
+  belongs to the closure of $\Q$.
+\end{proof}
+This specializes the earlier grid argument to denominators $10^n$.
+In fact, terminating decimals alone are dense in $\R$.
+\autoref{fig:decimal-sqrt-two} shows the successive decimal cells
+containing $\sqrt2$.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/foundations/decimal-sqrt-two}
+  \caption[Decimal approximations of the square root of two.]{%
+    Successive zooms around $\sqrt2$. The left
+    endpoints $1$, $1.4$, $1.41$, and $1.414$ are rational
+    truncations. Each cell has one tenth the width of the previous
+    cell. The rows use different scales so every decimal step remains
+    visible. The open right endpoint is excluded.}
+  \label{fig:decimal-sqrt-two}
+\end{figure}
+
+We can now identify the supremum promised in
+\autoref{sec:analysis-i:supremum}. Every nonnegative rational
+whose square is less than $2$ lies below $\sqrt2$. For any
+$u<\sqrt2$, density supplies a rational between $\max\{u,0\}$
+and $\sqrt2$. Its square is less than $2$, so $u$ cannot be an
+upper bound. Hence the real supremum is exactly $\sqrt2$.
+
+Irrational numbers also occur in every nonempty open interval. If $a<b$,
+rational density supplies a rational $q$ with
+$a-\sqrt2<q<b-\sqrt2$. Then $q+\sqrt2\in(a,b)$ is irrational,
+since subtracting the rational number $q$ from a rational sum would
+make $\sqrt2$ rational. Thus a small neighbourhood can contain both
+types of number, a fact used in the discontinuity examples in
+\autoref{sec:analysis-i:continuity}.
+
+\subsection{Closure is relative to an ambient space}
+Closure and completion answer related but different questions. Closure
+adds points already present in a specified ambient space. Thus
+$\overline{\Q}^{\,\R}=\R$, whereas $\overline{\Q}^{\,\Q}=\Q$.
+A subset $E$ of an ambient space $X\subseteq\R$ is \emph{closed in $X$}
+if it contains every point of its closure taken in $X$. Neighborhoods
+in $X$ are intersections $(x-\varepsilon,x+\varepsilon)\cap X$.
+For example, $[a,b]\cap\Q$ is closed in $\Q$. A rational point outside
+it has a neighborhood missing $[a,b]$, while its real limit points
+outside $\Q$ are not points of the ambient space.
+
+For the distance $|x-y|$, a set is \emph{complete} if every Cauchy
+sequence in it converges to a point of the set. A \emph{completion}
+of $E$ is a complete space containing a dense copy of $E$ with all
+distances preserved. Thus $\R$ is a completion of $\Q$. In
+\autoref{ch:analysis-i:metric-spaces-and-topology} we will consider
+other ways of measuring distance.
+
+More generally, for nonempty $E\subseteq\R$,
+$\overline E$ is a completion of $E$ with its
+usual distance. To check completeness, a Cauchy sequence $(y_n)$ in
+$\overline E$ converges in $\R$ to some $y$. Given $\varepsilon>0$, choose
+$n$ with $|y_n-y|<\varepsilon/2$, then choose $a\in E$ with
+$|a-y_n|<\varepsilon/2$. The triangle inequality gives $|a-y|<\varepsilon$,
+so $y\in\overline E$. Also, by the definition of closure, $E$ is dense
+in $\overline E$. This explains why closing $(a,b)$ to $[a,b]$ also
+completes that interval, while keeping the two notions distinct.
+
+The floor function and rational density let us build nested rational
+intervals around a point missing from $\Q$. This complements the real
+interval examples in \autoref{sec:analysis-i:completeness-equivalences}.
+
+\input{problems/ps02/03-nested-rational-intervals/problem}
+
+\subsection{Geometric sums and short interval covers}
+The rationals meet every open interval. How much
+total length do we need to cover all the rationals in $[0,1]$?
+List them, give the first a short interval and halve the length for
+each successive entry. To add these lengths, first stop after
+finitely many steps.
+
+Multiplying a finite geometric sum by $1-r$ and cancelling consecutive
+terms gives
+\[
+  \sum_{k=0}^{N}r^k=\frac{1-r^{N+1}}{1-r}\qquad(r\ne1).
+\]
+For $0\leq r<1$, we have $r^N\to0$. If $r>0$, put $c=1/r-1>0$.
+Induction gives $(1+c)^N\geq1+Nc$, and the Archimedean property shows
+that $r^N\leq1/(1+Nc)\to0$. The case $r=0$ is immediate.
+We write an infinite sum for the limit of its
+finite partial sums whenever that limit exists. Taking limits in the
+finite identity gives
+\begin{equation}
+  \sum_{k=0}^{\infty}r^k=\frac1{1-r}\qquad(0\leq r<1).
+  \label{eq:analysis-i:geometric-sum}
+\end{equation}
+Small covering length and metric incompleteness
+describe different properties. Completeness must be checked using Cauchy
+sequences and their limits.
+
+\input{problems/ps03/05-rational-interval-cover/problem}
+
+\subsection{The irrationality of $e$}
+The same geometric estimate gives another way to
+find a gap in $\Q$. This time we add rational terms that decrease
+even faster than the lengths in the cover. Write $0!=1$ and
+$k!=1\cdot2\cdots k$ for $k\ge1$.
+Set $s_n=\sum_{k=0}^{n}1/k!$. These partial sums increase.
+For $k\geq2$, the bound $k!\geq2^{k-1}$ gives
+\[
+  s_n\leq2+\sum_{k=2}^{n}\frac1{2^{k-1}}<3.
+\]
+The monotone convergence theorem therefore supplies a real limit, denoted by
+\[
+  e=\sum_{k=0}^{\infty}\frac1{k!}.
+\]
+An alternative formula is $e=\lim_{n\to\infty}(1+1/n)^n$.
+Its equivalence with the series formula is proved in
+\autoref{thm:analysis-i:binomial-limit}. The series definition is enough
+for the present argument.
+
+\begin{proposition}
+  \label{thm:analysis-i:e-irrational}
+  The number $e$ is irrational.
+\end{proposition}
+\begin{proof}
+  Suppose $e=p/q$ for integers $p,q$ with $q>0$, and choose
+  $n\geq\max\{q,2\}$. Both $n!e$ and $\sum_{k=0}^{n}n!/k!$ are integers.
+  Their difference is
+  \[
+    R_n=n!\sum_{k=n+1}^{\infty}\frac1{k!}
+       =\sum_{j=1}^{\infty}
+         \frac1{(n+1)(n+2)\cdots(n+j)}.
+  \]
+  All terms are positive, and replacing each denominator factor by $n+1$
+  gives, by \autoref{eq:analysis-i:geometric-sum},
+  \[
+    0<R_n<\sum_{j=1}^{\infty}\frac1{(n+1)^j}
+          =\frac1n<1.
+  \]
+  The comparison is strict because the terms with $j\geq2$ are strictly
+  smaller. Thus an integer lies strictly between zero and one, a
+  contradiction.
+\end{proof}
+The factorial partial sums therefore give a bounded set of rationals
+with an irrational real supremum. The next exercise asks for its bounds
+and for the distinction between taking the supremum in $\R$ and in $\Q$.
+
+\input{problems/ps02/05-factorial-sequence/problem}

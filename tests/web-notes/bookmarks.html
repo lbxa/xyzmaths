@@ -34,16 +34,42 @@
     frame.src = projections + "?source=test#" + encodeURIComponent("ex:hw08:hermitian-trace-product");
     await check(adjoints, exercise);
 
+    const rank = part + "kernel-image-and-rank/";
+    frame.src = rank + "?source=test#" + encodeURIComponent("web:sections/linear-algebra-i/04-kernel-image-and-rank/03-rank:3986");
+    await check(rank, "ex:linear-algebra-i:rank-plane-inclusion");
+
     const analysis = "/notes/maths-analysis/";
-    for (const [page, oldId, newId] of [
+    const foundations = "analysis-i/sets-and-foundations/";
+    const sequences = "analysis-i/sequences-of-real-numbers/";
+    const series = "analysis-i/infinite-series-of-numbers/";
+    const continuity = "analysis-i/continuity/";
+    const differentiation = "analysis-i/differentiation-and-applications/";
+    const integration = "analysis-i/riemann-integration/";
+    const functions = "analysis-i/sequences-and-series-of-functions/";
+    for (const [page, oldId, newId, destination = page] of [
       ["problems/", "hw06", "ps06"],
       ["problems/", "hw06:exponential-continuity", "ps06:exponential-continuity"],
       ["problems/", "inline-hw01:de-morgan-fig:hw01:de-morgan", "inline-ps01:de-morgan-fig:ps01:de-morgan"],
-      ["analysis-i/sequences-and-series-of-functions/", "ex:hw06:exponential-continuity", "ex:ps06:exponential-continuity"],
+      [foundations, "sets-operations-and-maps", "sets-and-operations"],
+      [foundations, "exercise-on-enumeration", "ex:ps01:countable-union"],
+      [foundations, "web:sections/analysis-i/01-sets-and-foundations/05-fields-and-order:361", "thm:analysis-i:field"],
+      [foundations, "upper-and-lower-limits", "sec:analysis-i:upper-and-lower-limits", sequences],
+      [foundations, "ex:hw03:oscillating-sequence", "ex:ps03:oscillating-sequence", sequences],
+      [foundations, "sec:analysis-i:jacobian-conjecture", "sec:analysis-i:jacobian-conjecture", differentiation],
+      [foundations, "fig:portrait:euler", "fig:portrait:euler", series],
+      [series, "the-p-series", "sec:analysis-i:p-series"],
+      [series, "conditional-convergence", "sec:analysis-i:conditional-convergence"],
+      [continuity, "intermediate-value-theorem", "sec:analysis-i:intermediate-value-theorem"],
+      [continuity, "sec:analysis-i:real-power-series-tests", "sec:analysis-i:real-power-series-tests", series],
+      [series, "fig:series:zeta-half-plane", "fig:series:zeta-half-plane", functions],
+      [differentiation, "thm:analysis-i:jensen-integral", "thm:analysis-i:jensen-integral", integration],
+      [functions, "ex:hw06:exponential-continuity", "ex:ps06:exponential-continuity"],
+      [functions, "ex:hw06:logarithm-power-law", "ex:ps06:logarithm-power-law", continuity],
+      [functions, "exponential-and-logarithmic-properties", "thm:analysis-i:exponential-properties", continuity],
       ["appendices/exercise-solutions/", "sol:hw06:exponential-continuity", "sol:ps06:exponential-continuity"],
     ]) {
       frame.src = analysis + page + "?source=test#" + encodeURIComponent(oldId);
-      await check(analysis + page, newId);
+      await check(analysis + destination, newId);
     }
     result = "Chapter bookmarks verified";
   } catch (error) {

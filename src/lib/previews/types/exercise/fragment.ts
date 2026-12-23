@@ -6,7 +6,7 @@ export default {
   resolve({ node, headingHtml, opening }) {
     if (!hasClass(node, "exercise")) return;
     if (opening) return opening;
-    const title = first(node, "h3");
+    const title = first(node, "header");
     const solution = node.children.filter(isElement).find(child => hasClass(child, "solution"));
     const passage = solution ?? first(node, "p");
     return {

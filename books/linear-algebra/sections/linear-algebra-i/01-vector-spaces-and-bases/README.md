@@ -8,6 +8,11 @@ zero-vector argument for subspaces. See the root
 
 ## Changelog
 
+### 2026-12-21
+
+- Keep the §1.2 exercises together after the basis examples. Close with
+  the shear so that §2.1 can pick up the same map column by column.
+
 ### 2026-11-11
 
 - Lucas judged the general set-equality template misplaced in the chapter.

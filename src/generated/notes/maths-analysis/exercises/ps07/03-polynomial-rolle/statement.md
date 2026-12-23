@@ -1,8 +1,8 @@
 ---
 key: "ps07:polynomial-rolle"
 source: "problems/ps07/03-polynomial-rolle/problem"
-title: "Exercise"
-number: "6.2.2"
+title: "A polynomial root in the unit interval"
+number: "6.3.4"
 assignment: "ps07"
 question: 3
 statement-page: "analysis-i/differentiation-and-applications"

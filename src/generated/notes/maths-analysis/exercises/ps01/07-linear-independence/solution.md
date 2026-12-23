@@ -23,12 +23,12 @@ $$
 
 is a nonzero polynomial with integer coefficients satisfying $P(\tau)=0$. This would make $\tau$ algebraic, contradicting the assumption that it is transcendental.
 
-Thus $r_1=\cdots=r_n=0$. Since $n$ was arbitrary, the numbers $\tau,\ldots,\tau^n$ are linearly independent over $\mathbb{Q}$ for every $n\in\mathbb{N}$. [^109] ◻
+Thus $r_1=\cdots=r_n=0$. Since $n$ was arbitrary, the numbers $\tau,\ldots,\tau^n$ are linearly independent over $\mathbb{Q}$ for every $n\in\mathbb{N}$. [^113] ◻
 
 :::
 
-:::notes{id="footnotes-107"}
+:::notes{id="footnotes-112"}
 
-[^109]: Including a constant term does not change the argument. Thus $1,\tau,\ldots,\tau^n$ are also linearly independent over $\mathbb{Q}$.
+[^113]: Including a constant term does not change the argument. Thus $1,\tau,\ldots,\tau^n$ are also linearly independent over $\mathbb{Q}$.
 
 :::

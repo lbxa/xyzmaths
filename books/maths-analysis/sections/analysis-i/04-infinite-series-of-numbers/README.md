@@ -6,6 +6,30 @@ sections remain in their original order.
 
 ## Changelog
 
+### 2026-12-23
+
+- Complete the [p-series test](02-comparison-tests.tex) in §4.2 immediately
+  after the rational case. Taking the supremum of rational powers gives
+  the comparison needed for real exponents using only Chapter 1. This also
+  gives the real domain of the zeta series here.
+- Treat all positive real exponents in the [alternating example](04-conditional-convergence.tex)
+  in §4.4. A rational exponent between zero and the given exponent
+  bounds the terms by a sequence tending to zero. The two endpoints
+  in [§8.4](../08-sequences-and-series-of-functions/04-power-series.tex)
+  now point to their respective tests.
+
+### 2026-12-21
+
+- Keep the comparison exercises, ratio test and root test together.
+  Prove the ordinary and alternating p-series tests for rational exponents.
+  Complete both tests in §5.5 once real powers and their order laws exist.
+- Move the [Basel problem](02-basel-sum.tex) from the iteration examples
+  into §4.2 after convergence has been established. Introduce zeta at
+  the argument 2. Put the [complex extension](../08-sequences-and-series-of-functions/04-complex-zeta.tex)
+  and its half-plane figure after Euler's formula and the exponential
+  addition law in Chapter 8. Return to sign cancellation in
+  the harmonic series for Dirichlet's test and conditional convergence.
+
 ### 2026-12-18
 
 - Plot the first eight alternating harmonic sums in pairs. Use a square

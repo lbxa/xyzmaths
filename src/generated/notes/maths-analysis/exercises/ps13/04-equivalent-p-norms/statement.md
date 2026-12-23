@@ -2,7 +2,7 @@
 key: "ps13:equivalent-p-norms"
 source: "problems/ps13/04-equivalent-p-norms/problem"
 title: "Equivalence of finite-dimensional norms"
-number: "8.3.18"
+number: "8.3.14"
 assignment: "ps13"
 question: 4
 statement-page: "analysis-i/sequences-and-series-of-functions"

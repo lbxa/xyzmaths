@@ -1,0 +1,59 @@
+% !TEX root = ../../../main.tex
+% LEC01, IMG_9114--IMG_9117. The optional polynomial inverse question.
+\subsection{The Jacobian conjecture}
+\label{sec:analysis-i:jacobian-conjecture}
+In \autoref{thm:analysis-i:inverse-derivative} we already knew that
+$f$ was a bijection. Could the derivative itself tell us whether
+a map has an inverse? This optional question takes us to several
+variables, where the derivative is a matrix.
+
+A map
+$F=(F_1,\ldots,F_d):\C^d\to\C^d$ is \emph{polynomial} when each
+coordinate $F_i$ is a polynomial in $z_1,\ldots,z_d$. Its
+\emph{Jacobian matrix} is the matrix of first derivatives,
+\[
+  \mathrm DF(z)=
+  \left(\frac{\partial F_i}{\partial z_j}(z)\right)_{1\leq i,j\leq d}.
+\]
+To compute the entry in row $i$, column $j$,
+differentiate $F_i$ in $z_j$ while holding every other variable fixed.
+For a two-by-two matrix with rows $(a,b)$ and $(c,d)$ the determinant
+is $ad-bc$.
+
+\autoref{fig:jacobian-shear} illustrates a simple case,
+$F(x,y)=(x+y^2,y)$, on the real plane inside $\C^2$. Here
+\[
+  \mathrm DF(x,y)=\begin{pmatrix}1&2y\\0&1\end{pmatrix},
+  \qquad \det\mathrm DF(x,y)=1.
+\]
+The inverse $G(u,v)=(u-v^2,v)$ keeps the second coordinate and undoes
+the horizontal shift. This supplies a polynomial inverse
+for this particular map.
+\begin{figure}[htbp]
+  \centering
+  \input{figures/foundations/jacobian-shear}
+  \caption[A polynomial shear and its inverse.]{A real slice of the
+    polynomial shear $F(x,y)=(x+y^2,y)$. Horizontal grid segments stay
+    horizontal. Vertical ones become parabolic arcs. The inverse
+    subtracts $v^2$ from the first coordinate. This example has a
+    global polynomial inverse.}
+  \label{fig:jacobian-shear}
+\end{figure}
+
+Whenever the determinant is nonzero, the linear approximation is
+invertible. The inverse function theorem in several variables, which
+we quote without proof, then gives an inverse near each point.
+In the shear example a single formula works everywhere. Must a nonzero
+constant determinant always give a global inverse with polynomial
+coordinates?
+
+\begin{conjecture}[Jacobian]
+  If a polynomial map $F:\C^d\to\C^d$ satisfies
+  $\det\mathrm DF(z)=c$ for every $z\in\C^d$, where $c\ne0$ is
+  constant, then it has a polynomial inverse. That is, there is a
+  polynomial map $G:\C^d\to\C^d$ such that
+  \[
+    G\circ F=F\circ G=\operatorname{id}_{\C^d}.
+  \]
+\end{conjecture}
+This is the classical formulation~\cite{deGoursac2016}.

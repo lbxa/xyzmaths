@@ -4,6 +4,13 @@
 \section{Comparison tests}
 \label{sec:analysis-i:comparison-tests}
 
+\begin{pendingreview}
+To show that the sum of a late block is small, we may bound the
+absolute value of each term separately. If these bounds themselves
+form a convergent series, the signs of the original terms no longer
+matter.
+\end{pendingreview}
+
 \begin{definition}[Absolute convergence]
   A series $\sum a_n$ is \emph{absolutely convergent} if
   $\sum |a_n|$ converges.
@@ -37,19 +44,16 @@ $M_n=|a_n|$. A finite number of early terms has no effect on convergence,
 because it only adds a fixed constant to all later partial sums.
 
 \subsection{The \texorpdfstring{$p$}{p}-series}
+\label{sec:analysis-i:p-series}
 
-For a real exponent $s>1$, consider $\sum_{n=1}^{\infty}1/n^s$.
-We use real powers with their usual exponent and order
-laws. Their construction extends the rational powers developed earlier.
-% Clarification awaiting author review, concerning irrational exponents.
+\begin{pendingreview}
+How much faster than $1/n$ must the terms decrease for the series
+$\sum_{n=1}^{\infty}1/n^s$ to converge? Begin with rational $s$, so
+the powers are already defined by \autoref{sec:analysis-i:roots-and-powers}.
 
-The construction in \autoref{sec:analysis-i:roots-and-powers} defines
-rational powers. For irrational $s$, the arguments here assume that
-$n^s$ exists and obeys those order and exponent laws. They do not
-construct it. The definition and its exponent laws are established in
-\autoref{thm:analysis-i:logarithm-real-powers}.
-
-Group its terms into blocks between consecutive powers of $2$.
+Suppose $s>1$. Group the terms into the same blocks used for the
+harmonic series in \autoref{fig:harmonic-blocks}.
+\end{pendingreview}
 The block $2^j<n\le2^{j+1}$ has $2^j$ terms, and
 \[
   \sum_{n=2^j+1}^{2^{j+1}}\frac{1}{n^s}
@@ -62,65 +66,55 @@ Writing $q=2^{1-s}<1$, every partial sum is bounded by
 The positive partial sums increase, so the monotone bounded sequence
 theorem proves convergence. When $s\le1$, we have $n^{-s}\ge1/n$
 for $n\ge1$. Comparison with the harmonic partial sums proves
-divergence. Thus the $p$-series converges exactly when $s>1$.
+divergence.
 
-The proof of convergence applies in particular to
-$\sum_{n=1}^{\infty}1/n^2$. Euler's evaluation of this sum as $\pi^2/6$
-is established in \autoref{thm:analysis-i:basel-sum} using Fourier series.
+\pendingreviewtext{Thus for rational $s$ the $p$-series converges
+exactly when $s>1$.}
 \marginnote{How does this relate to Gabriel's horn?
   Keep this question in mind for integration, where volume and surface
   area can be compared.}
 
-% LEC11, IMG_9654 (top). The notes conflate the defining Dirichlet series
-% with its meromorphic continuation, and include the trivial zeros among
-% the zeros asserted to lie on Re(s)=1/2.
-\subsection{The Riemann zeta function}
-\label{sec:analysis-i:riemann-zeta}
-
-The $p$-series also leads to a function of a complex variable $s$.
-\pendingreviewtext{For $\operatorname{Re}(s)>1$,} define
-\[
-  \zeta(s)=\sum_{n=1}^{\infty}\frac1{n^s},
-  \qquad n^{-s}=e^{-s\ln n}.
-\]
-Since $|n^{-s}|=n^{-\operatorname{Re}(s)}$, the series converges
-absolutely in this half-plane by the $p$-series criterion.
-\marginnote{\pendingreviewtext{Where are the primes in this sum?
-  Multiply the geometric series for $1/(1-2^{-s})$ and
-  $1/(1-3^{-s})$. You get one term $n^{-s}$ for each
-  $n=2^a3^b$ with $a,b\ge0$ integers. Adding the factor for
-  $5$ brings in $5,10,15,20,25,\ldots$. Unique factorisation
-  keeps any integer from appearing twice.}}
+\subsection{Extending the test to real exponents}
+\label{sec:analysis-i:real-power-series-tests}
 
 \begin{pendingreview}
-There is a meromorphic continuation of $\zeta$ to the complex plane,
-with a pole at $s=1$. This continuation, which we do not construct
-here, has zeros at the negative even integers,
-\[
-  \zeta(-2k)=0,\qquad k=1,2,\ldots.
-\]
-These are its trivial zeros. The Riemann hypothesis asks whether all
-the nontrivial zeros have real part $1/2$. It is a conjecture about the
-continued function. The original series definition by itself does not
-describe the zeros outside its half-plane of absolute convergence.
-In \autoref{fig:series:zeta-half-plane}, the entire line in the
-conjecture lies to the left of the shaded half-plane.
-\end{pendingreview}
+Does $\sum_{n=1}^{\infty}1/n^{\sqrt2}$ converge? The series with
+exponent $4/3$ converges, and $1<4/3<\sqrt2$. To use it as a
+majorant, we need to know that $n^{\sqrt2}\ge n^{4/3}$.
 
-\begin{figure}[htbp]
-  \centering
-  \input{figures/series/zeta-half-plane}
-  \caption[The zeta series and its continuation.]{%
-    \pendingreviewtext{The series converges absolutely for
-    $\operatorname{Re}s>1$. The open circle marks the pole at $1$.
-    The two real zeros shown and the dashed line in the Riemann
-    hypothesis concern the continuation.}}
-  \label{fig:series:zeta-half-plane}
-\end{figure}
+For an integer $n\ge1$ and a real number $s\ge0$, define
+\[
+  n^s=\sup\{n^q\mid q\in\Q,\ 0\le q\le s\}.
+\]
+For rational $q\le r$ we have $n^q\le n^r$. Indeed, with a common
+denominator $d$ these are integer powers of $n^{1/d}\ge1$.
+The set contains $n^0=1$ and is bounded above by $n^m$ for any
+integer $m>s$. Its supremum exists by
+\autoref{thm:analysis-i:lubp}. For rational $s$ the largest element
+is the familiar $n^s$. For $s>0$ we put $n^{-s}=1/n^s$.
+
+In our example, $n^{4/3}$ belongs to the set defining $n^{\sqrt2}$,
+so the comparison works.
+More generally, for any real $s>1$, choose a rational $r$ with
+$1<r<s$ by \autoref{thm:analysis-i:rational-density}. Then
+\[
+  0<\frac1{n^s}\le\frac1{n^r},
+\]
+and $\sum 1/n^r$ converges by the rational case. Hence
+\autoref{thm:analysis-i:series-comparison} gives convergence for $s>1$.
+
+For $0\le s\le1$ every power in the set is at most $n$, and for
+$s<0$ we have $n^s=1/n^{-s}\le1$. In either case $1/n^s\ge1/n$,
+so the harmonic series gives divergence. Thus for real $s$ the
+$p$-series converges exactly when $s>1$.
+\end{pendingreview}
 
 \subsection{Exercises on comparison}
 
 These exercises use estimates of positive terms and partial sums.
+\pendingreviewtext{In the first exercise the terms cancel directly
+when $a=1$. For an arbitrary positive shift, compare with a larger
+integer shift.}
 For the second, recall the eventual bounds supplied by the lower and
 upper limits in \autoref{sec:analysis-i:upper-and-lower-limits}.
 
@@ -134,6 +128,13 @@ Their practical purpose is to compare a series tail with a geometric
 series. These nineteenth-century formulations belong to the effort
 to justify infinite operations. The limsup versions stated here are
 modern refinements of those estimates.}
+
+\begin{pendingreview}
+In \autoref{ex:ps04:lower-upper-comparison} the ratio compares two
+different series. What if we have only one series and no obvious
+comparison? If each term is eventually at most a fixed fraction of
+the preceding one in absolute value, a geometric bound follows.
+\end{pendingreview}
 
 \begin{theorem}[Ratio test]
   \label{thm:analysis-i:ratio-test}
@@ -185,6 +186,10 @@ The case $x=0$ is immediate without forming ratios.
 
 \subsection{The root test}
 
+\pendingreviewtext{We can also compare $|a_n|$ directly with
+$\rho^n$ by taking $n$th roots. This avoids division by the
+previous term and still works if some terms vanish.}
+
 \begin{theorem}[Root test]
   \label{thm:analysis-i:root-test}
   If $\limsup_{n\to\infty}|a_n|^{1/n}<1$, then $\sum a_n$
@@ -208,3 +213,29 @@ The next exercise focuses on the divergence implications, using a lower
 limit to bound the late terms away from zero.
 
 \input{problems/ps04/06-divergence-tests/problem}
+
+\input{sections/analysis-i/04-infinite-series-of-numbers/02-basel-sum}
+
+% LEC11, IMG_9654 (top). The notes conflate the defining Dirichlet series
+% with its meromorphic continuation, and include the trivial zeros among
+% the zeros asserted to lie on Re(s)=1/2.
+\subsection{The Riemann zeta function}
+\label{sec:analysis-i:riemann-zeta}
+
+\begin{pendingreview}
+For every real $s>1$, the sum of the $p$-series gives the value
+\[
+  \zeta(s)=\sum_{n=1}^{\infty}\frac{1}{n^s}.
+\]
+Euler's evaluation reads $\zeta(2)=\pi^2/6$. What happens to the
+comparison test if we give $s$ an imaginary part? We will return to
+this question in \autoref{sec:analysis-i:complex-zeta}, once we
+can raise $n$ to a complex power.
+\end{pendingreview}
+\marginnote{\pendingreviewtext{Where are the primes in this sum?
+  For rational $s>1$, \autoref{thm:analysis-i:absolute-cauchy-product}
+  will let us multiply the geometric series for $1/(1-2^{-s})$ and
+  $1/(1-3^{-s})$. You get one term $n^{-s}$ for each
+  $n=2^a3^b$ with $a,b\ge0$ integers. Adding the factor for
+  $5$ brings in $5,10,15,20,25,\ldots$. Unique factorisation
+  keeps any integer from appearing twice.}}

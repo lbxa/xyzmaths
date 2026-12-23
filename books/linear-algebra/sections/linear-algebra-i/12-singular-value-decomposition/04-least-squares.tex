@@ -16,7 +16,7 @@ Among the inputs with least error we seek the one of smallest norm.
 \begin{marginfigure}
   \centering
   \input{figures/nearest-output}
-  \caption[The nearest point in the image]{In this schematic the
+  \caption[The nearest point in the image]{The
     perpendicular from \(b\) to \(S\) ends at \(p\). Moving to another point \(s\) in
     \(S\) increases the squared distance by \(\lVert p-s\rVert^2\).}
   \label{fig:linear-algebra-i:nearest-output}
@@ -38,8 +38,8 @@ minimizers are precisely the inputs with \(L(v)=p\).
 
 \subsection{Choosing the shortest input}
 
-By \autoref{ex:ps08:kernel-complement-restriction}, restricting \(L\)
-to \((\ker L)^\perp\) gives a bijection onto \(S\).
+The bases in \autoref{sec:linear-algebra-i:singular-vectors} show that
+restricting \(L\) to \((\ker L)^\perp\) gives a bijection onto \(S\).
 Thus exactly one \(v_0\in(\ker L)^\perp\) satisfies \(L(v_0)=p\).
 All solutions have the form \(v_0+w\) with \(w\in\ker L\), so
 \[
@@ -71,9 +71,8 @@ inverting the restriction divides each of these by \(s_j\). Thus
 \begin{figure}[htbp]
   \centering
   \input{figures/pseudoinverse}
-  \caption[The minimum-norm least-squares solution]{A schematic of
-    the two steps. In \(W\) the dashed segment gives the residual
-    \(b-p\). In \(V\) the dashed
+  \caption[The minimum-norm least-squares solution]{In \(W\) the dashed
+    segment gives the residual \(b-p\). In \(V\) the dashed
     line represents all inputs with output \(p\). Its intersection
     with \((\ker L)^\perp\) is \(v_0=L^\dagger b\).}
   \label{fig:linear-algebra-i:pseudoinverse}

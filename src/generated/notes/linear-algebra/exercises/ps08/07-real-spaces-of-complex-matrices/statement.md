@@ -1,7 +1,7 @@
 ---
 key: "ps08:real-spaces-of-complex-matrices"
 source: "problems/ps08/07-real-spaces-of-complex-matrices/problem"
-title: "Exercise"
+title: "Real spaces of Hermitian and skew-Hermitian matrices"
 number: "10.2.9"
 assignment: "ps08"
 question: 7

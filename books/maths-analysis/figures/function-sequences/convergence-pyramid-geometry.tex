@@ -1,0 +1,33 @@
+% Shared geometry for the overview and section-specific convergence pyramids.
+\input{figures/interval-styles}
+\tikzset{
+  convergence pyramid/.style={
+    interval diagram,x=1mm,y=-1mm,
+    every node/.style={inner sep=1pt,outer sep=0pt,align=center},
+    tier/.style={font=\small}
+  },
+  convergence pyramid outline/.style={
+    convergence pyramid,x=0.34mm,y=-0.34mm,
+    tier/.style={font=\footnotesize}
+  }
+}
+
+% Each tier has a key, upper and lower heights, fill tone, label height,
+% and abbreviated label for the margin-size outline.
+\pgfmathsetmacro{\pyramidslope}{1/sqrt(3)}
+\def\pyramidheight{120}
+\def\pyramidtiers{
+  series/105/120/12/112.5/{All series},
+  pointwise/90/105/10/97.5/{Pointwise},
+  uniform/75/90/8/82.5/{Uniform},
+  absolute-uniform/56/75/6/65.5/{Abs. + uniform},
+  uniform-absolute/41/56/4/48.5/{Uniform abs.},
+  normal/0/41/0/31/{Normal}
+}
+
+\def\pyramidband#1#2{
+  ({-\pyramidslope*#1},#1)
+  -- ({-\pyramidslope*#2},#2)
+  -- ({\pyramidslope*#2},#2)
+  -- ({\pyramidslope*#1},#1) -- cycle
+}

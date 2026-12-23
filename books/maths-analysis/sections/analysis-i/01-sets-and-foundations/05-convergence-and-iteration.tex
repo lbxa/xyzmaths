@@ -1,0 +1,124 @@
+% !TEX root = ../../../main.tex
+% Sources: LEC02, IMG_9118--IMG_9119.
+% Subsequence selection from LEC03, IMG_9131--IMG_9133.
+\section{Convergence and iteration}
+\label{sec:analysis-i:convergence-preview}
+
+Start with $2$ and repeatedly average the current number $x$ with
+$2/x$. The first few values are
+\[
+  2,\qquad \frac32,\qquad \frac{17}{12},\qquad \frac{577}{408}.
+\]
+Their squares exceed $2$ by $2$, $1/4$, $1/144$ and $1/166464$.
+Each step uses only rational arithmetic. What would it mean for these
+fractions to approach a number missing from $\Q$?
+
+A \emph{sequence} assigns a term $x_n$ to each index $n\in\N$.
+When we start an iteration at $x_0$, we include the index $0$ as well.
+We measure the error in using $x_n$ to approximate $L$ by $|x_n-L|$.
+
+\subsection{Convergence and its elementary rules}
+\begin{definition}[Convergence of a sequence]
+  \label{thm:analysis-i:sequence-limit}
+  A sequence $(x_n)$ of real numbers \emph{converges} to $L\in\R$ if,
+  for every $\varepsilon>0$, there exists $N\in\N$ such that
+  \[
+    n\geq N\quad\Longrightarrow\quad |x_n-L|<\varepsilon.
+  \]
+  We write $x_n\to L$ or $\lim_{n\to\infty}x_n=L$.
+\end{definition}
+For $a<b$, the open interval $(a,b)$ consists of
+the points $x$ with $a<x<b$. The closed interval $[a,b]$ includes
+both endpoints. We write $[a,\infty)$ for all $x\ge a$.
+The index $N$ may depend on $\varepsilon$. After that index, every term
+lies in the $\varepsilon$-neighborhood $(L-\varepsilon,L+\varepsilon)$.
+For convergence \emph{in $\Q$}, the limit must belong to $\Q$ as well.
+We will later construct rational sequences with irrational real limits.
+
+We will use two elementary consequences of this definition. Limits are
+unique, since if $L\ne M$, the disjoint neighborhoods of radius
+$|L-M|/3$ cannot both contain all sufficiently late terms. Also, if
+$x_n\leq y_n$, $x_n\to x$, and $y_n\to y$, then $x\leq y$.
+Otherwise neighborhoods of radius $(x-y)/3$ contradict $x_n\leq y_n$.
+
+We also need the basic rules for calculating a limit.
+\begin{proposition}
+  \label{thm:analysis-i:limit-laws}
+  If $x_n\to L$ and $y_n\to M$, then
+  \[
+    x_n+y_n\to L+M,\qquad x_ny_n\to LM.
+  \]
+  If $M\ne0$, then $y_n\ne0$ for all sufficiently large $n$, and
+  $x_n/y_n\to L/M$ on that tail.
+\end{proposition}
+\begin{proof}
+  For the sum, the triangle inequality bounds the error by
+  $|x_n-L|+|y_n-M|$. Make each term smaller than $\varepsilon/2$.
+  For the product, convergence gives $|x_n|\leq|L|+1$ on a tail, and
+  \[
+    |x_ny_n-LM|
+      \leq (|L|+1)|y_n-M|+|M|\,|x_n-L|.
+  \]
+  On a sufficiently late tail, the two errors are smaller than
+  $\varepsilon/(2(|L|+1))$ and $\varepsilon/(2(|M|+1))$, respectively.
+  The displayed bound is then smaller than $\varepsilon$.
+
+  If $M\ne0$, choose a tail with $|y_n-M|<|M|/2$.
+  The triangle inequality gives $|y_n|>|M|/2>0$ there. Hence
+  \[
+    \left|\frac1{y_n}-\frac1M\right|
+      =\frac{|y_n-M|}{|y_n|\,|M|}
+      \leq\frac{2|y_n-M|}{|M|^2}.
+  \]
+  Taking $|y_n-M|<\varepsilon |M|^2/2$ makes this
+  last bound smaller than $\varepsilon$.
+  Apply the product rule to $x_n$ and $1/y_n$ to obtain the quotient rule.
+\end{proof}
+Changing or discarding finitely many terms does not affect a limit.
+In particular, $x_{n+1}\to L$ whenever $x_n\to L$.
+We will also use the \emph{squeeze principle}. If
+$u_n\leq v_n\leq w_n$ and $u_n,w_n\to L$, then $v_n\to L$,
+because sufficiently late $u_n$ and $w_n$ both lie between
+$L-\varepsilon$ and $L+\varepsilon$.
+
+\subsection{Selecting terms of a sequence}
+If we keep only every second approximation, do
+we still approach the same number?
+\begin{definition}[Subsequences and limit points]
+  \label{thm:analysis-i:subsequence}
+  A \emph{subsequence} of $(x_n)$ is a sequence $(x_{n_k})$ with
+  $1\le n_1<n_2<\cdots$. A real number $\ell$ is a \emph{limit point of the
+  sequence} if some subsequence converges to $\ell$.
+\end{definition}
+We form a subsequence by keeping infinitely many terms in their original
+order. The index $k$ counts the selected terms, while $n_k$ records their
+positions in the original sequence. Since $n_k\geq k$, those positions
+go to infinity as $k$ does. Thus a subsequence samples arbitrarily late
+terms, rather than repeatedly choosing an early term.
+
+If $x_n\to L$, every subsequence also converges to $L$. Indeed, once
+all terms with $n\geq N$ lie within $\varepsilon$ of $L$, the selected
+terms with $k\geq N$ do too, because $n_k\geq k\geq N$.
+A convergent subsequence describes the behaviour of its selected terms.
+Establishing a limit for the whole sequence requires controlling every
+sufficiently late term.
+
+\subsection{What the limit laws tell us about iteration}
+Replace $2$ in the opening calculation by any $a>0$. Starting with
+$x_0>0$, define each successive term by the rule
+\[
+  x_{n+1}=\frac12\left(x_n+\frac{a}{x_n}\right).
+\]
+All terms are positive. If $x_n\to L$, then $x_{n+1}\to L$ too.
+Multiplying the rule by $2x_n$ before taking the limit gives
+\[
+  2x_nx_{n+1}=x_n^2+a
+  \quad\Longrightarrow\quad 2L^2=L^2+a.
+\]
+Thus $L^2=a$. Since $L\ge0$ and $a>0$, the only possible limit is
+a positive root. For $a=2$ we have already ruled out a rational limit.
+
+We still have to prove that a real root exists and that the
+approximations converge to it. Both arguments in
+\autoref{sec:analysis-i:roots-and-powers} will use the same property
+of $\R$, the existence of least upper bounds.

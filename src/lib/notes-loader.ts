@@ -11,18 +11,21 @@ import ExerciseSolution from "../components/ExerciseSolution";
 import publishedPages from "../data/published-page-numbers.json";
 import { books, type Book } from "./books";
 import { inlineSolutionMarkdown } from "./exercise-solution";
+import { compareProblems } from "./problem-order";
 import { readerLinkStyle } from "./reader-links";
 import { sectionExcerpts, type SectionPreview } from "./section-excerpts";
-import { createNoteRenderer, portableMarkdown, readNote } from "./note-markdown.mjs";
+import { createNoteRenderer, marginNoteNumbers, portableMarkdown, readNote } from "./note-markdown.mjs";
 
 const exec = promisify(execFile);
 
-interface Exercise {
+interface ExerciseSource {
   key: string; source: string; number: string; title: string;
   assignment: string | null; question: number | null;
   statementPage: string; solutionPage: string; statement: string; solution: string;
-  statementMarkdown: string; solutionMarkdown: string;
   preview?: SectionPreview;
+}
+interface Exercise extends ExerciseSource {
+  statementMarkdown: string; solutionMarkdown: string;
 }
 interface Item { id: string; data: Record<string, unknown>; html?: string; body?: string }
 type Kind = "pages" | "exercises" | "figures";
@@ -62,30 +65,29 @@ function exerciseTitle(ex: Pick<Exercise, "number" | "title">) {
 function exercisePlacement(ex: Exercise, solution: boolean, origin: string, base: string) {
   const key = escape(ex.key);
   const title = exerciseTitle(ex);
-  const heading = `<h3>${escape(title)}</h3>`;
+  const label = `<header><strong>${escape(title)}</strong></header>`;
   const original = `${base}${ex.statementPage}/#ex:${ex.key}`;
   const appendixPage = `${base}${ex.solutionPage}/`;
-  const appendix = `${appendixPage}#sol:${ex.key}`;
   if (solution) {
     const restatement = ex.statement.replace(/(\s(?:id="|href="#))([^"]+)"/g, '$1restated-$2"');
     return {
-      html: `<section class="exercise" id="sol:${key}">${heading}${restatement}<p><a class="${readerLinkStyle}" href="${escape(original)}">Original exercise</a></p><div class="solution">${ex.solution}</div></section>`,
-      markdown: `### ${title}\n\n${ex.statementMarkdown.trimEnd()}\n\n[Original exercise](${origin}${original})\n\n${ex.solutionMarkdown.trimEnd()}`,
+      html: `<section class="exercise" id="sol:${key}">${label}${restatement}<p><a class="${readerLinkStyle}" href="${escape(original)}">Original exercise</a></p><div class="solution">${ex.solution}</div></section>`,
+      markdown: `**${title}**\n\n${ex.statementMarkdown.trimEnd()}\n\n[Original exercise](${origin}${original})\n\n${ex.solutionMarkdown.trimEnd()}`,
     };
   }
   return {
     get html() {
       const disclosure = renderToStaticMarkup(createElement(ExerciseSolution, { exercise: ex, appendixPage }));
-      return `<section class="exercise" id="ex:${key}">${heading}${ex.statement}${disclosure}<p><a class="${readerLinkStyle}" href="${escape(appendix)}">Solution in the appendix</a></p></section>`;
+      return `<section class="exercise" id="ex:${key}">${label}${ex.statement}${disclosure}</section>`;
     },
-    markdown: `### ${title}\n\n${ex.statementMarkdown.trimEnd()}\n\n${inlineSolutionMarkdown(ex.solutionMarkdown)}\n\n[Solution in the appendix](${origin}${appendix})`,
+    markdown: `**${title}**\n\n${ex.statementMarkdown.trimEnd()}\n\n${inlineSolutionMarkdown(ex.solutionMarkdown)}`,
   };
 }
 
 function collections(files: Map<string, Buffer>, origin: string, base: string): Record<Kind, Item[]> {
   const pages: (Item & { body: string })[] = [];
   const figures: Item[] = [];
-  const exercises = new Map<string, Exercise>();
+  const exercises = new Map<string, ExerciseSource>();
   const renderExercise = createNoteRenderer({ linkParagraphs: false });
   const renderPage = createNoteRenderer();
   for (const [path, bytes] of files) {
@@ -112,28 +114,50 @@ function collections(files: Map<string, Buffer>, origin: string, base: string): 
         key: attrs.key, source: attrs.source, title: attrs.title, number: attrs.number,
         assignment: attrs.assignment ?? null, question: attrs.question ? Number(attrs.question) : null,
         statementPage: attrs["statement-page"], solutionPage: attrs["solution-page"],
-        statement: renderExercise(markdown), solution: renderExercise(solution),
+        statement: markdown, solution,
         preview: sectionExcerpts(markdown, exerciseTitle({ number: attrs.number, title: attrs.title }))[""],
-        statementMarkdown: portableMarkdown(markdown, origin + base + attrs["statement-page"] + "/"),
-        solutionMarkdown: portableMarkdown(solution, origin + base + attrs["solution-page"] + "/"),
       });
     }
   }
+  // A solution appears in three different reading orders. Only fragments
+  // without notes can reuse the same rendering across all three.
+  const shared = new Map<string, Exercise>();
+  function placeExercise(ex: ExerciseSource, noteNumber: ReturnType<typeof marginNoteNumbers>) {
+    const saved = shared.get(ex.key);
+    if (saved) return saved;
+    const result = {
+      ...ex,
+      statement: renderExercise(ex.statement, undefined, noteNumber),
+      solution: renderExercise(ex.solution, undefined, noteNumber),
+      statementMarkdown: portableMarkdown(ex.statement, origin + base + ex.statementPage + "/", undefined, noteNumber),
+      solutionMarkdown: portableMarkdown(ex.solution, origin + base + ex.solutionPage + "/", undefined, noteNumber),
+    };
+    if (!ex.statement.includes("[^") && !ex.solution.includes("[^")) shared.set(ex.key, result);
+    return result;
+  }
   for (const page of pages) {
     page.data.previews = sectionExcerpts(page.body, String(page.data.title), exercises);
+    const noteNumber = marginNoteNumbers();
+    const placed = new Map<string, ReturnType<typeof exercisePlacement>>();
     function placement(kind: string, key: string) {
+      const saved = placed.get(key);
+      if (saved) return saved;
       const exercise = exercises.get(key);
       if (!exercise) throw new Error(`Missing exercise ${key} in ${page.id}`);
-      return exercisePlacement(exercise, kind === "solution", origin, base);
+      const result = exercisePlacement(placeExercise(exercise, noteNumber), kind === "solution", origin, base);
+      placed.set(key, result);
+      return result;
     }
-    page.html = renderPage(page.body, placement);
-    page.body = portableMarkdown(page.body, origin + base + page.id + "/", placement);
+    page.html = renderPage(page.body, placement, noteNumber);
+    page.body = portableMarkdown(page.body, origin + base + page.id + "/", placement, noteNumber);
   }
+  const problemNoteNumber = marginNoteNumbers();
   return {
     pages, figures,
-    exercises: Array.from(exercises.values(), ({ statement, statementMarkdown, ...data }) => ({
-      id: data.key, data, html: statement, body: statementMarkdown,
-    })),
+    exercises: [...exercises.values()].sort(compareProblems).map(ex => {
+      const { statement, statementMarkdown, ...data } = placeExercise(ex, problemNoteNumber);
+      return { id: data.key, data, html: statement, body: statementMarkdown };
+    }),
   };
 }
 

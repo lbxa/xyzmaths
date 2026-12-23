@@ -321,11 +321,11 @@ Conversely, if $(s,t,u)$ is perpendicular to $(1,1,-1)$, then $u=s+t$. These are
 
 ::::figure{id="fig:linear-algebra-i:camera-kernel-and-weights"}
 
-[![The line through p and q runs parallel to \\ker M. Every point on it gives the same readings, including the point where the line meets \\operatorname\{im\}M^\*. The view of \\mathbb\{R\}^3 is schematic.](/notes/linear-algebra/figures/camera-kernel-and-weights.svg){.tikz-diagram}](/notes/linear-algebra/figures/camera-kernel-and-weights.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![The line through p and q runs parallel to \\ker M. Every point on it gives the same readings, including the point where the line meets the plane \\operatorname\{im\}M^\*.](/notes/linear-algebra/figures/camera-kernel-and-weights.svg){.tikz-diagram}](/notes/linear-algebra/figures/camera-kernel-and-weights.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure 10.4. The line through $p$ and $q$ runs parallel to $\ker M$. Every point on it gives the same readings, including the point where the line meets $\operatorname{im}M^*$. The view of $\mathbb{R}^3$ is schematic.
+Figure 10.4. The line through $p$ and $q$ runs parallel to $\ker M$. Every point on it gives the same readings, including the point where the line meets the plane $\operatorname{im}M^*$.
 
 :::
 
@@ -377,11 +377,11 @@ In [Figure 10.5](/notes/linear-algebra/linear-algebra-i/adjoints-and-isometries/
 
 ::::figure{id="fig:linear-algebra-i:adjoint-subspaces"}
 
-[![In this schematic each axis represents a subspace. The arrows show how L maps \\operatorname\{im\}L^\* onto \\operatorname\{im\}L and L^\* maps \\operatorname\{im\}L onto \\operatorname\{im\}L^\*.](/notes/linear-algebra/figures/adjoint-subspaces.svg){.tikz-diagram}](/notes/linear-algebra/figures/adjoint-subspaces.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![Each axis represents a subspace. The arrows show how L maps \\operatorname\{im\}L^\* onto \\operatorname\{im\}L and L^\* maps \\operatorname\{im\}L onto \\operatorname\{im\}L^\*.](/notes/linear-algebra/figures/adjoint-subspaces.svg){.tikz-diagram}](/notes/linear-algebra/figures/adjoint-subspaces.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure 10.5. In this schematic each axis represents a subspace. The arrows show how $L$ maps $\operatorname{im}L^*$ onto $\operatorname{im}L$ and $L^*$ maps $\operatorname{im}L$ onto $\operatorname{im}L^*$.
+Figure 10.5. Each axis represents a subspace. The arrows show how $L$ maps $\operatorname{im}L^*$ onto $\operatorname{im}L$ and $L^*$ maps $\operatorname{im}L$ onto $\operatorname{im}L^*$.
 
 :::
 

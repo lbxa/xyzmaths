@@ -1,7 +1,7 @@
 ---
 key: "ps05:permutation-matrices"
 source: "problems/ps05/08-permutation-matrices/problem"
-title: "Exercise"
+title: "Permutation matrices and their determinants"
 number: "5.4.8"
 assignment: "ps05"
 question: 8

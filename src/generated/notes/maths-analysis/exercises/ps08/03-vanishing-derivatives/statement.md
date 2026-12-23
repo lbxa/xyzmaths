@@ -2,7 +2,7 @@
 key: "ps08:vanishing-derivatives"
 source: "problems/ps08/03-vanishing-derivatives/problem"
 title: "Vanishing derivatives"
-number: "6.3.2"
+number: "6.4.2"
 assignment: "ps08"
 question: 3
 statement-page: "analysis-i/differentiation-and-applications"

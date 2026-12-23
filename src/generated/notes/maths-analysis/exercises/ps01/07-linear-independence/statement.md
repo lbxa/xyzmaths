@@ -1,8 +1,8 @@
 ---
 key: "ps01:linear-independence"
 source: "problems/ps01/07-linear-independence/problem"
-title: "Exercise"
-number: "1.3.13"
+title: "Linear independence of transcendental powers"
+number: "1.12.13"
 assignment: "ps01"
 question: 7
 statement-page: "analysis-i/sets-and-foundations"

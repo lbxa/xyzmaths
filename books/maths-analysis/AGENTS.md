@@ -52,7 +52,14 @@ the expanded working.
 
 Preserve the author's style and the course's flow of topics when turning lecture notes into publishable text. Capture all supplied mathematical content, including examples and questions. Improve clarity and organization without expanding the notes into an unrelated textbook; add only the supporting explanation needed for a coherent foundation.
 
-Keep the lecturer's syllabus chapters and sections, including their titles and order, as the organising framework. Reorganise content within that framework to introduce tools before their substantial use and before exercises that require them. Keep early motivation concise and return to its proof after the prerequisites. Consult this book's README and the relevant chapter changelogs before structural edits, and record agreed decisions and their rationale there.
+Keep the lecturer's nine Analysis I chapters in syllabus order. On
+21 December 2026 the author authorised reordering sections where this
+helps readers meet prerequisites before using them. Follow the current
+chapter inputs and the reading order in this book's README. Introduce tools
+before their substantial use and before exercises that require them. Keep
+early motivation concise and return to its proof after the prerequisites.
+Consult the relevant chapter changelogs before structural edits and record
+agreed decisions and their rationale there.
 
 Maintain the same mathematical topic order in summaries, formula sheets,
 recaps, and appendix reference material as in the book's chapter and section
@@ -60,8 +67,7 @@ inputs. Group related entries under clear topic headings, with finite-sum
 background before sequences and infinite series and sequence criteria in
 their chapter order. Place additions with their topic rather than appending
 them in editing order. Preserve deliberate prerequisite recalls and closing
-syntheses, linking them to their main treatment instead of duplicating or
-reordering the syllabus.
+syntheses, linking them to their main treatment.
 
 Keep the rendered book independent of the semester schedule. Week numbers,
 lecture dates or numbers, import batches, and coverage progress belong only
@@ -224,11 +230,14 @@ of the first finished version. Check the rendered result before presenting it.
   TikZ `x` and `y` units do not flatten them into ellipses.
 - Preserve the mathematical meaning. Represent unbounded intervals with arrows,
   never a point at infinity; use ellipses to continue a sequence rather than
-  inventing a final interval. Label schematic drawings explicitly and do not
-  show excluded limit points as included endpoints. For function plots, draw
+  inventing a final interval. Do not show excluded limit points as
+  included endpoints. For function plots, draw
   the stated function, label arrowed axes, mark relevant intercepts, and put
   arrowheads on continued branches. Use equal axis units when the geometry
   depends on angles or reflection, such as inverse graphs across `y=x`.
+- Lead each caption with the mathematical point of the figure. Avoid
+  generic descriptions of the drawing. If the scale or a visual convention
+  could mislead readers, explain that specific limitation.
 - Every figure or diagram needs a caption, a stable label, and an explicit
   nearby body reference using `\autoref{fig:...}`. A caption alone does not
   count as an in-text reference. Match caption text size to ordinary margin text.

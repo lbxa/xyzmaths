@@ -1,7 +1,7 @@
 ---
 key: "ps09:symmetric-products"
 source: "problems/ps09/01-symmetric-products/problem"
-title: "Exercise"
+title: "Products of symmetric matrices"
 number: "6.4.4"
 assignment: "ps09"
 question: 1

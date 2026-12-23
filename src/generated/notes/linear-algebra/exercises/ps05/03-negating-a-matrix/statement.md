@@ -1,7 +1,7 @@
 ---
 key: "ps05:negating-a-matrix"
 source: "problems/ps05/03-negating-a-matrix/problem"
-title: "Exercise"
+title: "Determinant of a negated matrix"
 number: "5.4.6"
 assignment: "ps05"
 question: 3

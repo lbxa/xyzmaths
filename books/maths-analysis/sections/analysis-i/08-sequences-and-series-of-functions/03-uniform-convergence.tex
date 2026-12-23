@@ -1,6 +1,14 @@
 % !TEX root = ../../../main.tex
 \section{Uniform convergence}
 \label{sec:analysis-i:uniform-convergence}
+
+% Source: LEC05/IMG_9260, independence of N from x;
+% IMG_9261, continuity of the uniform limit and epsilon/3 proof.
+\begin{pendingreview}
+Recall from \autoref{thm:analysis-i:pointwise-convergence} that $(f_n)$
+converges \emph{pointwise} to $f$ on $D$ if $f_n(x)\to f(x)$ for each
+fixed $x\in D$. For a given $\varepsilon>0$, the index $N$ beyond
+which the error stays below $\varepsilon$ may depend on $x$.%
 \historynote*{Cauchy's 1821 claim about sums of continuous functions
 needed stronger convergence hypotheses. He returned to the question
 in 1853~\cite[ch.~VI]{Cauchy1821}\cite{Cauchy1853}.
@@ -10,11 +18,24 @@ The majorant bound in \autoref{thm:analysis-i:weierstrass-m-test} gives
 a practical way to obtain that uniform control. This distinction also
 matters when exchanging limits and integration.}
 
-% Source: LEC05/IMG_9260, independence of N from x;
-% IMG_9261, continuity of the uniform limit and epsilon/3 proof.
-In pointwise convergence, we choose $N$ after fixing both $x$ and
-$\varepsilon$. Uniform convergence requires one $N$ that works
-simultaneously for every input.
+For example, when $0\le x<1$, the values $f_n(x)=x^n$ form a geometric
+sequence converging to zero. At $n=10$, the error is less than $0.001$
+at $x=0.5$ and greater than $0.9$ at $x=0.99$.
+\end{pendingreview}
+
+Uniform convergence requires one $N$ that works simultaneously for
+every input.
+\pendingreviewtext{For a function series, the same distinction applies
+to its partial sums, as outlined in \autoref{fig:functions:pyramid-uniform}.}
+
+\begin{marginfigure}
+  \centering
+  \input{figures/function-sequences/convergence-pyramid-uniform}
+  \caption[Pointwise and uniform convergence.]{%
+    \pendingreviewtext{Uniform convergence strengthens pointwise
+    convergence in \autoref{fig:functions:convergence-pyramid}.}}
+  \label{fig:functions:pyramid-uniform}
+\end{marginfigure}
 
 \begin{definition}[Uniform convergence]
   \label{thm:analysis-i:uniform-convergence}
@@ -55,6 +76,34 @@ simultaneously for every input.
   \label{fig:functions:moving-half-height}
 \end{figure}
 
+\pendingreviewtext{For a series of functions, uniform convergence
+means that its partial sums $S_N$ converge uniformly to its sum $S$.
+The series in \autoref{sec:analysis-i:series-of-functions} has the
+same moving error as the powers, with $n=N+1$. Thus it converges
+absolutely at each input and still fails to converge uniformly.}
+
+\input{problems/ps05/09-pointwise-not-uniform/problem}
+
+\paragraph{A further moving-input example}
+
+\pendingreviewtext{A sequence of continuous functions can also have a
+continuous pointwise limit while its peak moves towards an endpoint.
+The following exercise gives such a sequence.}
+\pendingreviewtext{For the pointwise limit, recall the exponential
+representation of a positive base and the decay estimate in}
+\autoref{ex:ps06:arbitrary-base-exponential} and
+\autoref{ex:ps06:exponential-dominates-powers}.
+\pendingreviewtext{For the uniform question, compare the size of the
+peak with the value at a fixed input.}
+
+\input{problems/ps06/07-moving-peaks/problem}
+
+\subsection{Properties of uniform limits}
+
+\pendingreviewtext{The pointwise limit of the polynomials at the beginning
+of this chapter is discontinuous at $1$. A uniform bound on the approximation
+error gives us a way to rule out such a loss of continuity.}
+
 \begin{theorem}[Uniform limits preserve continuity]
   \label{thm:analysis-i:uniform-limit-continuity}
   Let $f_n:[a,b]\to\R$ be continuous for every $n\in\N$.
@@ -87,12 +136,30 @@ simultaneously for every input.
   Since $t$ was arbitrary, $f$ is continuous on $[a,b]$.
 \end{proof}
 
-\input{problems/ps05/09-pointwise-not-uniform/problem}
+\paragraph{Uniform convergence and arithmetic operations}
+
+The notation $C[a,b]$ denotes the continuous real-valued functions on
+$[a,b]$, where $a<b$.
+\pendingreviewtext{By \autoref{thm:analysis-i:uniform-limit-continuity},
+every uniformly convergent sequence in this space has its limit in the
+same space. We can also ask whether passing to uniform limits commutes
+with addition, subtraction and multiplication of functions.}
+
+In the next question, membership in $C[a,b]$ is essential
+in part (i). On the entire real line a continuous function need not be
+bounded.
+
+\input{problems/ps06/09-uniform-algebra/problem}
 
 \subsection{The normed space \texorpdfstring{$C[a,b]$}{C[a,b]}}
 
-The notation $C[a,b]$ denotes the continuous real-valued functions on
-$[a,b]$, where $a<b$. Pointwise addition and scalar multiplication,
+\pendingreviewtext{For two continuous functions on a closed bounded
+interval, the largest absolute difference is finite. This single number
+measures how closely the functions agree throughout the interval.
+We can interpret it as a distance in the space of continuous functions,
+using the normed-space framework of \autoref{thm:analysis-i:normed-space}.}
+
+Pointwise addition and scalar multiplication,
 \[
   (f+g)(x)=f(x)+g(x),\qquad (cf)(x)=cf(x),
 \]
@@ -120,7 +187,9 @@ value. For the triangle inequality, every $x\in[a,b]$ satisfies
 Taking the maximum proves the remaining norm axiom.
 
 The distance $\|f-g\|_\infty$ is the largest vertical separation of the
-two graphs at the same input. Thus
+two graphs at the same input. \pendingreviewtext{Because the maximum is
+attained, the error is smaller than $\varepsilon$ at every input exactly
+when this distance is smaller than $\varepsilon$.} Thus
 \[
   f_n\longrightarrow f\text{ uniformly on }[a,b]
   \quad\Longleftrightarrow\quad
@@ -134,29 +203,15 @@ function. One bound controls its error at every input.
   screen there is always a last pixel to settle. On an interval
   the waiting times can grow without bound.}}
 
-
-\subsection{Uniform convergence and arithmetic operations}
-
-In the next question, membership in $C[a,b]$ is essential
-in part (i). On the entire real line a continuous function need not be
-bounded.
-
-\input{problems/ps06/09-uniform-algebra/problem}
-
-\subsection{A further moving-input example}
-
-The following question belongs to the pointwise/uniform distinction.
-Its prescribed hint deliberately refers forward to
-\autoref{ex:ps06:arbitrary-base-exponential} and
-\autoref{ex:ps06:exponential-dominates-powers} in
-\autoref{sec:analysis-i:power-series}. Return to that hint after the
-exponential exercises. The alternative maximum calculation uses
-\autoref{sec:analysis-i:differentiation}.
-
-\input{problems/ps06/07-moving-peaks/problem}
+\input{sections/analysis-i/08-sequences-and-series-of-functions/03-normed-space-examples}
 
 \subsection{Equicontinuity}
 % Expanded editorial treatment authorised by the PS06 coverage request.
+
+\pendingreviewtext{The supremum norm measures the vertical error between
+functions. We now ask how a uniformly convergent sequence of continuous
+functions varies with its input. Can a single choice of $\delta$ in the
+continuity condition work for every member of the sequence?}
 
 \begin{definition}[Equicontinuity]
   \label{thm:analysis-i:equicontinuity}
@@ -204,13 +259,22 @@ come arbitrarily close to zero.}
   For each of the finitely many indices $n<N$, continuity of $f_n$
   at $t$ supplies a $\delta_n>0$ with
   $|f_n(x)-f_n(t)|<\varepsilon$ when $|x-t|<\delta_n$.
-  Take the minimum of these positive numbers. For the early indices
-  the desired estimate is already valid. For $n\ge N$ it follows from
-  \[
+  \pendingreviewtext{Set $\delta=\min\{\delta_0,\delta_1,\ldots,\delta_{N-1}\}>0$
+  and let $x\in[a,b]$ satisfy $|x-t|<\delta$.}
+  For the early indices the desired estimate is already valid.
+  \pendingreviewtext{For $n\ge N$, the same supremum-norm bound applies
+  at both $x$ and $t$. Thus $|f_n(x)-f(x)|<\varepsilon/3$ and
+  $|f(t)-f_n(t)|<\varepsilon/3$. Since $\delta\le\delta_0$,
+  continuity of $f$ gives $|f(x)-f(t)|<\varepsilon/3$ as well.
+  The triangle inequality now gives}
+  \begin{align*}
     |f_n(x)-f_n(t)|
-      \le |f_n(x)-f(x)|+|f(x)-f(t)|+|f(t)-f_n(t)|
-      <\varepsilon.
-  \]
+      &\le |f_n(x)-f(x)|+|f(x)-f(t)|+|f(t)-f_n(t)|\\
+      &\pendingreviewtext{<\frac{\varepsilon}{3}+\frac{\varepsilon}{3}
+        +\frac{\varepsilon}{3}=\varepsilon.}
+  \end{align*}
+  \pendingreviewtext{The choice of $\delta$ works for every $n$, and
+  $t$ was arbitrary. This proves equicontinuity on $[a,b]$.}
 \end{proof}
 
 The converse fails. The constant functions $f_n(x)=(-1)^n$ are

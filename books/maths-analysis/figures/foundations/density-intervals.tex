@@ -1,0 +1,22 @@
+% Lucas Barbosa, IMG_9715 and IMG_9716. The three intervals use separate scales.
+\begin{tikzpicture}[interval diagram]
+  \foreach \y in {0,-2.7,-5.4} {
+    \draw[<->] (0,\y) -- (7.1,\y);
+  }
+  \foreach \y/\a/\b in {
+    0/a/b,-2.7/{\frac14}/{\frac12},-5.4/{-\sqrt2}/{\sqrt2}} {
+    \node[interval open] at (1,\y) {};
+    \node[interval open] at (6.1,\y) {};
+    \node[interval label,below=5pt] at (1,\y) {$\a$};
+    \node[interval label,below=5pt] at (6.1,\y) {$\b$};
+  }
+  \fill (3.15,0) circle[radius=1.6pt];
+  \node[interval label,below=5pt] at (3.15,0) {$q\in\Q$};
+  \foreach \k in {-1,0,1} {
+    \fill ({3.55+\k*2.55/sqrt(2)},-5.4) circle[radius=1.6pt];
+    \node[interval label,below=5pt] at ({3.55+\k*2.55/sqrt(2)},-5.4) {$\k$};
+  }
+  \node[anchor=west] at (7.35,0) {$a<q<b$};
+  \node[anchor=west] at (7.35,-2.7) {No integer};
+  \node[anchor=west] at (7.35,-5.4) {Three integers};
+\end{tikzpicture}

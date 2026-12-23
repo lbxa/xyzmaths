@@ -1,8 +1,8 @@
 ---
 key: "ps04:scaled-power-series"
 source: "problems/ps04/07-scaled-power-series/problem"
-title: "Exercise"
-number: "8.6.18"
+title: "Absolute convergence of a power series"
+number: "8.4.7"
 assignment: "ps04"
 question: 7
 statement-page: "analysis-i/sequences-and-series-of-functions"

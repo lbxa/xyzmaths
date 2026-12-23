@@ -1,0 +1,116 @@
+% !TEX program = pdflatex
+\def\examanswers{%
+  \TruthAnswers{T,F,T,F,T,F,F,T,F,F,T,T,T,F}
+
+  % Problem 2
+  \Answer{The triangle inequality gives $|x|\le|x-y|+|y|$ and
+    $|y|\le|x-y|+|x|$. Combining yields
+    $\bigl||x|-|y|\bigr|\le|x-y|$. Equality holds exactly when $xy\ge0$.}
+  \Answer{Since $f(x)\ge-b$ for all $x$, its nonempty range is bounded
+    below and has an infimum $m$.}
+  \Answer{Choose $x_n$ such that $f(x_n)\to m$. The coercive bound gives
+    $a|x_n|\le f(x_n)+b$, so the sequence is bounded. By
+    Bolzano--Weierstrass, a subsequence converges to some $x_0$.
+    Continuity gives $f(x_0)=\lim_j f(x_{n_j})=m$.}
+
+  % Problem 3
+  \Answer{For $x\ne0$, $|f(x)|\le|x|$ since $1+e^{1/x}\ge1$.
+    Thus $f(x)\to0=f(0)$.}
+  \Answer{The difference quotient at zero is $1/(1+e^{1/x})$.
+    It tends to $1$ from the left and $0$ from the right.
+    Therefore $f'_-(0)=1$, $f'_+(0)=0$.}
+  \Answer{Given $\varepsilon>0$, choose $\delta>0$ so that
+    $|x-x_0|<\delta$ implies $|f(x)-f(x_0)|<\varepsilon$.
+    By the reverse triangle inequality,
+    $\bigl||f(x)|-|f(x_0)|\bigr|\le|f(x)-f(x_0)|<\varepsilon$.}
+
+  % Problem 4
+  \Answer{A bijection is $f(x)=\tan(\pi(x-1/2))$. It is strictly
+    increasing and continuous, with limits $-\infty$ and $+\infty$
+    at the left and right endpoints.}
+  \Answer{If $0\le a\le1$, then
+    $n^{1/n}\le(a^n+n)^{1/n}\le(n+1)^{1/n}$, so the limit is $1$.
+    If $a>1$, then eventually $n\le a^n$, giving
+    $a\le(a^n+n)^{1/n}\le a\,2^{1/n}\to a$. The limit is $a$.}
+  \Answer{Suppose $p^{1/k}=m/n$ for coprime positive integers $m,n$.
+    Then $m^k=pn^k$, so primality gives $p\mid m$.
+    Substituting $m=p\ell$ yields $n^k=p^{k-1}\ell^k$,
+    hence $p\mid n$ for $k\ge2$, contradicting coprimality.
+    Thus the claim holds for every integer $k\ge2$, including $k=2$.}
+  \Answer{Given $\varepsilon>0$, continuity of $g$ at $y_0$ gives
+    $\eta>0$ such that $|y-y_0|<\eta$ implies
+    $|g(y)-g(y_0)|<\varepsilon$. Continuity of $f$ at $x_0$ gives
+    $\delta>0$ such that $|x-x_0|<\delta$ implies
+    $|f(x)-y_0|<\eta$. Combining proves continuity of $g\circ f$.}
+
+  % Problem 5
+  \Answer{Let $h=(b-a)/n$. The right-endpoint sum is
+    \[
+      \begin{aligned}
+        h\sum_{k=1}^n(a+kh)^2
+          &=a^2nh+2ah^2\frac{n(n+1)}2
+            +h^3\frac{n(n+1)(2n+1)}6\\
+          &\longrightarrow
+            a^2(b-a)+a(b-a)^2+\frac{(b-a)^3}{3}\\
+          &=\frac{b^3-a^3}{3}.
+      \end{aligned}
+    \]
+    Since $x^2$ is continuous, this limit equals the Riemann integral.}
+  \Answer{The average is
+    $\displaystyle\frac1{b-a}\int_a^b x^2\,dx
+      =\frac{b^3-a^3}{3(b-a)}=\frac{a^2+ab+b^2}{3}$.}
+  \Answer{For $t>x>0$, we have $1<t/x$. Consequently,
+    \[
+      \int_x^\infty e^{-t^2}\,dt
+      <\frac1x\int_x^\infty t e^{-t^2}\,dt
+      =\frac{e^{-x^2}}{2x}.
+    \]
+    Strictness follows because the two integrands differ on every
+    subinterval of $(x,\infty)$.}
+
+  % Problem 6
+  \Answer{Writing $H_n=\sum_{k=1}^n1/k$, we have
+    $\gamma_n(\alpha)=(H_n-\ln n)-\ln(1+\alpha/n)\to\gamma-0=\gamma$.}
+  \Answer{For $n>\alpha$, the logarithm series gives
+    \[
+      \ln(1+\alpha/n)=
+      \sum_{k=1}^\infty\frac{(-1)^{k-1}\alpha^k}{k n^k}.
+    \]
+    Subtracting from $H_n-\ln n$ yields the required expansion.}
+  \Answer{For any $\varepsilon>0$, take $\delta=\varepsilon/L$.
+    If $|x-y|<\delta$, then $|f(x)-f(y)|\le L|x-y|<\varepsilon$,
+    regardless of the choice of $x,y$.}
+  \Answer{Since $2|x|\le1+x^2$,
+    \[
+      |f'(x)|=\frac{2|x|}{(1+x^2)^2}
+      \le\frac1{1+x^2}\le1.
+    \]
+    By the mean value theorem, $L=1$ is a Lipschitz constant.}
+
+  % Problem 7
+  \Answer{Integrate the given series from $0$ to $t$ for $|t|<\pi$
+    (uniform convergence on compact interior intervals gives
+    termwise integration):
+    \[
+      t^2=4\sum_{n=1}^\infty
+      \frac{(-1)^{n+1}(1-\cos(nt))}{n^2}.
+    \]
+    The cosine series converges uniformly by comparison with $\sum1/n^2$,
+    so the identity extends to the endpoints. Taking the mean
+    over $[-\pi,\pi]$ gives the constant term $\pi^2/3$.}
+  \Answer{Parseval's identity gives
+    \[
+      \frac1\pi\int_{-\pi}^\pi t^4\,dt
+      =\frac{2\pi^4}{9}+16\sum_{n=1}^\infty\frac1{n^4}
+      =\frac{2\pi^4}{5}.
+    \]
+    Thus $\displaystyle\sum_{n=1}^\infty 1/n^4=\pi^4/90$.}
+  \Answer{For the series $\sum n^2z^n$ the root-test radius is $1$.
+    Set $z=x/(1-x)$. The condition $|z|<1$ is equivalent to
+    $x^2<(1-x)^2$, or $x<1/2$. At $x=1/2$ the terms are $n^2$,
+    and for $x>1/2$, $x\ne1$, they do not tend to zero.
+    The series is undefined at $x=1$. Thus $S$ converges and
+    is continuous on $(-\infty,1/2)$ by continuity of power series
+    inside their radius and continuity of $x/(1-x)$.}
+}
+\input{final-04.tex}

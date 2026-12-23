@@ -1,8 +1,8 @@
 ---
 key: "ps07:contractive-fixed-point"
 source: "problems/ps07/01-contractive-fixed-point/problem"
-title: "Exercise"
-number: "6.2.5"
+title: "Contractive maps and fixed points"
+number: "6.3.8"
 assignment: "ps07"
 question: 1
 statement-page: "analysis-i/differentiation-and-applications"

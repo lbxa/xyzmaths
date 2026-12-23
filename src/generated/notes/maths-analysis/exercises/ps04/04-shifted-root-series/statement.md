@@ -1,7 +1,7 @@
 ---
 key: "ps04:shifted-root-series"
 source: "problems/ps04/04-shifted-root-series/problem"
-title: "Exercise"
+title: "A telescoping series of reciprocal roots"
 number: "4.2.3"
 assignment: "ps04"
 question: 4

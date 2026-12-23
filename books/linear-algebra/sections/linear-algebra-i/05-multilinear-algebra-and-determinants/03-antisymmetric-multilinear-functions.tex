@@ -166,22 +166,21 @@ Thus \(A\) is determined by its value on the ordered basis.
 % existence. The complete construction below was authorized November 10, 2026.
 \begin{pendingreview}
 \begin{proof}
-  If \(n=0\), there is only the empty input tuple. Assigning it the value
-  \(c\) gives the unique function, and multilinearity and antisymmetry
-  have no input positions to check. Assume henceforth that \(n\geq1\).
+  If \(n=0\), assigning \(c\) to the empty tuple determines the function.
+  There are no inputs to check for multilinearity or antisymmetry.
 
-  For each \(v_j\), write its unique basis expansion as
-  \(v_j=\sum_{i=1}^n b^i_j e_i\), and define
+  For \(n\geq1\), write \(v_j=\sum_{i=1}^n b^i_j e_i\).
+  By \autoref{eq:linear-algebra-i:antisymmetric-basis-expansion},
+  the only possible formula is
   \[
     A(v_1,\ldots,v_n)
       =c\sum_{\sigma\in S_n}\varepsilon(\sigma)
         \prod_{j=1}^n b^{\sigma(j)}_j.
   \]
-  The coordinate functions of \(v_j\) are linear, because addition and
-  scalar multiplication act on its basis coefficients. Every product in
-  the sum contains exactly one coordinate from each input. With all other
-  inputs fixed, that product is therefore linear in the remaining input.
-  The finite sum is consequently multilinear.
+  We verify that it works. Addition and scalar multiplication act on
+  basis coefficients, so each coordinate depends linearly on its input.
+  Each product uses just one coordinate from each input, making the
+  product and hence the sum multilinear.
 
   To check antisymmetry, exchange input positions \(r,s\), and let
   \(\tau=\tau_{rs}\). The new coordinate array has entries
@@ -200,16 +199,10 @@ Thus \(A\) is determined by its value on the ordered basis.
   For \(n=1\), there are no two positions to exchange, so this condition
   is vacuous.
 
-  On the input \((e_1,\ldots,e_n)\), the coordinate in row \(i\),
-  column \(j\) is \(1\) when \(i=j\) and \(0\) otherwise.
-  All terms in the defining sum vanish except the identity permutation's
-  term, whose coordinate product and sign are both \(1\). Hence
-  \(A(e_1,\ldots,e_n)=c\), proving existence.
-
-  Finally, \autoref{eq:linear-algebra-i:antisymmetric-basis-expansion}
-  shows that any antisymmetric multilinear function with this basis value
-  must have exactly the displayed formula. The constructed function is
-  therefore unique.
+  On \((e_1,\ldots,e_n)\) the coordinate matrix is the identity.
+  Only the identity permutation selects a nonzero entry in every
+  column. Its product and sign are both \(1\), so
+  \(A(e_1,\ldots,e_n)=c\). This proves existence and uniqueness.
 \end{proof}
 \end{pendingreview}
 

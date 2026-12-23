@@ -1,8 +1,8 @@
 ---
 key: "ps01:prime-roots"
 source: "problems/ps01/03-prime-roots/problem"
-title: "Exercise"
-number: "1.11.2"
+title: "Irrationality of prime roots"
+number: "1.9.2"
 assignment: "ps01"
 question: 3
 statement-page: "analysis-i/sets-and-foundations"

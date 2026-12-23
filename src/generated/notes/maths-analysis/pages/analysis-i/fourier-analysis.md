@@ -4,17 +4,17 @@ group: "Part I"
 order: 14
 part: "Part I"
 chapter: 9
-page: "191"
-outline: [{"id": "sec:analysis-i:fourier-series", "title": "9.1 Fourier series", "level": 2}, {"id": "sec:analysis-i:trigonometric-polynomials", "title": "Trigonometric polynomials", "level": 3}, {"id": "sec:analysis-i:fourier-projection", "title": "Inner products and orthogonal projection", "level": 3}, {"id": "sec:analysis-i:complete-function-systems", "title": "Complete systems of functions", "level": 3}, {"id": "sec:analysis-i:trigonometric-fourier-coefficients", "title": "The trigonometric Fourier coefficients", "level": 3}, {"id": "sec:analysis-i:convergence-of-fourier-series", "title": "9.2 Convergence of Fourier series", "level": 2}, {"id": "sec:analysis-i:bessel-inequality", "title": "Bessel’s inequality and completeness", "level": 3}, {"id": "sec:analysis-i:legendre-approximation", "title": "Polynomial approximation in mean square", "level": 3}, {"id": "sec:analysis-i:square-integrable-functions", "title": "Square-integrable functions", "level": 3}, {"id": "sec:analysis-i:trigonometric-mean-square", "title": "Trigonometric approximation in mean square", "level": 3}, {"id": "sec:analysis-i:fourier-pointwise-convergence", "title": "Pointwise convergence and local regularity", "level": 3}]
+page: "215"
+outline: [{"id": "sec:analysis-i:fourier-series", "title": "9.1 Fourier series", "level": 2}, {"id": "sec:analysis-i:trigonometric-polynomials", "title": "Trigonometric polynomials", "level": 3}, {"id": "sec:analysis-i:fourier-projection", "title": "Inner products and orthogonal projection", "level": 3}, {"id": "sec:analysis-i:trigonometric-fourier-coefficients", "title": "The trigonometric Fourier coefficients", "level": 3}, {"id": "sec:analysis-i:complete-function-systems", "title": "Complete systems of functions", "level": 3}, {"id": "sec:analysis-i:convergence-of-fourier-series", "title": "9.2 Convergence of Fourier series", "level": 2}, {"id": "sec:analysis-i:trigonometric-mean-square", "title": "Trigonometric approximation in mean square", "level": 3}, {"id": "sec:analysis-i:bessel-inequality", "title": "Bessel’s inequality and completeness", "level": 3}, {"id": "complete-spaces-and-parsevals-identity", "title": "Complete spaces and Parseval’s identity", "level": 3}, {"id": "sec:analysis-i:legendre-approximation", "title": "Polynomial approximation in mean square", "level": 3}, {"id": "sec:analysis-i:square-integrable-functions", "title": "Square-integrable functions", "level": 3}, {"id": "parsevals-identity-on-an-interval-and-the-basel-sum", "title": "Parseval’s identity on an interval and the Basel sum", "level": 3}, {"id": "sec:analysis-i:fourier-pointwise-convergence", "title": "Pointwise convergence and local regularity", "level": 3}]
 ---
 
 # Chapter 9. Fourier analysis {id="ch:analysis-i:fourier-analysis"}
 
 ## 9.1 Fourier series {id="sec:analysis-i:fourier-series"}
 
-Fourier series represent functions using trigonometric modes. We first study how finite sums of these modes approximate a periodic function. The inner product provides a way to measure approximation error and choose the coefficients that minimise it. [^98]
+:span[A continuous function with period $2\pi$ takes the same value at $0$ and $2\pi$. An ordinary polynomial that approximates it on this interval may give different values at the two endpoints. Can we make the approximation periodic too? The circle in [§ 8.5](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#sec:analysis-i:algebras-of-functions) suggests using sines and cosines. How should we choose their coefficients?]{class="pending-review"} [^98]
 
-:::notes{id="footnotes-96"}
+:::notes{id="footnotes-97"}
 
 [^98]: Fourier’s *Théorie analytique de la chaleur* (1822) uses trigonometric expansions to solve heat-conduction problems  ([Fourier 1822](/notes/maths-analysis/references/#ref-Fourier1822)). The physical problem was to follow an initial temperature distribution over time. This programme connected analysis with partial differential equations and became foundational for frequency methods in physics and signal analysis. See [Figure 9.1](/notes/maths-analysis/analysis-i/fourier-analysis/#fig:portrait:fourier).
 
@@ -95,19 +95,64 @@ Figure 9.3. :span[Read down the dashed line to add the two heights, $1+(-1/2)=1/
 
 [^99]
 
-:::notes{id="footnotes-97"}
+:::notes{id="footnotes-98"}
 
 [^99]: :span[How do you add waves with a piece of wire? In the tide predictor described by Thomson and Tait in 1883 ([Thomson and Tait 1883](/notes/maths-analysis/references/#ref-ThomsonTait1883)), each pulley rose and fell with one component of the tide. A wire ran over and under the pulleys. The motion of its free end added up the waves, tracing the predicted water level at a port.]{class="pending-review"}
 
 :::
 
+:::div{id="thm:analysis-i:trigonometric-density" class="result theorem"}
+
+**Theorem 9.1.3 (Density of trigonometric polynomials).** For every $f\in C_{2\pi}$ and $\varepsilon>0$, there exists a trigonometric polynomial $p$ such that $|f(t)-p(t)|<\varepsilon$ for all $t\in\mathbb{R}$.
+
+:::
+
+::::div{class="proof"}
+
+*Proof.*
+
+:::div{class="pending-review"}
+
+Give the unit circle $K\subset\mathbb{R}^2$ the Euclidean metric. The map $q:\mathbb{R}\to K$ given by $q(t)=(\cos t,\sin t)$ is continuous. For any open cover of $K$, the preimages under $q$ form an open cover of $[0,2\pi]$. By [Theorem 2.4.2](/notes/maths-analysis/analysis-i/metric-spaces-and-topology/#thm:analysis-i:heine-borel), finitely many suffice. The corresponding sets cover $K$ since $q([0,2\pi])=K$, so $K$ is compact.
+
+Periodicity makes $F(q(t))=f(t)$ well defined on $K$. To see that $F$ is continuous near $q(s)$, choose the angle $t$ with $|t-s|<\pi/2$ on the open semicircle centred at $q(s)$. For $(x,y)=q(t)$ we have
+
+$$
+y\cos s-x\sin s=\sin(t-s).
+$$
+
+Sine is continuous and strictly increasing on $[-\pi/2,\pi/2]$, so its inverse is continuous by [Theorem 5.3.7](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:continuous-inverse). Thus $t$ depends continuously on $(x,y)$ on this arc, and so does $f(t)$.
+
+The polynomials in $x$ and $y$ contain $1$ and separate points of $K$. By [Theorem 8.5.5](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:stone-weierstrass) there is such a polynomial $P$ with $\|F-P\|_\infty<\varepsilon$ on $K$. Then $p(t)=P(\cos t,\sin t)$ is a trigonometric polynomial and
+
+$$
+|f(t)-p(t)|=|F(q(t))-P(q(t))|<\varepsilon
+      \qquad(t\in\mathbb{R}).
+$$
+
+:::
+
+ ◻
+
+::::
+
 ### Inner products and orthogonal projection {id="sec:analysis-i:fourier-projection"}
 
-The coefficients of a finite trigonometric expansion can be obtained from a general construction in a real inner product space.
+:::div{class="pending-review"}
+
+Uniform density guarantees that some polynomial gives a small error. Suppose instead that we have fixed the highest frequency $N$. We want to choose the coefficients of $p_N$ to minimise
+
+$$
+\|f-p_N\|_2^2=\int_{-\pi}^{\pi}(f(t)-p_N(t))^2\,dt.
+$$
+
+This is the square of the integral norm in [Definition 8.3.10](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:integral-p-norm) with $p=2$. Expanding the square introduces the product $f(t)p_N(t)$. Integrating such products gives us a way to do geometry with functions.
+
+:::
 
 :::div{id="thm:analysis-i:real-inner-product" class="result definition"}
 
-**Definition 9.1.3 (Real inner product).** A real inner product on a real vector space $U$ is a map $(\cdot,\cdot):U\times U\to\mathbb{R}$ satisfying, for all $u,v,w\in U$ and $c\in\mathbb{R}$,
+**Definition 9.1.4 (Real inner product).** A real inner product on a real vector space $U$ is a map $(\cdot,\cdot):U\times U\to\mathbb{R}$ satisfying, for all $u,v,w\in U$ and $c\in\mathbb{R}$,
 
 $$
 \begin{aligned}
@@ -142,6 +187,14 @@ so taking square roots gives the triangle inequality. Positive definiteness and 
 
 :::
 
+Let $a<b$. For real-valued continuous functions on $[a,b]$, the inner product
+
+$$
+(f,g)=\int_a^b f(x)g(x)\,dx
+$$
+
+replaces the coordinate sum used for vectors. Linearity and symmetry follow from the properties of the integral. Its positive definiteness follows from continuity. If $f$ is nonzero at some point, then $f^2$ is positive on a subinterval of positive length, so $\int_a^b f^2(x)\,dx>0$. :span[The mean squared error of an approximation $g$ to $f$ is $\|f-g\|_2^2/(b-a)$. It tends to zero precisely when $\|f-g\|_2$ does. We call this *mean-square convergence*.]{class="pending-review"}
+
 If $u_1,\ldots,u_m$ are nonzero, mutually orthogonal vectors, then they are linearly independent. To see this, suppose that $\sum_{i=1}^m c_i u_i=0$ and take the inner product with $u_j$. All terms except $c_j(u_j,u_j)$ vanish. Since $u_j\ne0$, we obtain $c_j=0$ for each $j$. Consequently $V=\operatorname{span}\{u_1,\ldots,u_m\}$ has dimension $m$.
 
 For a fixed $u\in U$, consider the best-approximation problem
@@ -170,7 +223,7 @@ Figure 9.4. :span[The residual $w=u-v$ is perpendicular to $V$. Choosing another
 
 :::div{id="thm:analysis-i:fourier-projection" class="result proposition"}
 
-**Proposition 9.1.4 (Orthogonal projection and Fourier coefficients).** Let $u_1,\ldots,u_m$ be mutually orthogonal nonzero vectors of an inner product space $U$, and let $V$ be their span. Given $u\in U$, the unique element $v\in V$ minimising $\|u-v\|$ is the orthogonal projection
+**Proposition 9.1.5 (Orthogonal projection and Fourier coefficients).** Let $u_1,\ldots,u_m$ be mutually orthogonal nonzero vectors of an inner product space $U$, and let $V$ be their span. Given $u\in U$, the unique element $v\in V$ minimising $\|u-v\|$ is the orthogonal projection
 
 $$
 v=\sum_{i=1}^m a_i u_i,\qquad
@@ -208,7 +261,7 @@ Equality holds exactly when $v=v^*$, so $v$ attains the infimum and is the uniqu
 
 [^100]
 
-:::notes{id="footnotes-98"}
+:::notes{id="footnotes-99"}
 
 [^100]: :span[An appendix to Legendre’s 1805 book on comet orbits asks how to reconcile observations that disagree  ([Legendre 1805](/notes/maths-analysis/references/#ref-Legendre1805)). His analogy was mechanical. Place equal masses at the observed points. Their centre of gravity minimises the sum of the squared distances to those points.]{class="pending-review"}
 
@@ -219,107 +272,6 @@ The scalars $a_i$ are called the *Fourier coefficients* of $u$ with respect to t
 $$
 v=\sum_{i=1}^m(u,u_i)u_i.
 $$
-
-:::div{id="thm:analysis-i:complete-orthogonal-system" class="result definition"}
-
-**Definition 9.1.5 (Complete orthogonal system).** An orthogonal family $S$ of nonzero vectors of $U$ is *complete* in $U$ if
-
-$$
-(w,s)=0\text{ for all }s\in S
-    \quad\Longrightarrow\quad w=0.
-$$
-
-:::
-
-Thus there is no additional nonzero vector perpendicular to every member of a complete orthogonal system.
-
-:::div{id="thm:analysis-i:finite-orthogonal-completeness" class="result theorem"}
-
-**Theorem 9.1.6 (Completeness of finite orthogonal systems).** A finite orthogonal family of nonzero vectors in $U$ is complete if and only if it is a basis for $U$.
-
-:::
-
-:::div{class="proof"}
-
-*Proof.* Let the family be $S=\{u_1,\ldots,u_m\}$ and suppose first that it is complete. Given $u\in U$, apply [Proposition 9.1.4](/notes/maths-analysis/analysis-i/fourier-analysis/#thm:analysis-i:fourier-projection) to its span $V$. Then $u=v+w$, with $v\in V$ and $w\perp V$. In particular, $(w,u_i)=0$ for each $i$, hence by completeness $w=0$. Therefore $u=v\in V$, which proves that $S$ spans $U$. We already know that $S$ is linearly independent, so it is a basis.
-
-:span[Conversely, if $S$ is a basis and $(w,u_i)=0$ for every $i$, then writing $w$ as a linear combination of the $u_i$ gives $(w,w)=0$. Consequently $w=0$, and $S$ is complete.]{class="pending-review"} ◻
-
-:::
-
-### Complete systems of functions {id="sec:analysis-i:complete-function-systems"}
-
-Let $a<b$. For real-valued continuous functions on $[a,b]$, the inner product
-
-$$
-(f,g)=\int_a^b f(x)g(x)\,dx
-$$
-
-replaces the coordinate sum used for vectors. Linearity and symmetry follow from the properties of the integral. Its positive definiteness follows from continuity. If $f$ is nonzero at some point, then $f^2$ is positive on a subinterval of positive length, so $\int_a^b f^2(x)\,dx>0$.
-
-:::div{id="thm:analysis-i:monomial-completeness" class="result example"}
-
-**Example 9.1.7 (Completeness of the monomials).** Suppose $f\in C[a,b]$ satisfies
-
-$$
-\int_a^b f(x)x^n\,dx=0
-    \quad\text{for every }n=0,1,2,\ldots.
-$$
-
-Then $f$ is identically zero. Thus the monomials $1,x,x^2,\ldots$ form a complete system in the sense that only the zero function is orthogonal to all of them.
-
-By linearity of the integral, $(f,p)=0$ for every polynomial $p$. Given $\varepsilon>0$, the Weierstrass approximation theorem ([Theorem 8.6.24](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:weierstrass-approximation)) supplies a polynomial $p$ with $|f(x)-p(x)|<\varepsilon$ for all $x\in[a,b]$. Expanding the square and using $(f,p)=0$, we find that
-
-$$
-\begin{aligned}
-    \int_a^b f(x)^2\,dx
-      &=\int_a^b\bigl(f(x)-p(x)+p(x)\bigr)^2\,dx\\
-      &=\int_a^b(f(x)-p(x))^2\,dx
-          -\int_a^b p(x)^2\,dx\\
-      &\le\int_a^b(f(x)-p(x))^2\,dx\\
-      &\le\varepsilon^2(b-a).
-  
-\end{aligned}
-$$
-
-Since $\varepsilon$ is arbitrary, $\int_a^b f(x)^2\,dx=0$, and positive definiteness gives $f=0$.
-
-:::
-
-Here polynomial completeness expresses the same approximation principle as uniform density. The monomials themselves need not be orthogonal, which motivates orthogonalising them before computing Fourier coefficients.
-
-:::div{id="thm:analysis-i:trigonometric-density" class="result theorem"}
-
-**Theorem 9.1.8 (Density of trigonometric polynomials).** For every $f\in C_{2\pi}$ and $\varepsilon>0$, there exists a trigonometric polynomial $p$ such that $|f(t)-p(t)|<\varepsilon$ for all $t\in\mathbb{R}$.
-
-:::
-
-:::div{class="proof"}
-
-*Proof.* :span[Regard $f$ as a continuous real-valued function on the unit circle by identifying $t$ with $(\cos t,\sin t)$. We use the compact-space form of the Stone–Weierstrass theorem (the interval case is [Theorem 8.6.28](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:stone-weierstrass)). This form, stated here without a separate proof, says that a real algebra of continuous functions on a compact Hausdorff space is uniformly dense if it contains the constants and separates points. The unit circle is compact and Hausdorff, and the algebra generated by $1$, $\cos t$ and $\sin t$ has both properties. The assertion follows.]{class="pending-review"} ◻
-
-:::
-
-It follows that if $f\in C_{2\pi}$ satisfies the orthogonality conditions
-
-$$
-\begin{aligned}
-    \int_{-\pi}^{\pi} f(t)\cos(nt)\,dt&=0,
-      &&n=0,1,2,\ldots,\\
-    \int_{-\pi}^{\pi} f(t)\sin(nt)\,dt&=0,
-      &&n=1,2,\ldots,
-  \end{aligned}
-$$
-
-then $f=0$. Indeed the proof of [Example 9.1.7](/notes/maths-analysis/analysis-i/fourier-analysis/#thm:analysis-i:monomial-completeness) applies with trigonometric polynomials in place of ordinary polynomials, using [Theorem 9.1.8](/notes/maths-analysis/analysis-i/fourier-analysis/#thm:analysis-i:trigonometric-density). [^101]
-
-:::notes{id="footnotes-99"}
-
-[^101]: :span[Fourier studied heat flowing round a ring insulated from its surroundings ([Fourier 1822](/notes/maths-analysis/references/#ref-Fourier1822), ch. IV). On a ring of radius one, a temperature wave $\cos(nx)$ fades by a factor $e^{-Kn^2t}$ in time $t$, where $K>0$ is the thermal diffusivity. A wave with three crests loses half its amplitude in a ninth of the time it takes a wave with one crest.]{class="pending-review"}
-
-:::
-
-::statement{key="ps11:trigonometric-completeness"}
 
 ### The trigonometric Fourier coefficients {id="sec:analysis-i:trigonometric-fourier-coefficients"}
 
@@ -376,7 +328,7 @@ $$
 
 :::
 
-These definitions use the orthonormal convention from [Proposition 9.1.4](/notes/maths-analysis/analysis-i/fourier-analysis/#thm:analysis-i:fourier-projection). The Fourier series of $f$ is conventionally written
+These definitions use the orthonormal convention from [Proposition 9.1.5](/notes/maths-analysis/analysis-i/fourier-analysis/#thm:analysis-i:fourier-projection). The Fourier series of $f$ is conventionally written
 
 :::div{id="eq:analysis-i:trigonometric-fourier-series" class="equation"}
 
@@ -393,19 +345,149 @@ $$
 
 The symbol $\sim$ indicates that the expression is the Fourier series associated to $f$. Whether it converges to the value $f(t)$ requires a separate argument.
 
-The partial sum $S_N f$ of [Equation 9.2](/notes/maths-analysis/analysis-i/fourier-analysis/#eq:analysis-i:trigonometric-fourier-series) through the $N$th mode is a trigonometric polynomial of degree at most $N$. By [Proposition 9.1.4](/notes/maths-analysis/analysis-i/fourier-analysis/#thm:analysis-i:fourier-projection) it uniquely minimises the integrated squared distance from $f$ among these polynomials. For a continuous periodic function, the availability of trigonometric approximations of arbitrarily small uniform error then gives convergence of its Fourier partial sums in mean square, as we establish in the next section.
+The partial sum $S_N f$ of [Equation 9.2](/notes/maths-analysis/analysis-i/fourier-analysis/#eq:analysis-i:trigonometric-fourier-series) through the $N$th mode is a trigonometric polynomial of degree at most $N$. By [Proposition 9.1.5](/notes/maths-analysis/analysis-i/fourier-analysis/#thm:analysis-i:fourier-projection) it uniquely minimises the integrated squared distance from $f$ among these polynomials.
+
+### Complete systems of functions {id="sec:analysis-i:complete-function-systems"}
+
+:span[Could two different continuous periodic functions have exactly the same Fourier coefficients? Their difference would be orthogonal to every mode. This is a question about the whole system of functions, even though we compute the coefficients one at a time.]{class="pending-review"}
+
+:::div{id="thm:analysis-i:complete-orthogonal-system" class="result definition"}
+
+**Definition 9.1.6 (Complete orthogonal system).** An orthogonal family $S$ of nonzero vectors of $U$ is *complete* in $U$ if
+
+$$
+(w,s)=0\text{ for all }s\in S
+    \quad\Longrightarrow\quad w=0.
+$$
+
+:::
+
+Thus there is no additional nonzero vector perpendicular to every member of a complete orthogonal system.
+
+:::div{id="thm:analysis-i:finite-orthogonal-completeness" class="result theorem"}
+
+**Theorem 9.1.7 (Completeness of finite orthogonal systems).** A finite orthogonal family of nonzero vectors in $U$ is complete if and only if it is a basis for $U$.
+
+:::
+
+:::div{class="proof"}
+
+*Proof.* Let the family be $S=\{u_1,\ldots,u_m\}$ and suppose first that it is complete. Given $u\in U$, apply [Proposition 9.1.5](/notes/maths-analysis/analysis-i/fourier-analysis/#thm:analysis-i:fourier-projection) to its span $V$. Then $u=v+w$, with $v\in V$ and $w\perp V$. In particular, $(w,u_i)=0$ for each $i$, hence by completeness $w=0$. Therefore $u=v\in V$, which proves that $S$ spans $U$. We already know that $S$ is linearly independent, so it is a basis.
+
+:span[Conversely, if $S$ is a basis and $(w,u_i)=0$ for every $i$, then writing $w$ as a linear combination of the $u_i$ gives $(w,w)=0$. Consequently $w=0$, and $S$ is complete.]{class="pending-review"} ◻
+
+:::
+
+:span[For an infinite system, a function may require arbitrarily many terms to approximate it. We can test whether any nonzero function is orthogonal to every term by using uniform density. First try the argument on ordinary polynomials.]{class="pending-review"}
+
+:::div{id="thm:analysis-i:monomial-completeness" class="result example"}
+
+**Example 9.1.8 (Completeness of the monomials).** Suppose $f\in C[a,b]$ satisfies
+
+$$
+\int_a^b f(x)x^n\,dx=0
+    \quad\text{for every }n=0,1,2,\ldots.
+$$
+
+Then $f$ is identically zero. Thus the monomials $1,x,x^2,\ldots$ form a complete system in the sense that only the zero function is orthogonal to all of them.
+
+By linearity of the integral, $(f,p)=0$ for every polynomial $p$. Given $\varepsilon>0$, the Weierstrass approximation theorem ([Theorem 8.5.1](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:weierstrass-approximation)) supplies a polynomial $p$ with $|f(x)-p(x)|<\varepsilon$ for all $x\in[a,b]$. Expanding the square and using $(f,p)=0$, we find that
+
+$$
+\begin{aligned}
+    \int_a^b f(x)^2\,dx
+      &=\int_a^b\bigl(f(x)-p(x)+p(x)\bigr)^2\,dx\\
+      &=\int_a^b(f(x)-p(x))^2\,dx
+          -\int_a^b p(x)^2\,dx\\
+      &\le\int_a^b(f(x)-p(x))^2\,dx\\
+      &\le\varepsilon^2(b-a).
+  
+\end{aligned}
+$$
+
+Since $\varepsilon$ is arbitrary, $\int_a^b f(x)^2\,dx=0$, and positive definiteness gives $f=0$.
+
+:::
+
+:span[Uniform density gave us completeness without assuming orthogonality of the monomials. For trigonometric polynomials we have both density and orthogonality of the modes.]{class="pending-review"}
+
+It follows that if $f\in C_{2\pi}$ satisfies the orthogonality conditions
+
+$$
+\begin{aligned}
+    \int_{-\pi}^{\pi} f(t)\cos(nt)\,dt&=0,
+      &&n=0,1,2,\ldots,\\
+    \int_{-\pi}^{\pi} f(t)\sin(nt)\,dt&=0,
+      &&n=1,2,\ldots,
+  \end{aligned}
+$$
+
+then $f=0$. Indeed the proof of [Example 9.1.8](/notes/maths-analysis/analysis-i/fourier-analysis/#thm:analysis-i:monomial-completeness) applies with trigonometric polynomials in place of ordinary polynomials, using [Theorem 9.1.3](/notes/maths-analysis/analysis-i/fourier-analysis/#thm:analysis-i:trigonometric-density). :span[Applying this conclusion to the difference of two continuous periodic functions shows that their Fourier coefficients determine them uniquely.]{class="pending-review"} [^101]
+
+:::notes{id="footnotes-100"}
+
+[^101]: :span[Fourier studied heat flowing round a ring insulated from its surroundings ([Fourier 1822](/notes/maths-analysis/references/#ref-Fourier1822), ch. IV). On a ring of radius one, a temperature wave $\cos(nx)$ fades by a factor $e^{-Kn^2t}$ in time $t$, where $K>0$ is the thermal diffusivity. A wave with three crests loses half its amplitude in a ninth of the time it takes a wave with one crest.]{class="pending-review"}
+
+:::
+
+::statement{key="ps11:trigonometric-completeness"}
+
+:span[We can now distinguish two questions. Knowing all the coefficients determines $f$ in $C_{2\pi}$. How close to $f$ is the approximation obtained by keeping only the first $N$ modes?]{class="pending-review"}
 
 ## 9.2 Convergence of Fourier series {id="sec:analysis-i:convergence-of-fourier-series"}
 
-A formal trigonometric expansion needs hypotheses before it can be identified with the function it is meant to represent. [^102]
+:span[The Fourier partial sum $S_N f$ minimises the integral of the squared error among trigonometric polynomials of degree at most $N$. Can we use the density theorem to show that this error tends to zero?]{class="pending-review"} [^102]
 
-:::notes{id="footnotes-100"}
+:::notes{id="footnotes-101"}
 
 [^102]: Dirichlet’s 1829 paper establishes convergence under specific conditions and examines shortcomings in earlier arguments  ([Dirichlet 1829](/notes/maths-analysis/references/#ref-Dirichlet1829)). Riemann later revisited representation and integration ([Riemann 1867](/notes/maths-analysis/references/#ref-Riemann1867)). This sequence of problems explains why Fourier analysis helped drive more careful definitions of function, continuity, and convergence.
 
 :::
 
+### Trigonometric approximation in mean square {id="sec:analysis-i:trigonometric-mean-square"}
+
+The projection $S_N f$ :span[with coefficients given by]{class="pending-review"} [Equation 9.1](/notes/maths-analysis/analysis-i/fourier-analysis/#eq:analysis-i:normalized-fourier-coefficients) approximates $f\in C_{2\pi}$ in mean square. Indeed, fix $\varepsilon>0$. By [Theorem 9.1.3](/notes/maths-analysis/analysis-i/fourier-analysis/#thm:analysis-i:trigonometric-density), choose a trigonometric polynomial $p$ with $|f(t)-p(t)|<\varepsilon$ for all $t\in\mathbb{R}$. For every $N$ at least the degree of $p$, optimality of $S_N f$ yields
+
+$$
+\int_{-\pi}^{\pi}|f(t)-S_N f(t)|^2\,dt
+    \le\int_{-\pi}^{\pi}|f(t)-p(t)|^2\,dt
+    \le2\pi\varepsilon^2.
+$$
+
+Thus $\|f-S_N f\|_2\to0$.
+
+:::div{class="pending-review"}
+
+Since $f-S_N f$ is orthogonal to each of the modes in $S_N f$, the Pythagorean identity gives
+
+$$
+\|f\|_2^2=a_0^2+\sum_{n=1}^N(a_n^2+b_n^2)+\|f-S_N f\|_2^2.
+$$
+
+:::
+
+:span[Letting $N\to\infty$ gives the trigonometric form of *Parseval’s identity*,]{class="pending-review"}
+
+:::div{id="eq:analysis-i:trigonometric-parseval" class="equation"}
+
+$$
+\int_{-\pi}^{\pi}|f(t)|^2\,dt
+    =a_0^2+\sum_{n=1}^{\infty}(a_n^2+b_n^2).\tag{9.3}
+$$
+
+:::
+
+[^103]
+
+:::notes{id="footnotes-102"}
+
+[^103]: :span[Even a smooth wave can fool a sampler. Take $N$ equally spaced readings per period. At $t_j=2\pi j/N$, the angles $(N+1)t_j$ and $t_j$ differ by $2\pi j$. The waves $\sin((N+1)t)$ and $\sin t$ give identical samples, yet their inner product over a period is zero. This is *aliasing*.]{class="pending-review"}
+
+:::
+
 ### Bessel’s inequality and completeness {id="sec:analysis-i:bessel-inequality"}
+
+:span[Orthogonality gave the finite identity. Uniform density made the error tend to zero. What can we still conclude for an arbitrary orthonormal system when we have no density theorem?]{class="pending-review"}
 
 Suppose $\{u_i\}_{i=1}^{\infty}$ is an orthonormal system in a real inner product space $U$, so $(u_i,u_j)=0$ when $i\ne j$ and $(u_i,u_i)=1$. For each fixed $u\in U$, define $a_i=(u,u_i)$ and the finite projections
 
@@ -413,7 +495,7 @@ $$
 v_N=\sum_{i=1}^N a_i u_i.
 $$
 
-By [Proposition 9.1.4](/notes/maths-analysis/analysis-i/fourier-analysis/#thm:analysis-i:fourier-projection), the error $u-v_N$ is orthogonal to every $u_i$ with $i\le N$. We can therefore apply the Pythagorean identity to understand the limit as the number of included directions increases.
+By [Proposition 9.1.5](/notes/maths-analysis/analysis-i/fourier-analysis/#thm:analysis-i:fourier-projection), the error $u-v_N$ is orthogonal to every $u_i$ with $i\le N$. We can therefore apply the Pythagorean identity to understand the limit as the number of included directions increases.
 
 :::div{id="thm:analysis-i:bessel-inequality" class="result theorem"}
 
@@ -446,11 +528,11 @@ Since $\sum a_i^2$ converges, its terms tend to zero, and hence $a_i\to0$. Besse
 
 ::::figure{id="fig:fourier:bessel-residual"}
 
-[![In this schematic comparison each row has length \\\|u\\\|^2. The first N terms keep their values. The next term takes a piece of length a\_\{N+1\}^2 from the white region representing the squared error.](/notes/maths-analysis/figures/bessel-residual.svg){.tikz-diagram}](/notes/maths-analysis/figures/bessel-residual.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![Each row has length \\\|u\\\|^2. The first N terms keep their values. The next term takes a piece of length a\_\{N+1\}^2 from the white region representing the squared error.](/notes/maths-analysis/figures/bessel-residual.svg){.tikz-diagram}](/notes/maths-analysis/figures/bessel-residual.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure 9.6. :span[In this schematic comparison each row has length $\|u\|^2$. The first $N$ terms keep their values. The next term takes a piece of length $a_{N+1}^2$ from the white region representing the squared error.]{class="pending-review"}
+Figure 9.6. :span[Each row has length $\|u\|^2$. The first $N$ terms keep their values. The next term takes a piece of length $a_{N+1}^2$ from the white region representing the squared error.]{class="pending-review"}
 
 :::
 
@@ -479,7 +561,9 @@ The right-hand side tends to zero as $N_1,N_2\to\infty$ by the Cauchy criterion 
 
 :::
 
-To conclude that a Cauchy sequence converges to an element of the space, the space itself must be complete. Recall the metric notion of completeness from [Definition 2.1.2](/notes/maths-analysis/analysis-i/metric-spaces-and-topology/#thm:analysis-i:complete-metric-space). For a normed vector space $U$, the distance between $u$ and $v$ is $\|u-v\|$.
+### Complete spaces and Parseval’s identity {id="complete-spaces-and-parsevals-identity"}
+
+:span[To guarantee that *every* Cauchy sequence converges to an element of the space, we need completeness.]{class="pending-review"} Recall the metric notion of completeness from [Definition 2.1.2](/notes/maths-analysis/analysis-i/metric-spaces-and-topology/#thm:analysis-i:complete-metric-space). For a normed vector space $U$, the distance between $u$ and $v$ is $\|u-v\|$.
 
 :::div{id="thm:analysis-i:banach-and-hilbert-spaces" class="result definition"}
 
@@ -487,9 +571,9 @@ To conclude that a Cauchy sequence converges to an element of the space, the spa
 
 :::
 
-Recall that a norm satisfies positive definiteness, homogeneity, and the triangle inequality ([Definition 2.1.3](/notes/maths-analysis/analysis-i/metric-spaces-and-topology/#thm:analysis-i:normed-space)). The inner product norm of a Hilbert space makes it a Banach space.
+:span[For example, a Cauchy sequence in $C[a,b]$ with the supremum norm converges uniformly by [Theorem 8.3.23](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:uniform-cauchy-criterion). Its limit is continuous by [Theorem 8.3.4](/notes/maths-analysis/analysis-i/sequences-and-series-of-functions/#thm:analysis-i:uniform-limit-continuity), so $C[a,b]$ is a Banach space.]{class="pending-review"} The inner product norm of a Hilbert space makes it a Banach space.
 
-Two different notions of completeness occur here. Completeness of the space guarantees the existence of a limit of the Cauchy projections. Completeness of the orthogonal system, in the sense of [Definition 9.1.5](/notes/maths-analysis/analysis-i/fourier-analysis/#thm:analysis-i:complete-orthogonal-system), determines whether the residual is zero.
+Two different notions of completeness occur here. Completeness of the space guarantees the existence of a limit of the Cauchy projections. Completeness of the orthogonal system, in the sense of [Definition 9.1.6](/notes/maths-analysis/analysis-i/fourier-analysis/#thm:analysis-i:complete-orthogonal-system), determines whether the residual is zero.
 
 :::div{id="thm:analysis-i:parseval-identity" class="result theorem"}
 
@@ -507,39 +591,55 @@ $$
 
 :::
 
-:::div{class="proof"}
+::::div{class="proof"}
 
-*Proof.* By [Theorem 9.2.2](/notes/maths-analysis/analysis-i/fourier-analysis/#thm:analysis-i:orthogonal-partial-sums-cauchy), the sequence $v_N=\sum_{i=1}^N (u,u_i)u_i$ is Cauchy. :span[Since $U$ is Hilbert, there exists a vector $v\in U$ such that $\|v_N-v\|\to0$.]{class="pending-review"} Write $w=u-v$. Fix $i$ and take $N\ge i$ so $(u-v_N,u_i)=0$. We have
+*Proof.* By [Theorem 9.2.2](/notes/maths-analysis/analysis-i/fourier-analysis/#thm:analysis-i:orthogonal-partial-sums-cauchy), the sequence $v_N=\sum_{i=1}^N (u,u_i)u_i$ is Cauchy. :span[Since $U$ is Hilbert, there exists a vector $v\in U$ such that $\|v_N-v\|\to0$.]{class="pending-review"} Write $w=u-v$. Fix $i$ and take $N\ge i$ so $(u-v_N,u_i)=0$.
 
-$$
-(w,u_i)=(v_N-v,u_i).
-$$
+:::div{class="pending-review"}
 
-:span[The finite form of Bessel’s inequality for the single unit vector $u_i$ gives $|(v_N-v,u_i)|\le\|v_N-v\|\to0$.]{class="pending-review"} Hence $(w,u_i)=0$ for every $i$.
-
-The vector $v_N$ is orthogonal to $w$ for every $N$. Letting $N\to\infty$ in the Pythagorean identity $\|v_N+w\|^2=\|v_N\|^2+\|w\|^2$ gives
+Bessel’s inequality for the single unit vector $u_i$ gives
 
 $$
-\|u\|^2=\sum_{i=1}^{\infty}|(u,u_i)|^2+\|w\|^2,
+|(w,u_i)|=|(v_N-v,u_i)|\le\|v_N-v\|\to0.
 $$
-
-since $v_N+w\to v+w=u$ and the norm is continuous. If the orthonormal family is complete, the preceding orthogonality equations force $w=0$. This yields both Parseval’s identity and the stated expansion.
-
-Conversely, if Parseval’s identity holds for all $u\in U$, take a vector orthogonal to every $u_i$. All its Fourier coefficients vanish, so its norm is zero. Thus the vector is zero, and the system is complete. ◻
 
 :::
 
-[^103]
+Hence $(w,u_i)=0$ for every $i$.
 
-:::notes{id="footnotes-101"}
+:::div{class="pending-review"}
 
-[^103]: :span[A recording keeps just enough coefficients to capture $99\%$ of a signal’s energy $\|u\|^2$. How large is the error? The discarded coefficients account for $1\%$ of the energy. Taking the square root gives an error of $10\%$ of the original norm.]{class="pending-review"}
+For $w_N=u-v_N$, the reverse triangle inequality gives
+
+$$
+\bigl|\|w_N\|-\|w\|\bigr|\le\|w_N-w\|=\|v_N-v\|\to0.
+$$
+
+:::
+
+:span[Taking limits in the finite Pythagorean identity from the proof of [Theorem 9.2.1](/notes/maths-analysis/analysis-i/fourier-analysis/#thm:analysis-i:bessel-inequality) yields]{class="pending-review"}
+
+$$
+\|u\|^2=\sum_{i=1}^{\infty}|(u,u_i)|^2+\|w\|^2.
+$$
+
+If the orthonormal family is complete, the preceding orthogonality equations force $w=0$. This yields both Parseval’s identity and the stated expansion.
+
+Conversely, if Parseval’s identity holds for all $u\in U$, take a vector orthogonal to every $u_i$. All its Fourier coefficients vanish, so its norm is zero. Thus the vector is zero, and the system is complete. ◻
+
+::::
+
+[^104]
+
+:::notes{id="footnotes-103"}
+
+[^104]: :span[A recording keeps just enough coefficients to capture $99\%$ of a signal’s energy $\|u\|^2$. How large is the error? The discarded coefficients account for $1\%$ of the energy. Taking the square root gives an error of $10\%$ of the original norm.]{class="pending-review"}
 
 :::
 
 ### Polynomial approximation in mean square {id="sec:analysis-i:legendre-approximation"}
 
-The monomials in [Example 9.1.7](/notes/maths-analysis/analysis-i/fourier-analysis/#thm:analysis-i:monomial-completeness) form a complete system of functions on $[-1,1]$ by the Weierstrass theorem. Applying the Gram–Schmidt orthogonalisation procedure to $1,x,x^2,\ldots$ gives a new sequence of polynomials, each orthogonal to all the earlier polynomials. With the usual normalisation $P_n(1)=1$, these are the Legendre polynomials.
+:span[How can we use the same projection method for ordinary polynomials?]{class="pending-review"} The monomials in [Example 9.1.8](/notes/maths-analysis/analysis-i/fourier-analysis/#thm:analysis-i:monomial-completeness) form a complete system of functions on $[-1,1]$ by the Weierstrass theorem. :span[They are not mutually orthogonal, since $(1,x^2)=2/3$. At each step, subtract from $x^n$ its projection onto the polynomials of degree less than $n$. The remainder is orthogonal to all those polynomials and still has degree $n$. This is the Gram–Schmidt procedure.]{class="pending-review"} With the usual normalisation $P_n(1)=1$, these are the Legendre polynomials.
 
 :::div{id="thm:analysis-i:legendre-polynomials" class="result example"}
 
@@ -596,17 +696,17 @@ $$
     \left(u(x)-\sum_{n=0}^N a_nu_n(x)\right)^2\,dx=0.
 $$
 
-This is called *mean-square convergence*. The least-squares polynomial approximants are obtained by taking $a_n=(u,u_n)$ as in [Proposition 9.1.4](/notes/maths-analysis/analysis-i/fourier-analysis/#thm:analysis-i:fourier-projection).
+The least-squares polynomial approximants are obtained by taking $a_n=(u,u_n)$ as in [Proposition 9.1.5](/notes/maths-analysis/analysis-i/fourier-analysis/#thm:analysis-i:fourier-projection).
 
-For continuous $u$ on $[-1,1]$, the Weierstrass theorem gives ordinary polynomial approximants of arbitrarily small uniform error. Their mean-square error is at most $2\varepsilon^2$ if their uniform error is at most $\varepsilon$. Because $v_N$ is the best approximation among polynomials of degree at most $N$, its mean-square error can be no larger. Thus $v_N\to u$ in the norm $\|\cdot\|_2$. This form of approximation needs less regularity than uniform polynomial approximation.
+For continuous $u$ on $[-1,1]$, the Weierstrass theorem gives ordinary polynomial approximants of arbitrarily small uniform error. :span[If one such polynomial $p$ has uniform error at most $\varepsilon$, then $\|u-p\|_2^2\le2\varepsilon^2$. For every $N$ at least the degree of $p$, the best approximation $v_N$ has $\|u-v_N\|_2^2\le\|u-p\|_2^2$.]{class="pending-review"} Thus $v_N\to u$ in the norm $\|\cdot\|_2$.
 
 ### Square-integrable functions {id="sec:analysis-i:square-integrable-functions"}
 
-For Fourier approximation, it is natural to consider $L^2(a,b)$, and in particular $L^2(-1,1)$ or $L^2(-\pi,\pi)$.
+On $C[a,b]$, a nonzero value persists on a neighbourhood and forces a positive squared norm. For discontinuous functions, the integral of the square can be zero even when the function is nonzero at some points. :span[To extend mean-square approximation to functions with jumps we must decide when to regard two functions as the same. In $L^2(a,b)$ we identify functions whose difference has zero integrated square.]{class="pending-review"}
 
 :::div{class="pending-review"}
 
-This space consists of equivalence classes of real-valued square-integrable functions, with functions that agree except on a set of measure zero representing the same element. The inner product and norm are
+This space consists of equivalence classes of real-valued functions with $\int_a^b |f(x)|^2\,dx<\infty$. Functions that agree except on a set of measure zero represent the same element. The inner product and norm are
 
 $$
 \begin{aligned}
@@ -619,17 +719,17 @@ The full definition uses Lebesgue integration. We use only the square-integrable
 
 :::
 
-On $C[a,b]$, a nonzero value persists on a neighbourhood and forces a positive squared norm. For discontinuous functions, the integral of the square can be zero even when the function is nonzero at some points. [^104]
+[^105]
 
-:::notes{id="footnotes-102"}
+:::notes{id="footnotes-104"}
 
-[^104]: :span[Imagine a meter that reads a signal at ten fixed instants. A signal equal to $1$ at just those instants and $0$ elsewhere gives ten readings of $1$. In $L^2$ the same signal represents the zero vector. Point evaluation depends on which representative you choose.]{class="pending-review"}
+[^105]: :span[Imagine a meter that reads a signal at ten fixed instants. A signal equal to $1$ at just those instants and $0$ elsewhere gives ten readings of $1$. In $L^2$ the same signal represents the zero vector. Point evaluation depends on which representative you choose.]{class="pending-review"}
 
 :::
 
 :::div{id="thm:analysis-i:thomae-square-integral" class="result example"}
 
-**Example 9.2.6 (Thomae’s function and the square-integral norm).** Recall Thomae’s function from [Example 5.1.13](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:thomae-function),
+**Example 9.2.6 (Thomae’s function and the square-integral norm).** Recall Thomae’s function from [Example 5.1.12](/notes/maths-analysis/analysis-i/continuity/#thm:analysis-i:thomae-function),
 
 $$
 T(x)=\begin{cases}
@@ -638,44 +738,23 @@ T(x)=\begin{cases}
     \end{cases}
 $$
 
-with $q>0$. :span[It is continuous at every irrational point and discontinuous at every rational point.]{class="pending-review"} The discontinuities form a countable set, and a countable set has measure zero. Therefore $T$ is continuous almost everywhere, consistent with its Riemann integrability established in [Example 7.3.3](/notes/maths-analysis/analysis-i/riemann-integration/#thm:analysis-i:thomae-integrability).
+with $q>0$. :span[It is continuous at every irrational point and discontinuous at every rational point.]{class="pending-review"} The discontinuities form a countable set, and a countable set has measure zero. Therefore $T$ is continuous almost everywhere, consistent with its Riemann integrability established in [Example 7.3.6](/notes/maths-analysis/analysis-i/riemann-integration/#thm:analysis-i:thomae-integrability).
 
 Moreover $0\le T^2\le T$, and the integral of $T$ over any finite closed interval is zero. Hence its squared integral norm is zero although $T$ takes positive values at all rationals. In $L^2(a,b)$, $T$ and the zero function are the same element.
 
 :::
 
-### Trigonometric approximation in mean square {id="sec:analysis-i:trigonometric-mean-square"}
+:::div{class="pending-review"}
 
-The projection $S_N f$ defined by [Equation 9.1](/notes/maths-analysis/analysis-i/fourier-analysis/#eq:analysis-i:normalized-fourier-coefficients) approximates $f\in C_{2\pi}$ in mean square. Indeed, fix $\varepsilon>0$. By [Theorem 9.1.8](/notes/maths-analysis/analysis-i/fourier-analysis/#thm:analysis-i:trigonometric-density), choose a trigonometric polynomial $p$ with $|f(t)-p(t)|<\varepsilon$ for all $t\in\mathbb{R}$. For every $N$ at least the degree of $p$, optimality of $S_N f$ yields
-
-$$
-\int_{-\pi}^{\pi}|f(t)-S_N f(t)|^2\,dt
-    \le\int_{-\pi}^{\pi}|f(t)-p(t)|^2\,dt
-    \le2\pi\varepsilon^2.
-$$
-
-Thus $\|f-S_N f\|_2\to0$. Orthogonality of the Fourier modes then yields the trigonometric form of Parseval’s identity,
-
-:::div{id="eq:analysis-i:trigonometric-parseval" class="equation"}
-
-$$
-\int_{-\pi}^{\pi}|f(t)|^2\,dt
-    =a_0^2+\sum_{n=1}^{\infty}(a_n^2+b_n^2).\tag{9.3}
-$$
+On $[-1,1]$, the Legendre system gives mean-square approximation for every element of $L^2(-1,1)$. We use without proof that continuous functions are dense in this space. First approximate a given element by a continuous function within $\varepsilon/2$ in the integral norm. Then approximate that function by a polynomial within $\varepsilon/2$ in the same norm. The triangle inequality gives an error less than $\varepsilon$, and the best polynomial approximation of the same degree can only improve the bound.
 
 :::
 
-[^105]
-
-:::notes{id="footnotes-103"}
-
-[^105]: :span[Even a smooth wave can fool a sampler. Take $N$ equally spaced readings per period. At $t_j=2\pi j/N$, the angles $(N+1)t_j$ and $t_j$ differ by $2\pi j$. The waves $\sin((N+1)t)$ and $\sin t$ give identical samples, yet their inner product over a period is zero. This is *aliasing*.]{class="pending-review"}
-
-:::
+### Parseval’s identity on an interval and the Basel sum {id="parsevals-identity-on-an-interval-and-the-basel-sum"}
 
 :::div{class="pending-review"}
 
-These conclusions extend to $L^2(-\pi,\pi)$. The extension uses the fact, stated without proof here, that continuous periodic functions restricted to $[-\pi,\pi]$ are dense in $L^2(-\pi,\pi)$ in the integral norm. Indeed, after choosing a continuous periodic function close to $f$ in this norm, we may approximate it by a trigonometric polynomial as above. The triangle inequality then gives arbitrarily accurate trigonometric polynomial approximations to $f$ in mean square.
+We can now drop the periodic endpoint condition in [§ 9.2](/notes/maths-analysis/analysis-i/fourier-analysis/#sec:analysis-i:trigonometric-mean-square). Mean-square convergence and [Equation 9.3](/notes/maths-analysis/analysis-i/fourier-analysis/#eq:analysis-i:trigonometric-parseval) extend to $L^2(-\pi,\pi)$. The extension uses the fact, stated without proof here, that continuous periodic functions restricted to $[-\pi,\pi]$ are dense in $L^2(-\pi,\pi)$ in the integral norm. Indeed, after choosing a continuous periodic function close to $f$ in this norm, we may approximate it by a trigonometric polynomial as above. The triangle inequality then gives arbitrarily accurate trigonometric polynomial approximations to $f$ in mean square. Optimality gives the same error bound for the projections $S_N f$ of every sufficiently high degree. Taking the limit in the finite Pythagorean identity gives Parseval’s identity as before.
 
 :::
 
@@ -683,13 +762,11 @@ These conclusions extend to $L^2(-\pi,\pi)$. The extension uses the fact, stated
 
 In particular, if $f\in C[-\pi,\pi]$ and all its trigonometric Fourier coefficients vanish, then $\|f\|_2=0$ by [Equation 9.3](/notes/maths-analysis/analysis-i/fourier-analysis/#eq:analysis-i:trigonometric-parseval). Since $f$ is continuous, $f$ vanishes at every point, including both endpoints. The trigonometric system is therefore also complete for continuous functions on $[-\pi,\pi]$ that are not assumed periodic.
 
-By the same reasoning, the Legendre polynomial system gives mean-square approximation for $L^2(-1,1)$, using the density of continuous functions in this space and polynomial approximation. We also use this density without proof.
-
 :::
 
 :::div{id="thm:analysis-i:basel-sum" class="result example"}
 
-**Example 9.2.7 (The Basel sum).** We can now derive the Basel sum $\sum_{n=1}^{\infty}1/n^2$ introduced earlier in [§ 1.4](/notes/maths-analysis/analysis-i/sets-and-foundations/#sec:analysis-i:convergence-preview). We apply Parseval’s identity to the function $f(t)=t$ on $[-\pi,\pi]$. This is square-integrable. Since $t$ and $t\cos(nt)$ are odd functions, its Fourier cosine coefficients, including the constant coefficient, are zero.
+**Example 9.2.7 (The Basel sum).** We can now derive the Basel sum $\sum_{n=1}^{\infty}1/n^2$ introduced earlier in :span[[§ 4.2](/notes/maths-analysis/analysis-i/infinite-series-of-numbers/#sec:analysis-i:basel-problem)]{class="pending-review"}. We apply Parseval’s identity to the function $f(t)=t$ on $[-\pi,\pi]$. This is square-integrable. Since $t$ and $t\cos(nt)$ are odd functions, its Fourier cosine coefficients, including the constant coefficient, are zero.
 
 For the sine coefficients, integration by parts gives
 
@@ -750,6 +827,8 @@ Figure 9.8. :span[The upper row compares $S_N f$ with the dashed line $f(t)=t$. 
 
 ::::
 
+:span[Here the periodic extension has a jump at the identified endpoints. To study a Fourier series at a single point, we need information about how the function varies near that point. One way to quantify this variation is to bound it by a power of the distance.]{class="pending-review"}
+
 :::div{id="thm:analysis-i:holder-continuity" class="result definition"}
 
 **Definition 9.2.8 (Hölder continuity at a point).** A function $f$ is Hölder continuous at $t_0$ with exponent $0<\alpha\le1$ if there are constants $C>0$ and $\delta>0$ such that
@@ -764,7 +843,7 @@ whenever $|t-t_0|<\delta$ and $t$ belongs to the domain of $f$.
 
 This condition controls how fast a function approaches its value at $t_0$. It is one of the useful regularity conditions in the study of pointwise convergence of Fourier series. [^106] :span[For a square-integrable periodic function, the established mean-square convergence does not by itself assert convergence to its value at every point.]{class="pending-review"}
 
-:::notes{id="footnotes-104"}
+:::notes{id="footnotes-105"}
 
 [^106]: :span[How sharp is the cusp of $f(t)=\sqrt{|t|}$ at $0$? The exponent $1/2$ works with $C=1$. For any larger $\alpha$, the ratio $|t|^{1/2}/|t|^\alpha$ grows without bound as $t\to0$. The exponent records exactly how fast the graph rises.]{class="pending-review"}
 
@@ -775,5 +854,18 @@ This condition controls how fast a function approaches its value at $t_0$. It is
 ::statement{key="ps12:square-wave"}
 
 ::statement{key="ps12:rectified-sine"}
+
+:::div{class="pending-review"}
+
+The final exercise asks us to integrate the series for $f(t)=t$. Each partial sum vanishes at both endpoints, where $f$ takes the values $-\pi$ and $\pi$. Thus the partial sums cannot converge uniformly to $f$ on $[-\pi,\pi]$. Mean-square convergence suffices for integration. For $-\pi\le a<b\le\pi$, apply [Theorem 7.4.14](/notes/maths-analysis/analysis-i/riemann-integration/#thm:analysis-i:integral-cauchy-schwarz) on $[a,b]$ to $f-S_N f$ and the constant function $1$. It gives
+
+$$
+\left|\int_a^b(f(t)-S_N f(t))\,dt\right|
+       \le \sqrt{b-a}\,\|f-S_N f\|_2\longrightarrow0,
+$$
+
+where the norm is taken over the whole period. Thus the integrals of the partial sums converge to the integral of $f$.
+
+:::
 
 ::statement{key="ps12:fourier-series-quadratic"}

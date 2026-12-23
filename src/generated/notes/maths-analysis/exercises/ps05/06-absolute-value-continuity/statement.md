@@ -1,8 +1,8 @@
 ---
 key: "ps05:absolute-value-continuity"
 source: "problems/ps05/06-absolute-value-continuity/problem"
-title: "Exercise"
-number: "5.1.7"
+title: "Continuity of the absolute value"
+number: "5.1.4"
 assignment: "ps05"
 question: 6
 statement-page: "analysis-i/continuity"

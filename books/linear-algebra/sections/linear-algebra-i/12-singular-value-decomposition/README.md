@@ -9,6 +9,13 @@ map on its image after projecting the target.
 
 ## Changelog
 
+### 2026-12-21
+
+- Relate the kernel equality in §12.2 to the squared-length identity.
+  Link the image basis in §12.3 to the adapted-basis argument in §4.3
+  and use that basis correspondence for least squares. The two Problem
+  Set 8 solutions remain pending.
+
 ### 2026-12-16
 
 - Keep *m* for the domain dimension and *n* for the target. The absolute

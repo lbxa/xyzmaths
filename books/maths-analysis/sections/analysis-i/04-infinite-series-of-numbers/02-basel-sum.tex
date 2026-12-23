@@ -1,0 +1,26 @@
+% !TEX root = ../../../main.tex
+% LEC02, IMG_9118--IMG_9119. Rational partial sums and a transcendental limit.
+\subsection{The Basel problem}
+\label{sec:analysis-i:basel-problem}
+\pendingreviewtext{The comparison for $s=2$ tells us that the partial sums
+of reciprocal squares converge. What number do they approach?
+Euler's answer is the identity}
+\[
+  \sum_{n=1}^{\infty}\frac{1}{n^2}=\frac{\pi^2}{6},
+\]
+whose Fourier-series proof appears in
+\autoref{thm:analysis-i:basel-sum}.
+\historynote*{Euler obtained this Basel-problem evaluation in 1735.
+The paper appeared in 1740~\cite{Euler1740Basel}. He compared the
+power series for sine with a product built from its zeros. This connected
+infinite sums, trigonometric functions, and what became zeta-function
+theory. The convergence proof and the exact evaluation are separate tasks. See \autoref{fig:portrait:euler}.}
+\historyportrait*{euler}{Leonhard Euler}{PortraitEuler}
+
+\pendingreviewtext{Every partial sum here is rational. Yet, as with the
+factorial sums for $e$, the limit is transcendental. We use the
+transcendence of $\pi$ stated in
+\autoref{sec:analysis-i:transcendental-numbers}~\cite{Waldschmidt2017}.}
+The number $\pi^2/6$ is transcendental, since a nonzero rational polynomial
+vanishing there would, after substituting $X^2/6$, give a nonzero rational
+polynomial vanishing at $\pi$.

@@ -35,11 +35,16 @@
     const refs = Array.from(body.querySelectorAll("a.footnote-ref"));
     check(refs.length, "Missing generated references");
     const expected = [];
-    for (const ref of refs) {
+    for (const [index, ref] of refs.entries()) {
+      const number = index + 1;
       const id = decodeURIComponent(ref.hash.slice(1));
       const note = doc.getElementById(id);
       check(note && doc.querySelectorAll("#" + CSS.escape(id)).length === 1, "Missing or duplicated " + id);
-      check(note.querySelector("a.footnote-back")?.hash === "#" + ref.id, "Broken backlink on " + id);
+      const back = note.querySelector("a.footnote-back");
+      check(back?.hash === "#" + ref.id, "Broken backlink on " + id);
+      check(ref.textContent === String(number) && note.value === number, "Out of sequence at " + id);
+      check(ref.getAttribute("aria-label") === "Read margin note " + number, "Wrong reference label on " + id);
+      check(back.getAttribute("aria-label") === "Return to reference " + number, "Wrong return label on " + id);
       if (beside && !ref.closest("details:not([open])") && !note.querySelector("figure, img")) {
         expected.push({ note, ref });
       } else {

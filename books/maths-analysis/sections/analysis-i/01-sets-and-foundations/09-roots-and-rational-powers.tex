@@ -1,0 +1,300 @@
+% !TEX root = ../../../main.tex
+% Sources: LEC03, IMG_9135--IMG_9138; Newton argument from LEC02, IMG_9118--IMG_9119.
+\section{Roots and rational powers}
+\label{sec:analysis-i:roots-and-powers}
+
+We can now fill the gap in
+\autoref{sec:analysis-i:rational-gaps}. The same argument that gives
+a positive solution of $x^2=2$ will solve $x^n=y$ for any $y>0$.
+To see why the supremum gives an exact solution, we need a bound
+on how much the power changes when we move its input.
+
+We use the notation
+$\R_+=[0,\infty)$, including zero. For $n\in\N$, we will prove
+that $x\mapsto x^n$ is a bijection from $\R_+$ to itself. Only after that
+proof can we define $x^{1/n}$ as its inverse.
+
+\subsection{A difference of powers}
+The finite geometric identity
+\[
+  1+r+\cdots+r^{n-1}=\frac{1-r^n}{1-r}\qquad(r\ne1)
+\]
+follows by multiplying the sum by $1-r$ and cancelling consecutive terms.
+For $0\leq a<b$, substitute $r=a/b$ and multiply by $(b-a)b^{n-1}$.
+This gives
+\begin{equation}
+  b^n-a^n=(b-a)\sum_{j=0}^{n-1}b^{n-1-j}a^j.
+  \label{eq:analysis-i:power-difference}
+\end{equation}
+The sum is positive and has $n$ terms, each at most $b^{n-1}$. Consequently,
+\begin{equation}
+  0<b^n-a^n\leq n(b-a)b^{n-1}.
+  \label{eq:analysis-i:power-bound}
+\end{equation}
+The first inequality says that $a<b$ implies
+$a^n<b^n$ on $[0,\infty)$. We call such a map \emph{strictly increasing}.
+In particular it is injective. The upper bound controls how much the power changes
+when the input moves a short distance.
+
+\subsection{Completeness supplies every root}
+\begin{theorem}[Existence and uniqueness of roots]
+  \label{thm:analysis-i:positive-roots}
+  For every $n\in\N$ and every $y\geq0$, there is a unique $x\geq0$
+  such that $x^n=y$.
+\end{theorem}
+\begin{marginfigure}
+  \centering
+  \input{figures/foundations/root-square}
+  \caption[A square of prescribed area.]{The square $[0,s]\times[0,s]$ in
+    $\R^2$ has area $A=s^2$. Every $A\geq0$ determines a unique
+    nonnegative side length.}
+  \label{fig:analysis-i:root-square}
+\end{marginfigure}
+\begin{marginfigure}
+  \centering
+  \input{figures/foundations/root-cube}
+  \caption[A cube of prescribed volume.]{The cube
+    $[0,s]\times[0,s]\times[0,s]$ in $\R^3$ has volume $V=s^3$.
+    Every $V\geq0$ determines a unique nonnegative side length.}
+  \label{fig:analysis-i:root-cube}
+\end{marginfigure}
+\begin{proof}
+  Uniqueness follows from strict monotonicity. If $y=0$, take $x=0$.
+  Suppose henceforth that $y>0$, and put
+  \[
+    S=\{t\geq0\mid t^n<y\}.
+  \]
+  The set contains zero and also a positive element, for example
+  $t=\min\{1/2,y/2\}$, since $t^n\leq t<y$.
+  It is bounded above by $1+y$, because
+  $(1+y)^n\geq1+y>y$ and the power map is increasing.
+  LUBP therefore gives $x=\sup S>0$.
+
+  Suppose first that $x^n<y$. Choose $h>0$ so small that
+  \[
+    h<1,\qquad h<\frac{y-x^n}{n(x+1)^{n-1}}.
+  \]
+  Using \autoref{eq:analysis-i:power-bound} with $a=x$ and $b=x+h$
+  gives
+  \[
+    (x+h)^n-x^n\leq nh(x+h)^{n-1}
+      \leq nh(x+1)^{n-1}<y-x^n.
+  \]
+  Hence $x+h\in S$, contradicting that $x$ is an upper bound.
+
+  Suppose instead that $x^n>y$. Choose $h>0$ with
+  \[
+    h<x,\qquad h<\frac{x^n-y}{nx^{n-1}}.
+  \]
+  Now \autoref{eq:analysis-i:power-bound} with $a=x-h$ and $b=x$
+  yields $x^n-(x-h)^n\leq nhx^{n-1}<x^n-y$, so $(x-h)^n>y$.
+  Every $t\in S$ must then satisfy $t<x-h$, by strict monotonicity.
+  Thus $x-h$ is an upper bound of $S$ smaller than its least upper bound,
+  again a contradiction. The only remaining possibility is $x^n=y$.
+\end{proof}
+We may now define $y^{1/n}$ to be this unique nonnegative root.\marginnote{This
+proof uses completeness and an algebraic estimate. It does not require
+continuity or the intermediate value theorem, developed in
+\autoref{ch:analysis-i:continuity}. The two perturbations rule out being below and above $y$.} The inverse
+is strictly increasing too. Indeed, if $u<v$ but $u^{1/n}\geq v^{1/n}$,
+taking $n$th powers contradicts $u<v$.
+
+The cases $n=2$ and $n=3$ have familiar geometric interpretations.
+In $\R^2$, the square $[0,s]\times[0,s]$ has area $s^2$, as shown in
+\autoref{fig:analysis-i:root-square}. The theorem supplies its side
+length for any prescribed area $A\geq0$. For example, a square of area
+$2$ has side length $\sqrt2$.
+In $\R^3$, the cube $[0,s]\times[0,s]\times[0,s]$ has volume $s^3$,
+as shown in \autoref{fig:analysis-i:root-cube}. A prescribed volume
+$V\geq0$ likewise determines its side length, and volume $2$ gives
+$s=\sqrt[3]{2}$. These pictures illustrate the root theorem rather than
+replace its completeness argument.
+
+\subsection{Exercises on roots and boundaries}
+The existence of these roots lets us ask when they can be rational.
+For the prime-root exercise, recall
+\autoref{thm:analysis-i:euclid-prime-divisors}. If a prime divides
+a product of integers, it divides at least one factor. Repeated application
+gives $p\mid a^k\Longrightarrow p\mid a$.
+
+\input{problems/ps01/03-prime-roots/problem}
+
+\input{problems/ps01/09-irrational-roots/problem}
+
+The root theorem also lets us identify a Dedekind boundary by a cubic
+equation. For the negative side of the cubic, $x<0$ implies $x^3<0$.
+On the nonnegative side, use the strict monotonicity just established.
+In the next exercise, $A$ is the upper part of the partition. The letters
+are reversed from the lower-then-upper convention used in the proof chain.
+
+\input{problems/ps03/02-cubic-dedekind-cut/problem}
+
+\subsection{Exercise on odd roots of real numbers}
+The preceding root construction was restricted to nonnegative inputs.
+The next exercise asks for its extension to the whole real line for odd
+powers.
+
+\input{problems/ps03/08-odd-roots/problem}
+
+\subsection{A rational exponent must be well defined}
+For $x\geq0$ and $m,n\in\N$, define
+\[
+  x^{m/n}=(x^m)^{1/n}.
+\]
+This agrees with $(x^{1/n})^m$, since its $n$th power is $x^m$ and it is
+nonnegative. We must also check that choosing a different representation
+of the fraction gives the same number.
+
+\begin{proposition}
+  \label{thm:analysis-i:rational-powers}
+  If $m/n=p/q$ for positive integers $m,n,p,q$, then
+  $(x^m)^{1/n}=(x^p)^{1/q}$ for every $x\geq0$.
+\end{proposition}
+\begin{proof}
+  Let $u=(x^m)^{1/n}$ and $v=(x^p)^{1/q}$. Then
+  \[
+    u^{nq}=x^{mq}=x^{pn}=v^{nq},
+  \]
+  because $mq=pn$. Both $u$ and $v$ are nonnegative, and the $(nq)$th
+  power map is injective there. Therefore $u=v$.
+\end{proof}
+Thus positive rational powers have a consistent meaning. At zero they
+equal zero. For $x>0$, negative rational powers can subsequently be defined
+by reciprocals. Real exponents require a further limiting construction.
+The exponential series supplies this extension in
+\autoref{thm:analysis-i:logarithm-real-powers}.
+\marginnote{An octave doubles the frequency of
+  a note. Divide it into twelve steps of equal frequency ratio $r$.
+  Then $r^{12}=2$, so seven steps multiply the frequency by
+  $2^{7/12}\approx1.4983$. This comes remarkably close to the
+  simple ratio $3/2$ of a pure fifth.}
+
+For the next exercise, $\Q_+$ denotes the positive rational numbers,
+and $\R_+=[0,\infty)$ as above. Its second part revisits the equivalent
+definitions of rational powers before establishing their algebraic laws.
+
+\input{problems/ps03/06-rational-exponent-laws/problem}
+
+\subsection{Returning to iteration}
+We can now finish the square-root argument motivated in
+\autoref{sec:analysis-i:convergence-preview}. Let $a>0$, let
+$r=\sqrt a>0$ be the root supplied by
+\autoref{thm:analysis-i:positive-roots}, and start with $x_0>0$.
+Define $x_{n+1}=\tfrac12(x_n+a/x_n)$. Every iterate is positive, and
+\[
+  x_{n+1}-r=\frac{(x_n-r)^2}{2x_n}\geq0.
+\]
+Thus $x_n\geq r$ for $n\geq1$, and then
+$x_{n+1}-x_n=(a-x_n^2)/(2x_n)\leq0$.
+The monotone convergence theorem from
+\autoref{thm:analysis-i:completeness-equivalences} gives a limit $L\geq r>0$.
+The limit laws from \autoref{thm:analysis-i:limit-laws}, applied to
+$2x_nx_{n+1}=x_n^2+a$, give $L^2=a$. Root uniqueness therefore gives
+$L=r$. If $a$ and $x_0$ are rational, every iterate is rational.
+For prime $a$, \autoref{ex:ps01:prime-roots} shows that the limit
+is irrational.
+
+\subsection{Newton's idea}
+\historynote*{Newton's 1669 manuscript approximates polynomial roots by
+successive corrections~\cite{Newton1669}. Raphson made the calculation
+iterative in 1690~\cite{Raphson1690}. Simpson presented the general derivative formulation
+in 1740~\cite{Simpson1740,Kollerstrom1992}. Thus the modern
+Newton--Raphson method has several contributors. Its lasting role is
+numerical equation solving, including problems without a closed-form root. See \autoref{fig:portrait:newton-simpson}.}
+\historyportraitpair*{newton}{Isaac Newton}{PortraitNewton}{simpson}{Thomas Simpson}{PortraitSimpson}{newton-simpson}
+
+Where did the rule for averaging $x_n$ with $a/x_n$ come from?
+Newton's method replaces a curve by a line at each step. To find its
+slope at $x$, join the points on the curve at $x$ and $x+h$, then
+let the nonzero increment $h$ approach zero. If the slopes tend to
+the same number for every such sequence of increments, we write
+\[
+  f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}.
+\]
+This is the derivative studied in \autoref{sec:analysis-i:differentiation}.
+For our two examples the limit laws suffice. For $h\ne0$ and
+wherever the quotients are defined, we have
+\[
+  \frac{(x+h)^2-x^2}{h}=2x+h,\qquad
+  \frac{1/(x+h)-1/x}{h}=-\frac1{x(x+h)}.
+\]
+Thus $(x^2)'=2x$ and $(1/x)'=-1/x^2$ for $x\ne0$.
+
+Suppose we want to solve $f(x)=0$. At a current approximation $x_n$ with
+$f'(x_n)\ne0$, replace the graph by its tangent line
+\[
+  y=f(x_n)+f'(x_n)(x-x_n).
+\]
+Its horizontal intercept supplies the next approximation,
+\begin{equation}
+  x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}.
+  \label{eq:analysis-i:newton}
+\end{equation}
+\autoref{fig:newton-square-root} illustrates one step.
+\begin{figure}[htbp]
+  \centering
+  \input{figures/foundations/newton-square-root}
+  \caption[One Newton step for a square root.]{The solid parabola
+    $y=x^2-2$ crosses the axis at $\sqrt2$. Its dashed tangent at
+    $x_0=2$ crosses a little farther right, giving $x_1=3/2$.}
+  \label{fig:newton-square-root}
+\end{figure}
+
+For $f(x)=x^2-a$, where $a>0$, \autoref{eq:analysis-i:newton} becomes
+\[
+  x_{n+1}=\frac12\left(x_n+\frac{a}{x_n}\right).
+\]
+This recovers the averaging rule. Its convergence
+followed from the error estimate and monotonicity. Each new equation
+requires its own convergence argument.
+
+\subsection{What kind of limit can a recurrence produce?}
+Consider the recurrence
+\[
+  x_{n+1}=a+\frac{1}{x_n},\qquad a\in\N,\quad x_0>0.
+\]
+If this sequence converges, its limit is positive because $x_n>a$ for
+$n\geq1$. The limit therefore satisfies
+\[
+  L^2-aL-1=0,\qquad L=\frac{a+\sqrt{a^2+4}}{2}.
+\]
+The coefficients of the quadratic are integers,
+but its positive root $L$ is irrational. Indeed, the rational root theorem
+in \autoref{sec:analysis-i:elementary-functions} would
+force a rational root of this monic polynomial to be an integer dividing
+$1$, and neither $1$ nor $-1$ is a root for $a\geq1$.
+
+Does the recurrence actually approach this root? Write $b$ for the
+positive root. For any real $a\ge1$ we have $b=a+1/b>1$. Subtracting
+this equation from the recurrence gives, for $n\ge1$,
+\[
+  |x_{n+1}-b|=\frac{|x_n-b|}{b x_n}\le\frac{|x_n-b|}{b},
+\]
+since $x_n>a\ge1$. Each pair of steps more than halves any nonzero
+error, because $b^2=ab+1>2$. Thus $|x_{2k+1}-b|\le 2^{-k}|x_1-b|$,
+and the next error is no larger. As $2^{-k}\to0$ by
+\autoref{sec:analysis-i:archimedean}, we have $x_n\to b$.
+
+Starting at $x_0=a$ gives $a$, $a+1/a$, $a+1/(a+1/a)$ and so on.
+Their limit gives meaning to the infinite continued fraction in the
+next exercise. The exercise asks for a second way to approach $b$.
+Apply \autoref{eq:analysis-i:newton} to $F(x)=x-a-1/x$ using the two
+slopes calculated above.
+
+\input{problems/ps02/06-newton-iteration/problem}
+
+\subsection{Exercise on Fibonacci ratios}
+\historynote*{Leonardo of Pisa's \emph{Liber abaci} (1202, revised 1228)
+includes a rabbit-population problem producing this recurrence
+~\cite{FibonacciLiberAbaci}. The book's wider purpose was to teach
+calculation with Indo-Arabic numerals for practical problems. Here the
+ratios connect integer recurrences with roots of
+quadratic equations. The rabbit
+story illustrates the sequence, rather than proving its first discovery.}
+The rule $x_{n+1}=1+1/x_n$ also arises by dividing
+consecutive terms of the Fibonacci sequence.
+Use induction for the growth and bounds. The last
+part asks only for the value of the limit assuming convergence. Our
+estimate for $a=1$ also tells us why the ratios converge.
+
+\input{problems/ps03/04-fibonacci-ratios/problem}

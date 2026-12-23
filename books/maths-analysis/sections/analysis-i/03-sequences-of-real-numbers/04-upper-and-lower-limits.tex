@@ -1,32 +1,23 @@
 % !TEX root = ../../../main.tex
-% Week 4, IMG_9234, together with the bounded-sequence treatment in §1.9.
+% Week 4, IMG_9234, following the bounded-sequence treatment from LEC03.
 % Extended tail bounds are supporting notation for the ratio and root tests.
 \section{Upper and lower limits (lim sup and lim inf)}
 \label{sec:analysis-i:upper-and-lower-limits}
 
-For a bounded real sequence $(a_n)$, define its tail bounds by
-\[
-  \alpha_n=\inf\{a_k\mid k\ge n\},\qquad
-  \beta_n=\sup\{a_k\mid k\ge n\}.
-\]
-Removing early terms can only raise the infimum and lower the supremum.
-Thus $(\alpha_n)$ is increasing, $(\beta_n)$ is decreasing, and
-\[
-  \liminf_{n\to\infty}a_n=\lim_{n\to\infty}\alpha_n,
-  \qquad
-  \limsup_{n\to\infty}a_n=\lim_{n\to\infty}\beta_n.
-\]
-By \autoref{thm:analysis-i:extreme-limit-points}, these are respectively
-the smallest and largest limits of convergent subsequences. The full
-sequence converges exactly when these two numbers agree. The tail
-picture and its proof appear in \autoref{sec:analysis-i:denseness}.
+\subsection{The extreme limit points of a bounded sequence}
+
+\input{sections/analysis-i/03-sequences-of-real-numbers/04-bounded-tail-limits}
 
 \subsection{Allowing infinite tail bounds}
 
-The tests for series also use sequences that need not be bounded.
+\pendingreviewtext{The tests for series will ask whether the terms
+of a sequence $(a_n)$ eventually stay below a given bound. If the
+terms grow arbitrarily large, the tails have no real supremum.}
 We allow tail bounds to take values in $\R\cup\{-\infty,+\infty\}$.
 An unbounded-above tail has supremum $+\infty$, and an
-unbounded-below tail has infimum $-\infty$. The definitions become
+unbounded-below tail has infimum $-\infty$.
+\pendingreviewtext{Writing $\alpha_n$ and $\beta_n$ for the infimum
+and supremum of $\{a_k\mid k\ge n\}$, we set}
 \[
   \liminf a_n=\sup_n\alpha_n,\qquad
   \limsup a_n=\inf_n\beta_n.
@@ -58,7 +49,9 @@ They are not additional real numbers.
   each individual term is a finite real number.
 \end{example}
 
-The feature we will need is an eventual bound. If $\limsup a_n<r$,
+\subsection{Eventual bounds}
+
+If $\limsup a_n<r$,
 then $\beta_N<r$ for some $N$, so $a_n<r$ for every $n\ge N$.
 Similarly, if $\liminf a_n>r$, then every sufficiently late term
 exceeds $r$. The strict gap between the limit bound and $r$ is essential.

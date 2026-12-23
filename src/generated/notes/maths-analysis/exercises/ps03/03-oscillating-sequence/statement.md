@@ -1,11 +1,11 @@
 ---
 key: "ps03:oscillating-sequence"
 source: "problems/ps03/03-oscillating-sequence/problem"
-title: "Exercise"
-number: "1.9.3"
+title: "Limit points of an oscillating sequence"
+number: "3.4.2"
 assignment: "ps03"
 question: 3
-statement-page: "analysis-i/sets-and-foundations"
+statement-page: "analysis-i/sequences-of-real-numbers"
 solution-page: "appendices/exercise-solutions"
 ---
 

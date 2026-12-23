@@ -1,8 +1,8 @@
 ---
 key: "ps07:minimization-and-cauchy-schwarz"
 source: "problems/ps07/04-minimization-and-cauchy-schwarz/problem"
-title: "Exercise"
-number: "8.4.3"
+title: "Minimisation and the Cauchy-Schwarz inequality"
+number: "8.4.2"
 assignment: "ps07"
 question: 4
 statement-page: "linear-algebra-i/inner-products-and-norms"

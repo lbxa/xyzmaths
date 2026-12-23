@@ -1,6 +1,6 @@
 :::div{class="proof"}
 
-*Solution.* We start by taking out a factor of $n^3$ to simplify the term inside the $n$th root. The remaining factor is positive for every $n\ge1$, since $5-2/n^2+100/n^3\ge5-2=3$. We first factor at each $n$ and take limits only after establishing convergence of both factors.
+*Solution.* :span[For $n\ge1$, the factor $5-2/n^2+100/n^3$ is at least $5-2=3$. Thus we can factor out $n^3$ and split the root to obtain]{class="pending-review"}
 
 $$
 \begin{aligned}
@@ -18,7 +18,7 @@ $$
       =\lim_{n\to\infty}(n^{1/n})^3=1^3=1.
 $$
 
-Next for the right-side factor, the bounds below hold for $n\ge5$. Indeed,
+:span[For $n\ge5$, the second factor can be estimated using]{class="pending-review"}
 
 $$
 4<5-\frac{2}{25}
@@ -26,30 +26,13 @@ $$
       \le5+\frac{100}{125}<6.
 $$
 
-$$
-\begin{aligned}
-    4&<5-\frac{2}{n^2}+\frac{100}{n^3}<6,\\
-    4^{1/n}&<\left(5-\frac{2}{n^2}+\frac{100}{n^3}\right)^{1/n}<6^{1/n}.
-  
-\end{aligned}
-$$
-
-Both bounds need only hold on this tail. The bounding sequences have limits
+:span[Taking $n$th roots gives]{class="pending-review"}
 
 $$
-\lim_{n\to\infty}4^{1/n}=1,\quad
-    \lim_{n\to\infty}6^{1/n}=1.
+4^{1/n}<\left(5-\frac{2}{n^2}+\frac{100}{n^3}\right)^{1/n}<6^{1/n}.
 $$
 
-Then by the squeeze theorem,
-
-$$
-\lim_{n\to\infty}\left(5-\frac{2}{n^2}+\frac{100}{n^3}\right)^{1/n}=1.
-$$
-
-Both factor limits now exist, so the product rule applies to the factored expression.
-
-Therefore
+:span[Both bounds tend to $1$, so the squeeze theorem gives the same limit for the second factor. The product rule now gives]{class="pending-review"}
 
 $$
 \lim_{n\to\infty}(5n^3-2n+100)^{1/n}=1.

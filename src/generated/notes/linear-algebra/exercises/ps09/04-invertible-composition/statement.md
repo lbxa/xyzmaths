@@ -1,7 +1,7 @@
 ---
 key: "ps09:invertible-composition"
 source: "problems/ps09/04-invertible-composition/problem"
-title: "Exercise"
+title: "Invertibility of composed maps"
 number: "6.3.4"
 assignment: "ps09"
 question: 4

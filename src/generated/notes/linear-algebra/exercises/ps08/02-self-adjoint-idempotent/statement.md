@@ -1,7 +1,7 @@
 ---
 key: "ps08:self-adjoint-idempotent"
 source: "problems/ps08/02-self-adjoint-idempotent/problem"
-title: "Exercise"
+title: "Self-adjoint idempotents and orthogonality"
 number: "10.2.4"
 assignment: "ps08"
 question: 2

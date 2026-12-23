@@ -1,0 +1,358 @@
+% !TEX root = ../../../main.tex
+% Source: images/LEC07/IMG_9425--IMG_9428.
+\section{Uniform polynomial approximation}
+\label{sec:analysis-i:polynomial-approximation}
+
+Taylor polynomials use derivatives at one point. Uniform polynomial
+approximation asks for small error on an entire interval and requires
+only continuity, even for a function with corners.
+\pendingreviewtext{For example, can a polynomial approximate $|x|$
+on $[-1,1]$ to within $1/1000$ everywhere, including at the corner?
+The highlighted condition in \autoref{fig:functions:pyramid-approximation}
+asks us to meet the same error bound at every point.}
+
+\begin{marginfigure}
+  \centering
+  \input{figures/function-sequences/convergence-pyramid-integration}
+  \caption[Uniform convergence of polynomial approximations.]{%
+    \pendingreviewtext{A sequence of approximating polynomials converges
+    uniformly when $\|P_n-f\|_\infty\to0$.}}
+  \label{fig:functions:pyramid-approximation}
+\end{marginfigure}
+
+\begin{theorem}[Weierstrass approximation theorem]
+  \label{thm:analysis-i:weierstrass-approximation}
+  If $f\in C[a,b]$ with $a<b$, then for every $\varepsilon>0$ there
+  exists a polynomial $P$ such that
+  \[
+    \forall x\in[a,b]\quad |f(x)-P(x)|<\varepsilon.
+  \]
+\end{theorem}
+
+\historynote*{Sergei Bernstein's 1912 paper offers a proof of
+Weierstrass's theorem based on probability~\cite{Bernstein1912}.
+The weights below are binomial probabilities. They average nearby
+sampled values and concentrate around the input as $n$ grows.
+This connects uniform approximation to concentration of random
+averages. Sergei Bernstein is a different mathematician from Felix
+Bernstein of \autoref{thm:analysis-i:cantor-bernstein}.}
+
+\begin{proof}[Proof by Bernstein polynomials]
+  First suppose $[a,b]=[0,1]$. For $n\ge1$, define
+  \[
+    w_{n,k}(x)=\binom nk x^k(1-x)^{n-k},\qquad
+    B_nf(x)=\sum_{k=0}^n w_{n,k}(x)f(k/n).
+  \]
+  Polynomial values at endpoints use the usual constant-power convention.
+  The binomial theorem gives $w_{n,k}(x)\ge0$ and
+  $\sum_{k=0}^n w_{n,k}(x)=1$ on $[0,1]$.
+  \marginnote{\pendingreviewtext{Replace the four values in $B_3f$
+    by four points in the plane and you have a cubic B\'ezier
+    curve. At $x=1/2$ the weights are $1,3,3,1$ divided by $8$.
+    Drag either inner control point up by $8$ millimetres in a
+    drawing program and the point halfway through the parameter
+    interval moves up by $3$ millimetres.}}
+  The identities $k\binom nk=n\binom{n-1}{k-1}$ and
+  $k(k-1)\binom nk=n(n-1)\binom{n-2}{k-2}$ give
+  \[
+    \sum_{k=0}^n\frac{k}{n}w_{n,k}(x)=x,\qquad
+    \sum_{k=0}^n\left(\frac{k}{n}-x\right)^2w_{n,k}(x)
+       =\frac{x(1-x)}n\le\frac1{4n}.
+  \]
+  For the second identity, first sum $k(k-1)$ and $k$ to obtain
+  $\sum k^2w_{n,k}=n(n-1)x^2+nx$, and expand the square.
+  For $n=1$ the $k(k-1)$ terms are all zero, so the same identity holds.
+
+  By the extreme value theorem, $|f|\le M$ for some $M>0$.
+  By uniform continuity, choose $\delta>0$ such that
+  $|f(u)-f(v)|<\varepsilon/2$ whenever $|u-v|<\delta$.
+  Since the weights sum to one,
+  \[
+    |B_nf(x)-f(x)|
+      \le\sum_{k=0}^n w_{n,k}(x)|f(k/n)-f(x)|.
+  \]
+  Split the sum according to whether $|k/n-x|<\delta$ or
+  $|k/n-x|\ge\delta$. The first part is at most $\varepsilon/2$.
+  For the second part, use $|f(k/n)-f(x)|\le2M$ and
+  $1\le(k/n-x)^2/\delta^2$. Thus, for every $x\in[0,1]$,
+  \[
+    |B_nf(x)-f(x)|\le\frac{\varepsilon}{2}
+      +\frac{2M}{\delta^2}\frac{x(1-x)}n
+      \le\frac{\varepsilon}{2}+\frac{M}{2n\delta^2}.
+  \]
+  Taking $n>M/(\varepsilon\delta^2)$ makes the last expression
+  strictly less than $\varepsilon$. The choice is independent of $x$,
+  proving uniform convergence.
+
+  For a general interval, apply this construction to
+  $g(t)=f(a+(b-a)t)$ on $[0,1]$. Substituting
+  $t=(x-a)/(b-a)$ in an approximating polynomial gives a polynomial
+  in $x$ with the same error bound on $[a,b]$.
+\end{proof}
+% LEC09, IMG_9614--IMG_9616, alternative derivations of the moments.
+\subsection{The binomial moments}
+
+The two identities used in the proof can be understood through
+probability. If a discrete random variable $X$ has possible values $x_i$
+with probabilities $p_i$ and the indicated sums converge, its first and
+second moments are
+\[
+  \mathrm E(X)=\sum_i x_i p_i,\qquad
+  \mathrm E(X^2)=\sum_i x_i^2 p_i.
+\]
+The term ``moment'' is analogous to the calculation of a moment of mass
+about a point. In a first moment, the probability plays the role of the
+mass and the value $x_i$ plays the role of its signed displacement.
+
+Write $\mu=\mathrm E(X)$. The variance measures the expected squared
+deviation from this mean. Expanding the square gives
+\begin{align*}
+  \operatorname{Var}(X)&=\mathrm E((X-\mu)^2)\\
+    &=\mathrm E(X^2)-2\mu\mathrm E(X)+\mu^2\\
+    &=\mathrm E(X^2)-\bigl(\mathrm E(X)\bigr)^2.
+\end{align*}
+
+In a Bernoulli trial, $X$ is $1$ with probability $p$ and $0$ with
+probability $1-p$, where $0\le p\le1$. The endpoints describe constant
+random variables, so the variance there is zero. In general,
+\[
+  \mathrm E(X)=p,\qquad \mathrm E(X^2)=p,
+  \qquad \operatorname{Var}(X)=p(1-p).
+\]
+Perform $n$ independent trials $X_1,\ldots,X_n$ with the same
+probability $p$ and form their sum $Y=X_1+\cdots+X_n$. Its possible
+values $k=0,\ldots,n$ have probabilities
+\[
+  p_k=\binom nk p^k(1-p)^{n-k}.
+\]
+Expectations add for any finite sum, and variances add for independent
+variables. Therefore
+\[
+  \mathrm E(Y)=np,\qquad \operatorname{Var}(Y)=np(1-p).
+\]
+In the Bernstein polynomial proof, $p=x$. The probability $p_k$
+then equals $w_{n,k}(x)$, the first moment gives $\sum k w_{n,k}(x)=nx$,
+and the variance is precisely $\sum (k-nx)^2w_{n,k}(x)=nx(1-x)$.
+Dividing by $n$ and $n^2$, respectively, gives the two identities
+previously used for the sample positions $k/n$.
+\pendingreviewtext{At $x=1/2$ the variance of $Y/n$ is $1/(4n)$.
+In \autoref{fig:functions:bernstein-weights} the tallest stem gets
+shorter, yet the samples near $1/2$ carry more of the total weight.}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/function-sequences/bernstein-weights}
+  \caption[Concentration of the Bernstein weights.]{\pendingreviewtext{Each
+    stem gives the weight of a sample at $k/n$. For $n=4$ only the
+    central sample lies strictly between $1/4$ and $3/4$. Its weight is
+    $3/8$. For $n=16$ the seven samples inside the strip carry over
+    $92\%$ of the weight.}}
+  \label{fig:functions:bernstein-weights}
+\end{figure}
+
+There is also a calculus derivation. Start with the finite binomial
+formula $(x+y)^n=\sum_{k=0}^n\binom nkx^ky^{n-k}$ and differentiate
+with respect to $x$, holding $y$ fixed. After
+\pendingreviewtext{multiplying by $x$} and then substituting $y=1-x$, we obtain
+\[
+  nx=\sum_{k=0}^n k\binom nkx^k(1-x)^{n-k}.
+\]
+Differentiating twice instead, and \pendingreviewtext{multiplying by $x^2$} before making
+the same substitution, gives
+\[
+  n(n-1)x^2=\sum_{k=0}^n k(k-1)w_{n,k}(x).
+\]
+The formula also holds when $n=1$, since both sides vanish. Adding the
+first identity yields $\sum k^2w_{n,k}(x)=n(n-1)x^2+nx$.
+Consequently, with all sums taken over $k=0,\ldots,n$,
+\begin{align*}
+  \sum (k-nx)^2w_{n,k}(x)
+    &=\sum k^2 w_{n,k}(x)-2nx\sum k w_{n,k}(x)\\
+    &\quad+n^2x^2\sum w_{n,k}(x)\\
+    &=n(n-1)x^2+nx-2n^2x^2+n^2x^2\\
+    &=nx(1-x).
+\end{align*}
+
+The two mechanisms in the proof are different. Uniform continuity
+controls the error at nearby samples. The second-moment bound controls
+the total weight of distant samples. A corner can therefore be
+approximated without differentiating it, as in
+\autoref{fig:analysis-i:bernstein-approximation}.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/function-sequences/bernstein-approximation}
+  \caption[Bernstein approximation of a corner.]{\pendingreviewtext{At
+    left the smooth polynomials round off the grey corner. At right
+    the vertical gap becomes the height of the graph. At $x=1/2$ the
+    error drops from $1/2$ to $35/128$. Both polynomials agree with
+    $f$ at the endpoints.}}
+  \label{fig:analysis-i:bernstein-approximation}
+\end{figure}
+
+% LEC09 IMG_9617--IMG_9618 top and LEC11 IMG_9657 bottom--IMG_9658.
+\input{problems/ps08/07-bernstein-reciprocal/problem}
+\input{problems/ps08/08-bernstein-quadratic/problem}
+
+\subsection{Algebras of continuous functions}
+\label{sec:analysis-i:algebras-of-functions}
+
+In the language of the supremum norm, \autoref{thm:analysis-i:weierstrass-approximation}
+states that for every $f\in C[a,b]$ there is a sequence of polynomials
+$(P_n)$ for which $\|f-P_n\|_\infty\to0$. The space $\mathcal P$ of all
+polynomials is therefore dense in $C[a,b]$, much as the rationals and
+the irrationals are both dense in $\R$.
+
+Every polynomial can be generated from $1$ and the identity function
+$x\mapsto x$ using sums, scalar multiples and products.
+\pendingreviewtext{If we start with $x^2$ in place of $x$, can we
+still approximate every continuous function? On $[-1,1]$ we lose
+the ability to distinguish $-1$ from $1$. On $[0,1]$ we can still
+distinguish every pair of points.}
+
+\begin{pendingreview}
+  On the unit circle, can polynomials in the two coordinates
+  approximate every continuous real-valued function uniformly?
+  We can treat the interval and the circle together by working
+  on a compact metric space $(K,\rho)$.
+
+  Write $C(K,\R)$ for the space of all continuous functions
+  $f:K\to\R$. For $f,g\in C(K,\R)$ we measure the error as in
+  \autoref{thm:analysis-i:supremum-norm}, using
+  \[
+    \|f-g\|_\infty=\sup_{x\in K}|f(x)-g(x)|.
+  \]
+  To see why the supremum is finite, consider the sets
+  \[
+    U_n=\{x\in K\mid |f(x)-g(x)|<n\},\qquad n=1,2,\ldots.
+  \]
+  They are open by continuity and cover $K$. By compactness
+  (\autoref{thm:analysis-i:topological-compactness}), finitely many
+  suffice. The largest index in this subcover bounds the error
+  on all of $K$.
+\end{pendingreview}
+\marginnote{\pendingreviewtext{What can go wrong on an unbounded
+  interval? No polynomial approximates $\sin x$ on all of $\R$
+  with uniform error less than $1$. Every nonconstant polynomial is
+  unbounded there, and every constant differs from one of the two
+  values $-1$ and $1$ by at least $1$.}}
+
+\begin{definition}[Algebra and separation of points]
+  \label{thm:analysis-i:function-algebra}
+  A real vector subspace $\mathcal A$ of \pendingreviewtext{$C(K,\R)$}
+  is an \emph{algebra} if it is closed under pointwise multiplication.
+  That is, if $f,g\in\mathcal A$, then $fg\in\mathcal A$.
+  The algebra \emph{separates points} of \pendingreviewtext{$K$}
+  if for every distinct \pendingreviewtext{$s,t\in K$} there is an
+  $f\in\mathcal A$ such that $f(s)\ne f(t)$.
+\end{definition}
+
+\begin{pendingreview}
+  The separating function may depend on the pair. If $h(s)\ne h(t)$
+  and $\mathcal A$ contains $h$ and the constant function $1$, we can
+  even match any prescribed real values $a$ and $b$ at these points.
+  The function
+  \[
+    g(x)=a+(b-a)\frac{h(x)-h(s)}{h(t)-h(s)}
+  \]
+  belongs to $\mathcal A$ and satisfies $g(s)=a$ and $g(t)=b$.
+  Given a continuous $f$, can we choose one $g\in\mathcal A$ that
+  makes $|f(x)-g(x)|$ small at every point of $K$?
+\end{pendingreview}
+
+% The lectures give the interval case. The compact metric space version
+% also supplies the theorem used on the circle in the next chapter.
+\begin{pendingreview}
+  \begin{theorem}[Stone--Weierstrass theorem]
+    \label{thm:analysis-i:stone-weierstrass}
+    Under the hypotheses below, we can approximate any continuous
+    $f:K\to\R$ uniformly by functions in $\mathcal A$.
+
+    Let $(K,\rho)$ be a nonempty compact metric space. Suppose the real
+    algebra $\mathcal A\subseteq C(K,\R)$ contains the constant
+    function $1$ and separates points of $K$. Then for every
+    $f\in C(K,\R)$ and every $\varepsilon>0$ we can choose
+    $g\in\mathcal A$ such that
+    \[
+      \|f-g\|_\infty=\sup_{x\in K}|f(x)-g(x)|<\varepsilon.
+    \]
+  \end{theorem}
+\end{pendingreview}
+We state this theorem without proof.
+\pendingreviewtext{Fix $f$. For each $n\ge1$, choose $g_n\in\mathcal A$
+with $\|f-g_n\|_\infty<1/n$. Then $g_n\to f$ uniformly on $K$.
+Thus $\mathcal A$ is dense in $C(K,\R)$ in the supremum norm.
+The limit need not belong to $\mathcal A$. For instance, $|x|$ on
+$[-1,1]$ is a uniform limit of polynomials, yet its corner at $0$
+prevents it from being a polynomial.}
+\historynote{In his 1948 account of the generalised approximation
+  theorem~\cite{Stone1948}, Marshall Stone considers what makes a
+  family of functions rich enough for uniform approximation. The same
+  test works for polynomials on an interval and trigonometric
+  polynomials on a circle.}
+
+\begin{pendingreview}
+  \begin{example}[Which powers suffice on an interval?]
+    \label{ex:analysis-i:stone-weierstrass-interval}
+    Take $K=[a,b]$, which is compact by
+    \autoref{thm:analysis-i:heine-borel}. The polynomials contain $1$
+    and separate points because $x\mapsto x$ does. We recover
+    \autoref{thm:analysis-i:weierstrass-approximation}.
+
+    Now restrict the algebra to functions $x\mapsto P(x^2)$.
+    On $[0,1]$ the function $x\mapsto x^2$ is strictly increasing,
+    so these functions still separate points. Even powers alone
+    therefore suffice to approximate every continuous function on $[0,1]$.
+
+    On $[-1,1]$ both endpoint values equal $c=P(1)$. For the target
+    $f(x)=x$, the maximum endpoint error is at least $1$, since
+    \[
+      2=|1-(-1)|\le |1-c|+|-1-c|.
+    \]
+  \end{example}
+
+  \begin{example}[Polynomial approximation in the plane]
+    \label{ex:analysis-i:stone-weierstrass-plane}
+    Let $K$ be a nonempty compact subset of $\R^2$. The coordinate
+    $x$ alone cannot distinguish two points on a vertical line.
+    Together, $x$ and $y$ separate every pair of distinct points.
+    The polynomials in $x$ and $y$ form an algebra containing $1$.
+    By \autoref{thm:analysis-i:stone-weierstrass} they approximate
+    every continuous real-valued function on $K$ uniformly.
+    For example, to approximate the distance from the origin to
+    within $\varepsilon>0$, we can choose a polynomial $P$ with
+    \[
+      \sup_{(x,y)\in K}\left|\sqrt{x^2+y^2}-P(x,y)\right|<\varepsilon.
+    \]
+  \end{example}
+
+  \begin{remark}[Complex-valued functions]
+    \label{thm:analysis-i:complex-stone-weierstrass}
+    Let $K$ be as in \autoref{thm:analysis-i:stone-weierstrass}.
+    Suppose a complex algebra $\mathcal A\subseteq C(K,\C)$ contains
+    $1$ and separates points. If $\mathcal A$ is also closed under
+    complex conjugation, then it is uniformly dense in $C(K,\C)$.
+
+    Indeed, for each $h\in\mathcal A$ we have $\overline h\in\mathcal A$,
+    so the real and imaginary parts
+    \[
+      \frac{h+\overline h}{2},\qquad
+      \frac{h-\overline h}{2i}
+    \]
+    belong to $\mathcal A$. If $h$ distinguishes two points,
+    at least one of these parts distinguishes them. Hence the
+    real-valued members form a real algebra containing $1$ and
+    separating points. Apply \autoref{thm:analysis-i:stone-weierstrass}
+    to approximate the real and imaginary parts of any continuous
+    $f:K\to\C$ by $u$ and $v$, each with uniform error less than
+    $\varepsilon/2$. The triangle inequality gives
+    $\|f-(u+iv)\|_\infty<\varepsilon$.
+  \end{remark}
+
+  Take the unit circle as the compact set in
+  \autoref{ex:analysis-i:stone-weierstrass-plane}. Its coordinates
+  are $x=\cos t$ and $y=\sin t$, so every polynomial in the two
+  coordinates gives a periodic function $P(\cos t,\sin t)$.
+  This is the starting point for
+  \autoref{sec:analysis-i:trigonometric-polynomials}.
+\end{pendingreview}

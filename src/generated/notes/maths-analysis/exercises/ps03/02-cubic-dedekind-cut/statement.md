@@ -1,8 +1,8 @@
 ---
 key: "ps03:cubic-dedekind-cut"
 source: "problems/ps03/02-cubic-dedekind-cut/problem"
-title: "Exercise"
-number: "1.11.4"
+title: "Dedekind partition defined by a cubic"
+number: "1.9.4"
 assignment: "ps03"
 question: 2
 statement-page: "analysis-i/sets-and-foundations"

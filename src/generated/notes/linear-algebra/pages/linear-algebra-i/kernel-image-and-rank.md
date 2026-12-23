@@ -101,13 +101,7 @@ $$
 
 so $v_1-v_2\in\ker L$. Two inputs are indistinguishable under $L$ exactly when their difference lies in its kernel.
 
-This matters whenever a linear map models measurements. An input can change by any vector in the kernel without changing the observed data. [^18] Nullity therefore counts the independent directions of this ambiguity. [§ 4.3](/notes/linear-algebra/linear-algebra-i/kernel-image-and-rank/#sec:linear-algebra-i:rank) defines rank as the dimension of the image. For finite-dimensional $V$, the rank–nullity theorem ([Theorem 4.3.10](/notes/linear-algebra/linear-algebra-i/kernel-image-and-rank/#thm:linear-algebra-i:rank-nullity)) gives
-
-$$
-\operatorname{rank}L+\operatorname{nullity}L=\dim V.
-$$
-
-The independent output directions, counted by rank, and the input directions lost in the kernel, counted by nullity, together account for the dimension of the domain.
+This matters whenever a linear map models measurements. An input can change by any vector in the kernel without changing the observed data. [^18] Nullity therefore counts the independent directions of this ambiguity.
 
 :::notes{id="footnotes-17"}
 
@@ -121,7 +115,7 @@ $$
 v_0+\ker L=\{v_0+k:k\in\ker L\}.
 $$
 
-Indeed, adding $k\in\ker L$ preserves the output, and any other solution differs from $v_0$ by a kernel vector. For a matrix equation $Ax=b$, this says that every solution is a particular solution plus a solution of $Ax=0$ ([Margalit and Rabinoff 2019a](/notes/linear-algebra/references/#ref-MargalitRabinoffSolutionSets)). The image determines whether a solution exists. The kernel determines whether an existing solution is unique.
+Indeed, adding $k\in\ker L$ preserves the output, and any other solution differs from $v_0$ by a kernel vector. For a matrix equation $Ax=b$, this says that every solution is a particular solution plus a solution of $Ax=0$ ([Margalit and Rabinoff 2019a](/notes/linear-algebra/references/#ref-MargalitRabinoffSolutionSets)). The kernel determines whether an existing solution is unique.
 
 ### Injectivity {id="injectivity"}
 
@@ -137,6 +131,8 @@ $$
   \end{aligned}
 $$
 
+:span[For which $w$ does $L(v)=w$ have a solution? Once we know how to describe these outputs, [Theorem 4.3.10](/notes/linear-algebra/linear-algebra-i/kernel-image-and-rank/#thm:linear-algebra-i:rank-nullity) will relate the number of independent output directions to the nullity.]{class="pending-review"}
+
 ## 4.2 Image {id="sec:linear-algebra-i:image"}
 
 :::div{id="web:sections/linear-algebra-i/04-kernel-image-and-rank/02-image:52" class="result definition"}
@@ -150,6 +146,8 @@ $$
 It is a subspace of the codomain $W$.
 
 :::
+
+:span[Thus $L(v)=w$ has a solution exactly when $w\in\operatorname{im}L$.]{class="pending-review"}
 
 :::div{class="pending-review"}
 
@@ -167,11 +165,11 @@ The image is therefore nonempty and closed under linear combinations, so it is a
 
 ::::figure{id="fig:linear-algebra-i:kernel-image"}
 
-[![Domain, kernel, image, and codomain of L\:V\\to W. The solid line sends v to L(v). The dashed line sends k\\in\\ker L to 0\_W. Circles show set containment schematically, not bounded vector spaces. TikZ redrawing inspired by Wikipedia’s Kernel (linear algebra) page (Wikipedia contributors n.d.) and Pillsmarch’s illustration (Pillsmarch 2023), licensed under CC BY 4.0.](/notes/linear-algebra/figures/kernel-image-linear-map.svg){.tikz-diagram}](/notes/linear-algebra/figures/kernel-image-linear-map.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![Domain, kernel, image, and codomain of L\:V\\to W. The solid line sends v to L(v). The dashed line sends k\\in\\ker L to 0\_W. The circles indicate set containment. Their radii have no mathematical meaning. TikZ redrawing inspired by Wikipedia’s Kernel (linear algebra) page (Wikipedia contributors n.d.) and Pillsmarch’s illustration (Pillsmarch 2023), licensed under CC BY 4.0.](/notes/linear-algebra/figures/kernel-image-linear-map.svg){.tikz-diagram}](/notes/linear-algebra/figures/kernel-image-linear-map.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure 4.2. Domain, kernel, image, and codomain of $L:V\to W$. The solid line sends $v$ to $L(v)$. The dashed line sends $k\in\ker L$ to $0_W$. Circles show set containment schematically, not bounded vector spaces. TikZ redrawing inspired by Wikipedia’s *Kernel (linear algebra)* page ([Wikipedia contributors n.d.](/notes/linear-algebra/references/#ref-WikipediaKernel)) and Pillsmarch’s illustration ([Pillsmarch 2023](/notes/linear-algebra/references/#ref-PillsmarchKernelImage)), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Figure 4.2. Domain, kernel, image, and codomain of $L:V\to W$. The solid line sends $v$ to $L(v)$. The dashed line sends $k\in\ker L$ to $0_W$. The circles indicate set containment. Their radii have no mathematical meaning. TikZ redrawing inspired by Wikipedia’s *Kernel (linear algebra)* page ([Wikipedia contributors n.d.](/notes/linear-algebra/references/#ref-WikipediaKernel)) and Pillsmarch’s illustration ([Pillsmarch 2023](/notes/linear-algebra/references/#ref-PillsmarchKernelImage)), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 :::
 
@@ -220,19 +218,7 @@ $$
 0\leq\operatorname{nullity}M\leq n.
 $$
 
-Here $n$ is the number of columns, the dimension of the domain. The rank–nullity theorem ([Theorem 4.3.10](/notes/linear-algebra/linear-algebra-i/kernel-image-and-rank/#thm:linear-algebra-i:rank-nullity)) gives
-
-$$
-\operatorname{nullity}M=n-\operatorname{rank}M.
-$$
-
-Combining this identity with the rank bound yields the sharper range
-
-$$
-\max(0,n-m)\leq\operatorname{nullity}M\leq n.
-$$
-
-Thus rank and nullity cannot be chosen independently. Their sum is $n$.
+Here $n$ is the number of columns, the dimension of the domain.
 
 Rank measures the non-degeneracy of a system of linear equations $Mx=b$ by counting its independent output directions. The matrix has *full rank* when its rank equals $\min(m,n)$. A smaller rank reflects additional linear dependencies. The value of $b$ still determines whether the system is consistent, through the condition $b\in\operatorname{im}M$.
 
@@ -294,7 +280,7 @@ Every vector of $\mathbb{R}^2$ is reached, but some distinct inputs have the sam
 
 ### Examples in Euclidean spaces {id="examples-in-euclidean-spaces"}
 
-:::div{id="web:sections/linear-algebra-i/04-kernel-image-and-rank/03-rank:3986" class="result example"}
+:::div{id="ex:linear-algebra-i:rank-plane-inclusion" class="result example"}
 
 **Example 4.3.3.** The inclusion $Z:\mathbb{R}^2\to\mathbb{R}^3$, $Z(x,y)=(x,y,0)$, has matrix
 
@@ -306,7 +292,7 @@ Its kernel is $\{0\}$, and its image is the plane $\{(x,y,0):x,y\in\mathbb{R}\}$
 
 :::
 
-:::div{id="web:sections/linear-algebra-i/04-kernel-image-and-rank/03-rank:4368" class="result example"}
+:::div{id="ex:linear-algebra-i:rank-plane-to-line" class="result example"}
 
 **Example 4.3.4.** For $W:\mathbb{R}^2\to\mathbb{R}^3$, $W(x,y)=(y,0,0)$, the matrix is
 
@@ -318,7 +304,7 @@ The kernel is $\{(x,0):x\in\mathbb{R}\}$, with basis $\{(1,0)\}$. The image is $
 
 :::
 
-:::div{id="web:sections/linear-algebra-i/04-kernel-image-and-rank/03-rank:4698" class="result example"}
+:::div{id="ex:linear-algebra-i:rank-zero-from-plane" class="result example"}
 
 **Example 4.3.5.** The zero map $U:\mathbb{R}^2\to\mathbb{R}^3$ has matrix
 
@@ -330,7 +316,7 @@ kernel $\mathbb{R}^2$, and image $\{(0,0,0)\}$. Its nullity is $2$ and its rank 
 
 :::
 
-:::div{id="web:sections/linear-algebra-i/04-kernel-image-and-rank/03-rank:4922" class="result example"}
+:::div{id="ex:linear-algebra-i:rank-plane-projection" class="result example"}
 
 **Example 4.3.6.** For $U:\mathbb{R}^3\to\mathbb{R}^2$, $U(x,y,z)=(y,z)$, the matrix is
 
@@ -342,7 +328,7 @@ The kernel is $\{(x,0,0):x\in\mathbb{R}\}$, with basis $\{(1,0,0)\}$, and the im
 
 :::
 
-:::div{id="web:sections/linear-algebra-i/04-kernel-image-and-rank/03-rank:5209" class="result example"}
+:::div{id="ex:linear-algebra-i:rank-space-to-line" class="result example"}
 
 **Example 4.3.7.** For $U:\mathbb{R}^3\to\mathbb{R}^2$, $U(x,y,z)=(z,0)$, the matrix is
 
@@ -354,7 +340,7 @@ The kernel is $\{(x,y,0):x,y\in\mathbb{R}\}$, with basis $\{(1,0,0),(0,1,0)\}$. 
 
 :::
 
-:::div{id="web:sections/linear-algebra-i/04-kernel-image-and-rank/03-rank:5542" class="result example"}
+:::div{id="ex:linear-algebra-i:rank-zero-to-plane" class="result example"}
 
 **Example 4.3.8.** The zero map $U:\mathbb{R}^3\to\mathbb{R}^2$ has matrix
 
@@ -368,7 +354,7 @@ kernel $\mathbb{R}^3$, and image $\{(0,0)\}$. Its nullity is $3$ and its rank is
 
 ### Adapted bases and rank–nullity {id="adapted-bases-and-ranknullity"}
 
-The following lemma supplies a basis adapted to the kernel and image.
+:span[In each of the six examples, the rank and nullity add up to the dimension of the domain. To see why, start with a basis of the kernel and extend it to a basis of the domain.]{class="pending-review"}
 
 :::div{id="thm:linear-algebra-i:adapted-basis" class="result lemma"}
 
@@ -396,15 +382,9 @@ $$
 
 Thus $L(e_{k+1}),\ldots,L(e_m)$ span $\operatorname{im}L$.
 
-To prove independence, suppose $\sum_{j=k+1}^m a_jL(e_j)=0$. Then $u=\sum_{j=k+1}^m a_j e_j$ belongs to $\ker L$, so $u=\sum_{i=1}^k b_i e_i$ for some coefficients $b_i$. Subtracting these expressions for $u$ yields
+To prove independence, suppose $\sum_{j=k+1}^m a_jL(e_j)=0$. Then $u=\sum_{j=k+1}^m a_j e_j$ lies in $\ker L$, so it can be written using only $e_1,\ldots,e_k$. By uniqueness of coordinates in the full basis, $a_j=0$ for every $j>k$. Thus the surviving images form a basis of $\operatorname{im}L$.
 
-$$
-\sum_{j=k+1}^m a_j e_j-\sum_{i=1}^k b_i e_i=0.
-$$
-
-Independence of the full basis gives $a_j=0$ for every $j>k$. The surviving images are therefore independent and form a basis of $\operatorname{im}L$.
-
-If $k=0$, the same spanning and independence arguments apply to any basis of $V$. If $k=m$, the surviving family is empty and is the basis of the zero image, so this case is included as well. ◻
+If $k=0$, the argument applies to any basis of $V$. If $k=m$, the surviving family is the empty basis of the zero image. ◻
 
 :::
 
@@ -432,7 +412,21 @@ $$
 
 :::
 
-The following exercises apply these ideas.
+The independent output directions, counted by rank, and the input directions lost in the kernel, counted by nullity, together account for the dimension of the domain.
+
+:span[For a matrix $M$ with $m$ rows and $n$ columns, the domain has dimension $n$, so]{class="pending-review"} [Theorem 4.3.10](/notes/linear-algebra/linear-algebra-i/kernel-image-and-rank/#thm:linear-algebra-i:rank-nullity) gives
+
+$$
+\operatorname{nullity}M=n-\operatorname{rank}M.
+$$
+
+Combining this identity with the rank bound :span[$0\leq\operatorname{rank}M\leq\min(m,n)$]{class="pending-review"} yields the sharper range
+
+$$
+\max(0,n-m)\leq\operatorname{nullity}M\leq n.
+$$
+
+Thus rank and nullity cannot be chosen independently. Their sum is $n$.
 
 ::statement{key="ps04:kernel-image-and-rank"}
 
@@ -518,11 +512,11 @@ $$
 
 ::::figure{id="fig:linear-algebra-i:adapted-basis-blocks"}
 
-[![Schematic of the adapted matrix D. The identity block carries the r surviving coordinates. Block sizes are indicated by the labels, not drawn to scale. A coordinate group disappears from D when its dimension is zero.](/notes/linear-algebra/figures/adapted-basis-block-matrix.svg){.tikz-diagram}](/notes/linear-algebra/figures/adapted-basis-block-matrix.svg "Open original SVG"){.diagram-link data-astro-reload=""}
+[![The identity block of D carries the r surviving coordinates. The labels give the block sizes. The blocks are not drawn to scale. A coordinate group disappears from D when its dimension is zero.](/notes/linear-algebra/figures/adapted-basis-block-matrix.svg){.tikz-diagram}](/notes/linear-algebra/figures/adapted-basis-block-matrix.svg "Open original SVG"){.diagram-link data-astro-reload=""}
 
 :::figcaption
 
-Figure 4.5. Schematic of the adapted matrix $D$. The identity block carries the $r$ surviving coordinates. Block sizes are indicated by the labels, not drawn to scale. A coordinate group disappears from $D$ when its dimension is zero.
+Figure 4.5. The identity block of $D$ carries the $r$ surviving coordinates. The labels give the block sizes. The blocks are not drawn to scale. A coordinate group disappears from $D$ when its dimension is zero.
 
 :::
 
@@ -545,7 +539,7 @@ In other words, if $v=Ea$, then $L(v)=\sum_{j=1}^r t^j f_j$. [^21] The $k$ kerne
 
 :::
 
-:::div{id="web:sections/linear-algebra-i/04-kernel-image-and-rank/03-rank:12844" class="result example"}
+:::div{id="ex:linear-algebra-i:rank-standard-bases" class="result example"}
 
 **Example 4.3.13.** For the standard bases of $\mathbb{R}^m$ and $\mathbb{R}^n$, the prescription
 

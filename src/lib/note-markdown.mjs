@@ -2,10 +2,21 @@ import { createHash } from "node:crypto";
 import { defineMdastPlugin, hastToHtml, markdownToHast, markdownToMdast } from "satteri";
 import { parse } from "yaml";
 import { markdownFeatures as features, renderEquation } from "../../scripts/web-notes/math.mjs";
+import { tableScrollClasses } from "./document-tables.ts";
 import { readerLinkStyle } from "./reader-links.ts";
 import { brandType, splitBrand } from "./brand.ts";
 
 const noteLinkClasses = readerLinkStyle.split(" ");
+
+// The export gives each note a book-wide ID for links. A chapter, appendix
+// or problem collection assigns its own numbers as it places the text.
+export function marginNoteNumbers() {
+  const numbers = new Map();
+  return id => {
+    if (!numbers.has(id)) numbers.set(id, String(numbers.size + 1));
+    return numbers.get(id);
+  };
+}
 
 export function readNote(path, text) {
   const match = /^---\n([\s\S]*?)\n---\n/.exec(text);
@@ -22,6 +33,35 @@ function unwrapParagraph(node) {
     ? node.children[0].children : node.children;
 }
 
+function bookTable(node) {
+  const table = node.children.find(child => child.tagName === "table");
+  const caption = node.children.find(child => child.tagName === "caption");
+  if (!table || !caption) throw new Error("A book table requires a Markdown table and caption");
+
+  const widths = node.properties.widths.split(",").map(Number);
+  if (widths.some(Boolean)) {
+    const columns = widths.map(width => element("col", width ? { style: `width: ${width}%` } : {}));
+    table.children.unshift(element("colgroup", {}, columns));
+  }
+  table.children.unshift(caption);
+  return table;
+}
+
+function scrollableTable(table) {
+  // Ordinary Markdown tables have no caption. Keep links and maths in numbered captions.
+  const caption = table.children.find(child => child.tagName === "caption");
+  const first = caption?.children[0];
+  const label = first?.type === "text" && first.value.match(/^Table [A-Z0-9]+(?:\.\d+)*\.(?=\s|$)/)?.[0];
+  if (label) {
+    first.value = first.value.slice(label.length);
+    caption.children.unshift(element("strong", {}, [{ type: "text", value: label }]));
+  }
+
+  return element("div", {
+    className: tableScrollClasses, tabIndex: 0, role: "group", ariaLabel: label || "Table",
+  }, [table]);
+}
+
 // Preserve the reader's semantic HTML where Markdown has no native equivalent.
 function bookElement(node) {
   if (node.type === "text" && node.value.includes("XYZ")) {
@@ -31,6 +71,8 @@ function bookElement(node) {
     });
   }
   if (!node.children || node.tagName === "code" || node.tagName === "pre") return node;
+  // Combine a LaTeX table's caption and columns before visiting the table once.
+  if (node.tagName === "book-table") node = bookTable(node);
   let previous;
   node.children = node.children.flatMap(child => {
     // Keep a lone note number with the preceding paragraph, even across a blank line.
@@ -55,32 +97,22 @@ function bookElement(node) {
   if (node.tagName === "figcaption" || node.tagName === "caption") {
     node.children = unwrapParagraph(node);
   }
-  if (node.tagName === "book-table") {
-    const table = node.children.find(child => child.tagName === "table");
-    const caption = node.children.find(child => child.tagName === "caption");
-    if (!table || !caption) throw new Error("A book table requires a Markdown table and caption");
-    const widths = node.properties.widths.split(",").map(Number);
-    if (widths.some(Boolean)) {
-      const columns = widths.map(width => element("col", width ? { style: `width: ${width}%` } : {}));
-      table.children.unshift(element("colgroup", {}, columns));
-    }
-    table.children.unshift(caption);
-    return table;
-  }
+  if (node.tagName === "th") node.properties.scope ??= "col";
+  if (node.tagName === "table") return scrollableTable(node);
   if (node.tagName === "book-note-ref") {
-    const n = node.properties.number;
-    return element("a", { href: `#fn${n}`, id: `fnref${n}`, className: ["footnote-ref", ...noteLinkClasses],
+    const { identifier, number: n } = node.properties;
+    return element("a", { href: `#fn${identifier}`, id: `fnref${identifier}`, className: ["footnote-ref", ...noteLinkClasses],
       role: "doc-noteref", ariaLabel: `Read margin note ${n}` },
       [element("sup", {}, [{ type: "text", value: n }])]);
   }
   if (node.tagName === "book-footnote") {
-    const n = node.properties.number;
-    const back = element("a", { href: `#fnref${n}`, className: ["footnote-back", ...noteLinkClasses],
+    const { identifier, number: n } = node.properties;
+    const back = element("a", { href: `#fnref${identifier}`, className: ["footnote-back", ...noteLinkClasses],
       role: "doc-backlink", ariaLabel: `Return to reference ${n}` }, [{ type: "text", value: "↩︎" }]);
     const last = node.children.findLast(child => child.type !== "text" || child.value.trim());
     if (last?.tagName === "p") last.children.push(back);
     else node.children.push(back);
-    return element("li", { id: `fn${n}`, value: Number(n), dataMarginNote: "" }, node.children);
+    return element("li", { id: `fn${identifier}`, value: Number(n), dataMarginNote: "" }, node.children);
   }
   if (node.tagName === "book-notes") {
     const items = node.children.filter(child => child.tagName === "li");
@@ -161,13 +193,18 @@ export function createNoteRenderer({ linkParagraphs = true } = {}) {
     if (!equations.has(key)) equations.set(key, renderEquation(node.value, display));
     ctx.replaceNode(node, { type: "html", value: equations.get(key) });
   }
-  return function render(markdown, placement = missingPlacement) {
+  return function render(markdown, placement = missingPlacement, noteNumber = marginNoteNumbers()) {
     markdown = placeInlineMarginFigures(markdown);
     const passages = new Map();
     // Preserve manuscript labels. Give free prose and unlabelled headings a
     // link that survives inserting or moving other paragraphs in the chapter.
     function anchor(node, ctx) {
-      if (!linkParagraphs || ctx.parent(node)?.type !== "root" || node.data?.hProperties?.id) return;
+      if (!linkParagraphs || node.data?.hProperties?.id) return;
+      const parent = ctx.parent(node);
+      // Editorial review colour should not change a paragraph's bookmark.
+      const reviewed = parent?.type === "containerDirective" && parent.name === "div" &&
+        parent.attributes?.class === "pending-review" && ctx.parent(parent)?.type === "root";
+      if (parent?.type !== "root" && !reviewed) return;
       const source = markdown.slice(node.position.start.offset, node.position.end.offset);
       const hash = createHash("sha256").update(source).digest("hex").slice(0, 12);
       const count = (passages.get(hash) ?? 0) + 1;
@@ -193,11 +230,11 @@ export function createNoteRenderer({ linkParagraphs = true } = {}) {
       },
       footnoteReference(node, ctx) {
         ctx.replaceNode(node, { type: "emphasis", data: { hName: "book-note-ref",
-          hProperties: { number: node.identifier } }, children: [] });
+          hProperties: { identifier: node.identifier, number: noteNumber(node.identifier) } }, children: [] });
       },
       footnoteDefinition(node, ctx) {
         ctx.replaceNode(node, { type: "blockquote", data: { hName: "book-footnote",
-          hProperties: { number: node.identifier } }, children: node.children });
+          hProperties: { identifier: node.identifier, number: noteNumber(node.identifier) } }, children: node.children });
       },
     });
     return hastToHtml(bookElement(markdownToHast(markdown, { features, mdastPlugins: [plugin] })));
@@ -206,7 +243,7 @@ export function createNoteRenderer({ linkParagraphs = true } = {}) {
 
 // Remove reader-only annotations from their parsed source ranges. Keeping the
 // original spelling of everything else preserves TeX, lists and pipe tables.
-export function portableMarkdown(markdown, pageUrl, placement = missingPlacement) {
+export function portableMarkdown(markdown, pageUrl, placement = missingPlacement, noteNumber = marginNoteNumbers()) {
   markdown = placeInlineMarginFigures(markdown);
   const edits = [];
   function dropLine(start, end) {
@@ -228,6 +265,8 @@ export function portableMarkdown(markdown, pageUrl, placement = missingPlacement
       if (node.name === "anchor") dropLine(start, end);
       else edits.push([start, end, placement(node.name, node.attributes.key).markdown]);
       return;
+    } else if (node.type === "footnoteReference" || node.type === "footnoteDefinition") {
+      edits.push([start, start + node.label.length + 3, `[^${noteNumber(node.identifier)}]`]);
     } else if (node.type === "textDirective" && ["span", "anchor"].includes(node.name)) {
       const first = node.children[0], last = node.children.at(-1);
       if (first) edits.push([start, first.position.start.offset], [last.position.end.offset, end]);
