@@ -1,6 +1,7 @@
 % !TEX root = ../../../main.tex
 % Recall of Chapter 1, needed for IMG_9235--IMG_9236's series tail proofs.
 \section{Cauchy sequences}
+\label{sec:analysis-i:cauchy-sequences}
 \historynote*{Cauchy's \emph{Cours d'analyse} (1821) tests series by
 comparing partial sums far out in the sequence~\cite[ch.~VI]{Cauchy1821}.
 The useful decision is to test convergence without first knowing its
@@ -9,7 +10,12 @@ central to completing spaces. It needs completeness to guarantee that
 the limit belongs to the space. See \autoref{fig:portrait:cauchy}.}
 \historyportrait*{cauchy}{Augustin-Louis Cauchy}{PortraitCauchy}
 
-\label{sec:analysis-i:cauchy-sequences}
+\begin{pendingreview}
+For a bounded sequence, the upper and lower limits agree exactly
+when the widths $\beta_n-\alpha_n$ of the tail intervals tend to
+zero. We can test whether the terms crowd together without computing
+either endpoint. Compare each pair of terms in the same tail.
+\end{pendingreview}
 
 \begin{definition}[Cauchy sequence]
   A real sequence $(a_n)$ is \emph{Cauchy} if
@@ -29,19 +35,20 @@ distinct tail terms must be close, however far apart their indices are.
 \begin{marginfigure}
   \centering
   \input{figures/sequences/cauchy-tail-diameter}
-  \caption[Whole Cauchy tails in shrinking intervals.]{Schematic real-line views of two tails, with
-    $\varepsilon_2<\varepsilon_1$. Each shaded interval contains a
-    whole tail and is narrower than its indicated tolerance, so
-    every pair of terms in that tail is close. Dots show sample terms.}
+  \caption[Whole Cauchy tails in shrinking intervals.]{Each shaded
+    interval contains a whole tail. In the lower row we start later,
+    at $N_2$, so any two terms in that tail are less than
+    $\varepsilon_2$ apart, with $\varepsilon_2<\varepsilon_1$.
+    The dots show only a few terms.}
   \label{fig:cauchy-tail-diameter}
 \end{marginfigure}
 
-Convergence compares late terms with a proposed limit. The Cauchy
-condition compares late terms with one another, so it can be checked
-without knowing the limit in advance.
 \autoref{fig:cauchy-tail-diameter} shows the whole tail confined to a
 small interval. A smaller tolerance may require a larger starting index.
-The condition controls every pair of terms after that index.
+\pendingreviewtext{Conversely, if the Cauchy condition holds with
+tolerance $\varepsilon/2$, every term in the chosen tail is within
+$\varepsilon/2$ of its first term. The whole tail then fits in an
+interval of length $\varepsilon$.}
 
 \begin{theorem}[Cauchy completeness of the real numbers]
   \label{thm:analysis-i:cauchy-completeness}
@@ -55,7 +62,10 @@ The converse uses completeness, as proved in
 \autoref{sec:analysis-i:completeness-equivalences}. A Cauchy sequence
 is bounded, hence has a convergent subsequence. Its Cauchy property
 then forces every sufficiently late term towards the same limit.
-We will apply this theorem to partial sums of series.
+\pendingreviewtext{For a running sum $S_n=a_1+\cdots+a_n$, the
+difference $S_m-S_n$ with $m>n$ is just the sum of the terms added
+after $n$. This gives us a way to test an infinite sum without
+knowing its value.}
 \marginnote{\pendingreviewtext{A clock gains $1/n$ seconds on day
   $n$. The daily gains tend to zero. From day $N+1$ through day
   $2N$ it still gains at least half a second, however large $N$

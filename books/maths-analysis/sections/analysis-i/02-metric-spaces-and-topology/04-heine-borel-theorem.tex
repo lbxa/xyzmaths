@@ -3,8 +3,13 @@
 \label{sec:analysis-i:heine-borel-theorem}
 
 
-The Heine--Borel theorem connects a covering property with closedness and
-boundedness in finite-dimensional Euclidean space.
+\begin{pendingreview}
+Closedness keeps a limit in the set once we have found a convergent
+sequence. Boundedness lets us extract a convergent subsequence from
+any real sequence in the set. We first combine these observations
+and then ask why the same two conditions suffice to reduce any open
+cover to a finite one.
+\end{pendingreview}
 \historynote*{Heine's 1872 treatment uses finite interval coverings.
 Borel's 1895 thesis uses a covering argument in function theory
 ~\cite{Heine1872,Borel1895}. The modern compactness theorem grew
@@ -34,65 +39,28 @@ need not be compact in an arbitrary metric space. See \autoref{fig:portrait:bore
   Suppose that $K$ is sequentially compact. If $K$ were unbounded,
   we could choose $x_n\in K$ with $|x_n|>n$. No subsequence of
   this sequence could converge in $\R$, a contradiction.
-  To prove closedness, let $x$ belong to the closure of $K$.
-  By the neighbourhood definition, there is a sequence $(x_n)$ in
-  $K$ converging to $x$. Sequential compactness gives a subsequence
-  converging to a point of $K$. Every subsequence of $(x_n)$ has
-  the same limit $x$, so $x\in K$. Hence $K$ is closed.
+  Now let a sequence in $K$ converge to $x\in\R$. Sequential
+  compactness gives a subsequence with limit in $K$. Its limit
+  must also be $x$, so $x\in K$. By
+  \autoref{thm:analysis-i:closed-sequence-limits}, $K$ is closed.
 
   Conversely, suppose $K$ is closed and bounded. Every sequence in
   $K$ is bounded. The Bolzano--Weierstrass property in
   \autoref{sec:analysis-i:completeness-equivalences} supplies a
-  convergent subsequence. Since $K$ is closed, its limit is in
+  convergent subsequence. Since $K$ is closed,
+  \autoref{thm:analysis-i:closed-sequence-limits} puts the limit in
   $K$. Thus $K$ is sequentially compact.
 \end{proof}
 \end{pendingreview}
 
-\subsection{Open covers}
-
-\begin{definition}[Open covers]
-  \label{thm:analysis-i:open-cover}
-  Let $K\subseteq X$, where $X$ is a topological space.
-  A family of open sets $O_\alpha\subseteq X$, indexed by
-  $\alpha\in A$, is an \emph{open cover} of $K$ if
-  \[
-    K\subseteq \bigcup_{\alpha\in A}O_\alpha.
-  \]
-  A \emph{finite subcover} of $K$ is a finite subfamily whose
-  union still contains $K$. Its indices $\alpha_1,\ldots,\alpha_n$
-  therefore satisfy
-  \[
-    K\subseteq\bigcup_{i=1}^n O_{\alpha_i}.
-  \]
-\end{definition}
-
-% IMG_9679 writes equality K = O_{alpha_1}\cup\cdots; these
-% sets are open in R and may extend outside K. Inclusion is required.
-If $K$ is closed, the sets in a finite subcover can still reach beyond
-its boundary. \pendingreviewtext{The requirement concerns inclusion of
-every point of $K$ in the union of the selected open sets.}
+\subsection{Finite subcovers by bisection}
 
 \begin{pendingreview}
-  For example, centre an open interval of radius $1/5$ at every
-  point of $[0,1]$. Just four of these intervals suffice, as
-  \autoref{fig:topology:finite-subcover} shows. Consecutive centres
-  are $1/3$ apart, less than the sum $2/5$ of the two radii.
+The four intervals in \autoref{fig:topology:finite-subcover} had a
+common radius. An arbitrary open cover may offer smaller and smaller
+neighbourhoods. To see why finitely many still suffice, we try to
+locate a point around which no finite selection works.
 \end{pendingreview}
-\begin{marginfigure}
-  \centering
-  \input{figures/topology/finite-subcover}
-  \caption[Four intervals from an infinite cover.]{%
-    \pendingreviewtext{The ticks mark the four centres. Adjacent
-    intervals overlap in the shaded strips. The two outer intervals
-    reach past $0$ and $1$.}}
-  \label{fig:topology:finite-subcover}
-\end{marginfigure}
-
-\begin{definition}[Topological compactness]
-  \label{thm:analysis-i:topological-compactness}
-  A subset $K$ of a topological space is \emph{compact} if every
-  open cover of $K$ has a finite subcover.
-\end{definition}
 
 \begin{theorem}[Heine--Borel theorem on the real line]
   \label{thm:analysis-i:heine-borel}
@@ -101,40 +69,35 @@ every point of $K$ in the union of the selected open sets.}
 \end{theorem}
 
 \begin{proof}
-  First consider a closed interval $[a,b]$ with $a<b$ and suppose an
-  open cover of it has no finite subcover. Bisect the interval into
-  $[a,(a+b)/2]$ and $[(a+b)/2,b]$. At least one of these
-  halves has no finite subcover from the given family. Otherwise
-  the union of their two finite subcovers would cover the original
-  interval.
-
   % IMG_9680 says 'can be covered' for the selected intervals. The
   % contradiction requires that they cannot be covered finitely.
-  Continue bisecting the selected half. This produces nested closed
-  intervals $I_0=[a,b], I_1,I_2,\ldots$ such that $I_n$
-  has no finite subcover and has length $(b-a)/2^n$.
-  The intervals shrink as in \autoref{fig:nested-bisection}.
+  \begin{pendingreview}
+  Suppose an open cover of $I_0=[a,b]$, with $a<b$, has no finite
+  subcover. Bisect $I_0$ and keep a closed half with no finite
+  subcover. Such a half exists because two finite subcovers would
+  together cover $I_0$. Repeating this step gives nested closed
+  intervals $I_n$ of length $(b-a)/2^n$, as in
+  \autoref{fig:nested-bisection}.
+  \end{pendingreview}
   By the nested-interval property in
   \autoref{sec:analysis-i:completeness-equivalences},
   there is a common point $x_0\in\bigcap_{n=0}^\infty I_n$.
-  Some member $O_{\alpha_0}$ of the cover contains $x_0$.
-  Since $O_{\alpha_0}$ is open, there is an
-  $\varepsilon>0$ such that
-  $(x_0-\varepsilon,x_0+\varepsilon)\subseteq O_{\alpha_0}$.
-  For sufficiently large $n$, the length of $I_n$ is less than
-  $\varepsilon$. As $x_0\in I_n$, the entire interval $I_n$
-  lies in $O_{\alpha_0}$. That single member is a finite
-  subcover of $I_n$, contradicting how $I_n$ was chosen.
+  \begin{pendingreview}
+  Choose a member $O$ of the cover containing $x_0$. Since $O$ is
+  open, it contains $(x_0-\varepsilon,x_0+\varepsilon)$ for some
+  $\varepsilon>0$. Once $(b-a)/2^n<\varepsilon$, every point of
+  $I_n$ lies within $\varepsilon$ of $x_0$. Thus $O$ alone covers
+  $I_n$, contrary to our choice.
+  \end{pendingreview}
   Hence $[a,b]$ is compact.
 
-  Now let $K$ be closed and bounded. If it is empty, there is
-  nothing to cover. Otherwise choose $a<b$ with $K\subseteq[a,b]$.
-  Since $K$ is closed in $\R$, the set $U=\R\setminus K$ is open.
-  Given any open cover $\{O_\alpha\}$ of $K$, adjoining $U$
-  makes an open cover of $[a,b]$. Compactness of $[a,b]$ provides
-  finitely many of these sets covering the interval. The set $U$
-  contains no points of $K$, so the selected $O_\alpha$ members
-  already cover $K$. Thus $K$ has a finite subcover.
+  \begin{pendingreview}
+  Now let $K$ be closed and bounded. Choose $a<b$ with
+  $K\subseteq[a,b]$. Adding the open set $\R\setminus K$ to any
+  open cover of $K$ gives an open cover of $[a,b]$. Take a finite
+  subcover of the interval and discard $\R\setminus K$ if present.
+  The remaining sets still cover $K$.
+  \end{pendingreview}
 
   % The converse is supplied as an editorial completion of the
   % real-line equivalence, which IMG_9685 states without proof.
@@ -162,7 +125,3 @@ characterizations of compactness for subsets of $\R$. We use the
 sequence formulation when studying extrema and limits, and the
 open-cover formulation when finitely many local neighbourhoods
 must suffice for an entire set.
-\marginnote{\pendingreviewtext{The intervals $(1/n,2)$ for
-  $n=2,3,\ldots$ cover every $x$ with $0<x\le1$. Can you keep
-  just finitely many? If $N$ is the largest index you keep, you
-  miss every point with $0<x\le1/N$.}}

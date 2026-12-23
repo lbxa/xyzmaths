@@ -53,6 +53,8 @@ vectors instead of real numbers.
 In particular, $\R$ with its usual distance is a complete metric
 space by the Cauchy criterion in
 \autoref{sec:analysis-i:completeness-equivalences}.
+\pendingreviewtext{The truncations of $\sqrt2$ are Cauchy in both
+spaces. Their missing limit shows that $\Q$ is incomplete.}
 \historynote{In 1950 Hamming measured the distance between two
   binary words by counting the positions where they
   differ~\cite[\S5]{Hamming1950}. Suppose the only messages are
@@ -60,8 +62,21 @@ space by the Cauchy criterion in
   $101$ knows the sender wrote $111$. It takes two changes to reach
   $000$.}
 
+\input{problems/ps12/04-discrete-metric/problem}
+
 \subsection{Normed spaces}
 
+\begin{pendingreview}
+On the real line we measure the distance from $x$ to $y$ by taking
+the absolute value of their difference. This recipe also works for
+vectors. In $\R^2$, for instance, we can subtract two points
+coordinate by coordinate and measure the length of the resulting
+vector.
+\end{pendingreview}
+
+\pendingreviewtext{We use the elementary vector space operations of
+linear algebra. We can add two vectors and multiply a vector by a
+scalar. In $\R^2$ these operations act on each coordinate.}
 When $X$ is a vector space, a norm measures the size of each vector
 relative to the origin. Subtracting two vectors then gives a way to
 measure their distance.
@@ -102,17 +117,24 @@ measure their distance.
 \end{proof}
 \end{pendingreview}
 
-\input{problems/ps12/04-discrete-metric/problem}
-
 \subsection{Bounded metrics}
 
 A metric space $(X,\rho)$ is \emph{bounded} if there is a point
 $x_0\in X$ and a finite $M>0$ such that $\rho(x,x_0)\le M$ for
-every $x\in X$. In a nonzero normed space, for any $x\ne0$ the
-vectors $cx$ satisfy $\|cx\|=|c|\|x\|\to\infty$ as $c$ tends
-to infinity. The metric induced by its norm therefore makes the
-whole space unbounded.
+every $x\in X$.
+\begin{pendingreview}
+The discrete metric of \autoref{ex:ps12:discrete-metric} gives a
+bound of $1$ on any set. In a nonzero normed space, by contrast,
+choose a vector $v\ne0$. From any proposed centre $x_0$ the distance
+to $x_0+nv$ is $n\|v\|$, which exceeds any fixed bound for large
+$n$. Can we change the distance to make the space bounded?
+\end{pendingreview}
 
+\input{problems/ps13/02-bounded-metric/problem}
+
+\pendingreviewtext{We can check the construction using only inequalities.
+The key is to compare the new length of a single step with the sum of
+the new lengths of two shorter steps.}
 % IMG_9682 asks whether boundedness in a modified metric persists in
 % infinite dimension. The proof uses an increasing scalar function.
 \begin{example}[Constructing a bounded metric]
@@ -142,27 +164,18 @@ whole space unbounded.
   The quotient is nonnegative, symmetric, and zero exactly when
   $x=y$, so only the triangle inequality requires verification.
   Let $F(t)=t/(1+t)$ for $t\ge0$. This function is increasing, since
-  $F(t)=1-1/(1+t)$. We will show that
-  \[
-    \frac{a+b}{1+a+b}
-      \le\frac{a}{1+a}+\frac{b}{1+b}
-    \qquad (a,b\ge0).
-  \]
-  For fixed $a\ge0$, introduce
-  \[
-    g(t)=\frac{t}{1+t}-\frac{a+t}{1+a+t}
-      +\frac{a}{1+a},\qquad t\ge0.
-  \]
-  The desired inequality is $g(b)\ge0$. We have $g(0)=0$ and
-  \begin{align*}
-    g'(t)&=\frac{1}{(1+t)^2}
-      -\frac{1}{(1+a+t)^2}\ge0.
-  \end{align*}
-  The derivative sign criterion of
-  \autoref{sec:analysis-i:mean-value-theorems} therefore gives
-  $g(b)\ge g(0)=0$.
-  Applying the inequality with $a=\rho(x,z)$ and $b=\rho(z,y)$,
-  we obtain
+  $F(t)=1-1/(1+t)$.
+  \begin{pendingreview}
+    For $a,b\ge0$, splitting the numerator lets us bound each
+    fraction separately by dropping a nonnegative term from its
+    denominator. This gives
+    \[
+      F(a+b)=\frac{a}{1+a+b}+\frac{b}{1+a+b}
+      \le\frac{a}{1+a}+\frac{b}{1+b}=F(a)+F(b).
+    \]
+  \end{pendingreview}
+  \pendingreviewtext{Applying the triangle inequality for $\rho$,
+  monotonicity of $F$ and then this estimate gives}
   \begin{align*}
     d(x,y)&\le F(\rho(x,z)+\rho(z,y))\\
       &\le d(x,z)+d(z,y).
@@ -171,16 +184,19 @@ whole space unbounded.
   claimed bound.
 \end{proof}
 
-\begin{pendingreview}
-  The derivative sign criterion is established in Chapter 6. The
-  same auxiliary function can be handled before differentiation.
-  Subtracting the last two fractions in the expression for $g$
-  gives
+\begin{remark}[A second proof using differentiation]
+  \begin{pendingreview}
+  After \autoref{sec:analysis-i:mean-value-theorems} we can also
+  prove $F(a+b)\le F(a)+F(b)$ by differentiation. Fix $a\ge0$ and set
   \[
-    g(t)=\frac{t}{1+t}
-      -\frac{t}{(1+a)(1+a+t)}\ge0,
+    g(t)=F(a)+F(t)-F(a+t),\qquad t\ge0.
   \]
-  because $(1+a)(1+a+t)\ge1+t$.
-\end{pendingreview}
-
-\input{problems/ps13/02-bounded-metric/problem}
+  \end{pendingreview}
+  We have $g(0)=0$ and
+  \[
+    g'(t)=\frac{1}{(1+t)^2}
+      -\frac{1}{(1+a+t)^2}\ge0.
+  \]
+  The derivative sign criterion therefore gives $g(b)\ge g(0)=0$
+  \pendingreviewtext{for every $b\ge0$, as required.}
+\end{remark}

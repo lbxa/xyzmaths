@@ -2,7 +2,7 @@
 \section{Limit points}
 \label{sec:analysis-i:limit-points}
 
-% The real-line definitions in Section 1.9 are recalled here using
+% The real-line definitions in the foundations chapter are recalled using
 % the metric neighbourhood notation supplied by LEC12/IMG_9673.
 % No new general limit-point theorem is claimed from that photograph.
 
@@ -40,11 +40,24 @@ $0$ is a limit point of $E$ (\autoref{fig:topology:limit-and-isolated}).
   \label{fig:topology:limit-and-isolated}
 \end{marginfigure}
 
-If every ball centred at $x$ meets $E$, we can choose points
-$x_n\in N_{1/n}(x)\cap E$ and obtain a sequence converging to $x$.
-Conversely, any limit of a sequence in $E$ belongs to its closure.
-The complement $X\setminus E$ is open exactly when every point
-outside $E$ admits a ball disjoint from $E$. Thus a closed set contains
-its closure and contains the limits in $X$ of all its convergent
-sequences.
+\begin{proposition}[Closed sets and limits of sequences]
+  \label{thm:analysis-i:closed-sequence-limits}
+  A set $E\subseteq X$ is closed if and only if every sequence in $E$
+  that converges in $X$ has its limit in $E$.
+\end{proposition}
+
+\begin{proof}
+  If $E$ is closed and $x\notin E$, its open complement contains a
+  ball about $x$. No sequence in $E$ can converge to $x$, since
+  convergence would put all sufficiently late terms in that ball.
+
+  Conversely, if $E$ is not closed, some $x\notin E$ has no ball
+  disjoint from $E$. For each $n\in\N$, choose
+  $x_n\in N_{1/n}(x)\cap E$. Then $\rho(x_n,x)<1/n$, so
+  $x_n\to x$ and the limit lies outside $E$.
+\end{proof}
+
+In either case, a point belongs to the closure of $E$ exactly when
+it is the limit of a sequence in $E$. The same choice of $x_n$ works
+for every point of the closure, including those already in $E$.
 \end{pendingreview}

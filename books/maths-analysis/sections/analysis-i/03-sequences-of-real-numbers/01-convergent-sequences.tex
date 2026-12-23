@@ -4,18 +4,22 @@
 \section{Convergent sequences}
 \label{sec:analysis-i:convergent-sequences}
 
-A sequence is a list of real numbers indexed by the natural numbers.
-Convergence describes what happens to its terms after sufficiently many
-of them have been discarded. The first few terms do not decide its limit.
+\begin{pendingreview}
+In \autoref{sec:analysis-i:convergence-preview} we used the distance
+from each term to a proposed limit. For $a_n=(-1)^n/n$, the distance
+to zero is $1/n$ regardless of the sign. Given $\varepsilon>0$,
+choosing $N>1/\varepsilon$ therefore puts the entire tail
+$a_N,a_{N+1},\ldots$ within $\varepsilon$ of zero.
+\end{pendingreview}
 
-\begin{definition}[Convergence of a sequence]
-  A sequence $(a_n)$ \emph{converges} to $L\in\R$ if
+\begin{pendingreview}
+In symbols, \autoref{thm:analysis-i:sequence-limit} says that
+$a_n\to L$ precisely when
   \[
     \forall\varepsilon>0\ \exists N\in\N\quad
     n\ge N\ \Longrightarrow\ |a_n-L|<\varepsilon.
   \]
-  We write $a_n\to L$ or $\lim_{n\to\infty}a_n=L$.
-\end{definition}
+\end{pendingreview}
 
 The index $N$ may depend on $\varepsilon$. Once it has been chosen,
 \emph{every} term with index at least $N$ must lie in
@@ -75,6 +79,10 @@ product rule by using the constant sequence $c$.
   bound is then less than $\varepsilon$, proving the quotient rule.
 \end{example}
 
+\pendingreviewtext{Sometimes we cannot compute a limit directly.
+If two simpler sequences bound the terms on either side, their
+limits may already settle the question.}
+
 \begin{theorem}[Squeeze principle]
   \label{thm:analysis-i:squeeze}
   Suppose that $a_n\le b_n\le c_n$ for all sufficiently large $n$.
@@ -87,17 +95,18 @@ product rule by using the constant sequence $c$.
   bounds are only $1/497$ apart.}
 
 \begin{proof}
-  Subtracting $L$ gives
+  \begin{pendingreview}
+  Given $\varepsilon>0$, choose $N$ so that for $n\ge N$ the ordering
+  holds and both $a_n$ and $c_n$ lie within $\varepsilon$ of $L$.
+  Then
   \[
-    -|a_n-L|\le a_n-L\le b_n-L\le c_n-L\le |c_n-L|.
+    L-\varepsilon<a_n\le b_n\le c_n<L+\varepsilon,
   \]
-  Consequently $|b_n-L|\le |a_n-L|+|c_n-L|$. Given
-  $\varepsilon>0$, choose an index after which the inequalities hold and
-  both errors on the right are less than $\varepsilon/2$. Then
-  $|b_n-L|<\varepsilon$ for every later term, which proves convergence.
+  so $|b_n-L|<\varepsilon$ for every $n\ge N$. Thus $b_n\to L$.
+  \end{pendingreview}
 \end{proof}
-% IMG_9228 has crossed sign changes. The valid signed-error bounds above
-% replace them. IMG_9227's sketch interchanges the upper/lower labels.
+% IMG_9228 has crossed sign changes. Use the common epsilon band directly.
+% IMG_9227's sketch interchanges the upper/lower labels.
 
 The middle sequence may oscillate. What matters is that its available
 room shrinks to zero, as \autoref{fig:sequence-squeeze} shows.
@@ -129,8 +138,8 @@ Being unbounded alone does not imply this.
 
 \subsection{Geometric sequences}
 
-For a positive number $a$, the behaviour of $a^n$ depends on whether
-$a$ is below, equal to, or above $1$.
+\pendingreviewtext{For a positive number $a$, the three possible
+behaviours of the geometric sequence are}
 \[
   a^n\longrightarrow
   \begin{cases}
@@ -165,6 +174,11 @@ Now $a^n\ge1+nh$, which eventually exceeds every $M\in\R$ by the
 Archimedean property. Thus $a^n\to+\infty$.
 
 \subsection{Taking increasingly high roots}
+
+\pendingreviewtext{If the base $a$ exceeds $1$, its powers eventually
+exceed any fixed number. How close to $1$ must the base be if its
+$n$th power is to equal $n$ itself? Here the quadratic term of the
+same binomial expansion gives a useful bound.}
 
 \begin{proposition}
   \label{thm:analysis-i:root-sequence-limits}

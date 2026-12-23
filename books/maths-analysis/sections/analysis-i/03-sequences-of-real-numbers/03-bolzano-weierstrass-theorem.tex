@@ -10,6 +10,20 @@ used here is modern. Its role is to extract a convergent subsequence,
 the mechanism behind many compactness arguments. See \autoref{fig:portrait:bolzano-weierstrass}.}
 \historyportraitpair*{bolzano}{Bernard Bolzano}{PortraitBolzano}{weierstrass}{Karl Weierstrass}{PortraitWeierstrass}{bolzano-weierstrass}
 
+\begin{pendingreview}
+What can boundedness alone tell us? The sequence $a_n=(-1)^n$
+never settles, yet its even terms all equal $1$ and its odd terms
+all equal $-1$. By keeping some terms in their original order we
+have found two convergent subsequences.
+\end{pendingreview}
+
+A subsequence $(a_{n_k})$ uses strictly increasing indices
+$n_1<n_2<\cdots$.
+\pendingreviewtext{Its limit, when it exists, is a \emph{limit point
+of the sequence} in the sense of \autoref{sec:analysis-i:convergence-preview}.
+For $(-1)^n$ these are $-1$ and $1$. The set of values $\{-1,1\}$
+has no limit point in the sense of \autoref{sec:analysis-i:limit-points}.
+Each value is isolated, yet occurs infinitely often in the sequence.}
 
 \begin{theorem}[Bolzano--Weierstrass]
   \label{thm:analysis-i:bolzano-weierstrass}
@@ -19,15 +33,13 @@ the mechanism behind many compactness arguments. See \autoref{fig:portrait:bolza
 \begin{marginfigure}[22mm]
   \centering
   \input{figures/sequences/bolzano-weierstrass-selection}
-  \caption[Selecting a subsequence in nested intervals.]{Schematic selection in nested intervals. Each $I_k$
+  \caption[Selecting a subsequence in nested intervals.]{Each $I_k$
     contains infinitely many terms, so we can choose $a_{n_k}\in I_k$
     with $n_1<n_2<\cdots$. The shrinking intervals share the point $L$.
     The construction continues beyond the rows shown.}
   \label{fig:bolzano-weierstrass-selection}
 \end{marginfigure}
 
-A subsequence $(a_{n_k})$ uses strictly increasing indices
-$n_1<n_2<\cdots$. It keeps some terms in their original order.
 The nested-interval proof in
 \autoref{sec:analysis-i:completeness-equivalences} repeatedly retains
 a half-interval containing infinitely many terms, then chooses a term
@@ -40,8 +52,5 @@ If $L$ is the common point of the retained intervals $I_k$, then
 where $|I_k|$ denotes the length of $I_k$. Thus the shrinking intervals
 force the chosen subsequence to converge to $L$.
 
-The theorem guarantees a convergent subsequence, rather than convergence
-of the original sequence. For instance, $(-1)^n$ is bounded and has
-constant subsequences with limits $1$ and $-1$, although the whole
-sequence does not converge. These subsequential limits are the limit
-points introduced in \autoref{sec:analysis-i:denseness}.
+\pendingreviewtext{Bisection finds one limit point. If the sequence
+has several, how far apart can they be?}

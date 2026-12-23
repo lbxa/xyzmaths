@@ -7,6 +7,13 @@
 
 \subsection{Neighbourhoods and interior points}
 
+\begin{pendingreview}
+For the usual distance on $\R$, the points within distance $\delta$
+of $x$ form the interval $(x-\delta,x+\delta)$. In a metric space
+we can still ask which points are that close to $x$, even when
+there is no order with which to describe an interval.
+\end{pendingreview}
+
 \begin{definition}[Open ball and interior point]
   \label{thm:analysis-i:open-ball}
   Let $(X,\rho)$ be a metric space. For $x\in X$ and $\delta>0$,
@@ -46,11 +53,6 @@ and the ambient space.
   if its complement $X\setminus K$ is open.
 \end{definition}
 
-On the real line the balls are just open intervals
-$N_\delta(x)=(x-\delta,x+\delta)$. In this way the
-metric-space definitions recover the neighbourhoods from
-\autoref{sec:analysis-i:denseness}.
-
 \begin{pendingreview}
   Every open ball in a metric space is open. Indeed, if
   $y\in N_\delta(x)$, then $r=\delta-\rho(x,y)>0$. For
@@ -65,9 +67,27 @@ metric-space definitions recover the neighbourhoods from
 
 \subsection{Topological spaces and relative openness}
 
-The collection of open sets describes which points possess whole
-neighbourhoods inside a set. We can retain this structure even in
-the absence of a distance function.
+\begin{pendingreview}
+Which operations preserve openness? In a metric space, both
+$\varnothing$ and $X$ are open. For a point of a finite intersection
+of open sets, choose one permitted radius in each set and take their
+minimum. The resulting ball lies in the intersection. For a point
+of an arbitrary union of open sets, a ball in just one member
+containing the point already lies in the union.
+\end{pendingreview}
+
+The finiteness requirement for intersections is essential.
+\begin{pendingreview}
+  For example, each interval $(-1/n,1/n)$ is open in $\R$,
+  whereas
+  \[
+    \bigcap_{n=1}^\infty(-1/n,1/n)=\{0\}
+  \]
+  is not open in $\R$.
+
+  We can take these rules as axioms for open sets on $X$ without
+  specifying a distance function.
+\end{pendingreview}
 
 % IMG_9674 gives the finite-intersection and arbitrary-union axioms
 % but does not explicitly list the empty set and whole-space axiom.
@@ -88,23 +108,15 @@ the absence of a distance function.
   Its open sets are the members of $\mathcal O$.
 \end{definition}
 
-\begin{pendingreview}
-Every metric space determines a topology through its open sets.
-For a point of a finite intersection of open sets, choose one
-permitted radius in each set and take their minimum. The resulting
-ball is contained in the intersection. For a point of any union,
-choose a ball in just one member containing that point.
-\end{pendingreview}
+\pendingreviewtext{Every metric space determines a topology through
+its open sets. How much of the metric can we recover from this
+topology? Compare the original distance $\rho$ with the bounded
+distance $d$ of \autoref{ex:analysis-i:bounded-transformed-metric}.}
 
-The finiteness requirement for intersections is essential.
-\begin{pendingreview}
-  For example, each interval $(-1/n,1/n)$ is open in $\R$,
-  whereas
-  \[
-    \bigcap_{n=1}^\infty(-1/n,1/n)=\{0\}
-  \]
-  is not open in $\R$.
-\end{pendingreview}
+\input{problems/ps13/03-equivalent-metrics/problem}
+
+\pendingreviewtext{Now keep the topology fixed and restrict the
+space. Which sets are open if we can move only inside a subset $E$?}
 
 \begin{definition}[Relative topology]
   \label{thm:analysis-i:relative-topology}
@@ -132,9 +144,11 @@ with $[a,b]$ keeps $a$ and discards everything to its left.}
   \label{fig:topology:relative-interval}
 \end{marginfigure}
 
-\input{problems/ps13/03-equivalent-metrics/problem}
-
 \subsection{Connectedness}
+
+\pendingreviewtext{Can we cut an interval into two disjoint pieces
+that are both open in the interval? Relative openness lets us ask
+the same question of any subset of a topological space.}
 
 \begin{definition}[Connected space]
   \label{thm:analysis-i:connected-space}
@@ -158,43 +172,95 @@ with $[a,b]$ keeps $a$ and discards everything to its left.}
 \begin{proof}
   Suppose $[a,b]=O_1\cup O_2$, where $O_1$ and $O_2$ are disjoint,
   nonempty, relatively open sets. After interchanging their names
-  if necessary, we have $a\in O_1$. Relative openness implies
-  $[a,x]\subseteq O_1$ for $x$ sufficiently close to $a$.
-  Consider the nonempty bounded set
+  if necessary, we have $a\in O_1$. \pendingreviewtext{Consider the set}
   \[
     S=\{x\in[a,b]\mid [a,x]\subseteq O_1\}
   \]
-  and let $c=\sup S$. This is a candidate for the first boundary
-  between the two sets.
+  \pendingreviewtext{and let $c=\sup S$, which exists since
+  $a\in S$ and $b$ bounds $S$ from above.}
 
   \begin{pendingreview}
-    For every $t\in[a,c)$ there is an $x\in S$ with $x>t$,
-    by the defining property of a supremum. It follows that
-    $[a,c)\subseteq O_1$.
+    Each $t\in[a,c)$ lies below some $x\in S$, so $[a,c)\subseteq O_1$.
+    For every $\varepsilon>0$ there is an $x\in S$ with
+    $c-\varepsilon<x\le c$. Hence every neighbourhood of $c$ meets
+    $O_1$, so $c$ cannot belong to the relatively open set $O_2$.
+
+    Thus $[a,c]\subseteq O_1$. If $c<b$, relative openness of
+    $O_1$ extends this interval a little to the right, giving an
+    $x>c$ in $S$. Hence $c=b$, which leaves $O_2$ empty.
   \end{pendingreview}
-
-  If $c\in O_1$, relative openness gives $\varepsilon>0$ with
-  $(c-\varepsilon,c+\varepsilon)\cap[a,b]\subseteq O_1$.
-  \pendingreviewtext{If $c=b$, then $[a,c)\subseteq O_1$ and
-  $c\in O_1$ imply $O_2=\varnothing$. If $c<b$, some $x>c$
-  satisfies $[a,x]\subseteq O_1$, contradicting that $c$ is
-  an upper bound of $S$.}
-
-  If $c\in O_2$, relative openness similarly gives a neighbourhood
-  of $c$ contained in $O_2$. Here $c>a$ because $a\in O_1$ and
-  the two sets are disjoint. Choose $x\in S$ in this neighbourhood
-  on the left of $c$. Then $x\in O_1\cap O_2$, again a contradiction.
-
-  Both alternatives are impossible. Thus $[a,b]$ is connected.
+  Thus $[a,b]$ is connected.
 \end{proof}
 
-Continuous maps preserve connectedness, as we will see in
-\autoref{sec:analysis-i:intermediate-value-theorem}.
+\pendingreviewtext{If a continuous function on $[a,b]$ could skip a
+value between two of its outputs, the inputs on either side of that
+level would give just such a partition. We make this argument precise
+in \autoref{sec:analysis-i:intermediate-value-theorem}.}
+
+\subsection{Open covers}
+
+\begin{pendingreview}
+Connectedness asks whether two nonempty open sets covering a space
+must overlap. If we allow any number of open sets, we can ask a
+different question. Can we discard all but finitely many of them and
+still cover the space?
+\end{pendingreview}
+
+\begin{definition}[Open covers]
+  \label{thm:analysis-i:open-cover}
+  Let $K\subseteq X$, where $X$ is a topological space.
+  A family of open sets $O_\alpha\subseteq X$, indexed by
+  $\alpha\in A$, is an \emph{open cover} of $K$ if
+  \[
+    K\subseteq \bigcup_{\alpha\in A}O_\alpha.
+  \]
+  A \emph{finite subcover} of $K$ is a finite subfamily whose
+  union still contains $K$. Its indices $\alpha_1,\ldots,\alpha_n$
+  therefore satisfy
+  \[
+    K\subseteq\bigcup_{i=1}^n O_{\alpha_i}.
+  \]
+\end{definition}
+
+% IMG_9679 writes equality K = O_{alpha_1}\cup\cdots; these
+% sets are open in R and may extend outside K. Inclusion is required.
+If $K$ is closed, the sets in a finite subcover can still reach beyond
+its boundary. \pendingreviewtext{The requirement concerns inclusion of
+every point of $K$ in the union of the selected open sets.}
+
+\begin{pendingreview}
+  For example, centre an open interval of radius $1/5$ at every
+  point of $[0,1]$. Just four of these intervals suffice, as
+  \autoref{fig:topology:finite-subcover} shows. Consecutive centres
+  are $1/3$ apart, less than the sum $2/5$ of the two radii.
+\end{pendingreview}
+\begin{marginfigure}
+  \centering
+  \input{figures/topology/finite-subcover}
+  \caption[Four intervals from an infinite cover.]{%
+    \pendingreviewtext{The ticks mark the four centres. Adjacent
+    intervals overlap in the shaded strips. The two outer intervals
+    reach past $0$ and $1$.}}
+  \label{fig:topology:finite-subcover}
+\end{marginfigure}
+
+\begin{definition}[Topological compactness]
+  \label{thm:analysis-i:topological-compactness}
+  A subset $K$ of a topological space is \emph{compact} if every
+  open cover of $K$ has a finite subcover.
+\end{definition}
 
 \subsection{Compactness through sequences}
 
 % IMG_9678 (bottom) defines compactness for subsets of R.
-% The open-cover characterization is discussed separately in Section 2.4.
+\begin{pendingreview}
+What changes if we remove $0$ from $[0,1]$? The intervals
+$(1/n,2)$ for $n\ge2$ cover $(0,1]$. A finite selection with
+largest index $N$ misses every point of $(0,1/N]$. Thus $(0,1]$
+is not compact. The same missing endpoint causes trouble for the
+sequence $1/n$. Every subsequence converges to $0$, outside $(0,1]$.
+\end{pendingreview}
+
 \begin{definition}[Sequential compactness]
   \label{thm:analysis-i:sequential-compactness}
   A subset $K$ of a metric space is \emph{sequentially compact}
@@ -202,8 +268,9 @@ Continuous maps preserve connectedness, as we will see in
   $(x_{n_k})$ whose limit belongs to $K$.
 \end{definition}
 
-For a subset of $\R$, this condition characterizes compactness.
-The limit must belong to the set. For example, a sequence of points
-of $(0,1)$ may tend to $0$, a point that is excluded. In
-\autoref{sec:analysis-i:heine-borel-theorem} we relate this sequence
-property on the real line to closedness, boundedness, and open covers.
+\begin{pendingreview}
+On the real line the two tests for compactness agree, as we will
+prove in \autoref{sec:analysis-i:heine-borel-theorem}. First we need
+a way to tell whether a set contains the limits of its convergent
+sequences.
+\end{pendingreview}

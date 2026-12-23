@@ -5,6 +5,19 @@ The five syllabus section titles and their order are preserved.
 
 ## Changelog
 
+### 2026-12-21
+
+- Contrast bounded oscillation with shrinking oscillation throughout the
+  chapter. Motivate AM–GM in §3.2 by adjoining a factor of one to the
+  binomial product before comparing consecutive terms.
+- Bring the bounded tail intervals, their diagram and the extreme
+  subsequence limits from LEC03 IMG_9131–IMG_9133 into
+  [§3.4](04-bounded-tail-limits.tex), just after the subsequence
+  selection in §3.3. Move Problem Set 3, Problem 3 with the proof.
+  Retain the early subsequence definition in Chapter 1 for the
+  completeness argument. Use the widths of the tail intervals to
+  introduce pairwise Cauchy bounds and hence the series criterion.
+
 ### 2026-10-30
 
 - Supply the general AM--GM proof before its binomial-sequence application,

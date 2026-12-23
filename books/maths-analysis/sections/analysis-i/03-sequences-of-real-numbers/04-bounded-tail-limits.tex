@@ -1,0 +1,106 @@
+% !TEX root = ../../../main.tex
+% LEC03, IMG_9131--IMG_9133. The sequence argument now follows the
+% subsequence selection in the Bolzano--Weierstrass theorem.
+\pendingreviewtext{For a bounded sequence $(x_n)$, put the entire
+tail $x_n,x_{n+1},\ldots$ in the smallest closed interval that
+contains it. Its endpoints are}
+\[
+  \alpha_n=\inf\{x_k\mid k\geq n\},\qquad
+  \beta_n=\sup\{x_k\mid k\geq n\}.
+\]
+The sequence $(\alpha_n)$ is nondecreasing, and $(\beta_n)$ is nonincreasing.
+Removing a term from a tail cannot lower its infimum or raise its supremum.
+Both sequences are bounded, so their limits exist
+\pendingreviewtext{by \autoref{thm:analysis-i:monotone-convergence}}. Write
+\[
+  \ell_-=\liminf_{n\to\infty}x_n=\lim_{n\to\infty}\alpha_n,
+  \qquad
+  \ell_+=\limsup_{n\to\infty}x_n=\lim_{n\to\infty}\beta_n.
+\]
+These are also written $\underline{\lim}\,x_n$ and $\overline{\lim}\,x_n$.
+The intervals $I_n=[\alpha_n,\beta_n]$ are nested, and $I_n$ contains
+every term $x_k$ with $k\geq n$. Their endpoints approach $\ell_-$ and
+$\ell_+$. Discarding finitely many initial terms changes neither limit.
+
+\autoref{fig:tail-bounds-and-limit-points} shows this for
+$x_n=(-1)^n(1+1/n)$. Choosing $n_k=2k-1$ keeps the odd terms, while
+choosing $n_k=2k$ keeps the even terms. Taking $k\to\infty$ gives
+\[
+  x_{2k-1}=-1-\frac{1}{2k-1}\longrightarrow-1,\qquad
+  x_{2k}=1+\frac{1}{2k}\longrightarrow1.
+\]
+The original sequence cannot converge, since its two subsequences would
+then have to share the same limit. \pendingreviewtext{These are the
+only limit points. If $x_{n_k}\to\ell$, the reverse triangle inequality
+in \autoref{ex:ps03:reverse-triangle-inequality} gives
+$\bigl||x_{n_k}|-|\ell|\bigr|\le |x_{n_k}-\ell|\to0$.
+But $|x_n|\to1$, so $|\ell|=1$.}
+The tail intervals shrink towards $[-1,1]$, but the numbers strictly
+between $-1$ and $1$ are not limit points of this sequence.
+\begin{figure*}[htbp]
+  \centering
+  \input{figures/foundations/tail-bounds-and-limit-points}
+  \caption[Tail bounds and extreme limit points.]{Terms and tail bounds
+    for $x_n=(-1)^n(1+1/n)$. The first twelve terms are shown on the left.
+    On the right, $I_n=[\alpha_n,\beta_n]$ contains the entire $n$th tail,
+    including terms beyond those plotted. Its endpoints approach the two
+    limit points $-1$ and $1$. The limiting interval bounds the limit
+    points. It need not consist entirely of them.}
+  \label{fig:tail-bounds-and-limit-points}
+\end{figure*}
+
+The tail infima and suprema need not be terms of the original sequence.
+To show that their limits are limit points of $(x_n)$, we must select
+actual terms approaching them. The following argument makes that
+connection explicit for every bounded real
+sequence~\cite{Rodriguez2020Limsup}.
+\begin{proposition}
+  \label{thm:analysis-i:extreme-limit-points}
+  The numbers $\ell_-$ and $\ell_+$ are respectively the smallest and
+  largest limit points of a bounded real sequence $(x_n)$. Every limit
+  point $\ell$ therefore satisfies $\ell_-\leq\ell\leq\ell_+$.
+\end{proposition}
+\begin{proof}
+  Suppose $x_{n_k}\to\ell$. For each fixed $n$, all sufficiently late
+  subsequence indices satisfy $n_k\geq n$. Thus
+  $\alpha_n\leq x_{n_k}\leq\beta_n$. Taking limits first in $k$ and then
+  in $n$ gives $\ell_-\leq\ell\leq\ell_+$.
+
+  To reach the upper endpoint, set $n_0=0$. At step $k$, discard the
+  terms through index $n_{k-1}$. The supremum of the remaining tail
+  is $\beta_{n_{k-1}+1}$, so we can choose an actual term with
+  $n_k>n_{k-1}$ and
+  \[
+    \beta_{n_{k-1}+1}-\frac1k<x_{n_k}\leq\beta_{n_{k-1}+1}.
+  \]
+  The indices increase, so both bounds tend to $\ell_+$.
+  \pendingreviewtext{By \autoref{thm:analysis-i:squeeze},}
+  $x_{n_k}\to\ell_+$. Choosing increasing indices in the
+  same way, with terms between the corresponding tail infimum and that
+  infimum plus $1/k$, gives a subsequence converging to $\ell_-$.
+  Hence both endpoints are limit points.
+\end{proof}
+
+For a bounded real sequence, showing that $L$ is its only limit point
+is enough to establish $x_n\to L$. By
+\autoref{thm:analysis-i:extreme-limit-points}, both $\ell_-$ and $\ell_+$
+are limit points, so they must then equal $L$. Every original term
+satisfies $\alpha_n\leq x_n\leq\beta_n$, and the squeeze theorem gives
+$x_n\to L$. This is how information about subsequences controls the
+whole sequence.
+
+Equivalently, convergence occurs precisely when the two extreme limit
+points agree.
+If $x_n\to L$, then for every $\varepsilon>0$, all sufficiently late tails
+lie in $[L-\varepsilon,L+\varepsilon]$. Their infima and suprema do too,
+which proves that both limits equal $L$. The converse is the squeeze
+argument just given.
+
+The next exercise uses the elementary identities
+\[
+  \sin0=0,\qquad \sin\frac{2\pi}{3}=\frac{\sqrt3}{2},\qquad
+  \sin\frac{4\pi}{3}=-\frac{\sqrt3}{2},
+\]
+together with $\sin(t+2\pi k)=\sin t$ for integers $k$.
+
+\input{problems/ps03/03-oscillating-sequence/problem}
