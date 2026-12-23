@@ -1,0 +1,79 @@
+% !TEX root = ../../../main.tex
+% Source: images/LEC07/IMG_9425--IMG_9428.
+\subsection{Analytic functions and the multiplicity of a zero}
+\label{sec:analysis-i:analytic-functions}
+
+\begin{definition}[Real analytic function]
+  \label{thm:analysis-i:analytic-function}
+  A function is \emph{analytic at $a$} if, on some neighbourhood of $a$,
+  it equals a convergent power series
+  \[
+    f(x)=\sum_{k=0}^{\infty}b_k(x-a)^k.
+  \]
+  It is analytic on an open interval if this holds at every point.
+\end{definition}
+A convergent power series can be differentiated term by term at every
+point strictly inside its radius of convergence by
+\autoref{thm:analysis-i:termwise-power-series}, after translating the
+centre to zero. Repeated application gives $b_k=f^{(k)}(a)/k!$, so an analytic function equals
+its Taylor series locally. Taylor's theorem alone does not assert this
+equality. Its remainder must tend to zero.
+
+Suppose $f(a)=0$ and its local series has a first nonzero coefficient
+$b_m$, where $m\ge1$. Factoring gives
+\[
+  f(x)=(x-a)^m g(x),\qquad
+  g(x)=\sum_{j=0}^{\infty}b_{m+j}(x-a)^j,\qquad g(a)=b_m\ne0.
+\]
+The shifted series converges on the same neighbourhood. Continuity
+makes $g$ nonzero sufficiently close to $a$, so $a$ is an isolated zero.
+The integer $m$ is its \emph{multiplicity}. If every coefficient
+vanishes, the function is zero on a neighbourhood and this argument
+does not assign a finite multiplicity.
+
+\begin{example}[A simple zero of an exponential difference]
+  \label{ex:analysis-i:simple-exponential-zero}
+  The function $e^x$ never vanishes, but
+  \[
+    e^x-1=x\left(1+\frac{x}{2!}+\frac{x^2}{3!}+\cdots\right).
+  \]
+  The factor in parentheses is continuous and has value $1$ at zero.
+  Thus zero is a root of multiplicity one of $e^x-1$.
+\end{example}
+
+% Original prompt in IMG_9425: write out the analytical forms of sine and
+% cosine and derive Euler's identity. The working below completes it.
+\begin{example}[Trigonometric series and Euler's identity]
+  \label{ex:analysis-i:euler-identity}
+  Taylor's theorem gives
+  \[
+    \cos x=\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n}}{(2n)!},\qquad
+    \sin x=\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n+1}}{(2n+1)!}.
+  \]
+  Indeed, successive derivatives cycle through sine and cosine with
+  signs, and have absolute value at most one. The remainder after
+  degree $N$ is bounded by $|x|^{N+1}/(N+1)!$, which tends to zero
+  for fixed $x$ by the ratio test.
+
+  Define $e^z=\sum_{k=0}^{\infty}z^k/k!$ for $z\in\C$.
+  The ratio test applied to absolute values proves convergence.
+  Its even and odd terms can therefore be separated. Since
+  $i^{2n}=(-1)^n$ and $i^{2n+1}=i(-1)^n$, the two displayed series give
+  \[
+    e^{ix}=\cos x+i\sin x.
+  \]
+  In particular $e^{i\pi}+1=0$. No complex differentiation is used.
+\end{example}
+
+\begin{pendingreview}
+  The addition law also extends to complex arguments. The real and
+  imaginary parts of each series converge absolutely, so we can apply
+  the Cauchy product to each pair of real series. The binomial
+  calculation in \autoref{thm:analysis-i:exponential-properties}
+  then gives $e^{z+w}=e^ze^w$ for $z,w\in\C$. For real $u,v$,
+  \[
+    e^{u+iv}=e^u(\cos v+i\sin v),\qquad |e^{u+iv}|=e^u.
+  \]
+\end{pendingreview}
+
+\input{problems/ps08/01-trigonometric-series/problem}

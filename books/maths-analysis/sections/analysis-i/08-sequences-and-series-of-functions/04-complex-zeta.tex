@@ -1,0 +1,44 @@
+% !TEX root = ../../../main.tex
+% LEC11, IMG_9654 (top). See the real series in §4.2.
+\subsection{The zeta series for complex exponents}
+\label{sec:analysis-i:complex-zeta}
+\pendingreviewtext{We can now answer the question in
+\autoref{sec:analysis-i:riemann-zeta}. How much does an imaginary part
+change the size of $n^{-s}$? For $s=\sigma+i\tau$, with $\sigma,\tau$ real
+and $\sigma>1$, define}
+\[
+  \zeta(s)=\sum_{n=1}^{\infty}\frac1{n^s},
+  \qquad n^{-s}=e^{-s\ln n}.
+\]
+\begin{pendingreview}
+The addition law gives $e^{-s\ln n}=n^{-\sigma}e^{-i\tau\ln n}$.
+The factor $e^{-i\tau\ln n}$ has modulus $1$, so
+$|n^{-s}|=n^{-\sigma}$. Thus the series of absolute values is the
+real $p$-series with exponent $\sigma=\operatorname{Re}(s)>1$.
+It bounds both the real and the imaginary parts term by term in
+absolute value, so both sums converge.
+
+There is a meromorphic continuation of $\zeta$ to the complex plane,
+with a pole at $s=1$. This continuation, which we do not construct
+here, has zeros at the negative even integers,
+\[
+  \zeta(-2k)=0,\qquad k=1,2,\ldots.
+\]
+These are its trivial zeros. The Riemann hypothesis asks whether all
+the nontrivial zeros have real part $1/2$. It is a conjecture about the
+continued function. The original series definition by itself does not
+describe the zeros outside its half-plane of absolute convergence.
+In \autoref{fig:series:zeta-half-plane}, the entire line in the
+conjecture lies to the left of the shaded half-plane.
+\end{pendingreview}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/series/zeta-half-plane}
+  \caption[The zeta series and its continuation.]{%
+    \pendingreviewtext{The series converges absolutely for
+    $\operatorname{Re}s>1$. The open circle marks the pole at $1$.
+    The two real zeros shown and the dashed line in the Riemann
+    hypothesis concern the continuation.}}
+  \label{fig:series:zeta-half-plane}
+\end{figure}

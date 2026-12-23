@@ -5,7 +5,8 @@
 
 The root formula for the radius of convergence also determines where
 we can differentiate or integrate a power series term by term. Multiplying
-or dividing a coefficient by its index does not change the root limit
+or dividing a coefficient by its index does not change
+\pendingreviewtext{the upper limit of the $n$th roots of the absolute coefficients}
 because $n^{1/n}\to1$ as $n\to\infty$.
 \marginnote{\pendingreviewtext{Uniform convergence alone gives
   little control over slopes. The ripples $f_n(x)=\sin(nx)/n$
@@ -56,7 +57,8 @@ of convergence.}
   \]
   applying \autoref{thm:analysis-i:uniform-limit-integral} on the interval
   between $0$ and $x$ gives $f(x)=a_0+\int_0^x g(t)\,dt$. For every
-  interior $x$, the fundamental theorem of calculus yields $f'(x)=g(x)$.
+  interior $x$, \autoref{thm:analysis-i:integral-as-antiderivative}
+  yields $f'(x)=g(x)$.
 
   Applying the same uniform-limit integral theorem directly to $P_N$
   gives the asserted integral series.
@@ -66,6 +68,7 @@ of convergence.}
 \end{proof}
 
 \begin{example}[The differentiated and integrated geometric series]
+  \label{ex:analysis-i:geometric-series-calculus}
   For $-1<x<1$, the geometric identity is
   \[
     1+x+x^2+\cdots+x^n+\cdots=\frac1{1-x}.

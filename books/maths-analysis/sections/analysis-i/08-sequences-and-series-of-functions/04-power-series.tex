@@ -4,11 +4,32 @@
 \section{Power series}
 \label{sec:analysis-i:power-series}
 
-A power series uses a variable as the base of each term. For each fixed
-value of that variable, it is an ordinary number series, so the tests
-from \autoref{sec:analysis-i:comparison-tests} apply.
+\pendingreviewtext{In \autoref{ex:analysis-i:uniform-geometric-tail},
+the bound $|x^n|\le r^n$ on $[-r,r]$ gave uniform convergence for
+$0<r<1$. If each power has a coefficient $c_n$, the corresponding
+bound is $|c_nx^n|\le |c_n|r^n$. The values of $r$ for which
+$\sum_{n=0}^{\infty}|c_n|r^n$ converges now depend on the coefficients.}
+
+\pendingreviewtext{For fixed $x$, a power series is a numerical series,}
+so the tests from \autoref{sec:analysis-i:comparison-tests} apply.
+\pendingreviewtext{We will determine where a power series converges
+at individual inputs, then find intervals on which a summable uniform
+majorant guarantees normal convergence and hence uniform convergence.
+\autoref{fig:functions:pyramid-power-series} outlines these three
+conditions.}
+
+\begin{marginfigure}
+  \centering
+  \input{figures/function-sequences/convergence-pyramid-power-series}
+  \caption[Convergence conditions for power series.]{%
+    \pendingreviewtext{Pointwise convergence at fixed inputs and normal
+    convergence on smaller closed intervals connect the study of power
+    series to uniform convergence in \autoref{fig:functions:convergence-pyramid}.}}
+  \label{fig:functions:pyramid-power-series}
+\end{marginfigure}
 
 \begin{definition}[Power series and radius of convergence]
+  \label{thm:analysis-i:power-series}
   A \emph{power series centred at zero} has the form
   \[
     \sum_{n=0}^{\infty}c_nx^n,
@@ -97,28 +118,52 @@ finite endpoints.
   in the interior of one of them.
 \end{proof}
 Uniform convergence on each smaller closed interval need not mean
-uniform convergence on the whole open interval. The geometric-series
-example following \autoref{thm:analysis-i:weierstrass-m-test} shows this.
+uniform convergence on the whole open interval.
+\pendingreviewtext{The geometric series in
+\autoref{ex:analysis-i:uniform-geometric-tail} illustrates this distinction.}
 
 
-\subsection{The geometric power series}
+\subsection{Uniform convergence of the exponential series}
 
-The series $\sum_{n=0}^{\infty}x^n$ has radius $R=1$, since
-\autoref{sec:analysis-i:number-series} proves that it converges exactly
-for $|x|<1$. Neither endpoint is included. At $x=1$ every term is $1$.
-At $x=-1$ the terms alternate between $1$ and $-1$. In both cases the
-terms fail to tend to zero.
-\marginnote{\pendingreviewtext{How much of $1/(1-x)$ do the
-  first ten terms miss? For $0<x<1$ the remainder is
-  $x^{10}/(1-x)$, so the missing fraction is $x^{10}$.
-  At $x=0.5$ it is less than a tenth of one per cent.
-  At $x=0.99$ it exceeds ninety per cent.}}
-% IMG_9238's annotation R=|x| confuses the term ratio with the radius.
+\begin{pendingreview}
+  Return to the polynomials $E_N$ in the chapter opening. In
+  \autoref{sec:analysis-i:exponential-and-logarithm} the ratio test
+  gave $E_N(x)\to E(x)$ for each fixed $x\in\R$. In the language
+  of power series, the radius is infinite. How large an interval
+  can we cover with a single bound on the error?
+\end{pendingreview}
 
-\input{sections/analysis-i/08-sequences-and-series-of-functions/06-termwise-power-series}
+On every $[-r,r]$, the bounds $|x^n/n!|\le r^n/n!$ have a
+convergent numerical sum by the ratio test. By
+\autoref{thm:analysis-i:weierstrass-m-test} and
+\autoref{thm:analysis-i:uniform-limit-continuity}, $E$ is
+continuous there, hence on $\R$.
+\begin{pendingreview}
+  More precisely, the $M$-test gives the uniform estimate
+  \[
+    \sup_{|x|\le r}|E(x)-E_N(x)|
+      \le\sum_{k=N+1}^{\infty}\frac{r^k}{k!}\longrightarrow0.
+  \]
+  No such estimate can hold on all of $\R$. For $x>0$ the error
+  is at least $x^{N+1}/(N+1)!$, which is unbounded for each fixed $N$.
+  Thus the series converges normally on each bounded interval and
+  fails to converge uniformly on the whole line.
+\end{pendingreview}
+
+\pendingreviewtext{In the next exercise, compare this proof of
+continuity with the direct estimate at zero in
+\autoref{thm:analysis-i:exponential-properties}.}
+
+\input{problems/ps06/01-exponential-continuity/problem}
 
 
 \subsection{Algebraic and transcendental functions}
+
+\pendingreviewtext{The exponential is a limit of polynomials. Could
+it satisfy a polynomial equation in $x$ and $e^x$? The growth
+comparison in \autoref{ex:ps06:exponential-dominates-powers}
+suggests how to rule this out.}
+
 \begin{definition}[Algebraic and transcendental functions]
   \label{thm:analysis-i:algebraic-function}
   A real-valued function $f$ on a nonempty open interval $I$ is
@@ -139,124 +184,9 @@ The classification concerns a polynomial relation between input and
 output. Here the coefficients may be arbitrary real numbers. Thus even
 the constant function $f(x)=\pi$ is algebraic, using $Y-\pi=0$,
 although $\pi$ is a transcendental number over $\Q$.
-The exponential and logarithm below are transcendental functions on
-their full real domains, as we will prove after constructing them.
-
-
-\subsection{The exponential series}
-
-Consider the polynomials and their limiting series
-\[
-  E_N(x)=\sum_{k=0}^{N}\frac{x^k}{k!},\qquad
-  E(x)=\sum_{k=0}^{\infty}\frac{x^k}{k!}.
-\]
-For fixed $x\ne0$, the absolute successive-term ratio is
-\[
-  \frac{|x|^{k+1}/(k+1)!}{|x|^k/k!}
-  =\frac{|x|}{k+1}\longrightarrow0.
-\]
-The ratio test proves absolute convergence for every such $x$.
-At $x=0$, only the constant term remains, so $E(0)=1$.
-Thus this series has infinite radius of convergence and $E_N(x)\to E(x)$
-for every fixed real $x$. We write $E(x)=e^x$.
-The remaining properties follow from uniform convergence and
-series multiplication, as shown below. At $x=1$ the sum is the earlier
-factorial-series definition of $e$.
-
-\subsection{Exponential and logarithmic properties}
-
-\begin{theorem}[The exponential function]
-  \label{thm:analysis-i:exponential-properties}
-  The series $E(x)=\sum_{n=0}^{\infty}x^n/n!$ defines a continuous,
-  strictly increasing bijection from $\R$ onto $(0,\infty)$. It satisfies
-  \[
-    E(0)=1,\qquad E(1)=e,\qquad E(x+y)=E(x)E(y),
-  \]
-  and
-  \[
-    E(-x)=\frac1{E(x)},\qquad
-    \lim_{x\to\infty}E(x)=+\infty,\qquad
-    \lim_{x\to-\infty}E(x)=0.
-  \]
-\end{theorem}
-\begin{proof}
-  On every $[-r,r]$, the bounds $|x^n/n!|\le r^n/n!$ have a
-  convergent numerical sum by the ratio test. By
-  \autoref{thm:analysis-i:weierstrass-m-test} and
-  \autoref{thm:analysis-i:uniform-limit-continuity}, $E$ is
-  continuous there, hence on $\R$. Its values at zero and one follow
-  directly from the series and the earlier definition of $e$.
-
-  Both exponential series converge absolutely. By
-  \autoref{thm:analysis-i:absolute-cauchy-product}, their product is
-  the series whose $n$th coefficient is
-  \[
-    \sum_{k=0}^{n}\frac{x^ky^{n-k}}{k!(n-k)!}
-      =\frac1{n!}\sum_{k=0}^{n}\binom nk x^ky^{n-k}
-      =\frac{(x+y)^n}{n!}.
-  \]
-  The finite binomial theorem therefore gives $E(x)E(y)=E(x+y)$.
-  Taking $y=-x$ gives $E(x)E(-x)=1$, so neither factor is zero.
-  Also $E(x)=E(x/2)^2>0$.
-
-  If $h>0$, the series gives $E(h)\ge1+h>1$. Hence
-  $E(x+h)=E(x)E(h)>E(x)$, proving strict increase.
-  For $x\ge0$, the same bound $E(x)\ge1+x$ gives divergence to
-  $+\infty$. The reciprocal identity gives the limit zero at
-  $-\infty$. Continuity and \autoref{thm:analysis-i:intermediate-value}
-  now show that every positive value is attained, and strict increase
-  gives uniqueness.
-\end{proof}
-
-\begin{definition}[Natural logarithm and positive-base powers]
-  \label{thm:analysis-i:logarithm-real-powers}
-  The \emph{natural logarithm} is the inverse function
-  $\ln:(0,\infty)\to\R$ of $E$. We write $e^x=E(x)$, and for a
-  positive base $a$ and real exponent $r$ define
-  \[
-    a^r=E(r\ln a).
-  \]
-\end{definition}
-The inverse is continuous by
-\autoref{thm:analysis-i:continuous-inverse}, applied on closed
-subintervals of $\R$, and is strictly increasing. Its defining identities
-and endpoint limits are
-\[
-  \begin{gathered}
-    \ln(e^x)=x,\qquad e^{\ln t}=t\quad(t>0),\\
-    \ln1=0,\qquad \ln e=1,\\
-    \lim_{t\to0^+}\ln t=-\infty,\qquad
-    \lim_{t\to\infty}\ln t=+\infty.
-  \end{gathered}
-\]
-For the endpoint limits, compare $t$ with $E(A)$ for any fixed real
-$A$ and use the strict increase of the inverse.
-
-For $u,v>0$, the addition law gives
-$E(\ln u+\ln v)=uv$. Applying the inverse, and then using the
-reciprocal identity, proves
-\[
-  \ln(uv)=\ln u+\ln v,\qquad
-  \ln(u/v)=\ln u-\ln v.
-\]
-The definition of powers consequently gives, for $a,b>0$ and
-$r,s\in\R$,
-\[
-  \begin{gathered}
-    a^0=1,\qquad a^{r+s}=a^ra^s,\qquad
-    \ln(a^r)=r\ln a,\\
-    (a^r)^s=a^{rs},\qquad (ab)^r=a^rb^r.
-  \end{gathered}
-\]
-For rational $r=m/n$, the positive number $E(r\ln a)$ has $n$th
-power $a^m$, so uniqueness of positive roots identifies it with the
-earlier rational power. The real-exponent definition therefore extends
-that construction. Continuity of $E$ and $\ln$ makes $a^r$ continuous
-in each variable on its domain. As a function of $r$ it is strictly
-increasing for $a>1$, constant for $a=1$, and strictly decreasing for
-$0<a<1$, according to the sign of $\ln a$.
 
 \begin{example}[Why the exponential and logarithm are transcendental]
+  \label{ex:analysis-i:transcendental-functions}
   Suppose a nonzero polynomial relation held for $E$ on $\R$. Write it
   as $\sum_{k=0}^{m}p_k(x)E(x)^k=0$, with $p_m$ a nonzero polynomial.
   A relation with $m=0$ would already make a nonzero polynomial vanish
@@ -284,49 +214,50 @@ $0<a<1$, according to the sign of $\ln a$.
   its individual value $E(0)=1$ is rational.
 \end{example}
 
-These properties supply the exponential and logarithmic background for
-the following exercises and for the derivative calculations in
-\autoref{sec:analysis-i:differentiation}.
+\subsection{The geometric power series}
 
-\input{problems/ps06/01-exponential-continuity/problem}
-\input{problems/ps06/02-arbitrary-base-exponential/problem}
-\input{problems/ps06/04-exponential-scaling/problem}
-\input{problems/ps06/05-logarithm-power-law/problem}
-
-\subsection{Exponential and logarithmic limits}
-\input{problems/ps06/03-exponential-dominates-powers/problem}
-\input{problems/ps06/06-logarithmic-boundary-limit/problem}
+\pendingreviewtext{The exponential series converges at every real
+input. What can happen when the radius is finite?}
+The series $\sum_{n=0}^{\infty}x^n$ has radius $R=1$, since
+\autoref{sec:analysis-i:number-series} proves that it converges exactly
+for $|x|<1$. Neither endpoint is included. At $x=1$ every term is $1$.
+At $x=-1$ the terms alternate between $1$ and $-1$. In both cases the
+terms fail to tend to zero.
+\marginnote{\pendingreviewtext{How much of $1/(1-x)$ do the
+  first ten terms miss? For $0<x<1$ the remainder is
+  $x^{10}/(1-x)$, so the missing fraction is $x^{10}$.
+  At $x=0.5$ it is less than a tenth of one per cent.
+  At $x=0.99$ it exceeds ninety per cent.}}
+% IMG_9238's annotation R=|x| confuses the term ratio with the radius.
 
 \subsection{A family with different endpoints}
 
+\pendingreviewtext{Dividing the geometric terms by powers of $n$ can
+change convergence at either endpoint while leaving the radius fixed.}
 Let $s\ge0$ be a real number and consider
 \[
   F_s(x)=\sum_{n=1}^{\infty}\frac{x^n}{n^s}.
 \]
-As in the $p$-series example, real powers use their usual exponent and
-order laws. For $x\ne0$, the $n$th root of the absolute value of the
-$n$th term is
-\[
-  \left|\frac{x^n}{n^s}\right|^{1/n}
-  =\frac{|x|}{(n^{1/n})^s}\longrightarrow |x|.
-\]
-To justify the denominator's limit using the sequence results already
-available, choose an integer $m\ge s$. Since $n^{1/n}\ge1$,
-\[
-  1\le(n^{1/n})^s\le(n^{1/n})^m\longrightarrow1.
-\]
-The last limit follows from \autoref{thm:analysis-i:root-sequence-limits}
-and the product rule, and the squeeze principle gives the desired limit.
+\pendingreviewtext{At $x=1$ we recover the $p$-series from
+\autoref{sec:analysis-i:real-power-series-tests}. At $x=-1$ we get
+the alternating series from \autoref{ex:analysis-i:alternating-power-series}.
+What happens between these endpoints?}
 
-For $|x|<1$, the root test proves absolute convergence, with $x=0$
-immediate. For $|x|>1$, choose $1<r<|x|$. The root values eventually
-exceed $r$, so $|x^n/n^s|>r^n$ for every sufficiently large $n$.
-The terms do not tend to zero and the series diverges. Therefore $R=1$
-for every $s\ge0$.
+\begin{pendingreview}
+  By \autoref{thm:analysis-i:root-sequence-limits}, $n^{1/n}\to1$.
+  Since $t\mapsto t^{-s}$ is continuous for $t>0$ by
+  \autoref{sec:analysis-i:exponential-and-logarithm}, the coefficients
+  $c_n=1/n^s$ satisfy
+  \[
+    |c_n|^{1/n}=(n^{1/n})^{-s}\longrightarrow1.
+  \]
+  The root formula gives $R=1$ for every $s\ge0$. Thus the series
+  converges absolutely for $|x|<1$ and diverges for $|x|>1$.
+\end{pendingreview}
 
 At $x=1$, this is the $p$-series, which converges exactly when $s>1$.
-At $x=-1$, it is $\sum(-1)^n/n^s$, which converges for $s>0$ by
-\autoref{ex:analysis-i:alternating-power-series}. For $s=0$, the terms
+At $x=-1$, it is $\sum(-1)^n/n^s$, which converges for $s>0$.
+For $s=0$, the terms
 do not tend to zero. \autoref{tab:power-series-intervals} lists the resulting
 intervals, and \autoref{fig:power-series-endpoints} shows which endpoints
 belong to each interval.
@@ -367,5 +298,3 @@ The next question composes a power series with a rational function.
 Check the domain of that rational function as well as the convergence
 interval of the series in its own variable.
 \input{problems/ps06/10-composed-power-series/problem}
-
-\input{sections/analysis-i/08-sequences-and-series-of-functions/06-analytic-and-approximation}
