@@ -24,6 +24,9 @@ The homepage links to two collections.
 - **XYZ PoW** at `/pow/` gives each Problem of the Week a statement, a
   worked solution and an editorial explaining the method.
 
+The [Google Search guide](docs/google-search.md) lists queries to track,
+their intended landing pages and the checks to run after a release.
+
 The homepage cycles through the [quotation list](src/lib/quotes.ts) in
 order, changing at midnight UTC. To add a quotation, copy a complete
 sentence verbatim and link to the passage. Give the author, work and

@@ -13,11 +13,11 @@ const { book } = Astro.props;
 const previews = {
   [linearAlgebra.slug]: {
     Diagram: Parallelepiped,
-    summary: "From vector spaces and linear maps to the spectral theorem and singular value decomposition.",
+    summary: "Study vector spaces and linear maps, then use the spectral theorem to derive the singular value decomposition.",
   },
   [mathematicalAnalysis.slug]: {
     Diagram: RiemannSum,
-    summary: "Limits, continuity and differentiation on the real line, followed by Riemann integration and Fourier series.",
+    summary: "Start with limits and continuity in real analysis, then study differentiation, Riemann integration and Fourier series.",
   },
 };
 const { Diagram, summary } = previews[book.slug] ?? { summary: book.description };
@@ -39,6 +39,8 @@ const [chapters, exercises] = await Promise.all([
     <p class="text-pretty leading-copy">{summary}</p>
     <nav aria-label={book.title + " editions"} class="mt-auto flex flex-wrap items-center gap-x-phi-2 gap-y-phi-0 pt-phi-2">
       <a href={book.href} class:list={[bookActionStyle, "font-bold"]}><BookContentsIcon /> Read online</a>
+      <a href={book.href + "problems/"} class={bookActionStyle}>Problem sets<span class="sr-only"> for {book.title}</span></a>
+      <a href={book.href + "appendices/formula-sheet/"} class={bookActionStyle}>Formula sheet<span class="sr-only"> for {book.title}</span></a>
       <BookActions book={book} pdfLabel="PDF" />
     </nav>
   </div>

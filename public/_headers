@@ -1,2 +1,9 @@
 /section-previews/*
   Cache-Control: public, max-age=0, must-revalidate
+  X-Robots-Tag: noindex
+
+/pagefind/*
+  X-Robots-Tag: noindex
+
+/*.md
+  X-Robots-Tag: noindex

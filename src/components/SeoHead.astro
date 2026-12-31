@@ -1,5 +1,8 @@
 ---
-interface Props {
+import { pageSchema, siteName, type SearchProps } from "../lib/seo";
+
+interface Props extends SearchProps {
+  title: string;
   documentTitle: string;
   description: string;
   canonicalPath?: string;
@@ -12,32 +15,17 @@ interface Props {
 const {
   documentTitle,
   description,
-  canonicalPath = Astro.url.pathname,
+  canonicalPath = Astro.url.pathname.replace(/\/?$/, "/"),
   image = "/og/xyzmaths-social-v6.png",
   imageAlt = "Blackboard-bold XYZ fills a white rectangle with a rounded black frame.",
   type = "website",
   noindex = false,
 } = Astro.props;
 
-const siteName = "XYZ Maths";
 const baseURL = Astro.site ?? Astro.url;
 const canonicalURL = new URL(canonicalPath, baseURL);
 const imageURL = new URL(image, baseURL);
-const homeURL = new URL("/", baseURL);
-
-const structuredData = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: siteName,
-  url: homeURL.href,
-  description,
-  inLanguage: "en-AU",
-  publisher: {
-    "@type": "Organization",
-    name: siteName,
-    url: homeURL.href,
-  },
-};
+const structuredData = pageSchema(canonicalURL, Astro.props.title, description, Astro.props);
 ---
 
 <title>{documentTitle}</title>
@@ -48,7 +36,8 @@ const structuredData = {
     ? "noindex, nofollow"
     : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"}
 />
-<link rel="canonical" href={canonicalURL} />
+{!noindex && <link rel="canonical" href={canonicalURL} />}
+<link rel="sitemap" href="/sitemap-index.xml" />
 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
@@ -76,4 +65,4 @@ const structuredData = {
 <meta name="twitter:image" content={imageURL} />
 <meta name="twitter:image:alt" content={imageAlt} />
 
-<script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+{!noindex && <script type="application/ld+json" set:html={JSON.stringify(structuredData).replaceAll("<", "\\u003c")} />}

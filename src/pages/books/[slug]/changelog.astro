@@ -22,7 +22,8 @@ const date = new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" 
 const title = `${book.title} changelog`;
 const releasesHref = `${repositoryUrl}/releases?q=tag%3A${book.slug}-v`;
 ---
-<CollectionLayout section="books" title={title} description={`Changes and contributors for published editions of ${book.title}.`}>
+<CollectionLayout section="books" title={title} parents={[{ title: "Books", href: "/books/" }, book]}
+  description={`Changes and contributors for published editions of ${book.title}.`}>
   <article class:list={["leading-copy", manuscriptLinkStyles]}>
     <a href={book.href} class={readerLinkStyle}>{book.title}</a>
     <h1 class="mt-phi-1 text-title font-bold">Changelog</h1>

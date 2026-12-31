@@ -8,12 +8,12 @@ import { sitePages } from "@/lib/site-pages";
 import { readerLinkStyle } from "@/lib/reader-links";
 
 export const prerender = true;
-const { title, description } = sitePages["/books/"];
+const catalogue = sitePages["/books/"];
 ---
-<CollectionLayout section="books" title={title} description={description} wide>
+<CollectionLayout section="books" {...catalogue} wide>
   <article class="w-full leading-copy">
     <h1 class="text-title font-bold"><BrandText text="XYZ Books" /></h1>
-    <p class="mt-phi-2">{description}</p>
+    <p class="mt-phi-2">{catalogue.description}</p>
     <ul class="mt-phi-3">
       {books.map(book => <li class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-phi-2 py-phi-3 sm:gap-x-phi-3">
         <BookCover book={book} class="w-phi-6 sm:row-span-2 sm:w-phi-7" />
