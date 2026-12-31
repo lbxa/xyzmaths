@@ -30,6 +30,9 @@ const structuredData = pageSchema(canonicalURL, Astro.props.title, description, 
 
 <title>{documentTitle}</title>
 <meta name="description" content={description} />
+{Astro.url.pathname === "/" && (
+  <meta name="google-site-verification" content="fnAsgd6sS5Gkg8CqKNIRQtWtK9VJieE5v-mQ1hDYdu0" />
+)}
 <meta
   name="robots"
   content={noindex
