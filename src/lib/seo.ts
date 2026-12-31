@@ -1,4 +1,5 @@
-import type { Book } from "./books";
+import { books, type Book } from "./books";
+import { booksSection, siteName, weeklySection } from "./site-pages";
 
 export interface SearchProps {
   searchTitle?: string;
@@ -7,8 +8,6 @@ export interface SearchProps {
   chapter?: number;
   published?: string;
 }
-
-export const siteName = "XYZ Maths";
 
 export function pageSchema(url: URL, title: string, description: string, {
   parents = [], book, chapter, published, searchTitle,
@@ -19,7 +18,10 @@ export function pageSchema(url: URL, title: string, description: string, {
   const common = { url: url.href, description, inLanguage: "en-AU" };
   const context = "https://schema.org";
   if (url.href === home) {
-    return { "@context": context, "@type": "WebSite", ...site, ...common, name: siteName, publisher };
+    const hasPart = [booksSection, ...books, weeklySection].map(({ href, title }) => ({
+      "@type": "WebPage", "@id": new URL(href, url).href, name: title,
+    }));
+    return { "@context": context, "@type": "WebSite", ...site, ...common, name: siteName, publisher, hasPart };
   }
 
   const trail = [{ title: siteName, href: home }, ...parents, { title, href: url.href }];
@@ -42,6 +44,7 @@ export function pageSchema(url: URL, title: string, description: string, {
   return {
     "@context": context,
     "@type": "WebPage",
+    "@id": url.href,
     ...common,
     name: searchTitle ?? title,
     isPartOf: site,

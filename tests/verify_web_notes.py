@@ -321,7 +321,7 @@ class WebNotes(unittest.TestCase):
                 links = {urljoin(route, link.get("href")): (link.get("aria-label") or link.text).strip()
                          for link in doc.primary_links}
                 self.assertEqual(links.get("/books/"), "Books")
-                self.assertEqual(links.get("/pow/"), "PoW")
+                self.assertEqual(links.get("/pow/"), "Problem of the Week")
                 self.assertEqual(links.get("/whats-new/"), "Whats new")
                 if route in self.collections:
                     self.assertGreaterEqual(doc.tags["footer"], 1)
@@ -334,15 +334,42 @@ class WebNotes(unittest.TestCase):
                     self.assertEqual(doc.tags["book-selector"], 1)
                     self.assertEqual("".join(doc.book_selector_text).strip(), BOOK_TITLES[route.split("/")[2]])
 
-    def test_section_brand_in_header_and_browser_title(self):
+    def test_section_brand_in_header_and_site_name_in_browser_title(self):
         brands = {"": "XYZ Maths", "books": "XYZ Books", "notes": "XYZ Books", "pow": "XYZ PoW"}
         for route, doc in (self.collections | self.docs).items():
             with self.subTest(route=route):
                 brand = brands[route.split("/")[1]]
                 self.assertIsNotNone(doc.home_link)
                 self.assertEqual((doc.home_link.text or "").strip(), brand)
-                self.assertTrue(doc.document_title.endswith(" | " + brand), doc.document_title)
-                self.assertTrue(doc.document_title.removesuffix(" | " + brand).strip())
+                if route == "/":
+                    self.assertTrue(doc.document_title.startswith("XYZ Maths — "), doc.document_title)
+                else:
+                    self.assertTrue(doc.document_title.endswith(" | XYZ Maths"), doc.document_title)
+                    self.assertTrue(doc.document_title.removesuffix(" | XYZ Maths").strip())
+
+    def test_homepage_links_to_registered_books_and_weekly_archive(self):
+        origin = "https://xyzmaths.org"
+        home = self.collections["/"]
+        site, = home.search_metadata["schema"]
+        pages = self.collections | self.docs
+        expected = {"/books/": "Books", "/pow/": "Problem of the Week"}
+        for file in SITE.glob("notes/*/index.html"):
+            path = "/" + file.parent.relative_to(SITE).as_posix() + "/"
+            schema, = pages[path].search_metadata["schema"]
+            self.assertEqual(schema["mainEntity"]["@type"], "Book")
+            expected[path] = schema["mainEntity"]["name"]
+            counts = re.search(r"(\d+ chapters?) and (\d+ exercises?)", schema["description"])
+            self.assertIsNotNone(counts, path)
+            self.assertIn(compact([expected[path], " · ".join(counts.groups())]), compact(home.main_text))
+        parts = site["hasPart"]
+        self.assertCountEqual([part["@id"] for part in parts], [origin + path for path in expected])
+        for part in parts:
+            path = urlsplit(part["@id"]).path
+            self.assertEqual(part["name"], expected[path])
+            self.assertIn(path, home.main_links)
+            page, = pages[path].search_metadata["schema"]
+            self.assertEqual(page["@id"], part["@id"])
+            self.assertEqual(page["isPartOf"]["@id"], site["@id"])
 
     def test_search_metadata_and_sitemap(self):
         origin = "https://xyzmaths.org"
@@ -366,6 +393,10 @@ class WebNotes(unittest.TestCase):
                 self.assertEqual(fields["og:url"], fields["canonical"])
                 self.assertEqual(fields["og:title"], [doc.document_title])
                 self.assertTrue(fields["robots"][0].startswith("index, follow"))
+                self.assertEqual(fields["og:site_name"], ["XYZ Maths"])
+                self.assertEqual(fields["twitter:title"], [doc.document_title])
+                self.assertEqual(fields["og:description"], fields["description"])
+                self.assertEqual(fields["twitter:description"], fields["description"])
                 self.assertNotIn(doc.document_title, titles)
                 titles.add(doc.document_title)
                 description, = fields["description"]
