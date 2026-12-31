@@ -21,15 +21,17 @@ const { groups: overviewGroups, firstChapter } = await getBookOverview(book);
       </div>
       <p class="col-span-full @lg:col-span-1 @lg:self-start">{book.description}</p>
     </div>
-    <nav aria-label="Start reading" class="grid max-w-xl items-center justify-items-start gap-phi-1 text-sm font-medium @2xs:grid-cols-2 @lg:mt-phi-2 @lg:flex @lg:justify-between @xl:text-base [&_a]:px-phi-tight [&_a]:py-phi-fine">
-      {firstChapter && <a href={book.href + firstChapter.data.path + "/"} data-astro-prefetch="load" class:list={[bookActionStyle, "font-bold"]}>
-        <BookContentsIcon /> Start reading
-      </a>}
-      <a href={book.href + "problems/"} class={bookActionStyle} aria-description="Browse exercises by problem set">
-        <PageIcon /> {problemSetsTitle}
-      </a>
-      <BookActions book={book} pdfLabel="Download PDF" />
-    </nav>
+    <div data-nosnippet>
+      <nav aria-label="Start reading" class="grid max-w-xl items-center justify-items-start gap-phi-1 text-sm font-medium @2xs:grid-cols-2 @lg:mt-phi-2 @lg:flex @lg:justify-between @xl:text-base [&_a]:px-phi-tight [&_a]:py-phi-fine">
+        {firstChapter && <a href={book.href + firstChapter.data.path + "/"} data-astro-prefetch="load" class:list={[bookActionStyle, "font-bold"]}>
+          <BookContentsIcon /> Start reading
+        </a>}
+        <a href={book.href + "problems/"} class={bookActionStyle} aria-description="Browse exercises by problem set">
+          <PageIcon /> {problemSetsTitle}
+        </a>
+        <BookActions book={book} pdfLabel="Download PDF" />
+      </nav>
+    </div>
   </header>
 
   {overviewGroups.map(({ id, title, numbered, entries }) => {

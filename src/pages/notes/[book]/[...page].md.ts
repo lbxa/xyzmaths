@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 import { getBookOverview, getBookPagePaths, getBookPaths, getBookProblemSets, problemSetsTitle } from "../../../lib/book-contents";
 import type { Book } from "../../../lib/books";
-import { inlineSolutionMarkdown } from "../../../lib/exercise-solution";
+import { setMarkdown } from "../../../lib/handouts";
 
 export const prerender = true;
 
@@ -32,15 +32,7 @@ export const GET: APIRoute = async ({ params, props, site, url }) => {
       ...contents].filter(Boolean).join("\n\n") + "\n";
   } else if (params.page === "problems") {
     const problemSets = await getBookProblemSets(book);
-    const sections = problemSets.map(({ title, problems }) => {
-      const items = problems.map(({ title, entry }) => {
-        const { key, number, statementPage } = entry.data;
-        const chapterLink = `[Exercise ${number} in the chapter](${base}${statementPage}/#ex:${key})`;
-        return [`**${title}**`, entry.body!.trimEnd(), inlineSolutionMarkdown(entry.data.solutionMarkdown),
-          chapterLink].join("\n\n");
-      });
-      return [`## ${title}`, ...items].join("\n\n");
-    });
+    const sections = problemSets.map(set => setMarkdown(base, set));
     body = [`# ${problemSetsTitle}`, ...sections].join("\n\n") + "\n";
   }
   if (typeof body !== "string") throw new Error(`Missing Markdown for ${params.page}`);

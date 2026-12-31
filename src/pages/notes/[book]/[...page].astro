@@ -8,7 +8,7 @@ export const getStaticPaths = getBookPagePaths;
 const { book, entry } = Astro.props;
 const { Content } = await render(entry);
 ---
-<BookNotes book={book} title={entry.data.title}>
+<BookNotes book={book} title={entry.data.title} chapter={entry.data.chapter}>
   <div class={manuscriptLinkStyles}>
     <Content />
   </div>

@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import ExerciseSolution from "../../../components/ExerciseSolution";
 import { getBookOverview, getBookProblemSets, problemSetsTitle } from "../../book-contents";
 import { books } from "../../books";
+import { handoutInfo } from "../../handouts";
 import { makeSectionPreview } from "../../section-excerpts";
 import type { PreviewSource } from "../catalog";
 import { textExcerpt } from "../html";
@@ -34,6 +35,8 @@ const bookPreviews: PreviewSource = async ({ add, fragments }) => {
     }
     add(problemsPath, "", textExcerpt(problemSetsTitle, "Browse exercises from " + book.title + " by problem set, with links to the chapters and solutions."));
     for (const { id, title, problems } of problemSets) {
+      const handout = handoutInfo(book, { id, title, problems });
+      add(handout.href, "", textExcerpt(title + " · " + handout.topic, handout.description));
       const first = problems[0].entry.data;
       const opening = chapters.get(first.statementPage)?.get("ex:" + first.key);
       if (opening) add(problemsPath, id, { ...opening, ...makeSectionPreview(title, opening.html) });
@@ -43,6 +46,7 @@ const bookPreviews: PreviewSource = async ({ add, fragments }) => {
         const anchor = "ex:" + exercise.key;
         if (!chapter?.has(anchor)) throw new Error("Missing exercise target " + book.href + exercise.statementPage + "/#" + anchor);
         add(problemsPath, exercise.key, chapter.get(anchor)!);
+        add(handout.href, exercise.key, chapter.get(anchor)!);
         for (const [id, value] of fragments(entry.rendered?.html ?? "", title)) add(problemsPath, id, value);
         // Solution notes have their own numbers in problem set order.
         const solution = renderToStaticMarkup(createElement(ExerciseSolution, {

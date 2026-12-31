@@ -16,11 +16,12 @@ import { brandType, readerTitleType, siteTitleType } from "../lib/brand";
 import { documentTableStyles } from "../lib/document-tables";
 import { readerLinkStyle } from "../lib/reader-links";
 import { siteSections } from "../lib/site-navigation";
+import type { SearchProps } from "../lib/seo";
 import { contentsHiddenStorageKey, contentsWidthProperty, contentsWidthStorageKey } from "../lib/contents-width";
 import { readingWidthStorageKey } from "../lib/reading-width";
 import { preferencePrefix, readerDefaults, readerOptions } from "../lib/reader-preferences";
 
-interface Props {
+interface Props extends SearchProps {
   title: string;
   description: string;
   image?: string;
@@ -36,16 +37,12 @@ interface Props {
 
 const {
   title,
-  description,
-  image,
-  imageAlt,
   currentBook,
   section,
-  canonicalPath,
   noindex,
   markdownHref,
   contentsLabel,
-  type,
+  ...metadata
 } = Astro.props;
 const bookOptions = books.map(({ slug, title, href }) => ({ slug, title, href }));
 const hasContents = Boolean(contentsLabel && Astro.slots.has("left-aside"));
@@ -53,8 +50,7 @@ const sectionLinkStyle = `${readerLinkStyle} ${touchTarget} inline-flex min-h-ph
 const activeSection = siteSections.find(item => item.id === section);
 const siteTitle = `XYZ ${activeSection?.label ?? "Maths"}`;
 const currentPath = Astro.url.pathname.replace(/\/?$/, "/");
-const isSectionIndex = activeSection?.href === currentPath;
-const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${title} | ${siteTitle}`;
+const documentTitle = `${metadata.searchTitle ?? title} | ${siteTitle}`;
 ---
 
 <!doctype html>
@@ -95,13 +91,10 @@ const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${tit
     <link rel="describedby" type="text/plain" href="/llms.txt" />
     {markdownHref && <link rel="alternate" type="text/markdown" href={markdownHref} />}
     <SeoHead
+      {...metadata}
+      title={title}
       documentTitle={documentTitle}
-      description={description}
-      image={image}
-      imageAlt={imageAlt}
-      canonicalPath={canonicalPath}
       noindex={noindex}
-      type={type}
     />
     <ClientRouter />
   </head>
@@ -202,7 +195,7 @@ const documentTitle = isSectionIndex || title === siteTitle ? siteTitle : `${tit
             tabindex="-1"
             class="@container invisible fixed inset-y-0 start-0 z-40 flex min-h-0 w-[min(90vw,var(--spacing-phi-8))] flex-col overflow-hidden rounded-e-panel bg-canvas data-[open=true]:visible md:visible md:static md:z-auto md:col-start-1 md:row-start-1 md:w-auto md:min-w-phi-7 md:rounded-none md:in-data-[contents-hidden]:hidden print:hidden"
           >
-            <slot name="left-aside" />
+            <div data-nosnippet class="contents"><slot name="left-aside" /></div>
           </aside>
           <div
             role="separator" aria-label="Book contents width" aria-controls="left-aside" aria-orientation="vertical"

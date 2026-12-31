@@ -1,0 +1,17 @@
+---
+import ProblemSet from "@/components/ProblemSet.astro";
+import BookNotes from "@/layouts/BookNotes.astro";
+import { getHandoutPaths, handoutInfo } from "@/lib/handouts";
+
+export const prerender = true;
+export const getStaticPaths = getHandoutPaths;
+const { book, set } = Astro.props;
+const handout = handoutInfo(book, set);
+---
+<BookNotes book={book} title={set.title} handout={handout}>
+  <header>
+    <p class="text-lede">{book.title} · {set.title}</p>
+    <h1>{handout.topic}</h1>
+  </header>
+  <ProblemSet book={book} set={set} />
+</BookNotes>

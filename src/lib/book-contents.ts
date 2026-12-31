@@ -51,6 +51,10 @@ export async function getBookOverview(book: Book) {
 
 export const problemSetsTitle = "Problem sets";
 
+export function handoutHref(book: Book, id: string) {
+  return `/books/${book.slug}/problems/${id}/`;
+}
+
 export async function getBookProblemSets(book: Book) {
   const exercises = await getCollection("bookExercises", ({ data }) => data.book === book.slug);
   exercises.sort((a, b) => compareProblems(a.data, b.data));
@@ -86,7 +90,7 @@ function nestHeadings(headings: Heading[], pageHref: string) {
   return roots;
 }
 
-export async function getBookContents(book: Book) {
+export async function getBookContents(book: Book, individualSets = false) {
   const [pages, problemSets] = await Promise.all([getBookPages(book), getBookProblemSets(book)]);
   const groups = new Map<string, ContentsEntry & { children: ContentsEntry[] }>();
   const readingOrder: HeadingLink[] = [];
@@ -110,10 +114,13 @@ export async function getBookContents(book: Book) {
   const problemsHref = book.href + "problems/";
   const problems: HeadingLink = {
     kind: "page", title: problemSetsTitle, href: problemsHref,
-    children: problemSets.map(({ id, title, problems }) => ({
-      kind: "section", title, href: problemsHref + "#" + id,
-      children: problems.map(({ entry, title }) => ({ kind: "section", title, href: problemsHref + "#" + entry.data.key })),
-    })),
+    children: problemSets.map(({ id, title, problems }) => {
+      const page = individualSets ? handoutHref(book, id) : problemsHref;
+      return {
+        kind: individualSets ? "page" : "section", title, href: individualSets ? page : page + "#" + id,
+        children: problems.map(({ entry, title }) => ({ kind: "section", title, href: page + "#" + entry.data.key })),
+      };
+    }),
   };
   const entries = Array.from(groups.values(), group =>
     !group.href && group.children.length === 1 && group.children[0].title === group.title

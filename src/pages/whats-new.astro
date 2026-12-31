@@ -35,7 +35,7 @@ const firstEdition = timeline.find(entry => "edition" in entry);
 <CollectionLayout {...sitePages["/whats-new/"]}>
   <article class={manuscriptLinkStyles}>
     <header class="mb-phi-4 pb-phi-3">
-      <h1 class="text-title font-bold tracking-tight">Whats new</h1>
+      <h1 class="text-title font-bold tracking-tight">{sitePages["/whats-new/"].title}</h1>
       <p class="mt-phi-1 text-lede text-ink/75">Website updates and new book editions.</p>
     </header>
     <ol role="list" aria-label="Updates, newest first">

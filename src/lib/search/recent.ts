@@ -23,12 +23,10 @@ function visits(): Visit[] {
 }
 
 export function rememberPage(title: string, url: string) {
-  const book = books.find(book => url.startsWith(book.href));
+  const book = books.find(book => url.startsWith(book.href) || url.startsWith(`/books/${book.slug}/problems/`));
   if (url === "/") return;
   const collection = book?.title ?? (url.startsWith("/pow/") ? "Problem of the Week" : "XYZ Maths");
   if (book) title = title.replace(" · " + book.title, "");
-  if (url.endsWith("/solution/")) title += " · Solution";
-  if (url.endsWith("/editorial/")) title += " · Editorial";
   const pages = visits().filter(page => page.url !== url);
   pages.unshift({ title, collection, url, time: Date.now() });
   try { localStorage.setItem(historyKey, JSON.stringify(pages.slice(0, 12))); } catch {}

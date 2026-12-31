@@ -17,7 +17,15 @@ interface Props {
 const { entry, view } = Astro.props;
 const { data } = entry;
 const isProblem = view.segment === "";
-const description = isProblem ? data.description : `${view.label} for ${data.title}.`;
+const heading = isProblem ? data.title : `${data.title} · ${view.label}`;
+const parents = [{ title: "Problem of the Week", href: "/pow/" }];
+if (!isProblem) parents.push({ title: data.title, href: problemHref(entry.id) });
+const description = {
+  "": data.teaser ?? data.description,
+  solution: `${data.sourceLabel} solution${data.referenceCode ? " with C++ code" : ""}. ${data.description}`,
+  editorial: `${data.sourceLabel} editorial. ${data.description} Follow the reasoning step by step.`,
+}[view.segment];
+const published = data.date.toISOString().slice(0, 10);
 const next = {
   "": { label: "Read the solution", href: problemHref(entry.id, "solution") },
   solution: { label: "Read the editorial", href: problemHref(entry.id, "editorial") },
@@ -26,13 +34,14 @@ const next = {
 const { Content } = await render(entry);
 ---
 
-<CollectionLayout section="pow" type="article" title={data.title} description={description} markdownHref={problemMarkdownHref(entry.id, view.segment)}>
+<CollectionLayout section="pow" type="article" title={heading} searchTitle={`${data.sourceLabel} · ${heading}`}
+  description={description} parents={parents} published={published} markdownHref={problemMarkdownHref(entry.id, view.segment)}>
   <article>
     <header class="pb-phi-2">
       <a href="/pow/" class={readerLinkStyle}>Problem of the Week</a>
-      <h1 class="mt-phi-2 text-balance text-title leading-tight font-bold">{data.title}</h1>
+      <h1 class="mt-phi-2 text-balance text-title leading-tight font-bold">{heading}</h1>
       <p class="mt-phi-2 text-sidenote leading-copy text-ink/70">
-        <time datetime={data.date.toISOString().slice(0, 10)}>{formatProblemDate(data.date)}</time> · {data.sourceLabel}
+        <time datetime={published}>{formatProblemDate(data.date)}</time> · {data.sourceLabel}
       </p>
       {isProblem && <p class="mt-phi-0 text-sidenote leading-copy text-ink/70">{data.topic} · Difficulty {data.difficulty}/10 · {data.estimatedTime} min</p>}
       <ProblemNavigation id={entry.id} title={data.title} current={view.segment} />

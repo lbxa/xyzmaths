@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import * as pagefind from "pagefind";
 import { getBookPages, getBookProblemSets, problemSetsTitle } from "../book-contents";
 import { books } from "../books";
+import { handoutInfo } from "../handouts";
 import { sitePages } from "../site-pages";
 import { getWeeklyProblems, problemHref, problemViews } from "../weekly-problems";
 import { indexDocument, searchSections, typesetSection, type SearchSection } from "./sections";
@@ -21,12 +22,14 @@ async function* documents(): AsyncGenerator<SearchSection> {
     }
     const url = book.href + "problems/";
     yield { url, title: problemSetsTitle, collection, passages: [] };
-    for (const { id, title, problems } of await getBookProblemSets(book)) {
-      yield { url: url + "#" + id, title, collection, context: problemSetsTitle, passages: [] };
+    for (const set of await getBookProblemSets(book)) {
+      const { title, problems } = set;
+      const { href, topic } = handoutInfo(book, set);
+      yield { url: href, title, collection, context: problemSetsTitle, passages: [{ text: topic }] };
       for (const { entry, title: problem } of problems) {
         if (entry.data.question === null) continue;
         yield {
-          url: url + "#" + entry.data.key, title: title + " · " + problem,
+          url: href + "#" + entry.data.key, title: title + " · " + problem,
           collection, context: problemSetsTitle, passages: [{ text: "Exercise " + entry.data.number }],
         };
       }

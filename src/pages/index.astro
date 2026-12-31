@@ -11,7 +11,7 @@ import { sitePages } from "@/lib/site-pages";
 import { getWeeklyProblems } from "@/lib/weekly-problems";
 
 export const prerender = true;
-const { title, description } = sitePages["/"];
+const home = sitePages["/"];
 const [firstBook, ...otherBooks] = books;
 const [latest, ...older] = await getWeeklyProblems();
 const previous = older.slice(0, 3);
@@ -22,10 +22,10 @@ const sectionHeading = "pb-phi-1 text-heading font-bold";
 const sectionLink = `${readerLinkStyle} ${touchTarget} flex w-fit items-center gap-phi-1 [&_svg]:size-phi-2`;
 ---
 
-<CollectionLayout wide title={title} description={description}>
+<CollectionLayout wide {...home}>
   <div class="lg:px-phi-2">
-    <h1 class="sr-only">{title}</h1>
-    <DailyQuote />
+    <h1 class="sr-only">{home.title} · {home.searchTitle}</h1>
+    <div data-nosnippet><DailyQuote /></div>
     <div class="mt-phi-3 grid gap-x-phi-4 gap-y-phi-4 min-[56rem]:grid-cols-[3fr_2fr] min-[56rem]:gap-y-0 [&_nav_a]:underline [&_nav_a]:decoration-rule/60 [&_nav_a]:underline-offset-(--spacing-phi-tight)">
       <section aria-labelledby="books" class={column}>
         <h2 id="books" class={sectionHeading}><a href="/books/" class={sectionLink}>Books <ArrowRightIcon /></a></h2>

@@ -74,6 +74,8 @@ class Document(HTMLParser):
         self.main_text = []
         self.dates = []
         self.document_title = ""
+        self.search_metadata = defaultdict(list)
+        self.in_schema = False
         self.in_document_title = False
         self.home_link = None
         self.primary_links = []
@@ -125,6 +127,12 @@ class Document(HTMLParser):
             self.ids[key] += 1
         if tag == "title" and not self.document_title:
             self.in_document_title = True
+        if tag == "meta" and "content" in attrs:
+            self.search_metadata[attrs.get("name") or attrs.get("property")].append(attrs["content"])
+        if tag == "link" and attrs.get("rel") in {"canonical", "sitemap"}:
+            self.search_metadata[attrs["rel"]].append(attrs["href"])
+        if tag == "script" and attrs.get("type") == "application/ld+json":
+            self.in_schema = True
         if tag == "main":
             self.in_main = True
         if tag == "nav":
@@ -213,6 +221,8 @@ class Document(HTMLParser):
             self.annotation = []
 
     def handle_endtag(self, tag):
+        if tag == "script":
+            self.in_schema = False
         if tag == "details":
             self.disclosure = None
         if tag == "title":
@@ -245,6 +255,8 @@ class Document(HTMLParser):
             self.in_article_paragraph = False
 
     def handle_data(self, data):
+        if self.in_schema:
+            self.search_metadata["schema"].append(json.loads(data))
         if self.in_note_reference:
             # Compare the same passage across placements, checking the
             # position of each marker here and its local number separately.
@@ -329,10 +341,78 @@ class WebNotes(unittest.TestCase):
                 brand = brands[route.split("/")[1]]
                 self.assertIsNotNone(doc.home_link)
                 self.assertEqual((doc.home_link.text or "").strip(), brand)
-                if route in {"/", "/books/", "/pow/"}:
-                    self.assertEqual(doc.document_title, brand)
-                else:
-                    self.assertTrue(doc.document_title.endswith(" | " + brand), doc.document_title)
+                self.assertTrue(doc.document_title.endswith(" | " + brand), doc.document_title)
+                self.assertTrue(doc.document_title.removesuffix(" | " + brand).strip())
+
+    def test_search_metadata_and_sitemap(self):
+        origin = "https://xyzmaths.org"
+        index = "sitemap-index.xml"
+        self.assertIn(f"Sitemap: {origin}/{index}", (SITE / "robots.txt").read_text())
+        locations = []
+        for sitemap in ElementTree.parse(SITE / index).iterfind(".//{*}loc"):
+            self.assertTrue(sitemap.text.startswith(origin + "/"))
+            path = SITE / sitemap.text.removeprefix(origin + "/")
+            locations.extend(item.text for item in ElementTree.parse(path).iterfind(".//{*}loc"))
+        pages = self.collections | self.docs
+        for file in SITE.glob("books/*/problems/*/index.html"):
+            pages["/" + file.parent.relative_to(SITE).as_posix() + "/"] = Document(file.read_text())
+        self.assertCountEqual(locations, [origin + path for path in [*pages, "/whats-new/"]])
+        titles, descriptions = set(), set()
+        for route, doc in pages.items():
+            with self.subTest(route=route):
+                fields = doc.search_metadata
+                self.assertEqual(fields["canonical"], [origin + route])
+                self.assertEqual(fields["sitemap"], ["/" + index])
+                self.assertEqual(fields["og:url"], fields["canonical"])
+                self.assertEqual(fields["og:title"], [doc.document_title])
+                self.assertTrue(fields["robots"][0].startswith("index, follow"))
+                self.assertNotIn(doc.document_title, titles)
+                titles.add(doc.document_title)
+                description, = fields["description"]
+                self.assertTrue(description.strip())
+                self.assertNotIn(description, descriptions)
+                descriptions.add(description)
+                schema, = fields["schema"]
+                self.assertEqual(schema["url"], origin + route)
+                self.assertEqual(schema["description"], description)
+                if route == "/":
+                    self.assertEqual((schema["@type"], schema["name"]), ("WebSite", "XYZ Maths"))
+                    continue
+                self.assertEqual(schema["@type"], "WebPage")
+                trail = schema["breadcrumb"]["itemListElement"]
+                self.assertEqual(trail[0]["item"], origin + "/")
+                self.assertEqual(trail[-1]["item"], origin + route)
+                for position, item in enumerate(trail, 1):
+                    self.assertEqual(item["position"], position)
+                    self.assertIn(item["item"], locations)
+                    self.assertTrue(item["name"].strip())
+        error = Document((SITE / "404.html").read_text()).search_metadata
+        self.assertIn("noindex", error["robots"][0])
+        self.assertFalse(error["schema"] or error["canonical"])
+
+    def test_standalone_problem_sets(self):
+        for slug in BOOK_TITLES:
+            combined = self.docs[f"/notes/{slug}/problems/"]
+            seen = []
+            for page in (SITE / "books" / slug / "problems").glob("*/index.html"):
+                route = "/" + page.parent.relative_to(SITE).as_posix() + "/"
+                with self.subTest(route=route):
+                    self.assertIn(route, combined.main_links)
+                    self.assertLess(page.stat().st_size, 2_000_000)
+                    doc = Document(page.read_text())
+                    self.assertEqual(doc.copy_markdown_url, route[:-1] + ".md")
+                    self.assertTrue((SITE / doc.copy_markdown_url.lstrip("/")).is_file())
+                    self.assertTrue(doc.section_headers)
+                    for key in doc.section_headers:
+                        self.assertEqual(compact(doc.section_text[key]), compact(combined.section_text[key]))
+                        seen.append(key)
+                    for link in doc.main_links:
+                        target = urlsplit(urljoin(route, link))
+                        if target.netloc or not target.fragment:
+                            continue
+                        other = doc if target.path == route else self.docs[target.path]
+                        self.assertIn(unquote(target.fragment), other.ids, link)
+            self.assertCountEqual(seen, combined.section_headers)
 
     def test_publisher_typesets_only_xyz_in_the_web_edition(self):
         for slug in BOOK_TITLES:

@@ -1,7 +1,8 @@
 ---
 import SiteLayout from "./SiteLayout.astro";
+import type { SearchProps } from "../lib/seo";
 
-interface Props {
+interface Props extends SearchProps {
   title: string;
   description: string;
   markdownHref?: string;

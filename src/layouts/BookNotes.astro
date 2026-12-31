@@ -4,6 +4,7 @@ import BookMargin from "../components/BookMargin.astro";
 import ReaderControlBar from "../components/ReaderControlBar.astro";
 import { ArrowLeftIcon, ArrowRightIcon } from "../components/ui/icons";
 import { getBookContents } from "../lib/book-contents";
+import { bookDescription } from "../lib/book-descriptions";
 import type { Book } from "../lib/books";
 import { documentHeadingStyles } from "../lib/document-headings";
 import { readerLinkStyle } from "../lib/reader-links";
@@ -13,11 +14,21 @@ import "katex/dist/katex.min.css";
 interface Props {
   book: Book;
   title: string;
+  chapter?: number;
+  handout?: { topic: string; description: string };
 }
-const { book, title } = Astro.props;
+const { book, title, chapter, handout } = Astro.props;
 const currentPath = Astro.url.pathname.replace(/\/?$/, "/");
+const overview = currentPath === book.href;
+const path = currentPath.slice(book.href.length, -1);
+const parents = [{ title: "Books", href: "/books/" }];
+if (!overview) parents.push(book);
+if (handout) parents.push({ title: "Problem sets", href: book.href + "problems/" });
+const searchTitle = overview ? `${book.title} course notes and exercises`
+  : handout ? `${handout.topic} · ${book.title} ${title}`
+  : `${title} · ${book.title}`;
 const markdownHref = currentPath === book.href ? book.href + "index.md" : currentPath.slice(0, -1) + ".md";
-const { entries, readingOrder } = await getBookContents(book);
+const { entries, readingOrder } = await getBookContents(book, Boolean(handout));
 const position = readingOrder.findIndex(page => page.href === currentPath);
 const previous = position > 0 ? readingOrder[position - 1] : undefined;
 const next = position >= 0 ? readingOrder[position + 1] : undefined;
@@ -25,8 +36,13 @@ const readingOrderLink = `${readerLinkStyle} inline-flex w-full min-w-0 max-w-fu
 ---
 
 <SiteLayout
-  title={title === book.title ? title : `${title} · ${book.title}`}
-  description={title === book.title ? book.description : `${title} in ${book.author}’s ${book.title}.`}
+  title={title}
+  searchTitle={searchTitle}
+  description={handout?.description ?? bookDescription(book, path, title)}
+  parents={parents}
+  book={book}
+  chapter={chapter}
+  type={chapter ? "article" : "website"}
   currentBook={book.slug}
   section="books"
   canonicalPath={currentPath}
@@ -57,6 +73,14 @@ const readingOrderLink = `${readerLinkStyle} inline-flex w-full min-w-0 max-w-fu
           "[&_.exercise]:my-phi-3 [&_.result]:my-phi-3",
           "[&_.pending-review]:text-pending-review [&_.footnotes]:my-phi-2 [&_.footnotes]:ps-phi-2 [&_.footnotes]:text-sidenote [&_.footnotes_p]:my-phi-0",
         ]}>
+          {!overview && <div data-nosnippet class="mb-phi-2 print:hidden">
+            <nav aria-label="Breadcrumb" class="flex flex-wrap gap-x-phi-1 text-meta">
+              {parents.map((parent, index) => <>
+                {index > 0 && <span aria-hidden="true">/</span>}
+                <a href={parent.href} class={readerLinkStyle}>{parent.title}</a>
+              </>)}
+            </nav>
+          </div>}
           <slot />
         </article>
         {(previous || next) && <nav aria-label="Reading order" class="mt-phi-5 grid grid-cols-2 pt-phi-2 sm:gap-x-phi-2 print:hidden">
