@@ -16,6 +16,7 @@ import { brandType, readerTitleType, siteTitleType } from "../lib/brand";
 import { documentTableStyles } from "../lib/document-tables";
 import { readerLinkStyle } from "../lib/reader-links";
 import { siteSections } from "../lib/site-navigation";
+import { siteName, weeklySection } from "../lib/site-pages";
 import type { SearchProps } from "../lib/seo";
 import { contentsHiddenStorageKey, contentsWidthProperty, contentsWidthStorageKey } from "../lib/contents-width";
 import { readingWidthStorageKey } from "../lib/reading-width";
@@ -48,9 +49,9 @@ const bookOptions = books.map(({ slug, title, href }) => ({ slug, title, href })
 const hasContents = Boolean(contentsLabel && Astro.slots.has("left-aside"));
 const sectionLinkStyle = `${readerLinkStyle} ${touchTarget} inline-flex min-h-phi-3 items-center gap-phi-tight whitespace-nowrap px-phi-tight py-phi-fine [&_svg]:size-phi-2`;
 const activeSection = siteSections.find(item => item.id === section);
-const siteTitle = `XYZ ${activeSection?.label ?? "Maths"}`;
+const siteTitle = activeSection ? `XYZ ${activeSection.label}` : siteName;
 const currentPath = Astro.url.pathname.replace(/\/?$/, "/");
-const documentTitle = `${metadata.searchTitle ?? title} | ${siteTitle}`;
+const BrandContainer = currentPath === "/" ? "h1" : "div";
 ---
 
 <!doctype html>
@@ -93,7 +94,6 @@ const documentTitle = `${metadata.searchTitle ?? title} | ${siteTitle}`;
     <SeoHead
       {...metadata}
       title={title}
-      documentTitle={documentTitle}
       noindex={noindex}
     />
     <ClientRouter />
@@ -131,12 +131,12 @@ const documentTitle = `${metadata.searchTitle ?? title} | ${siteTitle}`;
         "flex min-h-phi-4 shrink-0 items-center px-phi-2 font-interface sm:px-phi-3 print:hidden",
         hasContents && "max-[27rem]:px-phi-1",
       ]}>
-        <div class:list={[
+        <BrandContainer class:list={[
           "me-phi-1 flex min-w-0 flex-1 items-center gap-phi-1 py-phi-0 pointer-coarse:py-phi-1",
           hasContents ? "min-[27rem]:pointer-coarse:me-phi-2" : "pointer-coarse:me-phi-2",
         ]}>
           {hasContents && <SidebarToggle client:load />}
-          <a href="/" aria-label={activeSection ? `${siteTitle}, XYZ Maths home` : "XYZ Maths home"} class:list={[
+          <a href="/" aria-label={activeSection ? `${siteTitle}, ${siteName} home` : undefined} class:list={[
             readerLinkStyle, currentBook ? readerTitleType : siteTitleType,
             "inline-flex shrink-0 items-center gap-phi-1 whitespace-nowrap font-bold",
             hasContents && "max-[32rem]:[@media(scripting:enabled)]:hidden",
@@ -147,14 +147,15 @@ const documentTitle = `${metadata.searchTitle ?? title} | ${siteTitle}`;
           {currentBook && <div class="flex min-w-0 max-[22rem]:[@media(scripting:enabled)]:hidden">
             <BookSelector client:load books={bookOptions} currentBook={currentBook} />
           </div>}
-        </div>
+        </BrandContainer>
         <nav aria-label="Primary" class="contents text-sm font-medium">
-          <div data-site-links class:list={[
+          <div data-site-links data-nosnippet class:list={[
             "me-phi-1 flex items-center gap-phi-tight max-[35rem]:[&_svg]:hidden sm:me-phi-2 sm:gap-phi-2 [@media(scripting:none)]:overflow-x-auto",
             hasContents ? "max-lg:[@media(scripting:enabled)]:hidden" : "max-[30rem]:[@media(scripting:enabled)]:hidden",
           ]}>
             {siteSections.map(item => <a
               href={item.href}
+              aria-label={item.id === "pow" ? weeklySection.title : undefined}
               data-astro-prefetch={hasContents && item.id === "books" ? "load" : "viewport"}
               aria-current={item.href === currentPath ? "page" : activeSection === item ? "location" : undefined}
               class={sectionLinkStyle}
@@ -224,12 +225,13 @@ const documentTitle = `${metadata.searchTitle ?? title} | ${siteTitle}`;
             <nav aria-label="Footer" class="flex flex-wrap items-center justify-center gap-x-phi-1 gap-y-phi-0 sm:gap-x-phi-2">
               {siteSections.map(item => <a
                 href={item.href}
+                aria-label={item.id === "pow" ? weeklySection.title : undefined}
                 aria-current={item.href === currentPath ? "page" : undefined}
                 class={sectionLinkStyle}
               ><item.icon />{item.label}</a>)}
             </nav>
             <p class="mt-phi-2 text-meta">
-              <a href="/" class={readerLinkStyle}><BrandText text="XYZ Maths" /></a> by Lucas Barbosa
+              <a href="/" class={readerLinkStyle}><BrandText text={siteName} /></a> by Lucas Barbosa
             </p>
           </footer>}
         </main>

@@ -5,6 +5,7 @@ import ProblemNavigation from "@/components/ProblemNavigation.astro";
 import CollectionLayout from "@/layouts/CollectionLayout.astro";
 import { documentHeadingStyles } from "@/lib/document-headings";
 import { manuscriptLinkStyles, readerLinkStyle } from "@/lib/reader-links";
+import { weeklySection } from "@/lib/site-pages";
 import { formatProblemDate, getWeeklyProblemPaths, problemHref, problemMarkdownHref, type ProblemView } from "@/lib/weekly-problems";
 
 export const prerender = true;
@@ -18,7 +19,7 @@ const { entry, view } = Astro.props;
 const { data } = entry;
 const isProblem = view.segment === "";
 const heading = isProblem ? data.title : `${data.title} · ${view.label}`;
-const parents = [{ title: "Problem of the Week", href: "/pow/" }];
+const parents = [weeklySection];
 if (!isProblem) parents.push({ title: data.title, href: problemHref(entry.id) });
 const description = {
   "": data.teaser ?? data.description,
@@ -38,7 +39,7 @@ const { Content } = await render(entry);
   description={description} parents={parents} published={published} markdownHref={problemMarkdownHref(entry.id, view.segment)}>
   <article>
     <header class="pb-phi-2">
-      <a href="/pow/" class={readerLinkStyle}>Problem of the Week</a>
+      <a href={weeklySection.href} class={readerLinkStyle}>{weeklySection.title}</a>
       <h1 class="mt-phi-2 text-balance text-title leading-tight font-bold">{heading}</h1>
       <p class="mt-phi-2 text-sidenote leading-copy text-ink/70">
         <time datetime={published}>{formatProblemDate(data.date)}</time> · {data.sourceLabel}

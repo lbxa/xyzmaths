@@ -33,12 +33,7 @@ Use Search Console to check coverage and measure changes.
 2. Run `bun run notes:test` with Node 26. The suite checks the sitemap, canonical
    URLs, titles, descriptions, breadcrumbs and handouts against the built HTML.
    Keep the host and protocol consistent across those files.
-3. At Cloudflare, permanently redirect HTTP and www requests to the same
-   path and query on `https://xyzmaths.org`. The audit found three copies
-   of `/books/` returning 200. Check that `http://www.xyzmaths.org/books/?a=1`
-   lands on `https://xyzmaths.org/books/?a=1` without a loop. See
-   [Cloudflare’s redirect example](https://developers.cloudflare.com/rules/url-forwarding/examples/redirect-www-to-root/)
-   and [Google’s canonical URL guidance](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls).
+3. Check the [Cloudflare redirect](#canonical-host) for HTTP and www requests.
 4. After deployment, submit the [sitemap index](https://xyzmaths.org/sitemap-index.xml)
    in [Search Console](https://search.google.com/search-console). Inspect the
    homepage, both books, a chapter, a handout and a weekly solution. Compare
@@ -49,6 +44,41 @@ Use Search Console to check coverage and measure changes.
 5. Check the HTML, Markdown and preview response headers on the deployed
    host. HTML should remain indexable. The Markdown and preview responses
    should carry `X-Robots-Tag: noindex`. Keep crawlers free to fetch them.
+
+## Canonical host
+
+All four combinations of HTTP, HTTPS, www and the bare domain served
+`/books/?a=1` with status 200 in the audit. Cloudflare’s
+[`_redirects` file](https://developers.cloudflare.com/workers/static-assets/redirects/)
+cannot match the source hostname. Configure a
+[Single Redirect](https://developers.cloudflare.com/rules/url-forwarding/single-redirects/settings/)
+on the `xyzmaths.org` zone with both hostnames proxied.
+
+| Setting | Value |
+| --- | --- |
+| Custom filter expression | `(http.host eq "www.xyzmaths.org") or (http.host eq "xyzmaths.org" and not ssl)` |
+| Dynamic target expression | `concat("https://xyzmaths.org", http.request.uri.path)` |
+| Status code | 301 |
+| Preserve query string | Enabled |
+
+Check that `http://www.xyzmaths.org/books/?a=1`, `https://www.xyzmaths.org/books/?a=1`
+and `http://xyzmaths.org/books/?a=1` all reach `https://xyzmaths.org/books/?a=1`.
+The HTTPS destination should return 200 directly. Keep each book, the weekly
+archive and the updates page at its own canonical URL.
+
+## Homepage and sitelinks
+
+Google [chooses sitelinks automatically](https://developers.google.com/search/docs/appearance/sitelinks).
+Look for the book overviews and Problem of the Week under the homepage.
+[Breadcrumbs](https://developers.google.com/search/docs/appearance/structured-data/breadcrumb)
+describe where a result sits in the site.
+For the query **XYZ Maths**, record the leading URL and any sitelinks alongside
+the date, location and device. In Search Console, filter to the exact query
+and compare the homepage and `/whats-new/` in the Pages tab.
+
+The homepage links and structured data use the same book catalogue. Set a
+book’s optional `subject` only when readers know the course by a different name.
+Chapter and exercise counts come from the generated LaTeX collections.
 
 ## Queries to track
 
@@ -90,11 +120,6 @@ clicks before calling a change a win.
 - **Few independent links.** Review the Links report. An instructor teaching
   linear algebra could link directly to Problem Set 4 from a course reading
   list. Prioritise resources that instructors and students can cite by topic.
-
-[Google chooses sitelinks](https://developers.google.com/search/docs/appearance/sitelinks)
-for each search. Track whether the book overviews and Problem of the Week
-appear under the homepage. [Breadcrumbs](https://developers.google.com/search/docs/appearance/structured-data/breadcrumb)
-describe where a result sits in the site.
 
 ## Large chapters
 

@@ -1,9 +1,9 @@
 ---
-import { pageSchema, siteName, type SearchProps } from "../lib/seo";
+import { pageSchema, type SearchProps } from "../lib/seo";
+import { siteName } from "../lib/site-pages";
 
 interface Props extends SearchProps {
   title: string;
-  documentTitle: string;
   description: string;
   canonicalPath?: string;
   image?: string;
@@ -13,7 +13,7 @@ interface Props extends SearchProps {
 }
 
 const {
-  documentTitle,
+  searchTitle = Astro.props.title,
   description,
   canonicalPath = Astro.url.pathname.replace(/\/?$/, "/"),
   image = "/og/xyzmaths-social-v6.png",
@@ -24,6 +24,9 @@ const {
 
 const baseURL = Astro.site ?? Astro.url;
 const canonicalURL = new URL(canonicalPath, baseURL);
+const documentTitle = canonicalURL.pathname === "/"
+  ? `${siteName} — ${searchTitle}`
+  : `${searchTitle} | ${siteName}`;
 const imageURL = new URL(image, baseURL);
 const structuredData = pageSchema(canonicalURL, Astro.props.title, description, Astro.props);
 ---

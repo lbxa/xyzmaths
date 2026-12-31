@@ -1,9 +1,9 @@
 ---
-import { getCollection } from "astro:content";
 import Parallelepiped from "@/assets/books/parallelepiped.svg";
 import RiemannSum from "@/assets/books/riemann-sum.svg";
 import BookActions from "@/components/BookActions.astro";
 import { BookContentsIcon } from "@/components/ui/icons";
+import { getBookCounts } from "@/lib/book-contents";
 import { linearAlgebra, mathematicalAnalysis, type Book } from "@/lib/books";
 import { bookActionStyle, readerLinkStyle } from "@/lib/reader-links";
 
@@ -21,10 +21,7 @@ const previews = {
   },
 };
 const { Diagram, summary } = previews[book.slug] ?? { summary: book.description };
-const [chapters, exercises] = await Promise.all([
-  getCollection("bookPages", ({ data }) => data.book === book.slug && data.chapter !== undefined),
-  getCollection("bookExercises", ({ data }) => data.book === book.slug),
-]);
+const { chapters, exercises } = await getBookCounts(book);
 ---
 
 <article class="grid grid-cols-[auto_minmax(0,1fr)] grid-rows-[auto_1fr] gap-x-phi-2 pt-phi-3 not-last:pb-phi-3 sm:gap-x-phi-3">
@@ -33,12 +30,12 @@ const [chapters, exercises] = await Promise.all([
   </a>}
   <div class:list={["self-center", !Diagram && "col-span-full"]}>
     <h3 class="text-lede leading-tight font-bold"><a href={book.href} class={readerLinkStyle}>{book.title}</a></h3>
-    <p class="mt-phi-0 text-sidenote text-ink/70">{chapters.length} chapters · {exercises.length} exercises</p>
+    <p class="mt-phi-0 text-sidenote text-ink/70">{chapters} · {exercises}</p>
   </div>
   <div class:list={["col-span-full mt-phi-1 flex flex-col", Diagram && "sm:col-span-1"]}>
     <p class="text-pretty leading-copy">{summary}</p>
     <nav aria-label={book.title + " editions"} class="mt-auto flex flex-wrap items-center gap-x-phi-2 gap-y-phi-0 pt-phi-2">
-      <a href={book.href} class:list={[bookActionStyle, "font-bold"]}><BookContentsIcon /> Read online</a>
+      <a href={book.href} class:list={[bookActionStyle, "font-bold"]}><BookContentsIcon /> Read online<span class="sr-only"> · {book.title}</span></a>
       <a href={book.href + "problems/"} class={bookActionStyle}>Problem sets<span class="sr-only"> for {book.title}</span></a>
       <a href={book.href + "appendices/formula-sheet/"} class={bookActionStyle}>Formula sheet<span class="sr-only"> for {book.title}</span></a>
       <BookActions book={book} pdfLabel="PDF" />

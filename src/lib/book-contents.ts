@@ -23,6 +23,17 @@ export async function getBookPages(book: Book) {
   return pages.sort((a, b) => a.data.order - b.data.order);
 }
 
+export async function getBookCounts(book: Book) {
+  const [chapters, exercises] = await Promise.all([
+    getCollection("bookPages", ({ data }) => data.book === book.slug && data.chapter !== undefined),
+    getCollection("bookExercises", ({ data }) => data.book === book.slug),
+  ]);
+  return {
+    chapters: `${chapters.length} chapter${chapters.length === 1 ? "" : "s"}`,
+    exercises: `${exercises.length} exercise${exercises.length === 1 ? "" : "s"}`,
+  };
+}
+
 export function getBookPaths() {
   return books.map(book => ({ params: { book: book.slug }, props: { book } }));
 }

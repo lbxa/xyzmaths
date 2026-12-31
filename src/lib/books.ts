@@ -1,6 +1,8 @@
 export interface Book {
   slug: string;
   title: string;
+  /** Common subject name when it differs from the title on the cover. */
+  subject?: string;
   href: string;
   author: string;
   description: string;
@@ -34,6 +36,7 @@ export const linearAlgebra: Book = {
 export const mathematicalAnalysis: Book = {
   slug: "maths-analysis",
   title: "Mathematical Analysis",
+  subject: "Real Analysis",
   href: "/notes/maths-analysis/",
   author: "Lucas Barbosa",
   description: "Graduate course notes on real analysis, from countability and completeness to limits, differentiation, and the convergence of sequences of functions.",

@@ -3,11 +3,12 @@ import BookContents from "../components/BookContents";
 import BookMargin from "../components/BookMargin.astro";
 import ReaderControlBar from "../components/ReaderControlBar.astro";
 import { ArrowLeftIcon, ArrowRightIcon } from "../components/ui/icons";
-import { getBookContents } from "../lib/book-contents";
+import { getBookContents, getBookCounts } from "../lib/book-contents";
 import { bookDescription } from "../lib/book-descriptions";
 import type { Book } from "../lib/books";
 import { documentHeadingStyles } from "../lib/document-headings";
 import { readerLinkStyle } from "../lib/reader-links";
+import { booksSection } from "../lib/site-pages";
 import SiteLayout from "./SiteLayout.astro";
 import "katex/dist/katex.min.css";
 
@@ -21,12 +22,16 @@ const { book, title, chapter, handout } = Astro.props;
 const currentPath = Astro.url.pathname.replace(/\/?$/, "/");
 const overview = currentPath === book.href;
 const path = currentPath.slice(book.href.length, -1);
-const parents = [{ title: "Books", href: "/books/" }];
+const parents = [booksSection];
 if (!overview) parents.push(book);
 if (handout) parents.push({ title: "Problem sets", href: book.href + "problems/" });
 const searchTitle = overview ? `${book.title} course notes and exercises`
   : handout ? `${handout.topic} · ${book.title} ${title}`
   : `${title} · ${book.title}`;
+const counts = overview ? await getBookCounts(book) : undefined;
+const description = counts
+  ? `Read ${book.title} by ${book.author} online or download the free PDF. The book includes ${counts.chapters} and ${counts.exercises}.`
+  : handout?.description ?? bookDescription(book, path, title);
 const markdownHref = currentPath === book.href ? book.href + "index.md" : currentPath.slice(0, -1) + ".md";
 const { entries, readingOrder } = await getBookContents(book, Boolean(handout));
 const position = readingOrder.findIndex(page => page.href === currentPath);
@@ -38,7 +43,7 @@ const readingOrderLink = `${readerLinkStyle} inline-flex w-full min-w-0 max-w-fu
 <SiteLayout
   title={title}
   searchTitle={searchTitle}
-  description={handout?.description ?? bookDescription(book, path, title)}
+  description={description}
   parents={parents}
   book={book}
   chapter={chapter}

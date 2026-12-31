@@ -1,18 +1,35 @@
+import { books } from "./books";
+
+export const siteName = "XYZ Maths";
+export const booksSection = { title: "Books", href: "/books/" };
+export const weeklySection = { title: "Problem of the Week", href: "/pow/" };
+
+const subjects = new Intl.ListFormat("en-AU").format(books.map(book => book.subject ?? book.title));
+// Keep the homepage title short when the catalogue outgrows a single line.
+const listSubjects = subjects.length <= 50;
+const subjectPhrase = listSubjects ? ` on ${subjects.toLowerCase()}` : "";
+const homeDescription = `Course notes${subjectPhrase} at NYU Courant. Try a problem set, check a worked solution or download ${books.length === 2 ? "either" : "a"} book as a PDF.`;
+const bookTitles = new Intl.ListFormat("en-AU").format(books.map(book => book.title));
+
 export const sitePages = {
   "/": {
-    title: "XYZ Maths",
-    searchTitle: "Linear algebra and real analysis notes",
-    description: "Course notes on linear algebra and real analysis at NYU Courant. Try a problem set, check a worked solution or download either book as a PDF.",
+    title: siteName,
+    searchTitle: listSubjects ? subjects : "Course Notes and Problem of the Week",
+    description: homeDescription,
   },
-  "/books/": {
+  [booksSection.href]: {
     title: "XYZ Books",
-    searchTitle: "Linear Algebra and Mathematical Analysis",
-    description: "Read the books online or download free PDFs. Both Linear Algebra and Mathematical Analysis include problem sets and formula sheets.",
+    searchTitle: "Maths Books and Course Notes",
+    description: `Read the books online or download free PDFs. ${books.length === 2 ? "Both " + bookTitles : "The books"} include problem sets and formula sheets.`,
   },
-  "/pow/": {
+  [weeklySection.href]: {
     title: "XYZ PoW",
-    searchTitle: "Problem of the Week with solutions",
+    searchTitle: weeklySection.title,
     description: "Try maths and programming problems from Project Euler and Codeforces. Each problem has a solution and an editorial that explains the method.",
   },
-  "/whats-new/": { title: "What’s new", description: "Website updates and the latest book editions from XYZ Maths." },
+  "/whats-new/": {
+    title: "What’s new",
+    searchTitle: "Website Updates and Book Releases",
+    description: "Website updates and the latest book editions from XYZ Maths.",
+  },
 };

@@ -4,6 +4,7 @@ import EditionChanges from "@/components/EditionChanges.astro";
 import { books } from "@/lib/books";
 import { publishedEditions, releaseCacheSeconds, repositoryUrl } from "@/lib/book-releases";
 import { manuscriptLinkStyles, readerLinkStyle } from "@/lib/reader-links";
+import { booksSection } from "@/lib/site-pages";
 
 export const prerender = false;
 const book = books.find(entry => entry.slug === Astro.params.slug);
@@ -22,7 +23,7 @@ const date = new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" 
 const title = `${book.title} changelog`;
 const releasesHref = `${repositoryUrl}/releases?q=tag%3A${book.slug}-v`;
 ---
-<CollectionLayout section="books" title={title} parents={[{ title: "Books", href: "/books/" }, book]}
+<CollectionLayout section="books" title={title} parents={[booksSection, book]}
   description={`Changes and contributors for published editions of ${book.title}.`}>
   <article class:list={["leading-copy", manuscriptLinkStyles]}>
     <a href={book.href} class={readerLinkStyle}>{book.title}</a>
